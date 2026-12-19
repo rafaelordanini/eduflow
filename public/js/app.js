@@ -3385,9 +3385,25 @@ function loadGuiaChat(showOlder) {
     API.request('GET', '/api/baron-chat' + (showOlder ? '?older=1' : '')).catch(function() { return { messages: [] }; }).then(function(data) {
         var box = document.getElementById('guia-chat-messages');
         if (!box) return;
-        box.innerHTML = '';
         var history = data && data.messages || [];
-        if (!showOlder && data && data.hasOlder) {
+        if (showOlder) {
+            // Põe as conversas anteriores acima da de hoje, sem tirar a de hoje.
+            var btn = box.querySelector('.guia-older');
+            if (btn) btn.remove();
+            var first = box.firstChild;
+            var mark = document.createElement('div');
+            mark.className = 'guia-older';
+            mark.innerHTML = '<span>Conversa de hoje</span>';
+            box.insertBefore(mark, first);
+            history.forEach(function(m) {
+                var div = appendGuiaMessage(m.role, m.content);
+                if (div) box.insertBefore(div, mark);
+            });
+            box.scrollTop = 0;
+            return;
+        }
+        box.innerHTML = '';
+        if (data && data.hasOlder) {
             var more = document.createElement('div');
             more.className = 'guia-older';
             more.innerHTML = '<button type="button" onclick="loadGuiaChat(true)"><i class="fas fa-clock-rotate-left"></i> Ver conversas anteriores</button>';

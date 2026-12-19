@@ -506,3 +506,4 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .guia-older { text-align: center; margin: 2px 0 10px; }
 .guia-older button { background: none; border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: .8rem; color: var(--text-secondary); cursor: pointer; }
 .guia-older button:hover { color: var(--primary); border-color: var(--primary); }
+.guia-older span { font-size: .78rem; color: var(--text-muted); }
