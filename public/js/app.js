@@ -1139,8 +1139,9 @@ function renderMasterWeekPanel(macro) {
         var actBtns = '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
             '<button class="macro-link-btn lesson" style="font-size:.72rem;padding:3px 8px" onclick="abrirAulasPlano(' + _jsNull(m.subject_id) + ',' + _jsNull(m.lesson_id) + ')">' +
                 '<i class="fas fa-play-circle"></i> Ver aulas</button>' +
+            (['ES', 'FR'].indexOf(practiceLangCode(m.nome)) >= 0 ? '' :
             '<button class="macro-link-btn exercise" style="font-size:.72rem;padding:3px 8px" onclick="abrirRevisaoPlano(' + _js(m.nome || '') + ',' + _js(m.topico || '') + ',' + _jsNull(m.lesson_id) + ',' + _js(m.lesson_title || '') + ')">' +
-                '<i class="fas fa-question-circle"></i> ' + (isRev ? 'Fazer exercícios' : 'Praticar questões') + '</button>' +
+                '<i class="fas fa-question-circle"></i> ' + (isRev ? 'Fazer exercícios' : 'Praticar questões') + '</button>') +
         '</div>';
         return '<div id="mitem-' + escapeHtml(mId) + '" class="card planner-task tipo-' + (isRev ? 'revisao' : 'estudo') + (isDone ? ' done-item' : '') + '">' +
             '<div class="macro-check ' + checkClass + '" onclick="toggleMacraItem(' + _js(mId) + ',' + !isDone + ')" title="Marcar como ' + (isDone ? 'pendente' : 'concluído') + '">' + checkIcon + '</div>' +

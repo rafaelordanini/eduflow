@@ -148,6 +148,8 @@ module.exports = async function handler(req, res) {
             const seenSubjects = new Set();
             pendingStudy.forEach(function(i) {
                 if (focuses.length >= 2 || seenSubjects.has(i.nome)) return;
+                // Espanhol e francês têm o treino de línguas próprio; aqui só núcleo duro e inglês
+                if (['ES', 'FR'].includes(practice.languageOfSubject(i.nome))) return;
                 seenSubjects.add(i.nome);
                 focuses.push({ reason: i.data === today ? 'Aula de hoje' : 'Aula pendente', subject: i.nome, topic: i.lesson_title || i.topico });
             });
@@ -195,10 +197,11 @@ module.exports = async function handler(req, res) {
         if (req.body && req.body.action === 'correct') {
             const { language, kind, instrucao, texto, resposta, referencia, titulo } = req.body;
             if (!practice.LANGS[language] || !resposta || !String(resposta).trim()) return res.status(400).json({ error: 'Escreva sua resposta antes de pedir a correção.' });
-            const correction = await callDeepSeek(practice.correctionPrompt({
+            const rawCorrection = await callDeepSeek(practice.correctionPrompt({
                 code: language, kind, instruction: instrucao, text: String(texto || '').slice(0, 9000),
                 answer: String(resposta).slice(0, 12000), reference: String(referencia || '').slice(0, 6000)
             }), { model: 'deepseek-v4-pro', maxTokens: 3500 });
+            const correction = practice.cleanCorrection(rawCorrection, resposta);
             const tag = '[Treino de ' + practice.LANGS[language].name + ' – ' + (practice.KIND_LABEL[kind] || kind) + (titulo ? ': ' + titulo : '') + ']';
             const { error: saveError } = await getSupabase().from('baron_messages').insert([
                 { user_id: user.id, role: 'user', content: tag + '\n' + String(resposta).trim().slice(0, 4000) },

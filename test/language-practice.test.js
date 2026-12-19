@@ -47,3 +47,19 @@ test('correção de espanhol pede para apontar portunhol', () => {
   const msgs = p.correctionPrompt({ code: 'ES', kind: 'versao', instruction: 'x', text: 'y', answer: 'z' });
   assert.match(msgs[0].content, /portunhol/);
 });
+
+test('correção descarta erro que não está na resposta e item que não muda nada', () => {
+  const answer = 'Mi abuelo se desperta. Ambos creen que los pequeños gestos forman el carácter.';
+  const text = [
+    '**Erros:**',
+    '- "se desperta" → "se despierta": e → ie.',
+    '- "os pequenos gestos" → "los pequeños gestos": artigo português.',
+    '- "conversa" → "conversa": igual.',
+    '**O que revisar:** verbos com ditongo'
+  ].join('\n');
+  const out = p.cleanCorrection(text, answer);
+  assert.match(out, /se despierta/);
+  assert.doesNotMatch(out, /os pequenos/);
+  assert.doesNotMatch(out, /"conversa"/);
+  assert.match(out, /O que revisar/);
+});
