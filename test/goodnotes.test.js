@@ -33,5 +33,8 @@ test('the subject comes from the folder the notebook sits in', () => {
   assert.equal(subjectForNotebook('Caderno 3.pdf', all, ['CACD', 'ESP', 'ESP']).id, 4);
   assert.equal(subjectForNotebook('aula 1.pdf', all, ['CACD', 'Direito Internacional Público']).id, 5);
   assert.equal(subjectForNotebook('Yin Yang.pdf', all, ['TAO']), null);
+  // Com o caminho, o nome do arquivo não decide: "Revolução Francesa" fora da pasta de Francês não é Francês.
+  assert.equal(subjectForNotebook('Revolução Francesa.pdf', all.concat([{ id: 9, name: 'Francês' }]), ['Outros']), null);
+  assert.equal(subjectForNotebook('Caderno de Português.pdf', all, []), null);
   assert.equal(subjectForName('História', [{ id: 2, name: 'História do Brasil' }, { id: 6, name: 'História Mundial' }]), null, 'ambíguo entre duas Histórias');
 });
