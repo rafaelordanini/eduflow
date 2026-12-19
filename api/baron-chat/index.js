@@ -204,8 +204,8 @@ module.exports = async function handler(req, res) {
             const correction = practice.cleanCorrection(rawCorrection, resposta);
             const tag = '[Treino de ' + practice.LANGS[language].name + ' – ' + (practice.KIND_LABEL[kind] || kind) + (titulo ? ': ' + titulo : '') + ']';
             const { error: saveError } = await getSupabase().from('baron_messages').insert([
-                { user_id: user.id, role: 'user', content: tag + '\n' + String(resposta).trim().slice(0, 4000) },
-                { user_id: user.id, role: 'assistant', content: correction }
+                { user_id: user.id, role: 'user', created_at: new Date(Date.now() - 1000).toISOString(), content: tag + '\n' + String(resposta).trim().slice(0, 4000) },
+                { user_id: user.id, role: 'assistant', created_at: new Date().toISOString(), content: correction }
             ]);
             if (saveError) console.error('Practice save error:', saveError);
             return res.status(200).json({ correction });
@@ -376,8 +376,8 @@ Responda em português (ou na língua que ele pedir para praticar). Seja prátic
 
         // Save user message and assistant reply
         const { error: saveError } = await supabase.from('baron_messages').insert([
-            { user_id: user.id, role: 'user', content: message.trim() },
-            { user_id: user.id, role: 'assistant', content: reply }
+            { user_id: user.id, role: 'user', created_at: new Date(Date.now() - 1000).toISOString(), content: message.trim() },
+            { user_id: user.id, role: 'assistant', created_at: new Date().toISOString(), content: reply }
         ]);
         if (saveError) console.error('Baron history save error:', saveError);
 
