@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { subjectForNotebook, lastPagesText, reviewPrompt } = require('../lib/goodnotes');
+const { subjectForNotebook, subjectForName, lastPagesText, reviewPrompt } = require('../lib/goodnotes');
 
 const subjects = [{ id: 1, name: 'Português' }, { id: 2, name: 'História do Brasil' }, { id: 3, name: 'História' }];
 
@@ -25,4 +25,13 @@ test('the review prompt warns that handwriting recognition is imperfect', () => 
   const prompt = reviewPrompt('Caderno de Português', 'Português', 'texto');
   assert.match(prompt[0].content, /reconhecimento automático da letra/);
   assert.match(prompt[1].content, /Revise agora/);
+});
+
+test('the subject comes from the folder the notebook sits in', () => {
+  const all = subjects.concat([{ id: 4, name: 'Espanhol' }, { id: 5, name: 'Direito Internacional' }]);
+  assert.equal(subjectForNotebook('Independência.pdf', all, ['CACD', 'História do Brasil']).id, 2);
+  assert.equal(subjectForNotebook('Caderno 3.pdf', all, ['CACD', 'ESP', 'ESP']).id, 4);
+  assert.equal(subjectForNotebook('aula 1.pdf', all, ['CACD', 'Direito Internacional Público']).id, 5);
+  assert.equal(subjectForNotebook('Yin Yang.pdf', all, ['TAO']), null);
+  assert.equal(subjectForName('História', [{ id: 2, name: 'História do Brasil' }, { id: 6, name: 'História Mundial' }]), null, 'ambíguo entre duas Histórias');
 });

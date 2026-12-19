@@ -3242,14 +3242,29 @@ function renderGuiaNotebooks() {
             box.innerHTML = '<p class="lp-meta">' + escapeHtml((data && data.message) || 'Nenhum caderno encontrado na pasta GoodNotes.') + '</p>';
             return;
         }
-        box.innerHTML = list.map(function(nb) {
+        var row = function(nb) {
             var when = nb.modifiedTime ? new Date(nb.modifiedTime).toLocaleDateString('pt-BR') : '';
             return '<div class="lp-row" style="align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-color,#eee)">' +
                 '<div style="min-width:0"><strong>' + escapeHtml(nb.name) + '</strong>' +
-                  '<div class="lp-meta">' + (nb.subject_name ? escapeHtml(nb.subject_name) + ' · ' : '') + 'atualizado em ' + escapeHtml(when) + '</div></div>' +
+                  '<div class="lp-meta">' + (nb.folder ? escapeHtml(nb.folder) + ' · ' : '') + 'atualizado em ' + escapeHtml(when) + '</div></div>' +
                 '<button type="button" class="lp-chip" onclick="reviewNotebook(' + _js(nb.id) + ', this)"><i class="fas fa-wand-magic-sparkles"></i> Revisar minhas anotações</button>' +
             '</div>';
-        }).join('') + '<div id="guia-notebook-review" style="margin-top:12px"></div>';
+        };
+        // Cadernos ligados a uma matéria primeiro; o resto da pasta fica recolhido.
+        var linked = list.filter(function(nb) { return nb.subject_id; });
+        var others = list.filter(function(nb) { return !nb.subject_id; });
+        // Agrupa por matéria, na ordem do caderno mais recente de cada uma
+        var groups = [];
+        linked.forEach(function(nb) {
+            var g = groups.find(function(x) { return x.name === nb.subject_name; });
+            if (!g) { g = { name: nb.subject_name, items: [] }; groups.push(g); }
+            g.items.push(nb);
+        });
+        box.innerHTML = (groups.length ? groups.map(function(g) {
+                return '<div style="margin:10px 0 2px;font-weight:600">' + escapeHtml(g.name) + ' <span class="lp-meta">(' + g.items.length + ')</span></div>' + g.items.map(row).join('');
+            }).join('') : '<p class="lp-meta">Nenhum caderno dentro de uma pasta com nome de matéria. Os outros arquivos da pasta estão abaixo.</p>') +
+            (others.length ? '<details style="margin-top:8px"><summary class="lp-meta">Outros arquivos da pasta (' + others.length + ')</summary>' + others.map(row).join('') + '</details>' : '') +
+            '<div id="guia-notebook-review" style="margin-top:12px"></div>';
     });
 }
 
@@ -3264,7 +3279,7 @@ function reviewNotebook(fileId, btn) {
             return;
         }
         var pages = r.firstPage && r.lastPage ? (r.firstPage === r.lastPage ? 'página ' + r.firstPage : 'páginas ' + r.firstPage + ' a ' + r.lastPage) : '';
-        out.innerHTML = '<div class="lp-source"><strong>' + escapeHtml(r.name) + '</strong>' + (pages ? ' · ' + escapeHtml(pages) + ' de ' + r.totalPages : '') + '</div>' +
+        out.innerHTML = '<div class="lp-source"><strong>' + escapeHtml(r.name) + '</strong>' + (r.subject_name ? ' · ' + escapeHtml(r.subject_name) : '') + (pages ? ' · ' + escapeHtml(pages) + ' de ' + r.totalPages : '') + '</div>' +
             '<div class="lp-correction">' + formatBaronText(r.review) + '</div>' +
             '<details style="margin-top:8px"><summary class="lp-meta">Ver o texto que o portal leu</summary><pre style="white-space:pre-wrap;font-size:.8rem">' + escapeHtml(r.excerpt || '') + '</pre></details>';
     }).catch(function(err) {
