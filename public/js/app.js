@@ -273,6 +273,10 @@ function renderTrackToggle() {
         '<button type="button" role="tab" aria-selected="' + langs + '" class="track-lang' + (langs ? ' active' : '') + '" onclick="switchSubjectTrack(\'languages\')"><i class="fas fa-language"></i> Línguas</button>' +
     '</div>';
 }
+function ritmoLabel(plan, suffix) {
+    if (plan && plan.trilhaLinguas) return '1 aula do núcleo duro por dia + línguas 5 dias por semana';
+    return (plan && plan.aulasPorDia || 0) + (suffix || ' por dia');
+}
 function zenTitle(icon, title, subtitle) {
     return '<div class="zen-page-title"><div class="zen-title-icon"><i class="fas ' + icon + '"></i></div><div><h1>' + escapeHtml(title) + '</h1>' +
         (subtitle ? '<p>' + escapeHtml(subtitle) + '</p>' : '') + '</div></div>';
@@ -448,6 +452,14 @@ var _baronChatOpen = false;
 var _baronMessages = [];
 
 function toggleBaronChat() {
+    // O Barão agora mora na página Seu Guia; o balão vira um atalho para ela.
+    if (state.user && state.user.role !== 'admin') {
+        _baronChatOpen = false;
+        var modalEl = document.getElementById('baron-chat-modal');
+        if (modalEl) modalEl.style.display = 'none';
+        if (state.view !== 'student-guia') navigate('student-guia');
+        return;
+    }
     _baronChatOpen = !_baronChatOpen;
     var modal = document.getElementById('baron-chat-modal');
     if (!modal) return;
@@ -476,7 +488,7 @@ function appendBaronMessage(role, text) {
     var div = document.createElement('div');
     div.style.cssText = 'display:flex;gap:8px;align-items:flex-end;' + (isUser ? 'flex-direction:row-reverse' : '');
     div.innerHTML = (isUser ? '' : '<img src="/baron-neutral-sm.png" style="width:28px;height:28px;border-radius:50%;flex-shrink:0" onerror="this.style.display=\'none\'">') +
-        '<div style="max-width:80%;padding:8px 12px;border-radius:' + (isUser ? '12px 12px 4px 12px' : '12px 12px 12px 4px') + ';background:' + (isUser ? 'var(--primary)' : 'var(--primary-light)') + ';color:' + (isUser ? '#fff' : 'var(--text)') + ';font-size:.83rem;line-height:1.5">' + escapeHtml(text) + '</div>';
+        '<div style="max-width:80%;padding:8px 12px;border-radius:' + (isUser ? '12px 12px 4px 12px' : '12px 12px 12px 4px') + ';background:' + (isUser ? 'var(--primary)' : 'var(--primary-light)') + ';color:' + (isUser ? '#fff' : 'var(--text)') + ';font-size:.83rem;line-height:1.5">' + (isUser ? escapeHtml(text) : formatBaronText(text)) + '</div>';
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
 }
@@ -846,7 +858,7 @@ function renderNavbar(links) {
     return '<nav class="navbar"><div class="navbar-inner"><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><div class="navbar-brand" onclick="navigate(\''+home+'\')"><div class="logo" style="background:transparent;padding:0;width:32px;height:32px"><img src="/baron-avatar.png" style="width:32px;height:32px;border-radius:50%;object-fit:cover" onerror="this.style.display=\'none\'"></div><span>Barão</span></div>'+backBtn+'</div><div class="navbar-links">'+lh+'</div><div class="navbar-user">'+timerBtn+'<div class="avatar">'+escapeHtml(initial)+'</div><span>'+escapeHtml(state.user?state.user.name:'')+'</span><button class="logout-btn" onclick="handleLogout()" title="Sair"><i class="fas fa-sign-out-alt"></i></button></div></div></nav>';
 }
 function adminNav() { return [{ view:'admin-dashboard',icon:'fa-th-large',label:'Matérias' },{ view:'admin-users',icon:'fa-users-cog',label:'Usuários' },{ view:'admin-schema',icon:'fa-database',label:'Schema' }]; }
-function studentNav() { return [{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-planner',icon:'fa-calendar-check',label:'Plano de Hoje'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'}]; }
+function studentNav() { return [{view:'student-guia',icon:'fa-user-tie',label:'Seu Guia'},{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-planner',icon:'fa-calendar-check',label:'Plano de Hoje'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'}]; }
 
 /* ============================================================
    VIEW: RESET PASSWORD
@@ -1127,8 +1139,9 @@ function renderMasterWeekPanel(macro) {
         var actBtns = '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
             '<button class="macro-link-btn lesson" style="font-size:.72rem;padding:3px 8px" onclick="abrirAulasPlano(' + _jsNull(m.subject_id) + ',' + _jsNull(m.lesson_id) + ')">' +
                 '<i class="fas fa-play-circle"></i> Ver aulas</button>' +
+            (['ES', 'FR'].indexOf(practiceLangCode(m.nome)) >= 0 ? '' :
             '<button class="macro-link-btn exercise" style="font-size:.72rem;padding:3px 8px" onclick="abrirRevisaoPlano(' + _js(m.nome || '') + ',' + _js(m.topico || '') + ',' + _jsNull(m.lesson_id) + ',' + _js(m.lesson_title || '') + ')">' +
-                '<i class="fas fa-question-circle"></i> ' + (isRev ? 'Fazer exercícios' : 'Praticar questões') + '</button>' +
+                '<i class="fas fa-question-circle"></i> ' + (isRev ? 'Fazer exercícios' : 'Praticar questões') + '</button>') +
         '</div>';
         return '<div id="mitem-' + escapeHtml(mId) + '" class="card planner-task tipo-' + (isRev ? 'revisao' : 'estudo') + (isDone ? ' done-item' : '') + '">' +
             '<div class="macro-check ' + checkClass + '" onclick="toggleMacraItem(' + _js(mId) + ',' + !isDone + ')" title="Marcar como ' + (isDone ? 'pendente' : 'concluído') + '">' + checkIcon + '</div>' +
@@ -1509,6 +1522,13 @@ function toggleReading(lessonId, idx, checked) {
 }
 
 function renderQuestionsSection(lessonId, subjectName, lessonTitle) {
+    var langCode = practiceLangCode(subjectName);
+    if (langCode === 'ES' || langCode === 'FR') return renderLessonPracticeSection(lessonId, langCode, lessonTitle);
+    if (langCode === 'EN') return renderQuestionsSectionCE(lessonId, subjectName, lessonTitle) + renderLessonPracticeSection(lessonId, langCode, lessonTitle);
+    return renderQuestionsSectionCE(lessonId, subjectName, lessonTitle);
+}
+
+function renderQuestionsSectionCE(lessonId, subjectName, lessonTitle) {
     _lessonQuestoesMeta = { lessonId: lessonId, subjectName: subjectName, lessonTitle: lessonTitle, currentCount: 0, loading: false };
     _questoesAtivas = [];
     return '<div class="questions-section">' +
@@ -2267,7 +2287,7 @@ function renderStudentMacroPlan() {
             var planModeLead = isExamDateMode ? 'Prova em ' + planExamLabel : 'Ritmo definido pelo aluno';
             var planModeDetails = isExamDateMode
                 ? (currentPlan.totalAulas || 0) + ' aulas · até ' + (currentPlan.aulasPorDia || 0) + ' por dia (calculado) · conteúdo concluído até ' + planExamLabel
-                : (currentPlan.totalAulas || 0) + ' aulas · ' + (currentPlan.aulasPorDia || 0) + ' por dia · ' + (currentPlan.diasDescansoPorSemana || 0) + ' descanso(s)/semana · aulas até ' + (currentPlan.dataFimAulas ? new Date(currentPlan.dataFimAulas + 'T12:00:00').toLocaleDateString('pt-BR') : '—');
+                : (currentPlan.totalAulas || 0) + ' aulas · ' + ritmoLabel(currentPlan) + ' · ' + (currentPlan.diasDescansoPorSemana || 0) + ' descanso(s)/semana · aulas até ' + (currentPlan.dataFimAulas ? new Date(currentPlan.dataFimAulas + 'T12:00:00').toLocaleDateString('pt-BR') : '—');
             if (currentPlan.totalAulasVistas) planModeDetails += ' · ' + currentPlan.totalAulasVistas + ' aulas vistas somente nas revisões';
             area.className = '';
             area.innerHTML = '<div class="zen-hero" style="min-height:134px;margin-bottom:22px">' +
@@ -2468,7 +2488,7 @@ function renderMacroPlan(plano, container) {
             '<div class="macro-metrics">' +
               '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-stopwatch" style="color:var(--primary);margin-right:6px"></i>Aulas concluídas em</span><strong>' + (plano.totalDiasAulas || 0) + ' dias corridos</strong></div>' +
               '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-film" style="color:var(--primary);margin-right:6px"></i>Aulas a assistir</span><strong>' + (plano.totalAulas != null ? plano.totalAulas : totalItems) + ' aulas</strong></div>' +
-              '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-gauge-high" style="color:var(--primary);margin-right:6px"></i>Ritmo</span><strong>' + (isExamMode ? 'até ' : '') + (plano.aulasPorDia || 0) + ' por dia' + (isExamMode ? ' (calculado)' : '') + '</strong></div>' +
+              '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-gauge-high" style="color:var(--primary);margin-right:6px"></i>Ritmo</span><strong>' + (isExamMode ? 'até ' + (plano.aulasPorDia || 0) + ' por dia (calculado)' : ritmoLabel(plano)) + '</strong></div>' +
               fourthMetric +
               '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-rotate-left" style="color:var(--primary);margin-right:6px"></i>Revisões</span><strong>' + (plano.totalRevisoes || 0) + ' em D+1, D+7 e D+30</strong></div>' +
               '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-chart-line" style="color:var(--primary);margin-right:6px"></i>Progresso geral</span><strong>' + pct + '%</strong><div class="card-progress-bar" style="margin-top:6px"><div class="fill" style="width:' + pct + '%"></div></div></div>' +
@@ -2855,7 +2875,7 @@ function renderStudentPerformance() {
                 var daysLeft = Math.max(0, Math.ceil((provaDate - new Date()) / (1000 * 60 * 60 * 24)));
                 planStatusText = 'Data da prova: <strong>' + provaDate.toLocaleDateString('pt-BR') + '</strong> — <strong style="color:' + (daysLeft > 30 ? 'var(--primary)' : 'var(--accent)') + '">' + daysLeft + ' dias restantes</strong>';
             } else {
-                planStatusText = 'Ritmo: <strong>' + (macro.plan_json.aulasPorDia || 0) + ' aula(s) por dia</strong> · <strong>' + (macro.plan_json.diasDescansoPorSemana || 0) + ' descanso(s) por semana</strong>';
+                planStatusText = 'Ritmo: <strong>' + ritmoLabel(macro.plan_json, ' aula(s) por dia') + '</strong> · <strong>' + (macro.plan_json.diasDescansoPorSemana || 0) + ' descanso(s) por semana</strong>';
             }
             macroHtml += '<div style="font-size:.92rem;margin-bottom:12px">' + planStatusText + '</div>' +
                 '<button class="btn btn-secondary btn-sm" onclick="navigate(\'student-macro-planner\')"><i class="fas fa-road"></i> Ver Plano Mestre</button>';
@@ -3016,11 +3036,341 @@ function handleDeleteUserApi(id, name) {
 }
 
 /* ============================================================
+   TEXTO DO BARÃO: negrito, listas e parágrafos simples
+   ============================================================ */
+function formatBaronText(text) {
+    var safe = escapeHtml(String(text || ''));
+    safe = safe.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+    var lines = safe.split(/\n/);
+    var html = '', inList = false;
+    lines.forEach(function(line) {
+        var item = line.match(/^\s*(?:[-•]|\d+[.)])\s+(.*)$/);
+        if (item) {
+            if (!inList) { html += '<ul class="baron-list">'; inList = true; }
+            html += '<li>' + item[1] + '</li>';
+        } else {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += line.trim() ? '<p>' + line + '</p>' : '';
+        }
+    });
+    if (inList) html += '</ul>';
+    return html;
+}
+
+/* ============================================================
+   VIEW: SEU GUIA
+   ============================================================ */
+function guiaStatus(plan) {
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+    var items = (plan && plan.semanas || []).flatMap(function(w) { return w.materias || []; });
+    var lateStudy = items.filter(function(i) { return i.tipo === 'estudo' && !i.done && i.data && i.data < today; })
+        .sort(function(a, b) { return String(a.data).localeCompare(String(b.data)); });
+    var todayItems = items.filter(function(i) { return i.data === today; });
+    var todayDone = todayItems.filter(function(i) { return i.done; }).length;
+    if (!plan) return { tone: 'neutral', title: 'Vamos montar seu caminho', text: 'Você ainda não tem um Plano Mestre. Crie um para o Barão acompanhar seu ritmo.' };
+    if (lateStudy.length) {
+        var since = new Date(lateStudy[0].data + 'T12:00:00').toLocaleDateString('pt-BR');
+        return { tone: 'late', title: lateStudy.length === 1 ? 'Uma aula ficou para trás' : lateStudy.length + ' aulas ficaram para trás',
+            text: 'Tudo bem, acontece. A mais antiga é de ' + since + '. Que tal começar só por ela hoje? Se preferir, use "Atualizar datas atrasadas" no Plano Mestre para reorganizar o calendário.' };
+    }
+    if (todayItems.length && todayDone === todayItems.length) return { tone: 'done', title: 'Dia concluído', text: 'Você fez tudo o que estava previsto para hoje. Descanse ou pratique um ponto fraco, se tiver energia.' };
+    return { tone: 'ok', title: 'Você está em dia', text: todayItems.length ? 'Hoje são ' + todayItems.length + ' itens no plano, ' + todayDone + ' já feitos.' : 'Nada marcado para hoje no plano.' };
+}
+
+// ── Treino de línguas (2ª fase do CACD) ─────────────────────────────
+var PRACTICE_LANGS = {
+    ES: { name: 'Espanhol', kinds: [['versao', 'Versão'], ['resumo', 'Resumo']] },
+    EN: { name: 'Inglês', kinds: [['versao', 'Versão'], ['redacao', 'Redação']] },
+    FR: { name: 'Francês', kinds: [['versao', 'Versão'], ['resumo', 'Resumo']] }
+};
+var _lp = { todayLang: null, chosenLang: null, boxes: {} };
+
+function practiceLangCode(name) {
+    var n = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (n.indexOf('espanhol') === 0) return 'ES';
+    if (n.indexOf('frances') === 0) return 'FR';
+    if (n.indexOf('ingles') === 0) return 'EN';
+    return null;
+}
+
+function practiceTodayLanguage(plan) {
+    if (!plan || !Array.isArray(plan.semanas)) return null;
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+    var found = null;
+    plan.semanas.forEach(function(w) {
+        (w.materias || []).forEach(function(i) {
+            if (!found && i.data === today) found = practiceLangCode(i.nome);
+        });
+    });
+    return found;
+}
+
+function renderGuiaLangPractice() {
+    var box = document.getElementById('guia-lang-practice');
+    if (!box) return;
+    var code = _lp.chosenLang || _lp.todayLang || 'ES';
+    var lang = PRACTICE_LANGS[code];
+    var chips = Object.keys(PRACTICE_LANGS).map(function(c) {
+        return '<button type="button" class="lp-chip' + (c === code ? ' active' : '') + '" onclick="_lp.chosenLang=\'' + c + '\';renderGuiaLangPractice()">' +
+            PRACTICE_LANGS[c].name + (c === _lp.todayLang ? ' · hoje' : '') + '</button>';
+    }).join('');
+    var buttons = lang.kinds.map(function(k) {
+        var row = '<div class="lp-row"><span class="lp-kind">' + k[1] + '</span>';
+        if (k[0] !== 'redacao') row += '<button type="button" class="btn btn-sm btn-primary" onclick="startPractice(\'guia\',{language:\'' + code + '\',kind:\'' + k[0] + '\',source:\'prova\'})"><i class="fas fa-landmark"></i> Parágrafo de prova anterior</button>';
+        row += '<button type="button" class="btn btn-sm lp-secondary" onclick="startPractice(\'guia\',{language:\'' + code + '\',kind:\'' + k[0] + '\',source:\'aula\'})"><i class="fas fa-wand-magic-sparkles"></i> ' + (k[0] === 'redacao' ? 'Parágrafo de redação' : 'No ponto da sua última aula') + '</button>';
+        row += '<button type="button" class="lp-link" onclick="startPractice(\'guia\',{language:\'' + code + '\',kind:\'' + k[0] + '\',source:\'' + (k[0] === 'redacao' ? 'aula' : 'prova') + '\',size:\'prova\'})">Simulado no tamanho da prova</button>';
+        return row + '</div>';
+    }).join('');
+    box.innerHTML = '<div class="lp-chips">' + chips + '</div>' + buttons + '<div id="lp-box-guia" class="lp-box"></div>';
+}
+
+// Indicações da professora de espanhol (doc "LEITURAS ESPANHOL" no Drive): teoria e exercícios gratuitos no Lingolia
+var SPANISH_LESSON_LINKS = [
+    [/presente/, 'tiempos/presente'],
+    [/preposicion/, 'preposiciones'],
+    [/perfecto compuesto/, 'tiempos/preterito-perfecto'],
+    [/perfecto simple/, 'tiempos/preterito-indefinido'],
+    [/pronominal/, 'pronombres-y-determinantes/pronombres-reflexivos'],
+    [/demostrativ/, 'pronombres-y-determinantes/demostrativos'],
+    [/posesiv/, 'pronombres-y-determinantes/posesivos'],
+    [/complemento/, 'pronombres-y-determinantes/pronombres-personales'],
+    [/perifrasis/, 'tiempos/estar-gerundio'],
+    [/imperfecto/, 'tiempos/preterito-imperfecto'],
+    [/contraste/, 'tiempos/preterito-indefinido'],
+    [/futuro/, 'tiempos/futuro-simple'],
+    [/condicional/, 'tiempos/condicional-simple'],
+    [/subjuntivo/, 'tiempos-subjuntivo/presente'],
+    [/articulo/, 'sustantivos-articulos/articulos']
+];
+
+function spanishLessonLinks(title) {
+    var n = String(title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    for (var i = 0; i < SPANISH_LESSON_LINKS.length; i++) {
+        if (SPANISH_LESSON_LINKS[i][0].test(n)) {
+            var base = 'https://espanol.lingolia.com/es/gramatica/' + SPANISH_LESSON_LINKS[i][1];
+            return { teoria: base, exercicios: base + '/ejercicios' };
+        }
+    }
+    return null;
+}
+
+function renderLessonPracticeSection(lessonId, code, lessonTitle) {
+    var lang = PRACTICE_LANGS[code];
+    var links = code === 'ES' ? spanishLessonLinks(lessonTitle) : null;
+    var linksHtml = links ? '<p class="lp-meta" style="margin-top:12px">Da lista da professora: ' +
+        '<a href="' + links.teoria + '" target="_blank" rel="noopener">teoria</a> e ' +
+        '<a href="' + links.exercicios + '" target="_blank" rel="noopener">exercícios no Lingolia</a>. ' +
+        'Os exercícios do seu livro de gramática sobre o mesmo ponto também combinam com esta aula.</p>' : '';
+    var buttons = lang.kinds.filter(function(k) { return k[0] !== 'redacao'; }).map(function(k) {
+        return '<button class="btn btn-accent" onclick="startPractice(\'lesson\',{lessonId:' + lessonId + ',language:\'' + code + '\',kind:\'' + k[0] + '\',source:\'aula\'})">' +
+            '<i class="fas fa-pen-nib"></i> ' + k[1] + ' sobre esta aula</button>';
+    }).join(' ');
+    return '<div class="questions-section">' +
+        '<h3><i class="fas fa-pen-nib"></i> Treino da 2ª fase</h3>' +
+        '<p style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px">Um parágrafo curto que usa bastante o ponto desta aula. O Barão corrige e explica cada erro.</p>' +
+        buttons + linksHtml + '<div id="lp-box-lesson" class="lp-box" style="margin-top:16px"></div></div>';
+}
+
+function startPractice(where, params) {
+    var box = document.getElementById('lp-box-' + where);
+    if (!box) return;
+    box.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> ' +
+        (params.source === 'prova' ? 'Buscando um trecho das provas anteriores…' : 'Preparando o exercício…') + '</div>';
+    API.request('POST', '/api/baron-chat', Object.assign({ action: 'exercise' }, params)).then(function(ex) {
+        _lp.boxes[where] = ex;
+        var meta = [];
+        if (ex.origem === 'prova') meta.push(escapeHtml(ex.fonte || ''));
+        if (ex.aula) meta.push('Aula: ' + escapeHtml(ex.aula));
+        if (ex.foco) meta.push('Foco: ' + escapeHtml(ex.foco));
+        meta.push('Nível ' + ex.level + ' de 5');
+        box.innerHTML = '<div class="lp-exercise">' +
+            '<div class="lp-title">' + escapeHtml(ex.titulo) + '</div>' +
+            '<div class="lp-meta">' + meta.join(' · ') + '</div>' +
+            (ex.semResumo ? '<div class="lp-meta">Não consegui ler o resumo desta aula, então usei só o título dela.</div>' : '') +
+            '<p class="lp-instruction">' + escapeHtml(ex.instrucao) + '</p>' +
+            '<div class="lp-source">' + formatBaronText(ex.texto) + '</div>' +
+            '<textarea id="lp-answer-' + where + '" rows="' + (ex.size === 'prova' ? 16 : 6) + '" placeholder="Escreva aqui…"></textarea>' +
+            '<div class="lp-actions"><button class="btn btn-primary btn-sm" id="lp-send-' + where + '" onclick="submitPractice(\'' + where + '\')"><i class="fas fa-check"></i> Corrigir</button></div>' +
+            '<div id="lp-correction-' + where + '"></div></div>';
+    }).catch(function(err) {
+        box.innerHTML = '<p class="lp-meta">Não consegui preparar o exercício agora' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '. Tente de novo.</p>';
+    });
+}
+
+function submitPractice(where) {
+    var ex = _lp.boxes[where];
+    var input = document.getElementById('lp-answer-' + where);
+    var out = document.getElementById('lp-correction-' + where);
+    var btn = document.getElementById('lp-send-' + where);
+    if (!ex || !input || !out) return;
+    var answer = input.value.trim();
+    if (!answer) { input.focus(); return; }
+    if (btn) btn.disabled = true;
+    out.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> O Barão está corrigindo…</div>';
+    API.request('POST', '/api/baron-chat', {
+        action: 'correct', language: ex.language, kind: ex.kind, titulo: ex.titulo,
+        instrucao: ex.instrucao, texto: ex.texto, resposta: answer, referencia: ex.referencia || ''
+    }).then(function(r) {
+        out.innerHTML = '<div class="lp-correction">' + formatBaronText(r.correction) + '</div>';
+    }).catch(function(err) {
+        out.innerHTML = '<p class="lp-meta">A correção falhou' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '. Seu texto continua aqui; tente de novo.</p>';
+    }).then(function() { if (btn) btn.disabled = false; });
+}
+
+function renderStudentGuia() {
+    var app = document.getElementById('app');
+    var firstName = state.user && state.user.name ? escapeHtml(state.user.name.split(' ')[0]) : '';
+    app.innerHTML = renderNavbar(studentNav()) + '<div class="container"><div class="page-content guia-page">' +
+        '<div class="guia-header">' +
+          '<img src="/baron-thumbsup-sm.png" alt="Barão" class="guia-avatar" onerror="this.src=\'/baron-avatar.png\'">' +
+          '<div><p class="guia-kicker">Seu Guia</p><h1>Olá' + (firstName ? ', ' + firstName : '') + '</h1>' +
+          '<div id="guia-status" class="guia-status"><i class="fas fa-spinner fa-spin"></i> Olhando seu plano…</div></div>' +
+        '</div>' +
+        '<div class="guia-grid">' +
+          '<div class="guia-col">' +
+            '<section class="guia-section"><h2><i class="fas fa-calendar-day"></i> Hoje</h2>' +
+              '<div id="master-week-panel"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></section>' +
+            '<section class="guia-section"><h2><i class="fas fa-dumbbell"></i> Exercícios sugeridos</h2>' +
+              '<div id="guia-suggestions" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
+            '<section class="guia-section"><h2><i class="fas fa-language"></i> Treino de línguas</h2>' +
+              '<p class="guia-hint">Um parágrafo por dia, no formato da 2ª fase: versão e resumo em espanhol e francês, versão e redação em inglês. O Barão corrige na hora.</p>' +
+              '<div id="guia-lang-practice" class="card guia-card"></div></section>' +
+            '<section class="guia-section"><h2><i class="fas fa-book-open-reader"></i> Das provas e dos Guias de Estudo</h2>' +
+              '<p class="guia-hint">Trechos dos guias dos aprovados e questões oficiais ligados às suas aulas de hoje e ao seu ponto mais fraco.</p>' +
+              '<div id="guia-material"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando material…</div></div></section>' +
+          '</div>' +
+          '<section class="guia-section guia-chat-section"><h2><i class="fas fa-comments"></i> Converse com o Barão</h2>' +
+            '<div class="card guia-chat">' +
+              '<div id="guia-chat-messages" class="guia-chat-messages"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div>' +
+              '<div class="guia-quick">' +
+                '<button type="button" onclick="guiaQuick(\'O que eu devo estudar hoje e em que ordem?\')">O que estudo hoje?</button>' +
+                '<button type="button" onclick="guiaQuick(\'Quais são meus pontos mais fracos agora e como treinar cada um?\')">Meus pontos fracos</button>' +
+                '<button type="button" onclick="guiaQuick(\'Estou atrasado no plano. Me ajude a retomar sem me sobrecarregar.\')">Estou atrasado</button>' +
+                '<button type="button" onclick="guiaQuick(\'Vamos conversar um pouco em espanhol? Corrija meus erros com gentileza.\')">Praticar espanhol</button>' +
+              '</div>' +
+              '<form class="guia-input" onsubmit="event.preventDefault();sendGuiaMessage()">' +
+                '<textarea id="guia-chat-input" rows="2" placeholder="Pergunte ao Barão…" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();sendGuiaMessage();}"></textarea>' +
+                '<button type="submit" class="btn btn-primary" id="guia-send-btn" aria-label="Enviar"><i class="fas fa-paper-plane"></i></button>' +
+              '</form>' +
+            '</div>' +
+          '</section>' +
+        '</div>' +
+    '</div></div>';
+
+    API.request('GET', '/api/plans?kind=macro').catch(function() { return null; }).then(function(macro) {
+        var st = guiaStatus(macro && macro.plan_json);
+        var box = document.getElementById('guia-status');
+        if (box) { box.className = 'guia-status ' + st.tone; box.innerHTML = '<strong>' + escapeHtml(st.title) + '.</strong> ' + escapeHtml(st.text); }
+        if (macro && macro.plan_json) renderMasterWeekPanel(macro);
+        else { var panel = document.getElementById('master-week-panel'); if (panel) panel.innerHTML = '<div class="card guia-card"><p>Sem Plano Mestre ativo.</p><button class="btn btn-primary btn-sm" onclick="navigate(\'student-macro-planner\')"><i class="fas fa-map"></i> Criar Plano Mestre</button></div>'; }
+        _lp.todayLang = practiceTodayLanguage(macro && macro.plan_json);
+        renderGuiaLangPractice();
+    });
+
+    API.request('GET', '/api/activity?resource=performance').catch(function() { return null; }).then(function(data) {
+        var box = document.getElementById('guia-suggestions');
+        if (!box) return;
+        var weak = (data && data.weakTopics || []).filter(function(t) {
+            var code = practiceLangCode(t.subject);
+            return code !== 'ES' && code !== 'FR';
+        }).slice(0, 3);
+        if (!weak.length) { box.innerHTML = '<p style="margin:0">Responda algumas questões e o Barão vai indicar onde treinar.</p>'; return; }
+        box.innerHTML = weak.map(function(t) {
+            return '<div class="guia-suggestion"><div><div class="guia-suggestion-title">' + escapeHtml(t.topic || t.subject) + '</div>' +
+                '<div class="guia-suggestion-meta">' + escapeHtml(t.topic ? t.subject : '') + (t.topic ? ' · ' : '') + t.accuracy + '% de acerto (' + t.correct + '/' + t.total + ')</div></div>' +
+                '<button class="btn btn-sm btn-primary" onclick="praticaTopico(' + _js(t.subject) + ',' + (t.topic ? _js(t.topic) : 'null') + ')"><i class="fas fa-dumbbell"></i> Praticar agora</button></div>';
+        }).join('');
+    });
+
+    renderGuiaLangPractice();
+
+    API.request('GET', '/api/baron-chat?material=1').catch(function() { return null; }).then(function(data) {
+        var box = document.getElementById('guia-material');
+        if (!box) return;
+        var groups = data && data.material || [];
+        if (!groups.length) { box.innerHTML = '<div class="card guia-card"><p style="margin:0">Nada relacionado encontrado agora. Pergunte ao Barão sobre um tema e ele busca nas provas e nos guias.</p></div>'; return; }
+        window._guiaMaterial = groups;
+        box.innerHTML = groups.map(function(g, gi) {
+            return '<div class="card guia-card guia-material-group"><div class="guia-material-head"><span class="guia-pill">' + escapeHtml(g.reason) + '</span><strong>' + escapeHtml(g.subject) + '</strong> · ' + escapeHtml(g.topic || '') + '</div>' +
+                g.items.map(function(it, ii) {
+                    var label = it.type === 'guide' ? 'Guia de Estudos ' + escapeHtml(it.title) + (it.page ? ', p. ' + it.page : '') : escapeHtml(it.title) + ' · questão oficial';
+                    var text = String(it.content || '');
+                    var short = text.length > 360 ? text.slice(0, 360) + '…' : text;
+                    return '<div class="guia-material-item"><div class="guia-material-label"><i class="fas ' + (it.type === 'guide' ? 'fa-feather' : 'fa-file-signature') + '"></i> ' + label + '</div>' +
+                        '<div class="guia-material-text" id="gm-' + gi + '-' + ii + '">' + escapeHtml(short).replace(/\n/g, '<br>') + '</div>' +
+                        '<div class="guia-material-actions">' + (text.length > 360 ? '<button type="button" onclick="guiaExpandMaterial(' + gi + ',' + ii + ')">Ler tudo</button>' : '') +
+                        '<button type="button" onclick="guiaAskMaterial(' + gi + ',' + ii + ')">Perguntar ao Barão</button></div></div>';
+                }).join('') + '</div>';
+        }).join('');
+    });
+
+    API.request('GET', '/api/baron-chat').catch(function() { return { messages: [] }; }).then(function(data) {
+        var box = document.getElementById('guia-chat-messages');
+        if (!box) return;
+        box.innerHTML = '';
+        var history = data && data.messages || [];
+        if (!history.length) appendGuiaMessage('assistant', 'Olá! Sou o Barão. Conheço seu plano, suas aulas e seus pontos fracos. Pergunte o que quiser sobre o CACD, ou use um dos atalhos abaixo.');
+        history.forEach(function(m) { appendGuiaMessage(m.role, m.content); });
+    });
+}
+
+function appendGuiaMessage(role, text) {
+    var box = document.getElementById('guia-chat-messages');
+    if (!box) return null;
+    var div = document.createElement('div');
+    div.className = 'guia-msg ' + (role === 'user' ? 'from-user' : 'from-baron');
+    div.innerHTML = role === 'user' ? '<div class="guia-bubble">' + escapeHtml(text).replace(/\n/g, '<br>') + '</div>'
+        : '<img src="/baron-neutral-sm.png" alt="" onerror="this.style.display=\'none\'"><div class="guia-bubble">' + formatBaronText(text) + '</div>';
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+}
+
+function guiaExpandMaterial(gi, ii) {
+    var it = window._guiaMaterial && window._guiaMaterial[gi] && window._guiaMaterial[gi].items[ii];
+    var el = document.getElementById('gm-' + gi + '-' + ii);
+    if (it && el) el.innerHTML = escapeHtml(it.content).replace(/\n/g, '<br>');
+}
+
+function guiaAskMaterial(gi, ii) {
+    var g = window._guiaMaterial && window._guiaMaterial[gi];
+    var it = g && g.items[ii];
+    if (!it) return;
+    var ref = it.type === 'guide' ? 'este trecho do Guia de Estudos ' + it.title + (it.page ? ' (p. ' + it.page + ')' : '') : 'esta questão oficial da ' + it.title;
+    guiaQuick('Sobre ' + ref + ', ligado a ' + g.subject + ': o que ele ensina para a minha preparação? Se for questão, explique o gabarito.\n\n' + String(it.content).slice(0, 1500));
+}
+
+function guiaQuick(text) {
+    var input = document.getElementById('guia-chat-input');
+    if (input) input.value = text;
+    sendGuiaMessage();
+}
+
+function sendGuiaMessage() {
+    var input = document.getElementById('guia-chat-input');
+    var text = (input ? input.value : '').trim();
+    if (!text) return;
+    input.value = '';
+    appendGuiaMessage('user', text);
+    var typing = appendGuiaMessage('assistant', '_Barão está escrevendo…_');
+    if (typing) typing.classList.add('typing');
+    var btn = document.getElementById('guia-send-btn');
+    if (btn) btn.disabled = true;
+    API.request('POST', '/api/baron-chat', { message: text }).then(function(data) {
+        if (typing) typing.remove();
+        appendGuiaMessage('assistant', data.reply || '');
+    }).catch(function() {
+        if (typing) typing.remove();
+        appendGuiaMessage('assistant', 'Desculpe, tive um problema para responder. Tente de novo em instantes.');
+    }).then(function() { if (btn) btn.disabled = false; });
+}
+
+/* ============================================================
    MAIN RENDER
    ============================================================ */
 function render() {
     var floatBtn = document.getElementById('baron-float');
-    if (floatBtn) floatBtn.style.display = (state.user && state.view !== 'login' && state.view !== 'reset') ? 'block' : 'none';
+    if (floatBtn) floatBtn.style.display = (state.user && state.view !== 'login' && state.view !== 'reset' && state.view !== 'student-guia') ? 'block' : 'none';
     if (['student-dashboard', 'student-subject', 'student-lesson'].indexOf(state.view) === -1) applyTrackTheme(false);
     switch (state.view) {
         case 'login':             renderLoginView(); break;
@@ -3036,6 +3386,7 @@ function render() {
         case 'student-macro-planner':  renderStudentMacroPlan(); break;
         case 'student-simulado':       renderStudentSimulado(); break;
         case 'student-performance':    renderStudentPerformance(); break;
+        case 'student-guia':           renderStudentGuia(); break;
         default:                       renderLoginView();
     }
 }
