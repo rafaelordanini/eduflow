@@ -1,7 +1,109 @@
 const { getSupabase } = require('../../lib/supabase');
 const { cors, requireAuth } = require('../../lib/middleware');
-const { retrieveKnowledge } = require('../../lib/baron-knowledge');
+const { retrieveKnowledge, materialFor } = require('../../lib/baron-knowledge');
 const { todayIso } = require('../../lib/macro-plan');
+const practice = require('../../lib/language-practice');
+const { fetchDriveLessonSummary } = require('../../lib/drive-summary');
+
+async function callDeepSeek(messages, { model = 'deepseek-flash', maxTokens = 1500, json = false } = {}) {
+    const apiKey = process.env.DEEPSEEK_API_KEY;
+    if (!apiKey) throw new Error('DEEPSEEK_API_KEY não configurada.');
+    const body = { model, messages, thinking: { type: 'disabled' }, max_tokens: maxTokens };
+    if (json) body.response_format = { type: 'json_object' };
+    const response = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+    });
+    if (!response.ok) {
+        console.error('DeepSeek error:', await response.text());
+        throw new Error('Erro ao chamar o modelo DeepSeek.');
+    }
+    const data = await response.json();
+    return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '').trim();
+}
+
+// Quantos exercícios daquela língua o aluno já corrigiu (define o nível)
+async function practiceCount(supabase, userId, code) {
+    const { count } = await supabase.from('baron_messages').select('id', { count: 'exact', head: true })
+        .eq('user_id', userId).eq('role', 'user').like('content', '[Treino de ' + practice.LANGS[code].name + '%');
+    return count || 0;
+}
+
+// Última aula concluída daquela língua: dá o ponto gramatical do treino do dia
+async function lastLessonOf(supabase, userId, code) {
+    const { data: subjects } = await supabase.from('subjects').select('id, name');
+    const subject = (subjects || []).find(s => practice.languageOfSubject(s.name) === code);
+    if (!subject) return null;
+    const { data: done } = await supabase.from('progress').select('lesson_id, last_accessed')
+        .eq('user_id', userId).eq('completed', true).order('last_accessed', { ascending: false }).limit(200);
+    const ids = (done || []).map(d => d.lesson_id);
+    if (!ids.length) return null;
+    const { data: lessons } = await supabase.from('lessons')
+        .select('id, title, subject_id, order_index, drive_url, embed_url').in('id', ids).eq('subject_id', subject.id);
+    if (!lessons || !lessons.length) return null;
+    const order = new Map(ids.map((id, i) => [id, i]));
+    return lessons.sort((a, b) => order.get(a.id) - order.get(b.id))[0];
+}
+
+async function buildExercise(supabase, userId, body) {
+    const kind = body.kind;
+    const size = body.size === 'prova' ? 'prova' : 'curto';
+    let code = body.language;
+    let lesson = null;
+    if (body.lessonId) {
+        const { data } = await supabase.from('lessons')
+            .select('id, title, subject_id, order_index, drive_url, embed_url, subjects(name)').eq('id', body.lessonId).single();
+        lesson = data;
+        code = lesson && practice.languageOfSubject(lesson.subjects && lesson.subjects.name);
+    }
+    if (!practice.LANGS[code]) throw Object.assign(new Error('Língua inválida.'), { status: 400 });
+    if (!practice.LANGS[code].kinds.includes(kind)) throw Object.assign(new Error('Esse tipo de exercício não cai nessa língua.'), { status: 400 });
+    const level = practice.levelFor(await practiceCount(supabase, userId, code));
+
+    // Texto real de prova anterior, tirado dos Guias de Estudo
+    if (body.source === 'prova' && kind !== 'redacao') {
+        const sources = practice.examSourcesFor(code, kind);
+        const shuffled = sources.slice().sort(() => Math.random() - 0.5);
+        for (const source of shuffled.slice(0, 2)) {
+            const window = practice.readExamWindow(source);
+            try {
+                const parsed = practice.parseJson(await callDeepSeek(practice.examExtractPrompt({ code, kind, window, size }), { maxTokens: size === 'prova' ? 4000 : 1500, json: true }));
+                if (!parsed.texto || !practice.isVerbatim(parsed.texto, window)) continue;
+                const padrao = parsed.padrao && practice.isVerbatim(parsed.padrao, window) ? parsed.padrao : '';
+                return {
+                    language: code, kind, size, level, origem: 'prova',
+                    titulo: 'Prova do CACD ' + source.year,
+                    instrucao: practice.specFor(code, kind, size).task,
+                    texto: parsed.texto, foco: '', fonte: 'Guia de Estudo ' + source.file.replace(/\.md$/, ''),
+                    referencia: padrao
+                };
+            } catch (err) {
+                console.error('Exam extract error:', err.message);
+            }
+        }
+    }
+
+    // Exercício gerado, no ponto da aula
+    if (!lesson && kind !== 'redacao') lesson = await lastLessonOf(supabase, userId, code);
+    let summary = '';
+    let fallback = false;
+    if (lesson) {
+        try { summary = await fetchDriveLessonSummary(lesson) || ''; } catch (err) { console.error('Drive summary error:', err.message); }
+        if (!summary) fallback = true;
+    }
+    const parsed = practice.parseJson(await callDeepSeek(practice.exercisePrompt({
+        code, kind, size, level, lessonTitle: lesson && lesson.title, summary
+    }), { maxTokens: size === 'prova' ? 3000 : 1200, json: true }));
+    return {
+        language: code, kind, size, level, origem: 'gerado',
+        titulo: parsed.titulo || practice.KIND_LABEL[kind],
+        instrucao: parsed.instrucao || practice.specFor(code, kind, size).task,
+        texto: parsed.texto || '', foco: parsed.foco || '',
+        aula: lesson ? lesson.title : '', semResumo: fallback
+    };
+}
+
 
 // Resumo do Plano Mestre para o Barão: o que é de hoje e o que está atrasado.
 function summarizePlan(planJson, today) {
@@ -25,10 +127,86 @@ function summarizePlan(planJson, today) {
 module.exports = async function handler(req, res) {
     try {
         if (cors(req, res)) return;
-        if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
+        if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: 'Método não permitido' });
 
         const user = requireAuth(req, res);
         if (!user) return;
+
+        // GET ?material=1: trechos dos Guias de Estudo e questões de provas ligados
+        // às aulas de hoje e ao tópico mais fraco, para a página Seu Guia.
+        if (req.method === 'GET' && req.query && req.query.material) {
+            const supabase = getSupabase();
+            const today = todayIso();
+            const { data: macroRows } = await supabase
+                .from('macro_plans').select('plan_json').eq('user_id', user.id)
+                .order('created_at', { ascending: false }).limit(1);
+            const plan = macroRows && macroRows[0] && macroRows[0].plan_json;
+            const items = plan && Array.isArray(plan.semanas) ? plan.semanas.flatMap(function(w) { return w.materias || []; }) : [];
+            const pendingStudy = items.filter(function(i) { return i.tipo === 'estudo' && !i.done && i.data && i.data <= today; })
+                .sort(function(a, b) { return String(a.data).localeCompare(String(b.data)); });
+            const focuses = [];
+            const seenSubjects = new Set();
+            pendingStudy.forEach(function(i) {
+                if (focuses.length >= 2 || seenSubjects.has(i.nome)) return;
+                seenSubjects.add(i.nome);
+                focuses.push({ reason: i.data === today ? 'Aula de hoje' : 'Aula pendente', subject: i.nome, topic: i.lesson_title || i.topico });
+            });
+            const { data: attempts } = await supabase
+                .from('question_attempts').select('subject, topic, correct').eq('user_id', user.id);
+            const topics = {};
+            (attempts || []).forEach(function(a) {
+                if (!a.topic) return;
+                const key = a.subject + '||' + a.topic;
+                topics[key] = topics[key] || { subject: a.subject, topic: a.topic, correct: 0, total: 0 };
+                topics[key].total++;
+                if (a.correct) topics[key].correct++;
+            });
+            const weakest = Object.values(topics).filter(function(v) { return v.total >= 3; })
+                .sort(function(a, b) { return a.correct / a.total - b.correct / b.total; })[0];
+            if (weakest) focuses.push({ reason: 'Seu ponto mais fraco', subject: weakest.subject, topic: weakest.topic });
+            const material = [];
+            for (const focus of focuses) {
+                const found = await materialFor(supabase, focus);
+                if (found.length) material.push({ reason: focus.reason, subject: focus.subject, topic: focus.topic, items: found });
+            }
+            return res.status(200).json({ material });
+        }
+
+        // GET: histórico recente da conversa, para a página Seu Guia
+        if (req.method === 'GET') {
+            const { data: rows, error: historyError } = await getSupabase()
+                .from('baron_messages')
+                .select('role, content, created_at')
+                .eq('user_id', user.id)
+                .order('created_at', { ascending: false })
+                .limit(40);
+            if (historyError) throw historyError;
+            return res.status(200).json({ messages: (rows || []).reverse() });
+        }
+
+        if (req.body && req.body.action === 'exercise') {
+            try {
+                return res.status(200).json(await buildExercise(getSupabase(), user.id, req.body));
+            } catch (err) {
+                return res.status(err.status || 500).json({ error: err.message });
+            }
+        }
+
+        if (req.body && req.body.action === 'correct') {
+            const { language, kind, instrucao, texto, resposta, referencia, titulo } = req.body;
+            if (!practice.LANGS[language] || !resposta || !String(resposta).trim()) return res.status(400).json({ error: 'Escreva sua resposta antes de pedir a correção.' });
+            const correction = await callDeepSeek(practice.correctionPrompt({
+                code: language, kind, instruction: instrucao, text: String(texto || '').slice(0, 9000),
+                answer: String(resposta).slice(0, 12000), reference: String(referencia || '').slice(0, 6000)
+            }), { model: 'deepseek-v4-pro', maxTokens: 3500 });
+            const tag = '[Treino de ' + practice.LANGS[language].name + ' – ' + (practice.KIND_LABEL[kind] || kind) + (titulo ? ': ' + titulo : '') + ']';
+            const { error: saveError } = await getSupabase().from('baron_messages').insert([
+                { user_id: user.id, role: 'user', content: tag + '\n' + String(resposta).trim().slice(0, 4000) },
+                { user_id: user.id, role: 'assistant', content: correction }
+            ]);
+            if (saveError) console.error('Practice save error:', saveError);
+            return res.status(200).json({ correction });
+        }
 
         const { message } = req.body || {};
         if (!message || typeof message !== 'string' || !message.trim()) {
@@ -142,7 +320,8 @@ Seu papel:
 3. Explicar conteúdo do CACD com profundidade quando pedido: conceitos, exemplos, como a banca cobra e pegadinhas comuns.
 4. Sugerir exercícios: aponte o tópico fraco e indique "Praticar agora" em Desempenho ou "Gerar Questões" na aula correspondente.
 5. Em Espanhol e Inglês, pode conversar na língua quando ele pedir, corrigindo erros com gentileza.
-6. Ser direto, inteligente e caloroso, como um mentor de verdade. Lembre-se do que já foi conversado.
+6. Quando ajudar, traga do CONTEXTO DOCUMENTAL uma questão de prova anterior ou um trecho dos Guias de Estudo dos aprovados ligado ao assunto, citando ano e página.
+7. Ser direto, inteligente e caloroso, como um mentor de verdade. Lembre-se do que já foi conversado.
 
 POLÍTICA DE FONTES:
 - Use prioritariamente o CONTEXTO DOCUMENTAL abaixo, sobretudo provas oficiais para conteúdo/cobrança e guias para estratégia e relatos de preparação.
