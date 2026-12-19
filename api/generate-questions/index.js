@@ -139,6 +139,8 @@ async function requestMissingQuestions({ subjectName, lessonTitle, summary, coun
         { role: 'user', content: `Aula: ${lessonTitle}\nDisciplina: ${subjectName}\nExtraia de 3 a 6 conceitos-chave disponíveis e gere exatamente ${count} assertivas inéditas de fixação no estilo TPS/CACD, todas de dificuldade média ou alta, somente sobre o resumo. Cada assertiva deve cobrar aplicação, distinção conceitual ou análise de uma relação sustentada pelo material. Retorne {"subject":"...","keywords":["..."],"questoes":[{"enunciado":"...","opcoes":{"a":"Certo","b":"Errado"},"gabarito":"a|b","explicacao":"..."}]}.${excluded.length ? `\nNão repita estas assertivas já disponíveis; explore outros aspectos do mesmo assunto:\n${JSON.stringify(excluded.map(q => q.enunciado))}` : ''}\nRESUMO (máximo de 2500 caracteres):\n${summary}` }
       ],
       temperature: 0.3,
+      // deepseek-flash raciocina por padrão; aqui queremos resposta direta e barata.
+      thinking: { type: 'disabled' },
       response_format: { type: 'json_object' },
       max_tokens: 480 * count
     })

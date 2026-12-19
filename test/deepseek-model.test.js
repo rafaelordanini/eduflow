@@ -27,7 +27,8 @@ test('every DeepSeek consumer is locked to DeepSeek Flash', () => {
 test('question generation uses economical DeepSeek Flash without reasoning output', () => {
   const source = fs.readFileSync('api/generate-questions/index.js', 'utf8');
   assert.match(source, /DEEPSEEK_MODEL = 'deepseek-flash'/);
-  assert.doesNotMatch(source, /deepseek-reasoner|thinking/);
+  assert.doesNotMatch(source, /deepseek-reasoner/);
+  assert.match(source, /thinking: \{ type: 'disabled' \}/);
 });
 
 test('automation workflows cannot override DeepSeek Flash', () => {
