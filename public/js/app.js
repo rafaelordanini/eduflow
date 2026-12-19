@@ -201,7 +201,7 @@ if (isVisualPreview()) enableVisualPreview();
 /* ============================================================
    STATE
    ============================================================ */
-var state = { view: 'login', user: null, selectedSubjectId: null, selectedLessonId: null, resetToken: null };
+var state = { view: 'login', user: null, selectedSubjectId: null, selectedLessonId: null, resetToken: null, subjectTrack: loadSubjectTrack() };
 
 /* ============================================================
    UTILITIES
@@ -236,6 +236,42 @@ function subjectIcon(name) {
         'Geografia':'fa-compass','Política Internacional':'fa-building-columns'
     };
     return map[name] || 'fa-book';
+}
+/* ============================================================
+   TRILHAS: NÚCLEO DURO x LÍNGUAS
+   ============================================================ */
+var LANGUAGE_SUBJECTS = ['ingles', 'frances', 'espanhol'];
+function normalizeSubjectName(name) {
+    return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+}
+function isLanguageSubject(name) {
+    return LANGUAGE_SUBJECTS.indexOf(normalizeSubjectName(name)) !== -1;
+}
+function loadSubjectTrack() {
+    try { return localStorage.getItem('eduflow.subjectTrack') === 'languages' ? 'languages' : 'core'; } catch (e) { return 'core'; }
+}
+function setSubjectTrack(track) {
+    state.subjectTrack = track === 'languages' ? 'languages' : 'core';
+    try { localStorage.setItem('eduflow.subjectTrack', state.subjectTrack); } catch (e) {}
+}
+function applyTrackTheme(isLanguages) {
+    document.body.classList.toggle('track-languages', !!isLanguages);
+}
+function switchSubjectTrack(track) {
+    if (state.subjectTrack === track && state.view === 'student-dashboard') return;
+    setSubjectTrack(track);
+    if (state.view === 'student-dashboard') { render(); } else { navigate('student-dashboard'); }
+}
+function openSubjectsTrack(track) {
+    setSubjectTrack(track);
+    navigate('student-dashboard');
+}
+function renderTrackToggle() {
+    var langs = state.subjectTrack === 'languages';
+    return '<div class="track-toggle" role="tablist" aria-label="Escolher trilha de estudo">' +
+        '<button type="button" role="tab" aria-selected="' + (!langs) + '" class="' + (!langs ? 'active' : '') + '" onclick="switchSubjectTrack(\'core\')"><i class="fas fa-landmark"></i> Matérias</button>' +
+        '<button type="button" role="tab" aria-selected="' + langs + '" class="track-lang' + (langs ? ' active' : '') + '" onclick="switchSubjectTrack(\'languages\')"><i class="fas fa-language"></i> Línguas</button>' +
+    '</div>';
 }
 function zenTitle(icon, title, subtitle) {
     return '<div class="zen-page-title"><div class="zen-title-icon"><i class="fas ' + icon + '"></i></div><div><h1>' + escapeHtml(title) + '</h1>' +
@@ -1276,19 +1312,23 @@ function renderPlano(plan) {
    ============================================================ */
 function renderStudentDashboard() {
     var app = document.getElementById('app');
+    var langs = state.subjectTrack === 'languages';
+    applyTrackTheme(langs);
     var nav = renderNavbar(studentNav());
     app.innerHTML = nav + '<div class="container"><div class="page-content">' +
         '<div class="subjects-intro">' +
-          '<div><h1 style="font-size:3.25rem;margin-bottom:8px">Minhas Matérias</h1><p class="page-subtitle">Acompanhe seu progresso em cada matéria e foque no que realmente importa.</p><div class="decor-line"></div></div>' +
-          '<div class="zen-hero" style="min-height:150px;margin-bottom:0;padding:22px 28px;justify-content:flex-end"><div style="text-align:right"><p style="max-width:420px">Disciplina serena, estudo profundo e constância para chegar à prova com clareza.</p></div></div>' +
+          '<div><h1 style="font-size:3.25rem;margin-bottom:8px">' + (langs ? 'Minhas Línguas' : 'Minhas Matérias') + '</h1><p class="page-subtitle">' + (langs ? 'Inglês, Francês e Espanhol em uma trilha própria, no seu ritmo.' : 'O núcleo duro do CACD: acompanhe seu progresso e foque no que realmente importa.') + '</p><div class="decor-line"></div></div>' +
+          '<div class="zen-hero" style="min-height:150px;margin-bottom:0;padding:22px 28px;justify-content:flex-end"><div style="text-align:right"><p style="max-width:420px">' + (langs ? 'Um pouco de língua todo dia rende mais do que uma maratona na véspera.' : 'Disciplina serena, estudo profundo e constância para chegar à prova com clareza.') + '</p></div></div>' +
         '</div>' +
+        renderTrackToggle() +
         '<div class="loading-spinner" id="student-area"><i class="fas fa-spinner"></i> Carregando...</div></div></div>';
     Promise.all([API.getSubjects(), API.getProgress()]).then(function(results) {
         var subjects = results[0], progressList = results[1];
         var area = document.getElementById('student-area');
         if (!area) return;
         area.className = '';
-        if (subjects.length === 0) { area.innerHTML = '<div class="empty-state"><i class="fas fa-book-open"></i><h3>Nenhuma matéria disponível</h3></div>'; return; }
+        subjects = subjects.filter(function(s) { return isLanguageSubject(s.name) === langs; });
+        if (subjects.length === 0) { area.innerHTML = '<div class="empty-state"><i class="fas fa-book-open"></i><h3>' + (langs ? 'Nenhuma língua disponível' : 'Nenhuma matéria disponível') + '</h3></div>'; return; }
         // Build progress map and fetch lesson counts
         var pMap = {};
         progressList.forEach(function(p) { pMap[p.lesson_id] = p; });
@@ -1335,7 +1375,9 @@ function renderStudentSubject(preserveScroll) {
             var sl = p&&p.completed?'Concluída':(p&&p.current_time_seconds>0?formatTime(p.current_time_seconds):'Não iniciada');
             return '<div class="lesson-item clickable" onclick="navigate(\'student-lesson\',{lessonId:'+l.id+'})" style="cursor:pointer"><div class="order-num">'+l.order_index+'</div><div class="lesson-info"><div class="lesson-title">'+escapeHtml(l.title)+'</div><div class="lesson-meta">'+l.duration_minutes+' min &middot; '+sl+'</div></div><div class="status-icon '+sc+'"><i class="fas '+si+'"></i></div><div class="lesson-actions">'+renderLessonOrderButtons(l,index,lessons.length)+'<button type="button" class="danger" title="Excluir aula permanentemente" aria-label="Excluir aula '+escapeHtml(l.title)+' permanentemente" onclick="event.stopPropagation();handleDeleteLessonApi('+l.id+',\''+escapeHtml(l.title).replace(/'/g,"\\'")+'\')"><i class="fas fa-trash"></i></button></div></div>';
         }).join('') + '</div>' : '<div class="empty-state" style="padding:40px"><i class="fas fa-video"></i><h3>Nenhuma aula disponível</h3></div>';
-        app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="breadcrumb"><a onclick="navigate(\'student-dashboard\')">Matérias</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(subject.name)+'</span></div><div class="page-header"><h1>'+escapeHtml(subject.name)+'</h1><p class="page-subtitle">Use as setas para mudar a ordem ou escolha a posição de uma aula.</p></div>'+lh+'</div></div>';
+        var subjLang = isLanguageSubject(subject.name);
+        applyTrackTheme(subjLang);
+        app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="breadcrumb"><a onclick="openSubjectsTrack(\''+(subjLang?'languages':'core')+'\')">'+(subjLang?'Línguas':'Matérias')+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(subject.name)+'</span></div><div class="page-header"><h1>'+escapeHtml(subject.name)+'</h1><p class="page-subtitle">Use as setas para mudar a ordem ou escolha a posição de uma aula.</p></div>'+lh+'</div></div>';
         if (typeof preserveScroll === 'number') window.scrollTo(0, preserveScroll);
     }).catch(function(err) { showToast(err.message,'error'); });
 }
@@ -1685,8 +1727,9 @@ function findLessonAndRender(subjects, lid, prog, nav) {
         var questionsHtml = renderQuestionsSection(lid, subject.name, lesson.title);
 
         var app = document.getElementById('app');
+        applyTrackTheme(isLanguageSubject(subject.name));
         app.innerHTML = nav + '<div class="container"><div class="page-content">' +
-            '<div class="breadcrumb"><a onclick="navigate(\'student-dashboard\')">Matérias</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="navigate(\'student-subject\',{subjectId:'+subject.id+'})">'+escapeHtml(subject.name)+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(lesson.title)+'</span></div>' +
+            '<div class="breadcrumb"><a onclick="openSubjectsTrack(\''+(isLanguageSubject(subject.name)?'languages':'core')+'\')">'+(isLanguageSubject(subject.name)?'Línguas':'Matérias')+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="navigate(\'student-subject\',{subjectId:'+subject.id+'})">'+escapeHtml(subject.name)+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(lesson.title)+'</span></div>' +
             '<h1 style="font-size:1.5rem;margin-bottom:20px">'+escapeHtml(lesson.title)+'</h1>' + rb + vh +
             readingsHtml +
             '<div class="progress-card"><h3><i class="fas fa-bookmark"></i> Salvar seu Progresso</h3><p style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px">Registre o minuto e segundo atual do vídeo para retomar de onde parou.</p><div class="time-input-group"><div><label>Minutos</label><input type="number" id="progress-min" min="0" max="999" value="'+sm+'"></div><span class="time-sep">:</span><div><label>Segundos</label><input type="number" id="progress-sec" min="0" max="59" value="'+ss+'"></div><button class="btn btn-primary btn-sm" id="save-progress-btn" style="align-self:flex-end"><i class="fas fa-save"></i> Salvar</button></div><div class="progress-bar-full"><div class="fill" style="width:'+pp+'%"></div></div><div class="progress-info"><span>'+formatTime(prog.current_time_seconds)+' / '+formatTime(ts)+'</span><span>'+pp+'% concluído</span></div><div class="complete-toggle"><label class="toggle-switch"><input type="checkbox" id="complete-toggle" '+(prog.completed?'checked':'')+'><span class="toggle-slider"></span></label><span>Marcar como concluída</span></div>'+(prog.last_accessed?'<div style="margin-top:12px;font-size:.78rem;color:var(--text-muted)"><i class="fas fa-clock"></i> Último acesso: '+new Date(prog.last_accessed).toLocaleString('pt-BR')+'</div>':'')+'</div>' +
@@ -2978,6 +3021,7 @@ function handleDeleteUserApi(id, name) {
 function render() {
     var floatBtn = document.getElementById('baron-float');
     if (floatBtn) floatBtn.style.display = (state.user && state.view !== 'login' && state.view !== 'reset') ? 'block' : 'none';
+    if (['student-dashboard', 'student-subject', 'student-lesson'].indexOf(state.view) === -1) applyTrackTheme(false);
     switch (state.view) {
         case 'login':             renderLoginView(); break;
         case 'reset':             renderResetView(); break;
