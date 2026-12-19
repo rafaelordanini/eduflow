@@ -6,7 +6,7 @@ const { fetchDriveLessonSummary, summaryFilenames } = require('../../lib/drive-s
 
 const TARGET_COUNT = 4;
 const SUMMARY_LIMIT = 2500;
-const DEEPSEEK_MODEL = 'deepseek-chat';
+const DEEPSEEK_MODEL = 'deepseek-flash';
 
 // Keep this prefix byte-for-byte stable: DeepSeek can reuse its prompt cache.
 const SYSTEM_PROMPT = `Você cria assertivas Cebraspe de Certo/Errado para o CACD.

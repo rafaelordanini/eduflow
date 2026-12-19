@@ -16,27 +16,27 @@ const modelConsumers = [
   'scripts/process_geography_lesson.py',
 ];
 
-test('every DeepSeek consumer is locked to V4.1 Flash', () => {
+test('every DeepSeek consumer is locked to DeepSeek Flash', () => {
   for (const file of modelConsumers) {
     const source = fs.readFileSync(file, 'utf8');
-    assert.match(source, /deepseek-v4\.1-flash/, file);
+    assert.match(source, /deepseek-flash/, file);
     assert.doesNotMatch(source, /process\.env\.DEEPSEEK_MODEL|os\.environ\.get\(["']DEEPSEEK_MODEL/, file);
   }
 });
 
-test('question generation uses economical DeepSeek Chat without reasoning output', () => {
+test('question generation uses economical DeepSeek Flash without reasoning output', () => {
   const source = fs.readFileSync('api/generate-questions/index.js', 'utf8');
-  assert.match(source, /DEEPSEEK_MODEL = 'deepseek-chat'/);
+  assert.match(source, /DEEPSEEK_MODEL = 'deepseek-flash'/);
   assert.doesNotMatch(source, /deepseek-reasoner|thinking/);
 });
 
-test('automation workflows cannot override V4.1 Flash', () => {
+test('automation workflows cannot override DeepSeek Flash', () => {
   for (const file of [
     '.github/workflows/deepseek-question-audit.yml',
     '.github/workflows/process-geography-lesson.yml',
   ]) {
     const source = fs.readFileSync(file, 'utf8');
-    assert.match(source, /DEEPSEEK_MODEL: deepseek-v4\.1-flash/, file);
+    assert.match(source, /DEEPSEEK_MODEL: deepseek-flash/, file);
     assert.doesNotMatch(source, /inputs\.model|vars\.DEEPSEEK_MODEL/, file);
   }
 });

@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 360
     env:
       DEEPSEEK_API_KEY: ${{ secrets.eduflow }}
-      DEEPSEEK_MODEL: deepseek-v4.1-flash
+      DEEPSEEK_MODEL: deepseek-flash
       DEEPSEEK_AUDIT_BATCH_SIZE: ${{ inputs.batch_size }}
       DEEPSEEK_AUDIT_CONCURRENCY: ${{ inputs.concurrency }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -47,7 +47,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: artifacts/deepseek-question-audit.checkpoint.json
-          key: deepseek-question-audit-${{ github.run_id }}-deepseek-v4.1-flash
+          key: deepseek-question-audit-${{ github.run_id }}-deepseek-flash
           restore-keys: |
             deepseek-question-audit-
       - name: Analyze every question with DeepSeek V4
@@ -57,7 +57,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: artifacts/deepseek-question-audit.checkpoint.json
-          key: deepseek-question-audit-${{ hashFiles('data/review/questions.csv') }}-deepseek-v4.1-flash-${{ github.run_id }}
+          key: deepseek-question-audit-${{ hashFiles('data/review/questions.csv') }}-deepseek-flash-${{ github.run_id }}
       - name: Upload complete AI audit and applicable corrections
         uses: actions/upload-artifact@v4
         with:
