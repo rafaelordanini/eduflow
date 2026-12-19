@@ -41,3 +41,15 @@ test('language track is off unless requested', function() {
   const plan = buildCompleteMacroPlan(subjects, lessons, { modoPlanejamento: 'aulas_por_dia', aulasPorDia: 1, dataInicio: '2026-12-19' });
   assert.equal(plan.trilhaLinguas, false);
 });
+
+test('language track still places every language lesson when rest days fall on language weekdays', function() {
+  for (let rest = 1; rest <= 6; rest += 1) {
+    const plan = buildCompleteMacroPlan(subjects, lessons, {
+      modoPlanejamento: 'aulas_por_dia', aulasPorDia: 1, diasDescansoPorSemana: rest,
+      dataInicio: '2026-12-19', modoRecriacao: 'continuar', aulasVistas: [], trilhaLinguas: true,
+    });
+    const study = plan.semanas.flatMap(w => w.materias).filter(i => i.tipo === 'estudo');
+    assert.equal(study.length, lessons.length, 'descanso ' + rest);
+    assert.ok(plan.totalDias < 400, 'descanso ' + rest + ': ' + plan.totalDias + ' dias');
+  }
+});
