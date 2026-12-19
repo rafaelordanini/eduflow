@@ -209,10 +209,10 @@ module.exports = async function handler(req, res) {
                     return res.status(200).json({ ...notes, text: undefined, review: null, message: 'Não encontrei texto legível nas últimas páginas desse caderno.' });
                 }
                 const { data: subjects } = await getSupabase().from('subjects').select('id, name');
-                const subject = goodnotes.subjectForNotebook(notes.name, subjects || []);
+                const subject = goodnotes.subjectForNotebook(notes.name, subjects || [], notes.folderPath);
                 const review = await callDeepSeek(goodnotes.reviewPrompt(notes.name, subject && subject.name, notes.text), { model: 'deepseek-v4-pro', maxTokens: 2200 });
                 return res.status(200).json({
-                    name: notes.name, modifiedTime: notes.modifiedTime, totalPages: notes.totalPages,
+                    name: notes.name, subject_name: subject ? subject.name : null, modifiedTime: notes.modifiedTime, totalPages: notes.totalPages,
                     pagesWithText: notes.pagesWithText, firstPage: notes.firstPage, lastPage: notes.lastPage,
                     excerpt: notes.text.slice(0, 1200), review,
                 });
