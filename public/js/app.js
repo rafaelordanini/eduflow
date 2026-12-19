@@ -1522,8 +1522,8 @@ function toggleReading(lessonId, idx, checked) {
 
 function renderQuestionsSection(lessonId, subjectName, lessonTitle) {
     var langCode = practiceLangCode(subjectName);
-    if (langCode === 'ES' || langCode === 'FR') return renderLessonPracticeSection(lessonId, langCode);
-    if (langCode === 'EN') return renderQuestionsSectionCE(lessonId, subjectName, lessonTitle) + renderLessonPracticeSection(lessonId, langCode);
+    if (langCode === 'ES' || langCode === 'FR') return renderLessonPracticeSection(lessonId, langCode, lessonTitle);
+    if (langCode === 'EN') return renderQuestionsSectionCE(lessonId, subjectName, lessonTitle) + renderLessonPracticeSection(lessonId, langCode, lessonTitle);
     return renderQuestionsSectionCE(lessonId, subjectName, lessonTitle);
 }
 
@@ -3123,8 +3123,43 @@ function renderGuiaLangPractice() {
     box.innerHTML = '<div class="lp-chips">' + chips + '</div>' + buttons + '<div id="lp-box-guia" class="lp-box"></div>';
 }
 
-function renderLessonPracticeSection(lessonId, code) {
+// Indicações da professora de espanhol (doc "LEITURAS ESPANHOL" no Drive): teoria e exercícios gratuitos no Lingolia
+var SPANISH_LESSON_LINKS = [
+    [/presente/, 'tiempos/presente'],
+    [/preposicion/, 'preposiciones'],
+    [/perfecto compuesto/, 'tiempos/preterito-perfecto'],
+    [/perfecto simple/, 'tiempos/preterito-indefinido'],
+    [/pronominal/, 'pronombres-y-determinantes/pronombres-reflexivos'],
+    [/demostrativ/, 'pronombres-y-determinantes/demostrativos'],
+    [/posesiv/, 'pronombres-y-determinantes/posesivos'],
+    [/complemento/, 'pronombres-y-determinantes/pronombres-personales'],
+    [/perifrasis/, 'tiempos/estar-gerundio'],
+    [/imperfecto/, 'tiempos/preterito-imperfecto'],
+    [/contraste/, 'tiempos/preterito-indefinido'],
+    [/futuro/, 'tiempos/futuro-simple'],
+    [/condicional/, 'tiempos/condicional-simple'],
+    [/subjuntivo/, 'tiempos-subjuntivo/presente'],
+    [/articulo/, 'sustantivos-articulos/articulos']
+];
+
+function spanishLessonLinks(title) {
+    var n = String(title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    for (var i = 0; i < SPANISH_LESSON_LINKS.length; i++) {
+        if (SPANISH_LESSON_LINKS[i][0].test(n)) {
+            var base = 'https://espanol.lingolia.com/es/gramatica/' + SPANISH_LESSON_LINKS[i][1];
+            return { teoria: base, exercicios: base + '/ejercicios' };
+        }
+    }
+    return null;
+}
+
+function renderLessonPracticeSection(lessonId, code, lessonTitle) {
     var lang = PRACTICE_LANGS[code];
+    var links = code === 'ES' ? spanishLessonLinks(lessonTitle) : null;
+    var linksHtml = links ? '<p class="lp-meta" style="margin-top:12px">Da lista da professora: ' +
+        '<a href="' + links.teoria + '" target="_blank" rel="noopener">teoria</a> e ' +
+        '<a href="' + links.exercicios + '" target="_blank" rel="noopener">exercícios no Lingolia</a>. ' +
+        'Os exercícios do seu livro de gramática sobre o mesmo ponto também combinam com esta aula.</p>' : '';
     var buttons = lang.kinds.filter(function(k) { return k[0] !== 'redacao'; }).map(function(k) {
         return '<button class="btn btn-accent" onclick="startPractice(\'lesson\',{lessonId:' + lessonId + ',language:\'' + code + '\',kind:\'' + k[0] + '\',source:\'aula\'})">' +
             '<i class="fas fa-pen-nib"></i> ' + k[1] + ' sobre esta aula</button>';
@@ -3132,7 +3167,7 @@ function renderLessonPracticeSection(lessonId, code) {
     return '<div class="questions-section">' +
         '<h3><i class="fas fa-pen-nib"></i> Treino da 2ª fase</h3>' +
         '<p style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px">Um parágrafo curto que usa bastante o ponto desta aula. O Barão corrige e explica cada erro.</p>' +
-        buttons + '<div id="lp-box-lesson" class="lp-box" style="margin-top:16px"></div></div>';
+        buttons + linksHtml + '<div id="lp-box-lesson" class="lp-box" style="margin-top:16px"></div></div>';
 }
 
 function startPractice(where, params) {
