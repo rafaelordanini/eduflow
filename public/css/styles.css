@@ -502,3 +502,7 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .lp-actions{display:flex;justify-content:flex-end;margin-top:8px}
 .lp-correction{margin-top:12px;padding:14px;border-left:3px solid var(--primary);background:var(--surface);border-radius:var(--radius-sm);font-size:.9rem;line-height:1.65}
 .lp-correction p{margin:0 0 8px}
+
+.guia-older { text-align: center; margin: 2px 0 10px; }
+.guia-older button { background: none; border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: .8rem; color: var(--text-secondary); cursor: pointer; }
+.guia-older button:hover { color: var(--primary); border-color: var(--primary); }

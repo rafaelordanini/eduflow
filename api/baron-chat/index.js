@@ -106,21 +106,17 @@ async function buildExercise(supabase, userId, body) {
 }
 
 
-// Resumo do Plano Mestre para o Barão: o que é de hoje e o que está atrasado.
+// Resumo do Plano Mestre para o Barão: o que é de hoje e o que vem depois.
+// Sem atraso nem progresso: o que ficou de um dia passa sozinho para o seguinte.
 function summarizePlan(planJson, today) {
     if (!planJson || !Array.isArray(planJson.semanas)) return 'Nenhum Plano Mestre ativo.';
     const items = planJson.semanas.flatMap(function(w) { return w.materias || []; });
     const describe = function(i) { return (i.tipo === 'estudo' ? 'Aula' : 'Revisão') + ' de ' + i.nome + ': ' + (i.lesson_title || i.topico); };
     const todays = items.filter(function(i) { return i.data === today; });
-    const overdue = items.filter(function(i) { return !i.done && i.data < today; });
-    const overdueStudy = overdue.filter(function(i) { return i.tipo === 'estudo'; });
-    const doneCount = items.filter(function(i) { return i.done; }).length;
     const next = items.filter(function(i) { return !i.done && i.tipo === 'estudo' && i.data > today; }).slice(0, 3);
     return [
         'Plano de hoje (' + today + '): ' + (todays.length ? todays.map(function(i) { return describe(i) + (i.done ? ' [feito]' : ''); }).join('; ') : 'nada marcado para hoje.'),
-        'Atrasados: ' + overdue.length + ' itens (' + overdueStudy.length + ' aulas)' + (overdueStudy.length ? ', a aula atrasada mais antiga é ' + describe(overdueStudy[0]) + ' de ' + overdueStudy[0].data : '') + '.',
         'Próximas aulas: ' + (next.length ? next.map(function(i) { return describe(i) + ' (' + i.data + ')'; }).join('; ') : 'nenhuma.'),
-        'Progresso: ' + doneCount + ' de ' + items.length + ' itens concluídos; fim das aulas previsto para ' + (planJson.dataFimAulas || '?') + '.',
         planJson.trilhaLinguas ? 'Línguas: Espanhol é a língua escolhida para a prova (3 vezes por semana no início), Inglês às terças e depois também às sextas, Francês só aos sábados para manter contato.' : '',
     ].filter(Boolean).join('\n');
 }
@@ -188,14 +184,27 @@ module.exports = async function handler(req, res) {
 
         // GET: histórico recente da conversa, para a página Seu Guia
         if (req.method === 'GET') {
-            const { data: rows, error: historyError } = await getSupabase()
+            // Mostra só o dia de estudo de hoje (vira às 4h, horário de Brasília);
+            // ?older=1 traz as conversas anteriores. Nada é apagado.
+            const dayStart = todayIso() + 'T04:00:00-03:00';
+            const older = req.query && req.query.older === '1';
+            let q = getSupabase()
                 .from('baron_messages')
                 .select('role, content, created_at')
-                .eq('user_id', user.id)
+                .eq('user_id', user.id);
+            q = older ? q.lt('created_at', dayStart) : q.gte('created_at', dayStart);
+            const { data: rows, error: historyError } = await q
                 .order('created_at', { ascending: false })
-                .limit(40);
+                .order('id', { ascending: false })
+                .limit(older ? 60 : 80);
             if (historyError) throw historyError;
-            return res.status(200).json({ messages: (rows || []).reverse() });
+            let hasOlder = false;
+            if (!older) {
+                const { count } = await getSupabase().from('baron_messages').select('id', { count: 'exact', head: true })
+                    .eq('user_id', user.id).lt('created_at', dayStart);
+                hasOlder = (count || 0) > 0;
+            }
+            return res.status(200).json({ messages: (rows || []).reverse(), hasOlder });
         }
 
         // POST notebook_review: o Barão lê as últimas páginas de um caderno do
@@ -355,7 +364,7 @@ ${planData}
 
 Seu papel:
 1. Usar os dados acima: quando ele perguntar o que estudar, responda com o plano de hoje e os pontos fracos dele, não com conselhos genéricos.
-2. Se ele estiver atrasado, ajude a retomar com um próximo passo pequeno e concreto, sem cobrança nem culpa. Ele pode usar "Atualizar datas atrasadas" no Plano Mestre.
+2. Nunca diga que ele está atrasado, adiantado ou em dia, e não compare o que ele fez com metas, porcentagens ou datas finais. O plano passa sozinho o que ficou de um dia para o seguinte. Fale só do que há para hoje. Se ele disser que está atrasado ou sem tempo, acolha e proponha um passo pequeno e concreto, sem cobrança nem culpa.
 3. Explicar conteúdo do CACD com profundidade quando pedido: conceitos, exemplos, como a banca cobra e pegadinhas comuns.
 4. Sugerir exercícios: aponte o tópico fraco e indique "Praticar agora" em Desempenho ou "Gerar Questões" na aula correspondente.
 5. Em Espanhol e Inglês, pode conversar na língua quando ele pedir, corrigindo erros com gentileza.

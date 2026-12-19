@@ -1094,7 +1094,8 @@ function avancarPlanoParaProximoDia() {
     });
 }
 
-function renderMasterWeekPanel(macro) {
+function renderMasterWeekPanel(macro, opts) {
+    var calm = !!(opts && opts.calm);
     var panel = document.getElementById('master-week-panel');
     if (!panel) return;
     if (!macro || !macro.plan_json) {
@@ -1132,7 +1133,7 @@ function renderMasterWeekPanel(macro) {
     var carriedIds = (macro.plan_json.rolloverDate === today && macro.plan_json.rolloverPendentes) || [];
     var itemsHtml = materias.map(function(m) {
         var isRev = m.tipo === 'revisao';
-        var carried = carriedIds.indexOf(m.id) >= 0 && m.data === today;
+        var carried = !calm && carriedIds.indexOf(m.id) >= 0 && m.data === today;
         var isDone = !!m.done;
         var checkClass = isDone ? (isRev ? 'checked-rev' : 'checked') : '';
         var checkIcon = isDone ? '<i class="fas fa-check"></i>' : '';
@@ -1167,14 +1168,14 @@ function renderMasterWeekPanel(macro) {
           '<div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px">' +
             '<div style="display:flex;align-items:center;gap:18px">' +
               '<div class="subject-icon"><i class="fas fa-calendar-plus"></i></div><div>' +
-              '<h2 style="font-size:1.55rem;margin:0">Plano Mestre — ' + (isRestToday ? 'Descanso de Hoje' : (showingToday ? (isSequentialCatchUp ? 'Próxima etapa pendente' : 'Tarefas de Hoje') : 'Semana ' + (currentWeek.semana || ''))) + '</h2>' +
+              '<h2 style="font-size:1.55rem;margin:0">Plano Mestre — ' + (isRestToday ? 'Descanso de Hoje' : (showingToday ? (isSequentialCatchUp && !calm ? 'Próxima etapa pendente' : 'Tarefas de Hoje') : 'Semana ' + (currentWeek.semana || ''))) + '</h2>' +
               '<div style="font-size:.9rem;color:var(--text-secondary);margin-top:4px">' +
                 (currentWeek.dataInicio ? escapeHtml(currentWeek.dataInicio) + ' a ' + escapeHtml(currentWeek.dataFim) : '') +
-                (isSequentialCatchUp ? ' · retomando ' + new Date(studyDate + 'T12:00:00').toLocaleDateString('pt-BR') : '') +
-                (daysLeft !== null ? ' · ' + daysLeft + ' dias para a prova' : '') +
+                (isSequentialCatchUp && !calm ? ' · retomando ' + new Date(studyDate + 'T12:00:00').toLocaleDateString('pt-BR') : '') +
+                (daysLeft !== null && !calm ? ' · ' + daysLeft + ' dias para a prova' : '') +
               '</div>' +
             '</div></div>' +
-            '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div><div style="font-size:1.35rem;font-weight:800;color:var(--primary)">' + doneCount + '/' + materias.length + '</div><div style="font-size:.82rem;color:var(--text-secondary)">concluídos</div></div><div style="width:220px;max-width:40vw"><div class="card-progress-bar"><div class="fill" style="width:' + pct + '%"></div></div><div style="font-size:.78rem;color:var(--text-muted);margin-top:4px;text-align:right">' + pct + '%</div></div><a onclick="navigate(\'student-macro-planner\')" style="cursor:pointer;color:var(--primary);font-weight:700">Ver plano completo <i class="fas fa-arrow-right"></i></a></div>' +
+            (calm ? '' : '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div><div style="font-size:1.35rem;font-weight:800;color:var(--primary)">' + doneCount + '/' + materias.length + '</div><div style="font-size:.82rem;color:var(--text-secondary)">concluídos</div></div><div style="width:220px;max-width:40vw"><div class="card-progress-bar"><div class="fill" style="width:' + pct + '%"></div></div><div style="font-size:.78rem;color:var(--text-muted);margin-top:4px;text-align:right">' + pct + '%</div></div><a onclick="navigate(\'student-macro-planner\')" style="cursor:pointer;color:var(--primary);font-weight:700">Ver plano completo <i class="fas fa-arrow-right"></i></a></div>') +
           '</div>' +
         '</div>' +
           '<div style="display:flex;flex-direction:column;gap:10px">' +
@@ -1183,7 +1184,7 @@ function renderMasterWeekPanel(macro) {
           '</div>' +
           '<div style="padding:18px 10px;font-size:.9rem;color:var(--text-secondary)">' +
             '<i class="fas fa-magic" style="color:var(--accent);margin-right:5px"></i>' +
-            (isSequentialCatchUp ? 'Há estudo pendente em data anterior; o Plano de Hoje seguirá esta etapa antes de avançar.' : (isRestToday ? 'O Plano Mestre reservou hoje para descanso.' : (noTasksToday ? 'O Plano Mestre não possui tarefas para esta data.' : 'O plano de hoje será gerado levando em conta os itens pendentes desta data.'))) +
+            (isSequentialCatchUp && !calm ? 'Há estudo pendente em data anterior; o Plano de Hoje seguirá esta etapa antes de avançar.' : (isRestToday ? 'O Plano Mestre reservou hoje para descanso.' : (noTasksToday ? 'O Plano Mestre não possui tarefas para esta data.' : 'O plano de hoje será gerado levando em conta os itens pendentes desta data.'))) +
           '</div>' +
           (showingToday && pendingStudy.length === 0 && pendingReview.length === 0 && hasFutureItems
             ? '<div style="display:flex;justify-content:flex-end;padding:0 10px 8px"><button id="advance-study-day-btn" class="btn btn-primary" onclick="avancarPlanoParaProximoDia()"><i class="fas fa-forward-step"></i> Passar para o próximo dia</button></div>'
@@ -3072,20 +3073,17 @@ function formatBaronText(text) {
    VIEW: SEU GUIA
    ============================================================ */
 function guiaStatus(plan) {
+    // Só o que há para hoje, sem números e sem comparar com metas: o aviso de
+    // "em dia" ou "atrasado" deixava o estudo ansioso.
+    if (!plan) return { tone: 'neutral', title: 'Vamos montar seu caminho', text: 'Crie um Plano Mestre para o Barão organizar seus dias.' };
     var today = diaDeEstudoHoje();
-    var items = (plan && plan.semanas || []).flatMap(function(w) { return w.materias || []; });
-    var lateStudy = items.filter(function(i) { return i.tipo === 'estudo' && !i.done && i.data && i.data < today; })
-        .sort(function(a, b) { return String(a.data).localeCompare(String(b.data)); });
-    var todayItems = items.filter(function(i) { return i.data === today; });
-    var todayDone = todayItems.filter(function(i) { return i.done; }).length;
-    if (!plan) return { tone: 'neutral', title: 'Vamos montar seu caminho', text: 'Você ainda não tem um Plano Mestre. Crie um para o Barão acompanhar seu ritmo.' };
-    if (lateStudy.length) {
-        var since = new Date(lateStudy[0].data + 'T12:00:00').toLocaleDateString('pt-BR');
-        return { tone: 'late', title: lateStudy.length === 1 ? 'Uma aula ficou para trás' : lateStudy.length + ' aulas ficaram para trás',
-            text: 'Tudo bem, acontece. A mais antiga é de ' + since + '. Que tal começar só por ela hoje? Se preferir, use "Atualizar datas atrasadas" no Plano Mestre para reorganizar o calendário.' };
-    }
-    if (todayItems.length && todayDone === todayItems.length) return { tone: 'done', title: 'Dia concluído', text: 'Você fez tudo o que estava previsto para hoje. Descanse ou pratique um ponto fraco, se tiver energia.' };
-    return { tone: 'ok', title: 'Você está em dia', text: todayItems.length ? 'Hoje são ' + todayItems.length + ' itens no plano, ' + todayDone + ' já feitos.' : 'Nada marcado para hoje no plano.' };
+    var items = (plan.semanas || []).flatMap(function(w) { return w.materias || []; });
+    var names = [];
+    items.forEach(function(i) { if (i.data === today && i.nome && names.indexOf(i.nome) < 0) names.push(i.nome); });
+    var isRest = (plan.semanas || []).some(function(w) { return (w.datasDescanso || []).indexOf(today) >= 0; });
+    if (!names.length) return { tone: 'neutral', title: 'Hoje', text: isRest ? 'dia de descanso.' : 'nada marcado no plano.' };
+    var list = names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' e ' + names[names.length - 1];
+    return { tone: 'neutral', title: 'Hoje', text: list + '.' };
 }
 
 // ── Treino de línguas (2ª fase do CACD) ─────────────────────────────
@@ -3318,7 +3316,7 @@ function renderStudentGuia() {
               '<div class="guia-quick">' +
                 '<button type="button" onclick="guiaQuick(\'O que eu devo estudar hoje e em que ordem?\')">O que estudo hoje?</button>' +
                 '<button type="button" onclick="guiaQuick(\'Quais são meus pontos mais fracos agora e como treinar cada um?\')">Meus pontos fracos</button>' +
-                '<button type="button" onclick="guiaQuick(\'Estou atrasado no plano. Me ajude a retomar sem me sobrecarregar.\')">Estou atrasado</button>' +
+                '<button type="button" onclick="guiaQuick(\'Hoje meu tempo está curto. Me ajude a escolher o essencial sem me sobrecarregar.\')">Pouco tempo hoje</button>' +
                 '<button type="button" onclick="guiaQuick(\'Vamos conversar um pouco em espanhol? Corrija meus erros com gentileza.\')">Praticar espanhol</button>' +
               '</div>' +
               '<form class="guia-input" onsubmit="event.preventDefault();sendGuiaMessage()">' +
@@ -3333,8 +3331,8 @@ function renderStudentGuia() {
     API.request('GET', '/api/plans?kind=macro').catch(function() { return null; }).then(function(macro) {
         var st = guiaStatus(macro && macro.plan_json);
         var box = document.getElementById('guia-status');
-        if (box) { box.className = 'guia-status ' + st.tone; box.innerHTML = '<strong>' + escapeHtml(st.title) + '.</strong> ' + escapeHtml(st.text); }
-        if (macro && macro.plan_json) renderMasterWeekPanel(macro);
+        if (box) { box.className = 'guia-status ' + st.tone; box.innerHTML = '<strong>' + escapeHtml(st.title) + ':</strong> ' + escapeHtml(st.text); }
+        if (macro && macro.plan_json) renderMasterWeekPanel(macro, { calm: true });
         else { var panel = document.getElementById('master-week-panel'); if (panel) panel.innerHTML = '<div class="card guia-card"><p>Sem Plano Mestre ativo.</p><button class="btn btn-primary btn-sm" onclick="navigate(\'student-macro-planner\')"><i class="fas fa-map"></i> Criar Plano Mestre</button></div>'; }
         _lp.todayLang = practiceTodayLanguage(macro && macro.plan_json);
         renderGuiaLangPractice();
@@ -3378,11 +3376,23 @@ function renderStudentGuia() {
         }).join('');
     });
 
-    API.request('GET', '/api/baron-chat').catch(function() { return { messages: [] }; }).then(function(data) {
+    loadGuiaChat(false);
+}
+
+// A conversa mostra só o dia de estudo de hoje (que vira às 4h). As conversas
+// antigas continuam guardadas e o Barão segue lembrando delas.
+function loadGuiaChat(showOlder) {
+    API.request('GET', '/api/baron-chat' + (showOlder ? '?older=1' : '')).catch(function() { return { messages: [] }; }).then(function(data) {
         var box = document.getElementById('guia-chat-messages');
         if (!box) return;
         box.innerHTML = '';
         var history = data && data.messages || [];
+        if (!showOlder && data && data.hasOlder) {
+            var more = document.createElement('div');
+            more.className = 'guia-older';
+            more.innerHTML = '<button type="button" onclick="loadGuiaChat(true)"><i class="fas fa-clock-rotate-left"></i> Ver conversas anteriores</button>';
+            box.appendChild(more);
+        }
         if (!history.length) appendGuiaMessage('assistant', 'Olá! Sou o Barão. Conheço seu plano, suas aulas e seus pontos fracos. Pergunte o que quiser sobre o CACD, ou use um dos atalhos abaixo.');
         history.forEach(function(m) { appendGuiaMessage(m.role, m.content); });
     });
