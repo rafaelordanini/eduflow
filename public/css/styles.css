@@ -424,3 +424,13 @@ input,textarea,select{border:1px solid var(--border);border-radius:14px;backgrou
 
 .lesson-item .lesson-actions button:disabled{opacity:.3;cursor:default;pointer-events:none}
 @media(max-width:600px){.lesson-item{flex-wrap:wrap}.lesson-item .lesson-actions{margin-left:auto}}
+
+/* Trilhas: núcleo duro (verde) x línguas (laranja suave) */
+.track-toggle{display:inline-flex;gap:4px;padding:5px;margin:0 0 26px;background:var(--surface);border:1px solid var(--border);border-radius:99px;box-shadow:var(--shadow-sm)}
+.track-toggle button{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border:none;border-radius:99px;background:transparent;color:var(--text-secondary);font-family:inherit;font-size:.92rem;font-weight:600;cursor:pointer;transition:all var(--transition)}
+.track-toggle button:hover{color:var(--primary)}
+.track-toggle button.active{background:#2F6F62;color:#fff;box-shadow:0 6px 16px rgba(47,111,98,.22)}
+.track-toggle button.track-lang.active{background:#C46A2F;box-shadow:0 6px 16px rgba(196,106,47,.25)}
+body.track-languages{--primary:#C46A2F;--primary-hover:#A85724;--primary-light:rgba(196,106,47,.10);--jade-soft:#E0A066;--mist:#F0C9A4;--surface-hover:#FBF1E8;--border:#EBDDD0;--text-strong:#3A2416;--success:#C46A2F;--bg-pattern:radial-gradient(circle at 15% 40%,rgba(196,106,47,.06) 0%,transparent 55%),radial-gradient(circle at 85% 25%,rgba(224,160,102,.05) 0%,transparent 50%)}
+body.track-languages .card-progress-bar .fill{background:linear-gradient(90deg,#C46A2F,#E0A066)}
+body.track-languages .card-tag,body.track-languages .subject-percent{border-color:rgba(196,106,47,.14)}
