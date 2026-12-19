@@ -79,7 +79,7 @@ test('makes one proportional, cached-prompt DeepSeek request', async t => {
   global.fetch = async (_url, options) => {
     calls++;
     const body = JSON.parse(options.body);
-    assert.equal(body.model, 'deepseek-chat');
+    assert.equal(body.model, 'deepseek-flash');
     assert.equal(body.temperature, 0.3);
     assert.deepEqual(body.response_format, { type: 'json_object' });
     assert.equal(body.max_tokens, 960);

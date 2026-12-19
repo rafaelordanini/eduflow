@@ -174,7 +174,7 @@ Responda em português (ou na língua que ele pedir para praticar). Seja prátic
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                model: 'deepseek-v4.1-flash',
+                model: 'deepseek-flash',
                 messages: messages,
                 thinking: { type: 'disabled' },
                 max_tokens: 1200

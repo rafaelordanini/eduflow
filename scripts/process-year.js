@@ -49,7 +49,7 @@ Responda APENAS com JSON válido sem markdown:
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      model: 'deepseek-v4.1-flash',
+      model: 'deepseek-flash',
       messages: [{ role: 'user', content: prompt }],
       response_format: { type: 'json_object' },
       thinking: { type: 'disabled' },
