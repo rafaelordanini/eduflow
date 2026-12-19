@@ -824,19 +824,42 @@ function showFormModal(title, fields, submitText, onSubmit) {
    NAVIGATION
    ============================================================ */
 var _navHistory = [];
+// O botão voltar do navegador (e o gesto de voltar no celular) anda pelas
+// telas do portal: cada navegação vira uma entrada no histórico do navegador.
+var _histIdx = 0;
+function _histEntry(idx) {
+    return { eduflow: 1, idx: idx, view: state.view, subjectId: state.selectedSubjectId, lessonId: state.selectedLessonId };
+}
 function navigate(view, params) {
+    var prevView = state.view;
     _navHistory.push({ view: state.view, subjectId: state.selectedSubjectId, lessonId: state.selectedLessonId });
     if (_navHistory.length > 30) _navHistory.shift();
+    var hist = window.history && window.history.pushState;
+    if (hist && prevView && prevView !== 'login' && prevView !== 'reset-password' && !(history.state && history.state.eduflow)) {
+        try { history.replaceState(_histEntry(_histIdx), ''); } catch (e) {}
+    }
     state.view = view;
     if (params) {
         if (params.subjectId !== undefined) state.selectedSubjectId = params.subjectId;
         if (params.lessonId !== undefined) state.selectedLessonId = params.lessonId;
+    }
+    if (hist && view !== 'login') {
+        try {
+            if (!prevView || prevView === 'login' || prevView === 'reset-password') {
+                _navHistory = [];
+                history.replaceState(_histEntry(_histIdx), '');
+            } else {
+                _histIdx += 1;
+                history.pushState(_histEntry(_histIdx), '');
+            }
+        } catch (e) {}
     }
     render();
     window.scrollTo(0, 0);
 }
 function goBack() {
     if (_navHistory.length === 0) return;
+    if (window.history && history.state && history.state.eduflow && history.state.idx > 0) { history.back(); return; }
     var prev = _navHistory.pop();
     state.view = prev.view;
     state.selectedSubjectId = prev.subjectId;
@@ -844,6 +867,18 @@ function goBack() {
     render();
     window.scrollTo(0, 0);
 }
+window.addEventListener('popstate', function(e) {
+    var s = e.state;
+    if (!s || !s.eduflow || !state.user) return;
+    if (s.idx < _histIdx) _navHistory.pop();
+    else _navHistory.push({ view: state.view, subjectId: state.selectedSubjectId, lessonId: state.selectedLessonId });
+    _histIdx = s.idx;
+    state.view = s.view;
+    state.selectedSubjectId = s.subjectId;
+    state.selectedLessonId = s.lessonId;
+    render();
+    window.scrollTo(0, 0);
+});
 
 /* ============================================================
    NAVBAR
