@@ -1,7 +1,7 @@
 const { getSupabase } = require('../../lib/supabase');
 const { cors, requireAuth } = require('../../lib/middleware');
 const { retrieveKnowledge, materialFor } = require('../../lib/baron-knowledge');
-const { todayIso } = require('../../lib/macro-plan');
+const { studyDayIso: todayIso } = require('../../lib/macro-plan');
 const practice = require('../../lib/language-practice');
 const { fetchDriveLessonSummary } = require('../../lib/drive-summary');
 

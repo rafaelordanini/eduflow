@@ -1057,7 +1057,7 @@ function renderStudentPlanner() {
 
 
 function getSequentialMacroStudyDate(planJson, requestedDate) {
-    var target = requestedDate || new Date().toISOString().split('T')[0];
+    var target = requestedDate || diaDeEstudoHoje();
     var pending = [];
     (planJson && planJson.semanas || []).forEach(function(week) {
         (week.materias || []).forEach(function(item) {
@@ -1104,7 +1104,7 @@ function renderMasterWeekPanel(macro) {
         '</div>';
         return;
     }
-    var today = new Date().toISOString().split('T')[0];
+    var today = diaDeEstudoHoje();
     var studyDate = getSequentialMacroStudyDate(macro.plan_json, today);
     var isSequentialCatchUp = studyDate !== today;
     var semanas = macro.plan_json.semanas || [];
@@ -1129,8 +1129,10 @@ function renderMasterWeekPanel(macro) {
         return (week.materias || []).some(function(item) { return item.data && item.data > today; });
     });
 
+    var carriedIds = (macro.plan_json.rolloverDate === today && macro.plan_json.rolloverPendentes) || [];
     var itemsHtml = materias.map(function(m) {
         var isRev = m.tipo === 'revisao';
+        var carried = carriedIds.indexOf(m.id) >= 0 && m.data === today;
         var isDone = !!m.done;
         var checkClass = isDone ? (isRev ? 'checked-rev' : 'checked') : '';
         var checkIcon = isDone ? '<i class="fas fa-check"></i>' : '';
@@ -1147,7 +1149,8 @@ function renderMasterWeekPanel(macro) {
             '<div class="macro-check ' + checkClass + '" onclick="toggleMacraItem(' + _js(mId) + ',' + !isDone + ')" title="Marcar como ' + (isDone ? 'pendente' : 'concluído') + '">' + checkIcon + '</div>' +
             '<div style="min-width:0">' +
               '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px"><span class="macro-badge ' + (isRev ? 'revisao' : 'estudo') + '">' + (isRev ? 'Revisão' : 'Estudo') + '</span><h3 style="font-size:1.35rem;margin:0' + (isDone ? ';text-decoration:line-through;color:var(--text-muted)' : '') + '">' + escapeHtml(m.nome) + '</h3></div>' +
-              '<div style="font-size:.92rem;color:var(--text-secondary)">' + escapeHtml(m.topico || '') + '</div>' + scheduled +
+              '<div style="font-size:.92rem;color:var(--text-secondary)">' + escapeHtml(m.topico || '') + '</div>' +
+              (carried ? '<div style="font-size:.78rem;color:var(--warning,#d97706);margin-top:4px"><i class="fas fa-rotate-right" style="margin-right:5px"></i>Ficou do dia anterior</div>' : '') + scheduled +
             '</div>' +
             '<div class="planner-actions">' + (!isDone ? actBtns : '') + '</div>' +
             '<button class="btn btn-secondary btn-sm" style="width:40px;height:40px;padding:0;justify-content:center" title="Expandir"><i class="fas fa-chevron-down"></i></button>' +
@@ -1194,7 +1197,7 @@ function renderPlansHistory(plans) {
         if (!plans || plans.length === 0) { section.style.display = 'none'; return; }
         section.style.display = 'block';
         // Check if today's plan already exists and show it
-        var today = new Date().toISOString().split('T')[0];
+        var today = diaDeEstudoHoje();
         var todayPlan = plans.find(function(p) { return p.plan_date === today; });
         if (todayPlan) {
             var out = document.getElementById('plan-output');
@@ -1776,8 +1779,10 @@ function findLessonAndRender(subjects, lid, prog, nav) {
                     // Find and check matching study item in active Plano Mestre week
                     API.request('GET', '/api/plans?kind=macro').then(function(macro) {
                         if (!macro || !macro.plan_json) return;
-                        var today = new Date().toISOString().split('T')[0];
-                        var sem = (macro.plan_json.semanas || []).find(function(s) { return s.dataInicio && s.dataFim && today >= s.dataInicio && today <= s.dataFim; });
+                        var today = diaDeEstudoHoje();
+                        var sem = (macro.plan_json.semanas || []).find(function(s) {
+                            return (s.materias || []).some(function(m) { return m.tipo === 'estudo' && !m.done && String(m.lesson_id) === String(lid); });
+                        });
                         if (!sem) return;
                         var item = (sem.materias || []).find(function(m) { return m.tipo === 'estudo' && !m.done && String(m.lesson_id) === String(lid); });
                         if (item && item.id) {
@@ -2317,8 +2322,14 @@ function renderStudentMacroPlan() {
     });
 }
 
+// O dia de estudo vira às 4h (São Paulo): de madrugada ainda vale o dia anterior.
+function diaDeEstudoHoje() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone:'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit' })
+        .format(new Date(Date.now() - 4 * 3600000));
+}
+
 function dataHojeMacroPlan() {
-    return new Intl.DateTimeFormat('en-CA', { timeZone:'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+    return diaDeEstudoHoje();
 }
 
 function atualizarRecriacaoMacroPlan() {
@@ -2455,7 +2466,7 @@ function renderMacroPlan(plano, container) {
         // Auto-open current week (check if today falls in this week)
         var isCurrentWeek = false;
         if (s.dataInicio && s.dataFim) {
-            var now = new Date().toISOString().split('T')[0];
+            var now = diaDeEstudoHoje();
             isCurrentWeek = now >= s.dataInicio && now <= s.dataFim;
         }
         return '<div class="macro-semana">' +
@@ -3061,7 +3072,7 @@ function formatBaronText(text) {
    VIEW: SEU GUIA
    ============================================================ */
 function guiaStatus(plan) {
-    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+    var today = diaDeEstudoHoje();
     var items = (plan && plan.semanas || []).flatMap(function(w) { return w.materias || []; });
     var lateStudy = items.filter(function(i) { return i.tipo === 'estudo' && !i.done && i.data && i.data < today; })
         .sort(function(a, b) { return String(a.data).localeCompare(String(b.data)); });
@@ -3095,7 +3106,7 @@ function practiceLangCode(name) {
 
 function practiceTodayLanguage(plan) {
     if (!plan || !Array.isArray(plan.semanas)) return null;
-    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+    var today = diaDeEstudoHoje();
     var found = null;
     plan.semanas.forEach(function(w) {
         (w.materias || []).forEach(function(i) {
