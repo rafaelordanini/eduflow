@@ -3228,6 +3228,50 @@ function submitPractice(where) {
     }).then(function() { if (btn) btn.disabled = false; });
 }
 
+// ── Cadernos do GoodNotes ───────────────────────────────────────────
+function renderGuiaNotebooks() {
+    var box = document.getElementById('guia-notebooks');
+    if (!box) return;
+    API.request('GET', '/api/baron-chat?notebooks=1').catch(function(err) {
+        return { notebooks: [], message: err && err.message };
+    }).then(function(data) {
+        box = document.getElementById('guia-notebooks');
+        if (!box) return;
+        var list = (data && data.notebooks) || [];
+        if (!list.length) {
+            box.innerHTML = '<p class="lp-meta">' + escapeHtml((data && data.message) || 'Nenhum caderno encontrado na pasta GoodNotes.') + '</p>';
+            return;
+        }
+        box.innerHTML = list.map(function(nb) {
+            var when = nb.modifiedTime ? new Date(nb.modifiedTime).toLocaleDateString('pt-BR') : '';
+            return '<div class="lp-row" style="align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-color,#eee)">' +
+                '<div style="min-width:0"><strong>' + escapeHtml(nb.name) + '</strong>' +
+                  '<div class="lp-meta">' + (nb.subject_name ? escapeHtml(nb.subject_name) + ' · ' : '') + 'atualizado em ' + escapeHtml(when) + '</div></div>' +
+                '<button type="button" class="lp-chip" onclick="reviewNotebook(' + _js(nb.id) + ', this)"><i class="fas fa-wand-magic-sparkles"></i> Revisar minhas anotações</button>' +
+            '</div>';
+        }).join('') + '<div id="guia-notebook-review" style="margin-top:12px"></div>';
+    });
+}
+
+function reviewNotebook(fileId, btn) {
+    var out = document.getElementById('guia-notebook-review');
+    if (!out) return;
+    if (btn) btn.disabled = true;
+    out.innerHTML = '<p class="lp-meta"><i class="fas fa-spinner fa-spin"></i> O Barão está lendo as últimas páginas do caderno…</p>';
+    API.request('POST', '/api/baron-chat', { action: 'notebook_review', fileId: fileId }).then(function(r) {
+        if (!r || !r.review) {
+            out.innerHTML = '<p class="lp-meta">' + escapeHtml((r && r.message) || 'Não consegui ler esse caderno agora.') + '</p>';
+            return;
+        }
+        var pages = r.firstPage && r.lastPage ? (r.firstPage === r.lastPage ? 'página ' + r.firstPage : 'páginas ' + r.firstPage + ' a ' + r.lastPage) : '';
+        out.innerHTML = '<div class="lp-source"><strong>' + escapeHtml(r.name) + '</strong>' + (pages ? ' · ' + escapeHtml(pages) + ' de ' + r.totalPages : '') + '</div>' +
+            '<div class="lp-correction">' + formatBaronText(r.review) + '</div>' +
+            '<details style="margin-top:8px"><summary class="lp-meta">Ver o texto que o portal leu</summary><pre style="white-space:pre-wrap;font-size:.8rem">' + escapeHtml(r.excerpt || '') + '</pre></details>';
+    }).catch(function(err) {
+        out.innerHTML = '<p class="lp-meta">A revisão falhou' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '. Tente de novo.</p>';
+    }).then(function() { if (btn) btn.disabled = false; });
+}
+
 function renderStudentGuia() {
     var app = document.getElementById('app');
     var firstName = state.user && state.user.name ? escapeHtml(state.user.name.split(' ')[0]) : '';
@@ -3246,6 +3290,9 @@ function renderStudentGuia() {
             '<section class="guia-section"><h2><i class="fas fa-language"></i> Treino de línguas</h2>' +
               '<p class="guia-hint">Um parágrafo por dia, no formato da 2ª fase: versão e resumo em espanhol e francês, versão e redação em inglês. O Barão corrige na hora.</p>' +
               '<div id="guia-lang-practice" class="card guia-card"></div></section>' +
+            '<section class="guia-section"><h2><i class="fas fa-pen-nib"></i> Seus cadernos</h2>' +
+              '<p class="guia-hint">Os cadernos do GoodNotes no seu Drive. O Barão lê as últimas páginas e monta uma revisão com as suas anotações.</p>' +
+              '<div id="guia-notebooks" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando seus cadernos…</div></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-book-open-reader"></i> Das provas e dos Guias de Estudo</h2>' +
               '<p class="guia-hint">Trechos dos guias dos aprovados e questões oficiais ligados às suas aulas de hoje e ao seu ponto mais fraco.</p>' +
               '<div id="guia-material"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando material…</div></div></section>' +
@@ -3295,6 +3342,7 @@ function renderStudentGuia() {
 
     renderGuiaLangPractice();
 
+    renderGuiaNotebooks();
     API.request('GET', '/api/baron-chat?material=1').catch(function() { return null; }).then(function(data) {
         var box = document.getElementById('guia-material');
         if (!box) return;

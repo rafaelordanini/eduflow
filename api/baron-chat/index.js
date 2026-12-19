@@ -1,6 +1,7 @@
 const { getSupabase } = require('../../lib/supabase');
 const { cors, requireAuth } = require('../../lib/middleware');
 const { retrieveKnowledge, materialFor } = require('../../lib/baron-knowledge');
+const goodnotes = require('../../lib/goodnotes');
 const { studyDayIso: todayIso } = require('../../lib/macro-plan');
 const practice = require('../../lib/language-practice');
 const { fetchDriveLessonSummary } = require('../../lib/drive-summary');
@@ -174,6 +175,17 @@ module.exports = async function handler(req, res) {
             return res.status(200).json({ material });
         }
 
+        // GET ?notebooks=1: cadernos do GoodNotes que o portal consegue ler
+        if (req.method === 'GET' && req.query && req.query.notebooks) {
+            try {
+                const { data: subjects } = await getSupabase().from('subjects').select('id, name');
+                return res.status(200).json({ notebooks: await goodnotes.listNotebooks(subjects || []) });
+            } catch (err) {
+                if (err instanceof goodnotes.NotebookAccessError) return res.status(200).json({ notebooks: [], unavailable: err.code, message: err.message });
+                throw err;
+            }
+        }
+
         // GET: histórico recente da conversa, para a página Seu Guia
         if (req.method === 'GET') {
             const { data: rows, error: historyError } = await getSupabase()
@@ -184,6 +196,30 @@ module.exports = async function handler(req, res) {
                 .limit(40);
             if (historyError) throw historyError;
             return res.status(200).json({ messages: (rows || []).reverse() });
+        }
+
+        // POST notebook_review: o Barão lê as últimas páginas de um caderno do
+        // GoodNotes e monta uma revisão com base nas anotações do aluno.
+        if (req.body && req.body.action === 'notebook_review') {
+            const fileId = String(req.body.fileId || '');
+            if (!/^[A-Za-z0-9_-]{10,}$/.test(fileId)) return res.status(400).json({ error: 'Caderno inválido.' });
+            try {
+                const notes = await goodnotes.recentNotebookText(fileId);
+                if (!notes.text || notes.text.replace(/\[Página \d+\]/g, '').trim().length < 80) {
+                    return res.status(200).json({ ...notes, text: undefined, review: null, message: 'Não encontrei texto legível nas últimas páginas desse caderno.' });
+                }
+                const { data: subjects } = await getSupabase().from('subjects').select('id, name');
+                const subject = goodnotes.subjectForNotebook(notes.name, subjects || []);
+                const review = await callDeepSeek(goodnotes.reviewPrompt(notes.name, subject && subject.name, notes.text), { model: 'deepseek-v4-pro', maxTokens: 2200 });
+                return res.status(200).json({
+                    name: notes.name, modifiedTime: notes.modifiedTime, totalPages: notes.totalPages,
+                    pagesWithText: notes.pagesWithText, firstPage: notes.firstPage, lastPage: notes.lastPage,
+                    excerpt: notes.text.slice(0, 1200), review,
+                });
+            } catch (err) {
+                if (err instanceof goodnotes.NotebookAccessError) return res.status(200).json({ unavailable: err.code, message: err.message });
+                throw err;
+            }
         }
 
         if (req.body && req.body.action === 'exercise') {
