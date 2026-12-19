@@ -3242,14 +3242,20 @@ function renderGuiaNotebooks() {
             box.innerHTML = '<p class="lp-meta">' + escapeHtml((data && data.message) || 'Nenhum caderno encontrado na pasta GoodNotes.') + '</p>';
             return;
         }
-        box.innerHTML = list.map(function(nb) {
+        var row = function(nb) {
             var when = nb.modifiedTime ? new Date(nb.modifiedTime).toLocaleDateString('pt-BR') : '';
             return '<div class="lp-row" style="align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-color,#eee)">' +
                 '<div style="min-width:0"><strong>' + escapeHtml(nb.name) + '</strong>' +
                   '<div class="lp-meta">' + (nb.subject_name ? escapeHtml(nb.subject_name) + ' · ' : '') + 'atualizado em ' + escapeHtml(when) + '</div></div>' +
                 '<button type="button" class="lp-chip" onclick="reviewNotebook(' + _js(nb.id) + ', this)"><i class="fas fa-wand-magic-sparkles"></i> Revisar minhas anotações</button>' +
             '</div>';
-        }).join('') + '<div id="guia-notebook-review" style="margin-top:12px"></div>';
+        };
+        // Cadernos ligados a uma matéria primeiro; o resto da pasta fica recolhido.
+        var linked = list.filter(function(nb) { return nb.subject_id; });
+        var others = list.filter(function(nb) { return !nb.subject_id; });
+        box.innerHTML = (linked.length ? linked.map(row).join('') : '<p class="lp-meta">Nenhum caderno com o nome de uma matéria. Os outros arquivos da pasta estão abaixo.</p>') +
+            (others.length ? '<details style="margin-top:8px"><summary class="lp-meta">Outros arquivos da pasta (' + others.length + ')</summary>' + others.map(row).join('') + '</details>' : '') +
+            '<div id="guia-notebook-review" style="margin-top:12px"></div>';
     });
 }
 
