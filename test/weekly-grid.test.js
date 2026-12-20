@@ -17,7 +17,7 @@ test('aula maior que o horário é dividida e marcada como continuação', () =>
   assert.ok(parts.length > 0);
   const second = parts.find(i => i.parte === 2);
   assert.match(second.topico, /\(continuação\)$/);
-  assert.ok(items.every(i => i.tipo === 'estudo'));
+  assert.ok(items.every(i => i.tipo === 'estudo' || i.tipo === 'leitura'));
 });
 
 test('Português só uma vez por semana, no trabalho', () => {
@@ -39,4 +39,16 @@ test('replanejar continua a parte seguinte e não repete o que foi feito', () =>
   assert.ok(pending.length >= 1);
   assert.ok(pending.every(i => i.parte >= 2));
   assert.ok(all.some(i => i.done && i.id === first.id));
+});
+
+test('leitura de inglês na terça e de espanhol na quinta, sem tirar aula', () => {
+  const plan = buildGridPlan(subjects, lessons, { startDate: '2026-12-21', seenLessonIds: [] });
+  const week = plan.semanas[0].materias;
+  const reads = week.filter(i => i.tipo === 'leitura');
+  assert.deepStrictEqual(reads.map(i => i.id), ['leitura-ingles-2026-12-22', 'leitura-espanhol-2026-12-24']);
+  reads[0].done = true;
+  const next = rescheduleGridPlan(plan, subjects, lessons, '2026-12-22');
+  const same = next.semanas.flatMap(w => w.materias).filter(i => i.id === 'leitura-ingles-2026-12-22');
+  assert.strictEqual(same.length, 1);
+  assert.ok(same[0].done);
 });
