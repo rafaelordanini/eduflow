@@ -55,3 +55,10 @@ test('regra de leitura diária, quando ligada, alterna as línguas', () => {
     'leitura-ingles-2026-12-21', 'leitura-espanhol-2026-12-22', 'leitura-ingles-2026-12-23',
     'leitura-espanhol-2026-12-24', 'leitura-ingles-2026-12-25', 'leitura-espanhol-2026-12-28']);
 });
+
+test('plano que começa na segunda não é refeito a partir do domingo', () => {
+  const plan = buildGridPlan(subjects, lessons, { startDate: '2026-12-21', seenLessonIds: [] });
+  const next = rescheduleGridPlan(plan, subjects, lessons, '2026-12-20');
+  const first = next.semanas.flatMap(w => w.materias).map(i => i.data).sort()[0];
+  assert.strictEqual(first, '2026-12-21');
+});
