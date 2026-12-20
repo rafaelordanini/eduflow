@@ -41,14 +41,15 @@ test('replanejar continua a parte seguinte e não repete o que foi feito', () =>
   assert.ok(all.some(i => i.done && i.id === first.id));
 });
 
-test('leitura de inglês na terça e de espanhol na quinta, sem tirar aula', () => {
+test('uma leitura por dia útil, alternando inglês e espanhol entre as semanas', () => {
   const plan = buildGridPlan(subjects, lessons, { startDate: '2026-12-21', seenLessonIds: [] });
-  const week = plan.semanas[0].materias;
-  const reads = week.filter(i => i.tipo === 'leitura');
-  assert.deepStrictEqual(reads.map(i => i.id), ['leitura-ingles-2026-12-22', 'leitura-espanhol-2026-12-24']);
-  reads[0].done = true;
+  const reads = plan.semanas.flatMap(w => w.materias).filter(i => i.tipo === 'leitura');
+  assert.deepStrictEqual(reads.slice(0, 7).map(i => i.id), [
+    'leitura-ingles-2026-12-21', 'leitura-espanhol-2026-12-22', 'leitura-ingles-2026-12-23',
+    'leitura-espanhol-2026-12-24', 'leitura-ingles-2026-12-25', 'leitura-espanhol-2026-12-28', 'leitura-ingles-2026-12-29']);
+  reads[1].done = true;
   const next = rescheduleGridPlan(plan, subjects, lessons, '2026-12-22');
-  const same = next.semanas.flatMap(w => w.materias).filter(i => i.id === 'leitura-ingles-2026-12-22');
+  const same = next.semanas.flatMap(w => w.materias).filter(i => i.id === 'leitura-espanhol-2026-12-22');
   assert.strictEqual(same.length, 1);
   assert.ok(same[0].done);
 });
