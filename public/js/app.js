@@ -1130,6 +1130,18 @@ function avancarPlanoParaProximoDia() {
     });
 }
 
+// Datas sempre como DD-MM-AAAA (pedido do Rafael). Aceita "AAAA-MM-DD", ISO com hora ou Date.
+function fmtData(value) {
+    if (!value) return '';
+    var m = typeof value === 'string' && value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return m[3] + '-' + m[2] + '-' + m[1];
+    var d = value instanceof Date ? value : new Date(value);
+    if (isNaN(d.getTime())) return String(value);
+    var parts = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d);
+    function get(t) { return (parts.find(function(x) { return x.type === t; }) || {}).value || ''; }
+    return get('day') + '-' + get('month') + '-' + get('year');
+}
+
 function renderMasterWeekPanel(macro, opts) {
     var calm = !!(opts && opts.calm);
     var panel = document.getElementById('master-week-panel');
@@ -1158,6 +1170,18 @@ function renderMasterWeekPanel(macro, opts) {
     var showingToday = macro.plan_json.macro_plan_version >= 3 && isTodayInWeek;
     var isRestToday = (currentWeek.datasDescanso || []).indexOf(studyDate) !== -1;
     if (showingToday) materias = todayLessons;
+    // Hoje fora do plano (ex.: o plano começa amanhã): mostra só o próximo dia
+    // de estudo, e não a semana inteira, que parecia tarefa para hoje.
+    var nextStudyDate = null;
+    if (!isTodayInWeek) {
+        var upcoming = semanas.reduce(function(acc, w) { return acc.concat(w.materias || []); }, [])
+            .filter(function(m) { return m.data && m.data >= today; })
+            .sort(function(a, b) { return a.data < b.data ? -1 : (a.data > b.data ? 1 : 0); });
+        if (upcoming.length) {
+            nextStudyDate = upcoming[0].data;
+            materias = upcoming.filter(function(m) { return m.data === nextStudyDate; });
+        }
+    }
     var noTasksToday = showingToday && !isRestToday && materias.length === 0;
     var pendingStudy = materias.filter(function(m) { return m.tipo === 'estudo' && !m.done; });
     var pendingReview = materias.filter(function(m) { return m.tipo === 'revisao' && !m.done; });
@@ -1175,7 +1199,7 @@ function renderMasterWeekPanel(macro, opts) {
         var checkClass = isDone ? (isRev ? 'checked-rev' : 'checked') : '';
         var checkIcon = isDone ? '<i class="fas fa-check"></i>' : '';
         var mId = m.id || '';
-        var scheduled = m.data ? '<div style="font-size:.78rem;color:var(--primary);margin-top:4px"><i class="fas fa-calendar-day" style="margin-right:5px"></i>Dia ' + (m.dia || '') + ' · ' + new Date(m.data + 'T12:00:00').toLocaleDateString('pt-BR') + '</div>' : '';
+        var scheduled = m.data ? '<div style="font-size:.78rem;color:var(--primary);margin-top:4px"><i class="fas fa-calendar-day" style="margin-right:5px"></i>Dia ' + (m.dia || '') + ' · ' + fmtData(m.data) + '</div>' : '';
         var actBtns = isRead ? '<div style="font-size:.85rem;color:var(--text-secondary);margin-top:6px">' + escapeHtml(((m.atividades || [])[0] || {}).descricao || '') + '</div>' : '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
             '<button class="macro-link-btn lesson" style="font-size:.72rem;padding:3px 8px" onclick="abrirAulasPlano(' + _jsNull(m.subject_id) + ',' + _jsNull(m.lesson_id) + ')">' +
                 '<i class="fas fa-play-circle"></i> Ver aulas</button>' +
@@ -1209,10 +1233,10 @@ function renderMasterWeekPanel(macro, opts) {
           '<div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px">' +
             '<div style="display:flex;align-items:center;gap:18px">' +
               '<div class="subject-icon"><i class="fas fa-calendar-plus"></i></div><div>' +
-              '<h2 style="font-size:1.55rem;margin:0">Plano Mestre — ' + (isRestToday ? 'Descanso de Hoje' : (showingToday ? (isSequentialCatchUp && !calm ? 'Próxima etapa pendente' : 'Tarefas de Hoje') : 'Semana ' + (currentWeek.semana || ''))) + '</h2>' +
+              '<h2 style="font-size:1.55rem;margin:0">Plano Mestre — ' + (isRestToday ? 'Descanso de Hoje' : (showingToday ? (isSequentialCatchUp && !calm ? 'Próxima etapa pendente' : 'Tarefas de Hoje') : (nextStudyDate ? 'Próximo dia de estudo' : 'Semana ' + (currentWeek.semana || '')))) + '</h2>' +
               '<div style="font-size:.9rem;color:var(--text-secondary);margin-top:4px">' +
-                (currentWeek.dataInicio ? escapeHtml(currentWeek.dataInicio) + ' a ' + escapeHtml(currentWeek.dataFim) : '') +
-                (isSequentialCatchUp && !calm ? ' · retomando ' + new Date(studyDate + 'T12:00:00').toLocaleDateString('pt-BR') : '') +
+                (nextStudyDate ? 'Nada para hoje. Seu plano segue em ' + fmtData(nextStudyDate) + '.' : (currentWeek.dataInicio ? fmtData(currentWeek.dataInicio) + ' a ' + fmtData(currentWeek.dataFim) : '')) +
+                (isSequentialCatchUp && !calm ? ' · retomando ' + fmtData(studyDate) : '') +
                 (daysLeft !== null && !calm ? ' · ' + daysLeft + ' dias para a prova' : '') +
               '</div>' +
             '</div></div>' +
@@ -1225,7 +1249,7 @@ function renderMasterWeekPanel(macro, opts) {
           '</div>' +
           '<div style="padding:18px 10px;font-size:.9rem;color:var(--text-secondary)">' +
             '<i class="fas fa-magic" style="color:var(--accent);margin-right:5px"></i>' +
-            (isSequentialCatchUp && !calm ? 'Há estudo pendente em data anterior; o Plano de Hoje seguirá esta etapa antes de avançar.' : (isRestToday ? 'O Plano Mestre reservou hoje para descanso.' : (noTasksToday ? 'O Plano Mestre não possui tarefas para esta data.' : 'O plano de hoje será gerado levando em conta os itens pendentes desta data.'))) +
+            (isSequentialCatchUp && !calm ? 'Há estudo pendente em data anterior; o Plano de Hoje seguirá esta etapa antes de avançar.' : (isRestToday ? 'O Plano Mestre reservou hoje para descanso.' : (noTasksToday ? 'O Plano Mestre não possui tarefas para esta data.' : (nextStudyDate ? 'Estes itens são de ' + fmtData(nextStudyDate) + ', não de hoje.' : 'O plano de hoje será gerado levando em conta os itens pendentes desta data.')))) +
           '</div>' +
           (showingToday && !macro.plan_json.modoGrade && pendingStudy.length === 0 && pendingReview.length === 0 && hasFutureItems
             ? '<div style="display:flex;justify-content:flex-end;padding:0 10px 8px"><button id="advance-study-day-btn" class="btn btn-primary" onclick="avancarPlanoParaProximoDia()"><i class="fas fa-forward-step"></i> Passar para o próximo dia</button></div>'
@@ -1881,7 +1905,7 @@ function renderStudentSimulado() {
         ongoingHtml += _simuladosEmAndamento.map(function(sim) {
             var answered = (sim.questoes || []).filter(function(q) { return q.user_answer; }).length;
             var total = sim.total || (sim.questoes || []).length;
-            var started = sim.started_at ? new Date(sim.started_at).toLocaleDateString('pt-BR') : 'data desconhecida';
+            var started = sim.started_at ? fmtData(sim.started_at) : 'data desconhecida';
             var tipo = sim.tipo === 'cacd' ? 'CACD' : 'Personalizado';
             return '<div class="simulado-ongoing-row">' +
                 '<div><strong>' + escapeHtml(tipo) + '</strong><small>' + answered + '/' + total + ' respondidas • iniciado em ' + escapeHtml(started) + ' • tempo: ' + formatTime(sim.elapsed_seconds || 0) + '</small></div>' +
@@ -1900,7 +1924,7 @@ function renderStudentSimulado() {
         ongoingHtml += _simuladosEmAndamento.map(function(sim) {
             var answered = (sim.questoes || []).filter(function(q) { return q.user_answer; }).length;
             var total = sim.total || (sim.questoes || []).length;
-            var started = sim.started_at ? new Date(sim.started_at).toLocaleDateString('pt-BR') : 'data desconhecida';
+            var started = sim.started_at ? fmtData(sim.started_at) : 'data desconhecida';
             var tipo = sim.tipo === 'cacd' ? 'CACD' : 'Personalizado';
             return '<div class="simulado-ongoing-row">' +
                 '<div><strong>' + escapeHtml(tipo) + '</strong><small>' + answered + '/' + total + ' respondidas • iniciado em ' + escapeHtml(started) + ' • tempo: ' + formatTime(sim.elapsed_seconds || 0) + '</small></div>' +
@@ -1919,7 +1943,7 @@ function renderStudentSimulado() {
         ongoingHtml += _simuladosEmAndamento.map(function(sim) {
             var answered = (sim.questoes || []).filter(function(q) { return q.user_answer; }).length;
             var total = sim.total || (sim.questoes || []).length;
-            var started = sim.started_at ? new Date(sim.started_at).toLocaleDateString('pt-BR') : 'data desconhecida';
+            var started = sim.started_at ? fmtData(sim.started_at) : 'data desconhecida';
             var tipo = sim.tipo === 'cacd' ? 'CACD' : 'Personalizado';
             return '<div class="simulado-ongoing-row">' +
                 '<div><strong>' + escapeHtml(tipo) + '</strong><small>' + answered + '/' + total + ' respondidas • iniciado em ' + escapeHtml(started) + ' • tempo: ' + formatTime(sim.elapsed_seconds || 0) + '</small></div>' +
@@ -2292,7 +2316,7 @@ function renderStudentMacroPlan() {
         var defaultMode = currentPlan && currentPlan.modoPlanejamento === 'data_prova' ? 'data_prova' : 'aulas_por_dia';
         var savedExamDate = currentPlan && currentPlan.dataProva;
         var defaultDate = savedExamDate && savedExamDate >= todayIso ? savedExamDate : suggestedExam.toISOString().split('T')[0];
-        var existingDate = macro && macro.created_at ? new Date(macro.created_at).toLocaleDateString('pt-BR') : null;
+        var existingDate = macro && macro.created_at ? fmtData(macro.created_at) : null;
 
         var formHtml = '<div class="macro-form" id="macro-gen-form">' +
             '<h2><i class="fas fa-cog" style="color:var(--accent);margin-right:8px"></i>' + (existingDate ? 'Substituir Plano Mestre' : 'Configurar Plano Mestre') + '</h2>' +
@@ -2330,11 +2354,11 @@ function renderStudentMacroPlan() {
 
         if (macro && macro.plan_json) {
             var isExamDateMode = currentPlan.modoPlanejamento === 'data_prova';
-            var planExamLabel = isExamDateMode && currentPlan.dataProva ? new Date(currentPlan.dataProva + 'T12:00:00').toLocaleDateString('pt-BR') : null;
+            var planExamLabel = isExamDateMode && currentPlan.dataProva ? fmtData(currentPlan.dataProva) : null;
             var planModeLead = isExamDateMode ? 'Prova em ' + planExamLabel : 'Ritmo definido pelo aluno';
             var planModeDetails = isExamDateMode
                 ? (currentPlan.totalAulas || 0) + ' aulas · até ' + (currentPlan.aulasPorDia || 0) + ' por dia (calculado) · conteúdo concluído até ' + planExamLabel
-                : (currentPlan.totalAulas || 0) + ' aulas · ' + ritmoLabel(currentPlan) + ' · ' + (currentPlan.diasDescansoPorSemana || 0) + ' descanso(s)/semana · aulas até ' + (currentPlan.dataFimAulas ? new Date(currentPlan.dataFimAulas + 'T12:00:00').toLocaleDateString('pt-BR') : '—');
+                : (currentPlan.totalAulas || 0) + ' aulas · ' + ritmoLabel(currentPlan) + ' · ' + (currentPlan.diasDescansoPorSemana || 0) + ' descanso(s)/semana · aulas até ' + (currentPlan.dataFimAulas ? fmtData(currentPlan.dataFimAulas) : '—');
             if (currentPlan.totalAulasVistas) planModeDetails += ' · ' + currentPlan.totalAulasVistas + ' aulas vistas somente nas revisões';
             area.className = '';
             area.innerHTML = '<div class="zen-hero" style="min-height:134px;margin-bottom:22px">' +
@@ -2455,7 +2479,7 @@ function buildMateriaHtml(m) {
     var checkIcon = isDone ? '<i class="fas fa-check"></i>' : '';
     var itemId = m.id || '';
     var scheduledHtml = m.data
-        ? '<div style="font-size:.8rem;color:var(--primary);margin-top:5px"><i class="fas fa-calendar-day" style="margin-right:5px"></i>Dia ' + (m.dia || '') + ' · ' + new Date(m.data + 'T12:00:00').toLocaleDateString('pt-BR') + '</div>'
+        ? '<div style="font-size:.8rem;color:var(--primary);margin-top:5px"><i class="fas fa-calendar-day" style="margin-right:5px"></i>Dia ' + (m.dia || '') + ' · ' + fmtData(m.data) + '</div>'
         : '';
 
     var isLeitura = m.tipo === 'leitura';
@@ -2501,10 +2525,10 @@ function renderMacroPlan(plano, container) {
         var progressStr = done + '/' + total + ' itens concluídos';
         var materiasHtml = materias.map(buildMateriaHtml).join('');
         var descansosHtml = (s.datasDescanso || []).length
-            ? '<div style="margin:0 0 12px;padding:10px 14px;border-radius:var(--radius-md);background:var(--surface-hover);color:var(--text-secondary);font-size:.84rem"><i class="fas fa-mug-hot" style="color:var(--primary);margin-right:6px"></i>Descanso: ' + (s.datasDescanso || []).map(function(data) { return new Date(data + 'T12:00:00').toLocaleDateString('pt-BR'); }).join(', ') + '</div>'
+            ? '<div style="margin:0 0 12px;padding:10px 14px;border-radius:var(--radius-md);background:var(--surface-hover);color:var(--text-secondary);font-size:.84rem"><i class="fas fa-mug-hot" style="color:var(--primary);margin-right:6px"></i>Descanso: ' + (s.datasDescanso || []).map(function(data) { return fmtData(data); }).join(', ') + '</div>'
             : '';
         var dateStr = s.dataInicio && s.dataFim
-            ? ' <span style="font-size:.8rem;font-weight:400;color:var(--text-secondary)">' + escapeHtml(s.dataInicio) + ' – ' + escapeHtml(s.dataFim) + '</span>'
+            ? ' <span style="font-size:.8rem;font-weight:400;color:var(--text-secondary)">' + fmtData(s.dataInicio) + ' – ' + fmtData(s.dataFim) + '</span>'
             : '';
         // Auto-open current week (check if today falls in this week)
         var isCurrentWeek = false;
@@ -2528,7 +2552,7 @@ function renderMacroPlan(plano, container) {
     });
     var pct = totalItems > 0 ? Math.round(doneItems / totalItems * 100) : 0;
     var isExamMode = plano.modoPlanejamento === 'data_prova';
-    var examLabel = isExamMode && plano.dataProva ? new Date(plano.dataProva + 'T12:00:00').toLocaleDateString('pt-BR') : '—';
+    var examLabel = isExamMode && plano.dataProva ? fmtData(plano.dataProva) : '—';
     var fourthMetric = isExamMode
         ? '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-calendar-check" style="color:var(--primary);margin-right:6px"></i>Data-alvo</span><strong>' + examLabel + '</strong></div>'
         : '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-mug-hot" style="color:var(--primary);margin-right:6px"></i>Descanso</span><strong>' + (plano.diasDescansoPorSemana || 0) + ' por semana</strong></div>';
@@ -2927,7 +2951,7 @@ function renderStudentPerformance() {
             var planStatusText;
             if (provaDate) {
                 var daysLeft = Math.max(0, Math.ceil((provaDate - new Date()) / (1000 * 60 * 60 * 24)));
-                planStatusText = 'Data da prova: <strong>' + provaDate.toLocaleDateString('pt-BR') + '</strong> — <strong style="color:' + (daysLeft > 30 ? 'var(--primary)' : 'var(--accent)') + '">' + daysLeft + ' dias restantes</strong>';
+                planStatusText = 'Data da prova: <strong>' + fmtData(provaDate) + '</strong> — <strong style="color:' + (daysLeft > 30 ? 'var(--primary)' : 'var(--accent)') + '">' + daysLeft + ' dias restantes</strong>';
             } else {
                 planStatusText = 'Ritmo: <strong>' + ritmoLabel(macro.plan_json, ' aula(s) por dia') + '</strong> · <strong>' + (macro.plan_json.diasDescansoPorSemana || 0) + ' descanso(s) por semana</strong>';
             }
@@ -2983,7 +3007,7 @@ function renderStudentPerformance() {
                 '<div style="margin-top:8px;font-size:.82rem">' + sessions.slice(0,10).map(function(s) {
                     return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">' +
                         '<span>' + escapeHtml(s.subject) + '</span>' +
-                        '<span style="color:var(--text-muted)">' + s.duration_minutes + ' min · ' + new Date(s.started_at).toLocaleDateString('pt-BR') + '</span></div>';
+                        '<span style="color:var(--text-muted)">' + s.duration_minutes + ' min · ' + fmtData(s.started_at) + '</span></div>';
                 }).join('') + '</div></details>';
         }
         studyHtml += '</div>';
@@ -3283,7 +3307,7 @@ function renderGuiaNotebooks() {
             return;
         }
         var row = function(nb) {
-            var when = nb.modifiedTime ? new Date(nb.modifiedTime).toLocaleDateString('pt-BR') : '';
+            var when = nb.modifiedTime ? fmtData(nb.modifiedTime) : '';
             return '<div class="lp-row" style="align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-color,#eee)">' +
                 '<div style="min-width:0"><strong>' + escapeHtml(nb.name) + '</strong>' +
                   '<div class="lp-meta">' + (nb.folder ? escapeHtml(nb.folder) + ' · ' : '') + 'atualizado em ' + escapeHtml(when) + '</div></div>' +
