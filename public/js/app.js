@@ -274,6 +274,7 @@ function renderTrackToggle() {
     '</div>';
 }
 function ritmoLabel(plan, suffix) {
+    if (plan && plan.modoGrade) return 'grade do mentor: aulas no horário de cada matéria';
     if (plan && plan.trilhaLinguas) return '1 aula do núcleo duro por dia + línguas 5 dias por semana';
     return (plan && plan.aulasPorDia || 0) + (suffix || ' por dia');
 }
@@ -1168,13 +1169,14 @@ function renderMasterWeekPanel(macro, opts) {
     var carriedIds = (macro.plan_json.rolloverDate === today && macro.plan_json.rolloverPendentes) || [];
     var itemsHtml = materias.map(function(m) {
         var isRev = m.tipo === 'revisao';
+        var isRead = m.tipo === 'leitura';
         var carried = !calm && carriedIds.indexOf(m.id) >= 0 && m.data === today;
         var isDone = !!m.done;
         var checkClass = isDone ? (isRev ? 'checked-rev' : 'checked') : '';
         var checkIcon = isDone ? '<i class="fas fa-check"></i>' : '';
         var mId = m.id || '';
         var scheduled = m.data ? '<div style="font-size:.78rem;color:var(--primary);margin-top:4px"><i class="fas fa-calendar-day" style="margin-right:5px"></i>Dia ' + (m.dia || '') + ' · ' + new Date(m.data + 'T12:00:00').toLocaleDateString('pt-BR') + '</div>' : '';
-        var actBtns = '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
+        var actBtns = isRead ? '<div style="font-size:.85rem;color:var(--text-secondary);margin-top:6px">' + escapeHtml(((m.atividades || [])[0] || {}).descricao || '') + '</div>' : '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
             '<button class="macro-link-btn lesson" style="font-size:.72rem;padding:3px 8px" onclick="abrirAulasPlano(' + _jsNull(m.subject_id) + ',' + _jsNull(m.lesson_id) + ')">' +
                 '<i class="fas fa-play-circle"></i> Ver aulas</button>' +
             (['ES', 'FR'].indexOf(practiceLangCode(m.nome)) >= 0 ? '' :
@@ -1184,9 +1186,13 @@ function renderMasterWeekPanel(macro, opts) {
         return '<div id="mitem-' + escapeHtml(mId) + '" class="card planner-task tipo-' + (isRev ? 'revisao' : 'estudo') + (isDone ? ' done-item' : '') + '">' +
             '<div class="macro-check ' + checkClass + '" onclick="toggleMacraItem(' + _js(mId) + ',' + !isDone + ')" title="Marcar como ' + (isDone ? 'pendente' : 'concluído') + '">' + checkIcon + '</div>' +
             '<div style="min-width:0">' +
-              '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px"><span class="macro-badge ' + (isRev ? 'revisao' : 'estudo') + '">' + (isRev ? 'Revisão' : 'Estudo') + '</span><h3 style="font-size:1.35rem;margin:0' + (isDone ? ';text-decoration:line-through;color:var(--text-muted)' : '') + '">' + escapeHtml(m.nome) + '</h3></div>' +
+              '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px"><span class="macro-badge ' + (isRev ? 'revisao' : 'estudo') + '">' + (isRev ? 'Revisão' : (isRead ? 'Leitura' : 'Estudo')) + '</span><h3 style="font-size:1.35rem;margin:0' + (isDone ? ';text-decoration:line-through;color:var(--text-muted)' : '') + '">' + escapeHtml(m.nome) + '</h3></div>' +
               '<div style="font-size:.92rem;color:var(--text-secondary)">' + escapeHtml(m.topico || '') + '</div>' +
-              (carried ? '<div style="font-size:.78rem;color:var(--warning,#d97706);margin-top:4px"><i class="fas fa-rotate-right" style="margin-right:5px"></i>Ficou do dia anterior</div>' : '') + scheduled +
+              (carried ? '<div style="font-size:.78rem;color:var(--warning,#d97706);margin-top:4px"><i class="fas fa-rotate-right" style="margin-right:5px"></i>Ficou do dia anterior</div>' : '') +
+              (m.horario || m.parte ? '<div style="font-size:.78rem;color:var(--text-secondary);margin-top:4px"><i class="fas fa-clock" style="margin-right:5px"></i>' +
+                  escapeHtml([m.horario === 'trabalho' ? 'No horário do trabalho' : (m.horario === 'noite' ? 'À noite' : (m.horario ? 'De manhã' : '')),
+                    m.duration_minutes ? m.duration_minutes + ' min' : '',
+                    m.parte ? 'parte ' + m.parte + ' de ' + m.partes : ''].filter(Boolean).join(' · ')) + '</div>' : '') + scheduled +
             '</div>' +
             '<div class="planner-actions">' + (!isDone ? actBtns : '') + '</div>' +
             '<button class="btn btn-secondary btn-sm" style="width:40px;height:40px;padding:0;justify-content:center" title="Expandir"><i class="fas fa-chevron-down"></i></button>' +
@@ -1221,7 +1227,7 @@ function renderMasterWeekPanel(macro, opts) {
             '<i class="fas fa-magic" style="color:var(--accent);margin-right:5px"></i>' +
             (isSequentialCatchUp && !calm ? 'Há estudo pendente em data anterior; o Plano de Hoje seguirá esta etapa antes de avançar.' : (isRestToday ? 'O Plano Mestre reservou hoje para descanso.' : (noTasksToday ? 'O Plano Mestre não possui tarefas para esta data.' : 'O plano de hoje será gerado levando em conta os itens pendentes desta data.'))) +
           '</div>' +
-          (showingToday && pendingStudy.length === 0 && pendingReview.length === 0 && hasFutureItems
+          (showingToday && !macro.plan_json.modoGrade && pendingStudy.length === 0 && pendingReview.length === 0 && hasFutureItems
             ? '<div style="display:flex;justify-content:flex-end;padding:0 10px 8px"><button id="advance-study-day-btn" class="btn btn-primary" onclick="avancarPlanoParaProximoDia()"><i class="fas fa-forward-step"></i> Passar para o próximo dia</button></div>'
             : '');
 }
@@ -2452,8 +2458,9 @@ function buildMateriaHtml(m) {
         ? '<div style="font-size:.8rem;color:var(--primary);margin-top:5px"><i class="fas fa-calendar-day" style="margin-right:5px"></i>Dia ' + (m.dia || '') + ' · ' + new Date(m.data + 'T12:00:00').toLocaleDateString('pt-BR') + '</div>'
         : '';
 
+    var isLeitura = m.tipo === 'leitura';
     var badge = '<span class="macro-badge ' + (isRevisao ? 'revisao' : 'estudo') + '">' +
-        (isRevisao ? '<i class="fas fa-rotate-left" style="margin-right:3px"></i>Revisão espaçada' : '<i class="fas fa-book-open" style="margin-right:3px"></i>Estudo') + '</span>';
+        (isRevisao ? '<i class="fas fa-rotate-left" style="margin-right:3px"></i>Revisão espaçada' : (isLeitura ? '<i class="fas fa-book" style="margin-right:3px"></i>Leitura' : '<i class="fas fa-book-open" style="margin-right:3px"></i>Estudo')) + '</span>';
 
     var atvsHtml = '';
     if (!isRevisao) {
@@ -2462,7 +2469,7 @@ function buildMateriaHtml(m) {
         }).join('');
     }
 
-    var linksHtml = '<div class="macro-links">';
+    var linksHtml = '<div class="macro-links"' + (isLeitura ? ' style="display:none"' : '') + '>';
     linksHtml += '<button class="macro-link-btn lesson" onclick="abrirAulasPlano(' + _jsNull(m.subject_id) + ',' + _jsNull(m.lesson_id) + ')" title="' + escapeHtml(m.lesson_title || 'Aula não vinculada') + '">' +
         '<i class="fas fa-play-circle"></i> Ver aulas</button>';
     linksHtml += '<button class="macro-link-btn exercise" onclick="abrirRevisaoPlano(' + _js(m.nome || '') + ',' + _js(m.topico || '') + ',' + _jsNull(m.lesson_id) + ',' + _js(m.lesson_title || '') + ')">' +
