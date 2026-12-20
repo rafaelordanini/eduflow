@@ -274,6 +274,7 @@ function renderTrackToggle() {
     '</div>';
 }
 function ritmoLabel(plan, suffix) {
+    if (plan && plan.modoGrade) return 'grade do mentor: aulas no horário de cada matéria';
     if (plan && plan.trilhaLinguas) return '1 aula do núcleo duro por dia + línguas 5 dias por semana';
     return (plan && plan.aulasPorDia || 0) + (suffix || ' por dia');
 }
@@ -1186,7 +1187,11 @@ function renderMasterWeekPanel(macro, opts) {
             '<div style="min-width:0">' +
               '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px"><span class="macro-badge ' + (isRev ? 'revisao' : 'estudo') + '">' + (isRev ? 'Revisão' : 'Estudo') + '</span><h3 style="font-size:1.35rem;margin:0' + (isDone ? ';text-decoration:line-through;color:var(--text-muted)' : '') + '">' + escapeHtml(m.nome) + '</h3></div>' +
               '<div style="font-size:.92rem;color:var(--text-secondary)">' + escapeHtml(m.topico || '') + '</div>' +
-              (carried ? '<div style="font-size:.78rem;color:var(--warning,#d97706);margin-top:4px"><i class="fas fa-rotate-right" style="margin-right:5px"></i>Ficou do dia anterior</div>' : '') + scheduled +
+              (carried ? '<div style="font-size:.78rem;color:var(--warning,#d97706);margin-top:4px"><i class="fas fa-rotate-right" style="margin-right:5px"></i>Ficou do dia anterior</div>' : '') +
+              (m.horario || m.parte ? '<div style="font-size:.78rem;color:var(--text-secondary);margin-top:4px"><i class="fas fa-clock" style="margin-right:5px"></i>' +
+                  escapeHtml([m.horario === 'trabalho' ? 'No horário do trabalho' : (m.horario === 'noite' ? 'À noite' : (m.horario ? 'De manhã' : '')),
+                    m.duration_minutes ? m.duration_minutes + ' min' : '',
+                    m.parte ? 'parte ' + m.parte + ' de ' + m.partes : ''].filter(Boolean).join(' · ')) + '</div>' : '') + scheduled +
             '</div>' +
             '<div class="planner-actions">' + (!isDone ? actBtns : '') + '</div>' +
             '<button class="btn btn-secondary btn-sm" style="width:40px;height:40px;padding:0;justify-content:center" title="Expandir"><i class="fas fa-chevron-down"></i></button>' +
@@ -1221,7 +1226,7 @@ function renderMasterWeekPanel(macro, opts) {
             '<i class="fas fa-magic" style="color:var(--accent);margin-right:5px"></i>' +
             (isSequentialCatchUp && !calm ? 'Há estudo pendente em data anterior; o Plano de Hoje seguirá esta etapa antes de avançar.' : (isRestToday ? 'O Plano Mestre reservou hoje para descanso.' : (noTasksToday ? 'O Plano Mestre não possui tarefas para esta data.' : 'O plano de hoje será gerado levando em conta os itens pendentes desta data.'))) +
           '</div>' +
-          (showingToday && pendingStudy.length === 0 && pendingReview.length === 0 && hasFutureItems
+          (showingToday && !macro.plan_json.modoGrade && pendingStudy.length === 0 && pendingReview.length === 0 && hasFutureItems
             ? '<div style="display:flex;justify-content:flex-end;padding:0 10px 8px"><button id="advance-study-day-btn" class="btn btn-primary" onclick="avancarPlanoParaProximoDia()"><i class="fas fa-forward-step"></i> Passar para o próximo dia</button></div>'
             : '');
 }
