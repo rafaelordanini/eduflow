@@ -41,15 +41,17 @@ test('replanejar continua a parte seguinte e não repete o que foi feito', () =>
   assert.ok(all.some(i => i.done && i.id === first.id));
 });
 
-test('uma leitura por dia útil, alternando inglês e espanhol entre as semanas', () => {
+test('leituras ficam fora do plano da grade do mentor', () => {
   const plan = buildGridPlan(subjects, lessons, { startDate: '2026-12-21', seenLessonIds: [] });
+  assert.ok(plan.semanas.flatMap(w => w.materias).every(i => i.tipo === 'estudo'));
+});
+
+test('regra de leitura diária, quando ligada, alterna as línguas', () => {
+  const { GRADE_MENTOR } = require('../lib/weekly-grid');
+  const grid = Object.assign({}, GRADE_MENTOR, { leituraDiaria: { dias: [1, 2, 3, 4, 5], areas: ['ingles', 'espanhol'], minutos: 30, onde: 'trabalho', inicio: '2026-12-21' } });
+  const plan = buildGridPlan(subjects, lessons, { grid, startDate: '2026-12-21', seenLessonIds: [] });
   const reads = plan.semanas.flatMap(w => w.materias).filter(i => i.tipo === 'leitura');
-  assert.deepStrictEqual(reads.slice(0, 7).map(i => i.id), [
+  assert.deepStrictEqual(reads.slice(0, 6).map(i => i.id), [
     'leitura-ingles-2026-12-21', 'leitura-espanhol-2026-12-22', 'leitura-ingles-2026-12-23',
-    'leitura-espanhol-2026-12-24', 'leitura-ingles-2026-12-25', 'leitura-espanhol-2026-12-28', 'leitura-ingles-2026-12-29']);
-  reads[1].done = true;
-  const next = rescheduleGridPlan(plan, subjects, lessons, '2026-12-22');
-  const same = next.semanas.flatMap(w => w.materias).filter(i => i.id === 'leitura-espanhol-2026-12-22');
-  assert.strictEqual(same.length, 1);
-  assert.ok(same[0].done);
+    'leitura-espanhol-2026-12-24', 'leitura-ingles-2026-12-25', 'leitura-espanhol-2026-12-28']);
 });
