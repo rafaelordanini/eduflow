@@ -3397,6 +3397,19 @@ function reviewNotebook(fileId, btn) {
 
 /* ---------- Revisão da semana: seus erros ---------- */
 var _guiaErr = { erros: [], cartoes: '', csv: '' };
+// Mostra o item a julgar inteiro; o texto-base da questão fica recolhido.
+function guiaErrorTextHtml(txt) {
+    var parts = String(txt || '').split(' | ');
+    if (parts.length < 2) {
+        return '<div class="guia-error-text" style="margin:4px 0 8px;font-size:.92rem">' + escapeHtml(txt) + '</div>';
+    }
+    var stem = parts[0];
+    var item = parts.slice(1).join(' | ');
+    return '<details style="margin:4px 0 6px;font-size:.82rem;color:var(--text-secondary)"><summary style="cursor:pointer">Ver o texto da questão</summary>' +
+        '<div style="margin-top:4px;white-space:pre-wrap">' + escapeHtml(stem) + '</div></details>' +
+        '<div class="guia-error-text" style="margin:0 0 8px;font-size:.92rem">' + escapeHtml(item) + '</div>';
+}
+
 function renderGuiaErrors() {
     var box = document.getElementById('guia-errors');
     if (!box) return;
@@ -3420,7 +3433,7 @@ function renderGuiaErrors() {
                 var txt = String(q.enunciado || '').replace(/^Q\d+\s+Item\s+\d+\s+TPS\s+\d{4}\s*:\s*/i, '');
                 return '<div class="guia-error-item" id="gerr-' + i + '" style="padding:10px 0;border-top:1px solid var(--border)">' +
                     '<div class="guia-suggestion-meta">' + escapeHtml([q.subject, q.topic].filter(Boolean).join(' · ')) + (q.year ? ' · prova de ' + q.year : '') + '</div>' +
-                    '<div class="guia-error-text" style="margin:4px 0 8px;font-size:.92rem">' + escapeHtml(txt.length > 260 ? txt.slice(0, 260) + '…' : txt) + '</div>' +
+                    guiaErrorTextHtml(txt) +
                     '<div id="gerr-act-' + i + '" style="display:flex;gap:6px;flex-wrap:wrap">' +
                       Object.keys(q.opcoes || {}).sort().map(function(k) {
                           return '<button class="btn btn-sm btn-secondary" onclick="refazerErro(' + i + ',' + _js(k) + ')">' + escapeHtml(String(q.opcoes[k]).length > 40 ? k.toUpperCase() : q.opcoes[k]) + '</button>';
