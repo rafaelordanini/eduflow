@@ -211,7 +211,7 @@ textarea{resize:vertical;min-height:80px}
 .plan-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;gap:12px;color:var(--text-muted)}
 .plan-loading i{font-size:2rem;animation:spin 1s linear infinite;color:var(--primary)}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:768px){.grid{grid-template-columns:1fr}.page-header h1{font-size:1.4rem}.login-card{padding:32px 24px}.form-row{flex-direction:column;gap:0}.navbar-links button span{display:none}.navbar-links button i{font-size:1.1rem}.lesson-nav{flex-direction:column}.lesson-nav .btn{justify-content:center}.user-table .hide-mobile{display:none}.plan-block{flex-direction:column;gap:6px}.plan-block-time{min-width:auto}}
+@media(max-width:768px){.grid{grid-template-columns:1fr}.page-header h1{font-size:1.4rem}.login-card{padding:32px 24px}.form-row{flex-direction:column;gap:0}.navbar-links button{flex-direction:column;gap:2px}.navbar-links button span{display:block;font-size:.62rem;line-height:1.1;white-space:nowrap}.navbar-links button i{font-size:1.05rem}.lesson-nav{flex-direction:column}.lesson-nav .btn{justify-content:center}.user-table .hide-mobile{display:none}.plan-block{flex-direction:column;gap:6px}.plan-block-time{min-width:auto}}
 @media(max-width:480px){.navbar-inner{height:52px}.navbar-brand span{display:none}.page-content{padding:20px 0 40px}.container{padding:0 14px}}
 /* Plan History */
 .history-section{margin-top:36px}
@@ -507,3 +507,6 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .guia-older button { background: none; border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: .8rem; color: var(--text-secondary); cursor: pointer; }
 .guia-older button:hover { color: var(--primary); border-color: var(--primary); }
 .guia-older span { font-size: .78rem; color: var(--text-muted); }
+
+/* Celular: nome embaixo de cada ícone do menu */
+@media(max-width:768px){.navbar-links button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;min-width:56px}.navbar-links button i{margin-right:0}.navbar-links button span{display:block;font-size:.62rem;line-height:1.1;white-space:nowrap}}

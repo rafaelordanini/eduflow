@@ -886,7 +886,7 @@ window.addEventListener('popstate', function(e) {
    ============================================================ */
 function renderNavbar(links) {
     var initial = state.user ? state.user.name.charAt(0).toUpperCase() : '?';
-    var home = state.user && state.user.role === 'admin' ? 'admin-dashboard' : 'student-dashboard';
+    var home = state.user && state.user.role === 'admin' ? 'admin-dashboard' : 'student-guia';
     var lh = links.map(function(l) { return '<button class="'+(state.view===l.view?'active':'')+'" onclick="navigate(\''+l.view+'\')"><i class="fas '+l.icon+'"></i> <span>'+escapeHtml(l.label)+'</span></button>'; }).join('');
     var timerBtn = (state.user && state.user.role !== 'admin') ? '<span id="navbar-study-timer"></span>' : '';
     setTimeout(updateStudyTimerUI, 0);
@@ -894,7 +894,7 @@ function renderNavbar(links) {
     return '<nav class="navbar"><div class="navbar-inner"><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><div class="navbar-brand" onclick="navigate(\''+home+'\')"><div class="logo" style="background:transparent;padding:0;width:32px;height:32px"><img src="/baron-avatar.png" style="width:32px;height:32px;border-radius:50%;object-fit:cover" onerror="this.style.display=\'none\'"></div><span>Barão</span></div>'+backBtn+'</div><div class="navbar-links">'+lh+'</div><div class="navbar-user">'+timerBtn+'<div class="avatar">'+escapeHtml(initial)+'</div><span>'+escapeHtml(state.user?state.user.name:'')+'</span><button class="logout-btn" onclick="handleLogout()" title="Sair"><i class="fas fa-sign-out-alt"></i></button></div></div></nav>';
 }
 function adminNav() { return [{ view:'admin-dashboard',icon:'fa-th-large',label:'Matérias' },{ view:'admin-users',icon:'fa-users-cog',label:'Usuários' },{ view:'admin-schema',icon:'fa-database',label:'Schema' }]; }
-function studentNav() { return [{view:'student-guia',icon:'fa-user-tie',label:'Seu Guia'},{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-planner',icon:'fa-calendar-check',label:'Plano de Hoje'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'}]; }
+function studentNav() { return [{view:'student-guia',icon:'fa-user-tie',label:'Seu Guia'},{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'}]; }
 
 /* ============================================================
    VIEW: RESET PASSWORD
@@ -945,7 +945,7 @@ function bindLogin() {
         API.login(u, p).then(function(data) {
             API.setToken(data.token);
             state.user = data.user;
-            navigate(data.user.role==='admin'?'admin-dashboard':'student-dashboard');
+            navigate(data.user.role==='admin'?'admin-dashboard':'student-guia');
             showToast('Bem-vindo, '+data.user.name+'!','info');
         }).catch(function(err) {
             showLoginError(err.message); btn.disabled=false; btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Entrar';
@@ -2365,7 +2365,10 @@ function renderStudentMacroPlan() {
             var planModeDetails = isExamDateMode
                 ? (currentPlan.totalAulas || 0) + ' aulas · até ' + (currentPlan.aulasPorDia || 0) + ' por dia (calculado) · conteúdo concluído até ' + planExamLabel
                 : (currentPlan.totalAulas || 0) + ' aulas · ' + ritmoLabel(currentPlan) + ' · ' + (currentPlan.diasDescansoPorSemana || 0) + ' descanso(s)/semana · aulas até ' + (currentPlan.dataFimAulas ? fmtData(currentPlan.dataFimAulas) : '—');
-            if (currentPlan.totalAulasVistas) planModeDetails += ' · ' + currentPlan.totalAulasVistas + ' aulas vistas somente nas revisões';
+            if (currentPlan.modoGrade) {
+                planModeLead = 'Pela grade do mentor';
+                planModeDetails = (currentPlan.totalAulas || 0) + ' aulas · cada matéria no seu horário da grade · revisão no Noji todo dia · aulas até ' + (currentPlan.dataFimAulas ? fmtData(currentPlan.dataFimAulas) : '—');
+            } else if (currentPlan.totalAulasVistas) planModeDetails += ' · ' + currentPlan.totalAulasVistas + ' aulas vistas somente nas revisões';
             area.className = '';
             area.innerHTML = '<div class="zen-hero" style="min-height:134px;margin-bottom:22px">' +
                 '<img class="zen-hero-avatar" src="/baron-thinking-sm.png" alt="Barão" onerror="this.src=\'/baron-avatar.png\'">' +
@@ -2373,8 +2376,8 @@ function renderStudentMacroPlan() {
                 '<p>Criado em ' + existingDate + ' · ' + planModeLead + '</p>' +
                 '<p style="font-size:.86rem;margin-top:8px"><i class="fas fa-circle-info" style="color:var(--accent);margin-right:6px"></i>' + planModeDetails + '</p></div>' +
                 '<div style="margin-left:auto;align-self:center;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">' +
-                  '<button id="macro-reschedule-btn" class="btn btn-primary btn-sm" onclick="atualizarDatasMacroPlan()"><i class="fas fa-calendar-day"></i> Atualizar datas atrasadas</button>' +
-                  '<button class="btn btn-secondary btn-sm" onclick="document.getElementById(\'macro-gen-form-wrap\').style.display=document.getElementById(\'macro-gen-form-wrap\').style.display===\'none\'?\'block\':\'none\'">' +
+                  (currentPlan.modoGrade ? '' : '<button id="macro-reschedule-btn" class="btn btn-primary btn-sm" onclick="atualizarDatasMacroPlan()"><i class="fas fa-calendar-day"></i> Atualizar datas atrasadas</button>') +
+                  '<button class="btn btn-secondary btn-sm" onclick="toggleRecriarPlano(' + (currentPlan.modoGrade ? 'true' : 'false') + ')">' +
                     '<i class="fas fa-sync"></i> Recriar plano' +
                   '</button>' +
                 '</div></div>' +
@@ -2560,6 +2563,7 @@ function renderMacroPlan(plano, container) {
     var pct = totalItems > 0 ? Math.round(doneItems / totalItems * 100) : 0;
     var isExamMode = plano.modoPlanejamento === 'data_prova';
     var examLabel = isExamMode && plano.dataProva ? fmtData(plano.dataProva) : '—';
+    var isGrid = !!plano.modoGrade;
     var fourthMetric = isExamMode
         ? '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-calendar-check" style="color:var(--primary);margin-right:6px"></i>Data-alvo</span><strong>' + examLabel + '</strong></div>'
         : '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-mug-hot" style="color:var(--primary);margin-right:6px"></i>Descanso</span><strong>' + (plano.diasDescansoPorSemana || 0) + ' por semana</strong></div>';
@@ -2571,21 +2575,39 @@ function renderMacroPlan(plano, container) {
             '<h2 style="font-size:1.7rem;margin-bottom:8px">Plano Mestre CACD</h2>' +
             '<p style="color:var(--text);max-width:760px">' + escapeHtml(plano.resumo || '') + '</p>' +
             '<div class="macro-metrics">' +
-              '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-stopwatch" style="color:var(--primary);margin-right:6px"></i>Aulas concluídas em</span><strong>' + (plano.totalDiasAulas || 0) + ' dias corridos</strong></div>' +
+              (isGrid
+                ? '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-flag-checkered" style="color:var(--primary);margin-right:6px"></i>Aulas até</span><strong>' + (plano.dataFimAulas ? fmtData(plano.dataFimAulas) : '—') + '</strong></div>'
+                : '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-stopwatch" style="color:var(--primary);margin-right:6px"></i>Aulas concluídas em</span><strong>' + (plano.totalDiasAulas || 0) + ' dias corridos</strong></div>') +
               '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-film" style="color:var(--primary);margin-right:6px"></i>Aulas a assistir</span><strong>' + (plano.totalAulas != null ? plano.totalAulas : totalItems) + ' aulas</strong></div>' +
               '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-gauge-high" style="color:var(--primary);margin-right:6px"></i>Ritmo</span><strong>' + (isExamMode ? 'até ' + (plano.aulasPorDia || 0) + ' por dia (calculado)' : ritmoLabel(plano)) + '</strong></div>' +
-              fourthMetric +
-              '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-rotate-left" style="color:var(--primary);margin-right:6px"></i>Revisões</span><strong>' + (plano.totalRevisoes || 0) + ' em D+1, D+7 e D+30</strong></div>' +
+              (isGrid
+                ? '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-layer-group" style="color:var(--primary);margin-right:6px"></i>Revisão</span><strong>Noji, todo dia</strong></div>'
+                : fourthMetric +
+                  '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-rotate-left" style="color:var(--primary);margin-right:6px"></i>Revisões</span><strong>' + (plano.totalRevisoes || 0) + ' em D+1, D+7 e D+30</strong></div>') +
+              (isGrid ? '' :
               '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-chart-line" style="color:var(--primary);margin-right:6px"></i>Progresso geral</span><strong>' + pct + '%</strong><div class="card-progress-bar" style="margin-top:6px"><div class="fill" style="width:' + pct + '%"></div></div></div>' +
-              '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-clipboard-check" style="color:var(--primary);margin-right:6px"></i>Itens concluídos</span><strong>' + doneItems + ' de ' + totalItems + '</strong></div>' +
+              '<div class="macro-metric"><span style="color:var(--text-secondary);font-size:.86rem"><i class="fas fa-clipboard-check" style="color:var(--primary);margin-right:6px"></i>Itens concluídos</span><strong>' + doneItems + ' de ' + totalItems + '</strong></div>') +
             '</div>' +
           '</div>' +
         '</div>' +
         '<div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 16px">' +
+          (isGrid
+            ? '<span class="macro-badge estudo" style="padding:12px 22px"><i class="fas fa-play-circle"></i> Aulas <small style="font-weight:500;color:var(--text-secondary);margin-left:6px">Na ordem de cada matéria, no horário da grade</small></span>' +
+              '<span class="macro-badge revisao" style="padding:12px 22px"><i class="fas fa-layer-group"></i> Noji <small style="font-weight:500;color:var(--text-secondary);margin-left:6px">Revisão todo dia</small></span>'
+            : '' +
           '<span class="macro-badge estudo" style="padding:12px 22px"><i class="fas fa-play-circle"></i> Aulas <small style="font-weight:500;color:var(--text-secondary);margin-left:6px">' + (plano.totalAulasVistas ? 'Somente aulas ainda não vistas, em ordem pedagógica' : '100% do catálogo em ordem pedagógica') + '</small></span>' +
-          '<span class="macro-badge revisao" style="padding:12px 22px"><i class="fas fa-rotate-left"></i> Revisões espaçadas <small style="font-weight:500;color:var(--text-secondary);margin-left:6px">' + (plano.totalAulasVistas ? 'D+1, D+7 e D+30; novos ciclos também para as aulas vistas' : 'D+1, D+7 e D+30 após cada aula') + '</small></span>' +
+          '<span class="macro-badge revisao" style="padding:12px 22px"><i class="fas fa-rotate-left"></i> Revisões espaçadas <small style="font-weight:500;color:var(--text-secondary);margin-left:6px">' + (plano.totalAulasVistas ? 'D+1, D+7 e D+30; novos ciclos também para as aulas vistas' : 'D+1, D+7 e D+30 após cada aula') + '</small></span>') +
         '</div>' +
         semanasHtml;
+}
+
+// Recriar troca o plano pela grade por um plano antigo: pede confirmação antes de abrir o formulário.
+function toggleRecriarPlano(modoGrade) {
+    var wrap = document.getElementById('macro-gen-form-wrap');
+    if (!wrap) return;
+    if (wrap.style.display === 'none' && modoGrade &&
+        !confirm('Seu plano segue a grade do mentor. Recriar troca essa grade por um plano novo, por aulas por dia. Quer mesmo abrir o formulário?')) return;
+    wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
 }
 
 function toggleMacraSemana(header, idx) {
@@ -3591,7 +3613,7 @@ function renderResetView() {
     if (token) {
         API.getMe().then(function(data) {
             state.user = data.user;
-            navigate(data.user.role === 'admin' ? 'admin-dashboard' : 'student-dashboard');
+            navigate(data.user.role === 'admin' ? 'admin-dashboard' : 'student-guia');
         }).catch(function() {
             API.clearToken();
             render();
