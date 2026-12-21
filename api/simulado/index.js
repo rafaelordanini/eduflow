@@ -1,7 +1,8 @@
 const { getSupabase } = require('../../lib/supabase');
 const { cors, requireAuth } = require('../../lib/middleware');
 
-const DEEPSEEK_MODEL = 'deepseek-flash';
+// Questões novas do simulado: o modelo mais forte erra menos o gabarito.
+const DEEPSEEK_MODEL = 'deepseek-v4-pro';
 const DEEPSEEK_MAX_TOKENS = 4096;
 
 // CACD distribution: total 65 questions
