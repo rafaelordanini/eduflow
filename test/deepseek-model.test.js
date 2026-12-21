@@ -4,10 +4,8 @@ const fs = require('node:fs');
 
 const modelConsumers = [
   'api/analyze-lesson/index.js',
-  'api/baron-chat/index.js',
   'lib/endpoints/daily-plan.js',
   'api/questions/index.js',
-  'api/simulado/index.js',
   'scripts/ai-review-all-question-classifications.js',
   'scripts/generate-exams-sql.js',
   'scripts/import-all-exams.js',
@@ -16,7 +14,7 @@ const modelConsumers = [
   'scripts/process_geography_lesson.py',
 ];
 
-test('every DeepSeek consumer is locked to DeepSeek Flash', () => {
+test('batch and admin DeepSeek consumers stay on DeepSeek Flash', () => {
   for (const file of modelConsumers) {
     const source = fs.readFileSync(file, 'utf8');
     assert.match(source, /deepseek-flash/, file);
@@ -24,9 +22,12 @@ test('every DeepSeek consumer is locked to DeepSeek Flash', () => {
   }
 });
 
-test('question generation uses economical DeepSeek Flash without reasoning output', () => {
+test('student-facing generation and the Barão chat use DeepSeek V4 Pro without reasoning output', () => {
   const source = fs.readFileSync('api/generate-questions/index.js', 'utf8');
-  assert.match(source, /DEEPSEEK_MODEL = 'deepseek-flash'/);
+  assert.match(source, /DEEPSEEK_MODEL = 'deepseek-v4-pro'/);
+  assert.match(fs.readFileSync('api/simulado/index.js', 'utf8'), /DEEPSEEK_MODEL = 'deepseek-v4-pro'/);
+  const chat = fs.readFileSync('api/baron-chat/index.js', 'utf8');
+  assert.match(chat, /model: 'deepseek-v4-pro',\n\s+messages: messages/);
   assert.doesNotMatch(source, /deepseek-reasoner/);
   assert.match(source, /thinking: \{ type: 'disabled' \}/);
 });
