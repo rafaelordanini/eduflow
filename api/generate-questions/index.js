@@ -210,9 +210,21 @@ function keywordHits(question, keywords) {
   return keywords.reduce((total, word) => total + (text.includes(word) ? 1 : 0), 0);
 }
 
+async function dropRecentlyCorrect(supabase, questions, userId) {
+  const ids = questions.map(getQuestionId).filter(id => id != null);
+  if (!userId || !ids.length) return questions;
+  const { data, error } = await supabase.from('question_attempts')
+    .select('question_id, correct, attempted_at')
+    .eq('user_id', userId).in('question_id', ids)
+    .order('attempted_at', { ascending: false });
+  if (error) throw new Error(`Não foi possível consultar as tentativas: ${error.message}`);
+  const kept = new Set(rankAssociatedQuestions(questions, data).map(getQuestionId));
+  return questions.filter(q => kept.has(getQuestionId(q)));
+}
+
 // Busca itens de provas anteriores ligados ao tema da aula e os associa à aula.
 // Os itens com mais palavras do título vêm primeiro.
-async function findAndAssociateOfficialQuestions(supabase, lesson, subjectName, excludedIds, wanted = TARGET_COUNT) {
+async function findAndAssociateOfficialQuestions(supabase, lesson, subjectName, excludedIds, wanted = TARGET_COUNT, userId = null) {
   const keywords = titleKeywords(lesson.title);
   if (!keywords.length || wanted <= 0) return 0;
   const filters = keywords.map(word => `enunciado.ilike.%${word}%,topic.ilike.%${word}%`).join(',');
@@ -221,11 +233,13 @@ async function findAndAssociateOfficialQuestions(supabase, lesson, subjectName, 
   if (excludedIds.length) query = query.not('id', 'in', `(${excludedIds.join(',')})`);
   const { data, error } = await query;
   if (error) throw new Error(`Não foi possível buscar questões oficiais: ${error.message}`);
-  const official = (data || []).filter(hasValidJudgmentStatement)
+  const candidates = (data || []).filter(hasValidJudgmentStatement)
     .map((question, index) => ({ question, hits: keywordHits(question, keywords), index }))
     .sort((a, b) => b.hits - a.hits || (b.question.year || 0) - (a.question.year || 0) || a.index - b.index)
-    .map(item => item.question)
-    .slice(0, wanted);
+    .map(item => item.question);
+  // Não gasta a vaga com item que o aluno acertou nos últimos 45 dias: o ranking
+  // de selectForUser o tiraria de novo, e a aula cairia na geração por IA à toa.
+  const official = (await dropRecentlyCorrect(supabase, candidates, userId)).slice(0, wanted);
   if (official.length) await associateQuestions(supabase, lesson.id, official);
   return official.length;
 }
@@ -255,7 +269,7 @@ async function handler(req, res) {
     // Provas anteriores primeiro: antes de usar itens da IA, procura itens de prova do tema da aula.
     const associated = await getAssociatedQuestions(supabase, lessonId);
     await findAndAssociateOfficialQuestions(supabase, lesson, subjectName,
-      associated.map(getQuestionId).filter(id => id != null), TARGET_COUNT - officialCount);
+      associated.map(getQuestionId).filter(id => id != null), TARGET_COUNT - officialCount, user.id);
     selected = await selectForUser(supabase, lessonId, user.id, excluded);
     if (selected.length === TARGET_COUNT) {
       return res.status(200).json({ questoes: selected.map(formatQuestion), cached: true, source: 'bank' });
@@ -298,3 +312,4 @@ module.exports.uniqueUnseenQuestions = uniqueUnseenQuestions;
 module.exports.selectForUser = selectForUser;
 module.exports.titleKeywords = titleKeywords;
 module.exports.keywordHits = keywordHits;
+module.exports.dropRecentlyCorrect = dropRecentlyCorrect;
