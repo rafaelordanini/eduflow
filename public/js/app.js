@@ -1205,8 +1205,7 @@ function renderMasterWeekPanel(macro, opts) {
         var checkIcon = isDone ? '<i class="fas fa-check"></i>' : '';
         var mId = m.id || '';
         var scheduled = m.data ? '<div style="font-size:.78rem;color:var(--primary);margin-top:4px"><i class="fas fa-calendar-day" style="margin-right:5px"></i>Dia ' + (m.dia || '') + ' · ' + fmtData(m.data) + '</div>' : '';
-        var actBtns = isRead ? '<div style="font-size:.85rem;color:var(--text-secondary);margin-top:6px">' + escapeHtml(((m.atividades || [])[0] || {}).descricao || '') + '</div>' +
-            (isNoji ? '<a class="macro-link-btn lesson" style="font-size:.72rem;padding:3px 8px;margin-top:6px;display:inline-flex" href="' + NOJI_URL + '" target="_blank" rel="noopener"><i class="fas fa-layer-group"></i> Abrir o Noji</a>' : '') : '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
+        var actBtns = isRead ? (isNoji ? '<a class="macro-link-btn lesson" style="font-size:.72rem;padding:3px 8px" href="' + NOJI_URL + '" target="_blank" rel="noopener"><i class="fas fa-layer-group"></i> Abrir o Noji</a>' : '') : '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
             '<button class="macro-link-btn lesson" style="font-size:.72rem;padding:3px 8px" onclick="abrirAulasPlano(' + _jsNull(m.subject_id) + ',' + _jsNull(m.lesson_id) + ')">' +
                 '<i class="fas fa-play-circle"></i> Ver aulas</button>' +
             (['ES', 'FR'].indexOf(practiceLangCode(m.nome)) >= 0 ? '' :
@@ -1217,7 +1216,7 @@ function renderMasterWeekPanel(macro, opts) {
             '<div class="macro-check ' + checkClass + '" onclick="toggleMacraItem(' + _js(mId) + ',' + !isDone + ')" title="Marcar como ' + (isDone ? 'pendente' : 'concluído') + '">' + checkIcon + '</div>' +
             '<div style="min-width:0">' +
               '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px"><span class="macro-badge ' + (isRev ? 'revisao' : 'estudo') + '">' + (isRev ? 'Revisão' : (isNoji ? 'Flashcards' : (isRead ? 'Leitura' : 'Estudo'))) + '</span><h3 style="font-size:1.35rem;margin:0' + (isDone ? ';text-decoration:line-through;color:var(--text-muted)' : '') + '">' + escapeHtml(m.nome) + '</h3></div>' +
-              '<div style="font-size:.92rem;color:var(--text-secondary)">' + escapeHtml(m.topico || '') + '</div>' +
+              '<div style="font-size:.92rem;color:var(--text-secondary)">' + escapeHtml(isRead ? (((m.atividades || [])[0] || {}).descricao || m.topico || '') : (m.topico || '')) + '</div>' +
               (carried ? '<div style="font-size:.78rem;color:var(--warning,#d97706);margin-top:4px"><i class="fas fa-rotate-right" style="margin-right:5px"></i>Ficou do dia anterior</div>' : '') +
               (m.horario || m.parte ? '<div style="font-size:.78rem;color:var(--text-secondary);margin-top:4px"><i class="fas fa-clock" style="margin-right:5px"></i>' +
                   escapeHtml([m.horario === 'trabalho' ? 'No horário do trabalho' : (m.horario === 'noite' ? 'À noite' : (m.horario ? 'De manhã' : '')),
