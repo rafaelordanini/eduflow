@@ -17,7 +17,7 @@ test('aula maior que o horário é dividida e marcada como continuação', () =>
   assert.ok(parts.length > 0);
   const second = parts.find(i => i.parte === 2);
   assert.match(second.topico, /\(continuação\)$/);
-  assert.ok(items.every(i => i.tipo === 'estudo' || i.tipo === 'leitura'));
+  assert.ok(items.every(i => i.tipo !== 'revisao'));
 });
 
 test('Português só uma vez por semana, no trabalho', () => {
@@ -41,9 +41,17 @@ test('replanejar continua a parte seguinte e não repete o que foi feito', () =>
   assert.ok(all.some(i => i.done && i.id === first.id));
 });
 
-test('leituras ficam fora do plano da grade do mentor', () => {
+test('leituras ficam fora do plano; revisão no Noji todo dia', () => {
   const plan = buildGridPlan(subjects, lessons, { startDate: '2026-12-21', seenLessonIds: [] });
-  assert.ok(plan.semanas.flatMap(w => w.materias).every(i => i.tipo === 'estudo'));
+  const items = plan.semanas.flatMap(w => w.materias);
+  assert.ok(items.every(i => i.tipo === 'estudo' || i.tipo === 'revisao_diaria'));
+  const noji = plan.semanas[0].materias.filter(i => i.tipo === 'revisao_diaria');
+  assert.strictEqual(noji.length, 7);
+  noji[0].done = true;
+  const next = rescheduleGridPlan(plan, subjects, lessons, '2026-12-22');
+  const all = next.semanas.flatMap(w => w.materias).filter(i => i.id === 'noji-2026-12-21');
+  assert.strictEqual(all.length, 1);
+  assert.ok(all[0].done);
 });
 
 test('regra de leitura diária, quando ligada, alterna as línguas', () => {
@@ -61,4 +69,13 @@ test('plano que começa na segunda não é refeito a partir do domingo', () => {
   const next = rescheduleGridPlan(plan, subjects, lessons, '2026-12-20');
   const first = next.semanas.flatMap(w => w.materias).map(i => i.data).sort()[0];
   assert.strictEqual(first, '2026-12-21');
+});
+
+test('plano salvo antes do Noji ganha a revisão diária ao ser refeito', () => {
+  const { GRADE_MENTOR } = require('../lib/weekly-grid');
+  const old = Object.assign({}, GRADE_MENTOR); delete old.revisaoDiaria;
+  const plan = buildGridPlan(subjects, lessons, { grid: old, startDate: '2026-12-21', seenLessonIds: [] });
+  assert.ok(plan.semanas.flatMap(w => w.materias).every(i => i.tipo === 'estudo'));
+  const next = rescheduleGridPlan(plan, subjects, lessons, '2026-12-21');
+  assert.ok(next.semanas.flatMap(w => w.materias).some(i => i.id === 'noji-2026-12-21'));
 });
