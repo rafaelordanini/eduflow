@@ -36,6 +36,7 @@ var API = {
     deleteUser: function(id) { return this.request('DELETE', '/api/users?id=' + id); },
 
     getSubjects: function() { return this.request('GET', '/api/subjects'); },
+    getAtualidades: function() { return this.request('GET', '/api/activity?resource=atualidades'); },
     createSubject: function(data) { return this.request('POST', '/api/subjects', data); },
     updateSubject: function(id, data) { return this.request('PUT', '/api/subjects?id=' + id, data); },
     deleteSubject: function(id) { return this.request('DELETE', '/api/subjects?id=' + id); },
@@ -141,6 +142,7 @@ function enableVisualPreview() {
     API.login = function() { return delayed({ token:'preview-token', user:previewUser }); };
     API.getMe = function() { return delayed({ user:previewUser }); };
     API.getSubjects = function() { return delayed(subjects); };
+    API.getAtualidades = function() { return delayed({ semanas: [], fonte: 'indisponivel' }); };
     API.getLessons = function(subjectId) { return delayed(lessonsBySubject[subjectId] || []); };
     API.deleteLesson = function(id) {
         Object.keys(lessonsBySubject).forEach(function(subjectId) {
@@ -894,7 +896,7 @@ function renderNavbar(links) {
     return '<nav class="navbar"><div class="navbar-inner"><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><div class="navbar-brand" onclick="navigate(\''+home+'\')"><div class="logo" style="background:transparent;padding:0;width:32px;height:32px"><img src="/baron-avatar.png" style="width:32px;height:32px;border-radius:50%;object-fit:cover" onerror="this.style.display=\'none\'"></div><span>Barão</span></div>'+backBtn+'</div><div class="navbar-links">'+lh+'</div><div class="navbar-user">'+timerBtn+'<div class="avatar">'+escapeHtml(initial)+'</div><span>'+escapeHtml(state.user?state.user.name:'')+'</span><button class="logout-btn" onclick="handleLogout()" title="Sair"><i class="fas fa-sign-out-alt"></i></button></div></div></nav>';
 }
 function adminNav() { return [{ view:'admin-dashboard',icon:'fa-th-large',label:'Matérias' },{ view:'admin-users',icon:'fa-users-cog',label:'Usuários' },{ view:'admin-schema',icon:'fa-database',label:'Schema' }]; }
-function studentNav() { return [{view:'student-guia',icon:'fa-user-tie',label:'Seu Guia'},{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'}]; }
+function studentNav() { return [{view:'student-guia',icon:'fa-user-tie',label:'Seu Guia'},{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'},{view:'student-news',icon:'fa-newspaper',label:'Notícias'}]; }
 
 /* ============================================================
    VIEW: RESET PASSWORD
@@ -3494,6 +3496,125 @@ function todayIsoLocal() {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
+// ─── Notícias e informações ─────────────────────────────────────────────────
+// Fichas fixas sobre organismos e mecanismos. Resumos provisórios, a conferir
+// com as páginas do Itamaraty antes de valerem como definitivos.
+var FICHAS_ESSENCIAIS = [
+    { id: 'brics', nome: 'BRICS', icone: 'fa-globe',
+      pontos: [
+        'Agrupamento de coordenação, sem tratado constitutivo nem secretariado. Começou como BRIC, com reunião de chanceleres em 2006 e a primeira cúpula em 2009, em Ecaterimburgo.',
+        'A África do Sul entrou em 2011. Em 2024 entraram Egito, Etiópia, Irã e Emirados Árabes Unidos, e em 2025 a Indonésia. A Cúpula de Kazan (2024) criou a categoria de países parceiros.',
+        'Criou o Novo Banco de Desenvolvimento e o Arranjo Contingente de Reservas (Cúpula de Fortaleza, 2014). O Brasil presidiu o grupo em 2025, com cúpula no Rio de Janeiro.'
+      ] },
+    { id: 'omc', nome: 'OMC', icone: 'fa-scale-balanced',
+      pontos: [
+        'Criada em 1995 pelos Acordos de Marraqueche, ao fim da Rodada Uruguai, sucedeu o GATT de 1947. Tem sede em Genebra e decide por consenso.',
+        'A Conferência Ministerial é o órgão máximo e se reúne a cada dois anos. O brasileiro Roberto Azevêdo foi diretor-geral de 2013 a 2020.',
+        'O Órgão de Apelação está parado desde dezembro de 2019, porque os EUA bloqueiam a nomeação de juízes. Para contornar, parte dos membros, entre eles o Brasil, usa o arranjo de arbitragem MPIA.'
+      ] },
+    { id: 'mercosul', nome: 'Mercosul', icone: 'fa-handshake',
+      pontos: [
+        'Criado pelo Tratado de Assunção (1991) por Argentina, Brasil, Paraguai e Uruguai. O Protocolo de Ouro Preto (1994) lhe deu personalidade jurídica internacional e a estrutura institucional.',
+        'Órgãos centrais: Conselho do Mercado Comum, Grupo Mercado Comum e Comissão de Comércio. As controvérsias seguem o Protocolo de Olivos (2002), com o Tribunal Permanente de Revisão.',
+        'A Venezuela está suspensa desde 2016. A Bolívia tornou-se membro pleno em 2024. O bloco é uma união aduaneira imperfeita, com Tarifa Externa Comum e listas de exceção.'
+      ] },
+    { id: 'g20', nome: 'G20', icone: 'fa-people-group',
+      pontos: [
+        'Criado em 1999, depois das crises financeiras da Ásia, como foro de ministros de Finanças e presidentes de bancos centrais. As cúpulas de líderes começaram em 2008.',
+        'Reúne 19 países, a União Europeia e, desde 2023, a União Africana. Não tem secretariado permanente: a presidência roda a cada ano.',
+        'O Brasil presidiu o G20 em 2024, com cúpula no Rio de Janeiro, e lançou a Aliança Global contra a Fome e a Pobreza.'
+      ] },
+    { id: 'onu', nome: 'ONU', icone: 'fa-earth-americas',
+      pontos: [
+        'Criada pela Carta de São Francisco, assinada em 26 de junho de 1945 e em vigor desde 24 de outubro de 1945. O Brasil é membro fundador. Tem 193 Estados-membros.',
+        'Órgãos principais: Assembleia Geral, Conselho de Segurança, Conselho Econômico e Social, Conselho de Tutela, Corte Internacional de Justiça e Secretariado.',
+        'Por tradição, o Brasil abre o debate geral da Assembleia Geral. Já foi membro não permanente do Conselho de Segurança 11 vezes, a última em 2022–2023, e defende a reforma do Conselho com o G4.'
+      ] }
+];
+
+function renderStudentNews() {
+    var app = document.getElementById('app');
+    app.innerHTML = renderNavbar(studentNav()) + '<div class="container"><div class="page-content guia-page">' +
+        '<div class="guia-header"><div><p class="guia-kicker">Atualidades</p><h1>Notícias e informações</h1>' +
+        '<div class="guia-status">As notas do Itamaraty da semana, ligadas aos temas do edital, e as fichas essenciais.</div></div></div>' +
+        '<div class="guia-section"><h2><i class="fas fa-book-open"></i> Informações essenciais</h2>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+            FICHAS_ESSENCIAIS.map(function(f) {
+                return '<button class="btn btn-outline" onclick="abrirFicha(\'' + f.id + '\')"><i class="fas ' + f.icone + '"></i> ' + escapeHtml(f.nome) + '</button>';
+            }).join('') +
+          '</div><div id="ficha-aberta" style="margin-top:12px"></div></div>' +
+        '<div class="guia-section"><h2><i class="fas fa-newspaper"></i> Notas do Itamaraty</h2>' +
+          '<div id="news-filtros" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>' +
+          '<div id="news-lista"><div class="guia-status"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></div>' +
+        '</div></div>';
+    carregarNoticias();
+}
+
+function abrirFicha(id) {
+    var el = document.getElementById('ficha-aberta');
+    if (!el) return;
+    var f = FICHAS_ESSENCIAIS.filter(function(x) { return x.id === id; })[0];
+    if (!f) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="card guia-card">' +
+        '<h3 style="margin:0 0 8px"><i class="fas ' + f.icone + '"></i> ' + escapeHtml(f.nome) + '</h3>' +
+        '<ul style="margin:0 0 10px;padding-left:18px;line-height:1.55">' + f.pontos.map(function(p) { return '<li style="margin-bottom:6px">' + escapeHtml(p) + '</li>'; }).join('') + '</ul>' +
+        '<div style="font-size:.82rem;color:var(--text-muted)">Resumo provisório. O link da página do Itamaraty entra quando eu conferir o conteúdo lá.</div>' +
+    '</div>';
+}
+
+var _newsState = { semanas: [], tema: null };
+
+function carregarNoticias() {
+    API.getAtualidades().then(function(data) {
+        _newsState.semanas = (data && data.semanas) || [];
+        desenharNoticias();
+    }).catch(function() {
+        var el = document.getElementById('news-lista');
+        if (el) el.innerHTML = '<div class="guia-status">Não consegui carregar as notas agora.</div>';
+    });
+}
+
+function filtrarNoticias(tema) {
+    _newsState.tema = _newsState.tema === tema ? null : tema;
+    desenharNoticias();
+}
+
+function formatarDataBr(iso) {
+    var p = String(iso || '').slice(0, 10).split('-');
+    return p.length === 3 ? p[2] + '-' + p[1] + '-' + p[0] : String(iso || '');
+}
+
+function desenharNoticias() {
+    var lista = document.getElementById('news-lista');
+    var filtros = document.getElementById('news-filtros');
+    if (!lista) return;
+    var semanas = _newsState.semanas;
+    if (!semanas.length) {
+        if (filtros) filtros.innerHTML = '';
+        lista.innerHTML = '<div class="card guia-card"><p style="margin:0">Ainda não há notas guardadas. Elas entram aqui quando a leitura diária do site do Itamaraty estiver ligada, com a data, um resumo curto e o tema do edital de cada nota.</p></div>';
+        return;
+    }
+    var temas = {};
+    semanas.forEach(function(s) { s.notas.forEach(function(n) { (n.temas || []).forEach(function(t) { temas[t] = (temas[t] || 0) + 1; }); }); });
+    if (filtros) filtros.innerHTML = Object.keys(temas).sort(function(a, b) { return temas[b] - temas[a]; }).map(function(t) {
+        var ativo = _newsState.tema === t;
+        return '<button class="btn ' + (ativo ? 'btn-primary' : 'btn-outline') + '" style="padding:4px 10px;font-size:.8rem" onclick="filtrarNoticias(\'' + t.replace(/'/g, "\\'") + '\')">' + escapeHtml(t) + ' (' + temas[t] + ')</button>';
+    }).join('');
+    lista.innerHTML = semanas.map(function(s) {
+        var notas = s.notas.filter(function(n) { return !_newsState.tema || (n.temas || []).indexOf(_newsState.tema) !== -1; });
+        if (!notas.length) return '';
+        return '<h3 style="margin:16px 0 8px;font-size:1rem">Semana de ' + formatarDataBr(s.semana) + '</h3>' +
+            notas.map(function(n) {
+                return '<div class="card guia-card" style="margin-bottom:8px">' +
+                    '<div style="font-size:.8rem;color:var(--text-muted)">' + formatarDataBr(n.data) + ((n.temas || []).length ? ' · ' + escapeHtml(n.temas.slice(0, 2).join(' · ')) : '') + '</div>' +
+                    '<div style="font-weight:600;margin:4px 0">' + escapeHtml(n.titulo) + '</div>' +
+                    '<div style="font-size:.92rem">' + escapeHtml(n.resumo || '') + '</div>' +
+                    (n.link && /^https:\/\/www\.gov\.br\/mre\//.test(n.link) ? '<a href="' + escapeHtml(n.link) + '" target="_blank" rel="noopener" style="font-size:.85rem">Ler no Itamaraty</a>' : '') +
+                '</div>';
+            }).join('');
+    }).join('');
+}
+
 function renderStudentGuia() {
     var app = document.getElementById('app');
     var firstName = state.user && state.user.name ? escapeHtml(state.user.name.split(' ')[0]) : '';
@@ -3701,6 +3822,7 @@ function render() {
         case 'student-simulado':       renderStudentSimulado(); break;
         case 'student-performance':    renderStudentPerformance(); break;
         case 'student-guia':           renderStudentGuia(); break;
+        case 'student-news':           renderStudentNews(); break;
         default:                       renderLoginView();
     }
 }
