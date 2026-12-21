@@ -172,7 +172,7 @@ async function fetchQuestionsForSubjects(supabase, subjectList, fonte, userId) {
         .select('*')
         .ilike('subject', `%${subject}%`)
         .eq('source', 'exam')
-        .limit(Math.max(count * 5, 100));
+        .limit(1000);
 
       if (real) questoes = sortQuestionsByUserUsage(real, usageCounts).map(q => ({ ...q, _subject: subject }));
     }
@@ -288,7 +288,7 @@ module.exports = async function handler(req, res) {
           return res.status(400).json({ error: 'tipo deve ser "cacd" ou "custom".' });
         }
 
-        const fonte = config.fonte || 'ai';
+        const fonte = config.fonte || 'mixed';
         const allQuestoes = await fetchQuestionsForSubjects(supabase, subjectList, fonte, user.id);
 
         const total = allQuestoes.length;

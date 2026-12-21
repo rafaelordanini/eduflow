@@ -1968,8 +1968,8 @@ function renderStudentSimulado() {
 
     var fonteOptions = function(prefix) {
         return ['<label class="simulado-choice"><input type="radio" name="fonte-'+prefix+'" value="real" style="accent-color:var(--primary)"><span class="choice-icon"><i class="fas fa-file-circle-check"></i></span><span><strong>Questões de provas anteriores</strong><small style="display:block;color:var(--text-secondary);margin-top:3px">Baseado em questões cobradas em provas oficiais do CACD.</small></span><span class="zen-pill"><i class="fas fa-landmark"></i> Histórico oficial</span></label>',
-                '<label class="simulado-choice"><input type="radio" name="fonte-'+prefix+'" value="ai" checked style="accent-color:var(--primary)"><span class="choice-icon"><i class="fas fa-star"></i></span><span><strong>Questões geradas pela IA</strong><small style="display:block;color:var(--text-secondary);margin-top:3px">Questões inéditas criadas com base no estilo da banca.</small></span><span class="zen-pill"><i class="fas fa-magic"></i> Inédito</span></label>',
-                '<label class="simulado-choice"><input type="radio" name="fonte-'+prefix+'" value="mixed" style="accent-color:var(--primary)"><span class="choice-icon"><i class="fas fa-shuffle"></i></span><span><strong>Misturar (provas + IA)</strong><small style="display:block;color:var(--text-secondary);margin-top:3px">Combina questões oficiais com inéditas para um treino completo.</small></span><span class="zen-pill"><i class="fas fa-star"></i> Recomendado</span></label>'].join('');
+                '<label class="simulado-choice"><input type="radio" name="fonte-'+prefix+'" value="ai" style="accent-color:var(--primary)"><span class="choice-icon"><i class="fas fa-star"></i></span><span><strong>Questões geradas pela IA</strong><small style="display:block;color:var(--text-secondary);margin-top:3px">Questões inéditas criadas com base no estilo da banca.</small></span><span class="zen-pill"><i class="fas fa-magic"></i> Inédito</span></label>',
+                '<label class="simulado-choice"><input type="radio" name="fonte-'+prefix+'" value="mixed" checked style="accent-color:var(--primary)"><span class="choice-icon"><i class="fas fa-shuffle"></i></span><span><strong>Provas anteriores primeiro</strong><small style="display:block;color:var(--text-secondary);margin-top:3px">Usa itens já cobrados pela banca. A IA só completa a matéria que não tiver itens de prova.</small></span><span class="zen-pill"><i class="fas fa-star"></i> Recomendado</span></label>'].join('');
     };
 
     app.innerHTML = nav + '<div class="container"><div class="page-content">' +
@@ -1992,7 +1992,7 @@ function renderStudentSimulado() {
 
     document.getElementById('btn-iniciar-cacd').addEventListener('click', function() {
         var fonte = document.querySelector('input[name="fonte-cacd"]:checked');
-        criarSimulado('cacd', { fonte: fonte ? fonte.value : 'ai' });
+        criarSimulado('cacd', { fonte: fonte ? fonte.value : 'mixed' });
     });
 
     document.getElementById('btn-criar-custom').addEventListener('click', function() {
@@ -2006,7 +2006,7 @@ function renderStudentSimulado() {
         });
         if (subjects.length === 0) { showToast('Selecione ao menos uma matéria', 'error'); return; }
         var fonte = document.querySelector('input[name="fonte-custom"]:checked');
-        criarSimulado('custom', { subjects: subjects, fonte: fonte ? fonte.value : 'ai' });
+        criarSimulado('custom', { subjects: subjects, fonte: fonte ? fonte.value : 'mixed' });
     });
 
     if (_simuladosEmAndamento === null && !_simuladoLoadingActive) {
