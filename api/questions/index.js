@@ -1,6 +1,7 @@
 const { getSupabase } = require('../../lib/supabase');
 const { cors, requireAuth, requireAdmin } = require('../../lib/middleware');
 const { classifyQuestion } = require('../../lib/question-classifier');
+const errorReview = require('../../lib/error-review');
 
 const DEEPSEEK_MODEL = 'deepseek-flash';
 const DEEPSEEK_MAX_TOKENS = 16000;
@@ -82,6 +83,35 @@ module.exports = async function handler(req, res) {
 
     if (req.method === 'GET') {
       const { subject, topic, limit = 20, offset = 0, source, year, count_only } = req.query;
+
+      // ?errors=1&days=7 — questões que o aluno errou na última tentativa,
+      // com os cartões para o Noji.
+      if (req.query.errors === '1') {
+        const days = Number(req.query.days) || 7;
+        const { data: attempts, error: aErr } = await supabase.from('question_attempts')
+          .select('question_id, correct, attempted_at')
+          .eq('user_id', user.id)
+          .gte('attempted_at', errorReview.sinceIso(days))
+          .order('attempted_at', { ascending: false })
+          .limit(1000);
+        if (aErr) throw aErr;
+        const ids = errorReview.latestWrongIds(attempts).slice(0, 50);
+        let questions = [];
+        if (ids.length) {
+          const { data: qs, error: qErr } = await supabase.from('questions')
+            .select('id, source, year, subject, topic, enunciado, opcoes, gabarito, explicacao')
+            .in('id', ids);
+          if (qErr) throw qErr;
+          const byId = new Map((qs || []).map(q => [q.id, q]));
+          questions = ids.map(id => byId.get(id)).filter(Boolean);
+        }
+        return res.status(200).json({
+          days,
+          erros: questions,
+          cartoes: errorReview.cardsAsText(questions),
+          csv: errorReview.cardsAsCsv(questions)
+        });
+      }
 
       if (count_only === 'true') {
         let q = supabase.from('questions').select('id', { count: 'exact', head: true });

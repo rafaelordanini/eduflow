@@ -2646,6 +2646,22 @@ function toggleMacraItem(itemId, done) {
         var bar = panel.querySelector('.fill[style*="width"]');
         if (bar) bar.style.width = pct + '%';
     });
+    // Aula feita: o Barão oferece na hora as questões dessa aula
+    var oldNudge = el.querySelector('.after-lesson-nudge');
+    if (oldNudge) oldNudge.remove();
+    var practiceBtn = el.querySelector('.macro-link-btn.exercise');
+    if (done && !isRevisao && practiceBtn) {
+        var nudge = document.createElement('div');
+        nudge.className = 'after-lesson-nudge';
+        nudge.style.cssText = 'grid-column:1/-1;margin-top:10px;padding:10px 12px;border-radius:var(--radius-md);background:var(--surface-hover);font-size:.88rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+        nudge.innerHTML = '<span><i class="fas fa-user-tie" style="color:var(--primary);margin-right:6px"></i>Aula feita. Fixe agora com 4 questões dela; o que errar vai para a revisão da semana.</span>';
+        var go = document.createElement('button');
+        go.className = 'btn btn-sm btn-primary';
+        go.innerHTML = '<i class="fas fa-question-circle"></i> Fazer as questões';
+        go.setAttribute('onclick', practiceBtn.getAttribute('onclick'));
+        nudge.appendChild(go);
+        el.appendChild(nudge);
+    }
     // Save to server (fire and forget)
     API.request('PUT', '/api/plans?kind=macro', { itemId: itemId, done: done }).catch(function() {});
 }
@@ -3379,6 +3395,92 @@ function reviewNotebook(fileId, btn) {
     }).then(function() { if (btn) btn.disabled = false; });
 }
 
+/* ---------- Revisão da semana: seus erros ---------- */
+var _guiaErr = { erros: [], cartoes: '', csv: '' };
+function renderGuiaErrors() {
+    var box = document.getElementById('guia-errors');
+    if (!box) return;
+    API.request('GET', '/api/questions?errors=1&days=7').catch(function() { return null; }).then(function(data) {
+        box = document.getElementById('guia-errors');
+        if (!box) return;
+        if (!data) { box.innerHTML = '<p style="margin:0">Não consegui carregar seus erros agora.</p>'; return; }
+        _guiaErr = data;
+        var erros = data.erros || [];
+        if (!erros.length) {
+            box.innerHTML = '<p style="margin:0">Nenhum erro pendente nos últimos 7 dias. Quando você errar uma questão, ela aparece aqui para refazer.</p>';
+            return;
+        }
+        box.innerHTML =
+            '<div class="guia-errors-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
+              '<button class="btn btn-sm btn-primary" onclick="copiarCartoesNoji()"><i class="fas fa-copy"></i> Copiar ' + erros.length + ' cartões para o Noji</button>' +
+              '<button class="btn btn-sm btn-secondary" onclick="baixarCartoesNoji()"><i class="fas fa-download"></i> Baixar CSV</button>' +
+            '</div>' +
+            '<p class="guia-hint" style="margin:0 0 12px">No Noji, pelo navegador: crie um baralho, clique em Import Cards e cole os cartões (ou envie o CSV).</p>' +
+            erros.slice(0, 10).map(function(q, i) {
+                var txt = String(q.enunciado || '').replace(/^Q\d+\s+Item\s+\d+\s+TPS\s+\d{4}\s*:\s*/i, '');
+                return '<div class="guia-error-item" id="gerr-' + i + '" style="padding:10px 0;border-top:1px solid var(--border)">' +
+                    '<div class="guia-suggestion-meta">' + escapeHtml([q.subject, q.topic].filter(Boolean).join(' · ')) + (q.year ? ' · prova de ' + q.year : '') + '</div>' +
+                    '<div class="guia-error-text" style="margin:4px 0 8px;font-size:.92rem">' + escapeHtml(txt.length > 260 ? txt.slice(0, 260) + '…' : txt) + '</div>' +
+                    '<div id="gerr-act-' + i + '" style="display:flex;gap:6px;flex-wrap:wrap">' +
+                      Object.keys(q.opcoes || {}).sort().map(function(k) {
+                          return '<button class="btn btn-sm btn-secondary" onclick="refazerErro(' + i + ',' + _js(k) + ')">' + escapeHtml(String(q.opcoes[k]).length > 40 ? k.toUpperCase() : q.opcoes[k]) + '</button>';
+                      }).join('') +
+                    '</div><div id="gerr-res-' + i + '" style="margin-top:6px"></div></div>';
+            }).join('') +
+            (erros.length > 10 ? '<p class="guia-hint" style="margin:10px 0 0">Mais ' + (erros.length - 10) + ' nos cartões para o Noji.</p>' : '');
+    });
+}
+function refazerErro(i, resposta) {
+    var q = (_guiaErr.erros || [])[i];
+    if (!q) return;
+    var gab = String(q.gabarito || '').trim().toLowerCase();
+    var correct = String(resposta).toLowerCase() === gab;
+    var act = document.getElementById('gerr-act-' + i);
+    if (act) act.querySelectorAll('button').forEach(function(b) { b.disabled = true; });
+    var res = document.getElementById('gerr-res-' + i);
+    var label = (q.opcoes || {})[gab] || gab.toUpperCase();
+    if (res) {
+        var txt = String(q.enunciado || '').replace(/^Q\d+\s+Item\s+\d+\s+TPS\s+\d{4}\s*:\s*/i, '');
+        res.innerHTML = (correct
+            ? '<span style="color:var(--success);font-weight:700"><i class="fas fa-check-circle"></i> Acertou. Sai da lista na próxima vez.</span>'
+            : '<span style="color:var(--danger);font-weight:700"><i class="fas fa-times-circle"></i> Ainda não. O gabarito é ' + escapeHtml(label) + '.</span>') +
+            (q.explicacao ? '<div class="guia-hint" style="margin-top:4px">' + escapeHtml(q.explicacao) + '</div>' : '') +
+            ' <button class="btn btn-sm btn-secondary" style="margin-top:6px" onclick="porQueErrei(' + i + ')"><i class="fas fa-comments"></i> Por que errei?</button>';
+    }
+    API.request('POST', '/api/questions', { action: 'record', subject: q.subject || '', topic: q.topic || null, question_id: q.id, correct: correct }).catch(function() {});
+}
+function porQueErrei(i) {
+    var q = (_guiaErr.erros || [])[i];
+    if (!q) return;
+    var gab = String(q.gabarito || '').trim().toLowerCase();
+    var label = (q.opcoes || {})[gab] || gab.toUpperCase();
+    var txt = String(q.enunciado || '').replace(/^Q\d+\s+Item\s+\d+\s+TPS\s+\d{4}\s*:\s*/i, '');
+    guiaQuick('Errei este item e quero entender. Explique por que o gabarito é "' + label + '" e qual ponto eu provavelmente confundi, sem refazer o item por mim: ' + txt.slice(0, 900));
+    var chat = document.querySelector('.guia-chat-section');
+    if (chat) chat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function copiarCartoesNoji() {
+    var text = _guiaErr.cartoes || '';
+    if (!text) return;
+    var done = function() { showToast('Cartões copiados. No Noji, cole em Import Cards.', 'info'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function() { baixarCartoesNoji(); });
+    else baixarCartoesNoji();
+}
+function baixarCartoesNoji() {
+    var csv = _guiaErr.csv || '';
+    if (!csv) return;
+    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'erros-da-semana-' + todayIsoLocal() + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function() { URL.revokeObjectURL(a.href); }, 2000);
+}
+function todayIsoLocal() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
 function renderStudentGuia() {
     var app = document.getElementById('app');
     var firstName = state.user && state.user.name ? escapeHtml(state.user.name.split(' ')[0]) : '';
@@ -3395,6 +3497,9 @@ function renderStudentGuia() {
               '<div id="master-week-panel"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-dumbbell"></i> Exercícios sugeridos</h2>' +
               '<div id="guia-suggestions" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
+            '<section class="guia-section"><h2><i class="fas fa-rotate-left"></i> Revisão da semana</h2>' +
+              '<p class="guia-hint">As questões que você errou nos últimos 7 dias. Refaça cada uma; quando acertar, ela sai da lista. Os cartões vão para o Noji.</p>' +
+              '<div id="guia-errors" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-language"></i> Treino de línguas</h2>' +
               '<p class="guia-hint">Um parágrafo por dia, no formato da 2ª fase: versão e resumo em espanhol e francês, versão e redação em inglês. O Barão corrige na hora.</p>' +
               '<div id="guia-lang-practice" class="card guia-card"></div></section>' +
@@ -3450,6 +3555,7 @@ function renderStudentGuia() {
 
     renderGuiaLangPractice();
 
+    renderGuiaErrors();
     renderGuiaNotebooks();
     API.request('GET', '/api/baron-chat?material=1').catch(function() { return null; }).then(function(data) {
         var box = document.getElementById('guia-material');
