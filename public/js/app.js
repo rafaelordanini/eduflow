@@ -1130,6 +1130,10 @@ function avancarPlanoParaProximoDia() {
     });
 }
 
+// Decks do Rafael no Noji (app de flashcards). O Noji não tem conexão para outros sites,
+// então o portal só abre o app ou o site.
+var NOJI_URL = 'https://noji.io/decks';
+
 // Datas sempre como DD-MM-AAAA (pedido do Rafael). Aceita "AAAA-MM-DD", ISO com hora ou Date.
 function fmtData(value) {
     if (!value) return '';
@@ -1193,14 +1197,16 @@ function renderMasterWeekPanel(macro, opts) {
     var carriedIds = (macro.plan_json.rolloverDate === today && macro.plan_json.rolloverPendentes) || [];
     var itemsHtml = materias.map(function(m) {
         var isRev = m.tipo === 'revisao';
-        var isRead = m.tipo === 'leitura';
+        var isRead = m.tipo === 'leitura' || m.tipo === 'revisao_diaria';
+        var isNoji = m.tipo === 'revisao_diaria';
         var carried = !calm && carriedIds.indexOf(m.id) >= 0 && m.data === today;
         var isDone = !!m.done;
         var checkClass = isDone ? (isRev ? 'checked-rev' : 'checked') : '';
         var checkIcon = isDone ? '<i class="fas fa-check"></i>' : '';
         var mId = m.id || '';
         var scheduled = m.data ? '<div style="font-size:.78rem;color:var(--primary);margin-top:4px"><i class="fas fa-calendar-day" style="margin-right:5px"></i>Dia ' + (m.dia || '') + ' · ' + fmtData(m.data) + '</div>' : '';
-        var actBtns = isRead ? '<div style="font-size:.85rem;color:var(--text-secondary);margin-top:6px">' + escapeHtml(((m.atividades || [])[0] || {}).descricao || '') + '</div>' : '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
+        var actBtns = isRead ? '<div style="font-size:.85rem;color:var(--text-secondary);margin-top:6px">' + escapeHtml(((m.atividades || [])[0] || {}).descricao || '') + '</div>' +
+            (isNoji ? '<a class="macro-link-btn lesson" style="font-size:.72rem;padding:3px 8px;margin-top:6px;display:inline-flex" href="' + NOJI_URL + '" target="_blank" rel="noopener"><i class="fas fa-layer-group"></i> Abrir o Noji</a>' : '') : '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
             '<button class="macro-link-btn lesson" style="font-size:.72rem;padding:3px 8px" onclick="abrirAulasPlano(' + _jsNull(m.subject_id) + ',' + _jsNull(m.lesson_id) + ')">' +
                 '<i class="fas fa-play-circle"></i> Ver aulas</button>' +
             (['ES', 'FR'].indexOf(practiceLangCode(m.nome)) >= 0 ? '' :
@@ -1210,7 +1216,7 @@ function renderMasterWeekPanel(macro, opts) {
         return '<div id="mitem-' + escapeHtml(mId) + '" class="card planner-task tipo-' + (isRev ? 'revisao' : 'estudo') + (isDone ? ' done-item' : '') + '">' +
             '<div class="macro-check ' + checkClass + '" onclick="toggleMacraItem(' + _js(mId) + ',' + !isDone + ')" title="Marcar como ' + (isDone ? 'pendente' : 'concluído') + '">' + checkIcon + '</div>' +
             '<div style="min-width:0">' +
-              '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px"><span class="macro-badge ' + (isRev ? 'revisao' : 'estudo') + '">' + (isRev ? 'Revisão' : (isRead ? 'Leitura' : 'Estudo')) + '</span><h3 style="font-size:1.35rem;margin:0' + (isDone ? ';text-decoration:line-through;color:var(--text-muted)' : '') + '">' + escapeHtml(m.nome) + '</h3></div>' +
+              '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px"><span class="macro-badge ' + (isRev ? 'revisao' : 'estudo') + '">' + (isRev ? 'Revisão' : (isNoji ? 'Flashcards' : (isRead ? 'Leitura' : 'Estudo'))) + '</span><h3 style="font-size:1.35rem;margin:0' + (isDone ? ';text-decoration:line-through;color:var(--text-muted)' : '') + '">' + escapeHtml(m.nome) + '</h3></div>' +
               '<div style="font-size:.92rem;color:var(--text-secondary)">' + escapeHtml(m.topico || '') + '</div>' +
               (carried ? '<div style="font-size:.78rem;color:var(--warning,#d97706);margin-top:4px"><i class="fas fa-rotate-right" style="margin-right:5px"></i>Ficou do dia anterior</div>' : '') +
               (m.horario || m.parte ? '<div style="font-size:.78rem;color:var(--text-secondary);margin-top:4px"><i class="fas fa-clock" style="margin-right:5px"></i>' +
@@ -2482,9 +2488,9 @@ function buildMateriaHtml(m) {
         ? '<div style="font-size:.8rem;color:var(--primary);margin-top:5px"><i class="fas fa-calendar-day" style="margin-right:5px"></i>Dia ' + (m.dia || '') + ' · ' + fmtData(m.data) + '</div>'
         : '';
 
-    var isLeitura = m.tipo === 'leitura';
+    var isLeitura = m.tipo === 'leitura' || m.tipo === 'revisao_diaria';
     var badge = '<span class="macro-badge ' + (isRevisao ? 'revisao' : 'estudo') + '">' +
-        (isRevisao ? '<i class="fas fa-rotate-left" style="margin-right:3px"></i>Revisão espaçada' : (isLeitura ? '<i class="fas fa-book" style="margin-right:3px"></i>Leitura' : '<i class="fas fa-book-open" style="margin-right:3px"></i>Estudo')) + '</span>';
+        (isRevisao ? '<i class="fas fa-rotate-left" style="margin-right:3px"></i>Revisão espaçada' : (isLeitura ? (m.tipo === 'revisao_diaria' ? '<i class="fas fa-layer-group" style="margin-right:3px"></i>Flashcards' : '<i class="fas fa-book" style="margin-right:3px"></i>Leitura') : '<i class="fas fa-book-open" style="margin-right:3px"></i>Estudo')) + '</span>';
 
     var atvsHtml = '';
     if (!isRevisao) {
@@ -2499,6 +2505,7 @@ function buildMateriaHtml(m) {
     linksHtml += '<button class="macro-link-btn exercise" onclick="abrirRevisaoPlano(' + _js(m.nome || '') + ',' + _js(m.topico || '') + ',' + _jsNull(m.lesson_id) + ',' + _js(m.lesson_title || '') + ')">' +
         (isRevisao ? '<i class="fas fa-pen-to-square"></i> Fazer exercícios' : '<i class="fas fa-question-circle"></i> Praticar questões') + '</button>';
     linksHtml += '</div>';
+    if (m.tipo === 'revisao_diaria') linksHtml += '<div class="macro-links"><a class="macro-link-btn lesson" href="' + NOJI_URL + '" target="_blank" rel="noopener"><i class="fas fa-layer-group"></i> Abrir o Noji</a></div>';
 
     return '<div class="macro-materia tipo-' + (isRevisao ? 'revisao' : 'estudo') + (isDone ? ' done-item' : '') + '" id="mitem-' + escapeHtml(itemId) + '">' +
         '<div class="macro-materia-header">' +
@@ -3363,6 +3370,7 @@ function renderStudentGuia() {
         '<div class="guia-grid">' +
           '<div class="guia-col">' +
             '<section class="guia-section"><h2><i class="fas fa-calendar-day"></i> Hoje</h2>' +
+              '<a class="btn btn-secondary btn-sm guia-noji-btn" style="margin:0 0 12px;display:inline-flex;gap:6px;align-items:center" href="' + NOJI_URL + '" target="_blank" rel="noopener"><i class="fas fa-layer-group"></i> Revisar no Noji</a>' +
               '<div id="master-week-panel"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-dumbbell"></i> Exercícios sugeridos</h2>' +
               '<div id="guia-suggestions" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
