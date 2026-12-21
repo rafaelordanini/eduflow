@@ -3410,6 +3410,16 @@ function guiaErrorTextHtml(txt) {
         '<div class="guia-error-text" style="margin:0 0 8px;font-size:.92rem">' + escapeHtml(item) + '</div>';
 }
 
+// Quando alguma alternativa é longa, o botão mostra só a letra; então a lista
+// das alternativas com o texto inteiro aparece antes dos botões.
+function guiaErrorOptionsHtml(opcoes) {
+    var keys = Object.keys(opcoes || {}).sort();
+    var longa = keys.some(function(k) { return String(opcoes[k]).length > 40; });
+    if (!longa) return '';
+    return '<ol type="A" style="margin:0 0 8px;padding-left:22px;font-size:.9rem;line-height:1.5">' +
+        keys.map(function(k) { return '<li style="margin-bottom:4px">' + escapeHtml(String(opcoes[k])) + '</li>'; }).join('') + '</ol>';
+}
+
 function renderGuiaErrors() {
     var box = document.getElementById('guia-errors');
     if (!box) return;
@@ -3434,6 +3444,7 @@ function renderGuiaErrors() {
                 return '<div class="guia-error-item" id="gerr-' + i + '" style="padding:10px 0;border-top:1px solid var(--border)">' +
                     '<div class="guia-suggestion-meta">' + escapeHtml([q.subject, q.topic].filter(Boolean).join(' · ')) + (q.year ? ' · prova de ' + q.year : '') + '</div>' +
                     guiaErrorTextHtml(txt) +
+                    guiaErrorOptionsHtml(q.opcoes) +
                     '<div id="gerr-act-' + i + '" style="display:flex;gap:6px;flex-wrap:wrap">' +
                       Object.keys(q.opcoes || {}).sort().map(function(k) {
                           return '<button class="btn btn-sm btn-secondary" onclick="refazerErro(' + i + ',' + _js(k) + ')">' + escapeHtml(String(q.opcoes[k]).length > 40 ? k.toUpperCase() : q.opcoes[k]) + '</button>';
