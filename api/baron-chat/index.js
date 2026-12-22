@@ -188,6 +188,25 @@ module.exports = async function handler(req, res) {
             return res.status(200).json({ entries });
         }
 
+        // GET ?attempts=1&language=ES: histórico dos treinos; ?attempt=ID: um treino inteiro
+        if (req.method === 'GET' && req.query && req.query.attempts) {
+            let q = getSupabase().from('language_attempts')
+                .select('id, language, kind, size, title, origem, score, total, redo_of, created_at')
+                .eq('user_id', user.id).order('created_at', { ascending: false }).limit(300);
+            if (req.query.language && practice.LANGS[req.query.language]) q = q.eq('language', req.query.language);
+            const { data, error } = await q;
+            if (error) return res.status(200).json({ attempts: [], unavailable: true });
+            return res.status(200).json({ attempts: data || [] });
+        }
+        if (req.method === 'GET' && req.query && req.query.attempt) {
+            const id = parseInt(req.query.attempt, 10);
+            if (!id) return res.status(400).json({ error: 'Treino inválido.' });
+            const { data, error } = await getSupabase().from('language_attempts').select('*')
+                .eq('id', id).eq('user_id', user.id).maybeSingle();
+            if (error || !data) return res.status(404).json({ error: 'Não achei esse treino.' });
+            return res.status(200).json({ attempt: data });
+        }
+
         // GET ?notebooks=1: cadernos do GoodNotes que o portal consegue ler
         if (req.method === 'GET' && req.query && req.query.notebooks) {
             try {
@@ -257,7 +276,7 @@ module.exports = async function handler(req, res) {
         }
 
         if (req.body && req.body.action === 'correct') {
-            const { language, kind, instrucao, texto, resposta, referencia, titulo } = req.body;
+            const { language, kind, instrucao, texto, resposta, referencia, titulo, origem, fonte } = req.body;
             if (!practice.LANGS[language] || !resposta || !String(resposta).trim()) return res.status(400).json({ error: 'Escreva sua resposta antes de pedir a correção.' });
             if (!practice.CRITERIA[kind] || !practice.CRITERIA[kind][language]) return res.status(400).json({ error: 'Esse tipo de exercício não cai nessa língua.' });
             const answer = String(resposta).slice(0, 12000);
@@ -286,7 +305,16 @@ module.exports = async function handler(req, res) {
                 glossarySaved = false;
                 console.error('Glossary save error:', e.message || e);
             }
-            return res.status(200).json({ correction, grade, glossarySaved });
+            let attemptId = null;
+            try {
+                attemptId = await practice.saveAttempt(getSupabase(), user.id, {
+                    language, kind, size: req.body.size, title: titulo, instruction: instrucao, text: texto,
+                    reference: referencia, origem, fonte, answer, grade, redoOf: parseInt(req.body.redoOf, 10)
+                });
+            } catch (e) {
+                console.error('Attempt save error:', e.message || e);
+            }
+            return res.status(200).json({ correction, grade, glossarySaved, attemptId });
         }
 
         const { message } = req.body || {};
