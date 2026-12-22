@@ -116,15 +116,15 @@ body.track-languages{--primary:#A9643A;--primary-hover:#8F5330;--primary-light:r
 .subjects-intro>*,.zen-page-title>*{position:relative;z-index:1}
 
 /* Títulos de seção: tinta escura com um selo vermelho quadrado */
-.guia-section h2,.section-title{color:var(--text-strong);font-weight:600;gap:12px}
-.guia-section h2 i,.section-title i{display:none}
-.guia-section h2::before,.section-title::before{
+.guia-section>h2,.section-title{color:var(--text-strong);font-weight:600;gap:12px}
+.guia-section>h2 i,.section-title i{display:none}
+.guia-section>h2::before,.section-title::before{
   content:'';flex:0 0 auto;width:15px;height:15px;border-radius:2px;background:var(--seal);
   box-shadow:inset 0 0 0 2px rgba(251,248,241,.55);transform:rotate(-4deg);opacity:.9
 }
 
 /* Separadores: traço de pincel no lugar da linha reta */
-.guia-section h2::after,.section-title::after{
+.guia-section>h2::after,.section-title::after{
   height:10px;background:url("../img/pincel.svg") left center/100% 100% no-repeat;opacity:.9
 }
 .decor-line{background:url("../img/pincel.svg") left center/100% 100% no-repeat!important;height:10px!important;width:180px!important;border:none!important}
