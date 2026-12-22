@@ -1,0 +1,91 @@
+/* ============================================================
+   Tema Tao: papel de arroz, tinta e um selo vermelho.
+   Camada por cima de styles.css; para voltar ao visual anterior,
+   basta tirar o <link> deste arquivo do index.html.
+   ============================================================ */
+:root{
+  --bg:#F3EEE3;--bg-secondary:#ECE5D6;--surface:#FBF8F1;--surface-hover:#F1ECE0;
+  --primary:#3B6656;--primary-hover:#2E5244;--primary-light:rgba(59,102,86,.09);
+  --accent:#A8865A;--accent-hover:#8E7049;--accent-light:rgba(168,134,90,.13);
+  --seal:#A9432F;--text:#2A2925;--text-strong:#1E1D1A;--text-secondary:#5F5B52;--text-muted:#8A857A;
+  --border:#E2DACA;--border-warm:#DDD3C0;--mist:#C9D6CC;--jade-soft:#6E9584;
+  --shadow-sm:0 1px 2px rgba(42,41,37,.04);--shadow-md:0 6px 18px rgba(42,41,37,.06);--shadow-lg:0 14px 40px rgba(42,41,37,.08);
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:22px;--transition:.35s ease;
+  --ink-line:rgba(42,41,37,.14);
+}
+
+/* Papel: uma textura de fibra muito leve e montanhas em aguada ao fundo */
+body{
+  background-color:var(--bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .31 0 0 0 0 .24 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 80% 0%,rgba(201,214,204,.35),transparent 45%),
+    linear-gradient(180deg,#F6F2E9,#F1EBDF);
+  letter-spacing:.005em;
+}
+body::before{
+  content:'';position:fixed;left:0;right:0;bottom:0;height:46vh;pointer-events:none;z-index:-1;opacity:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23b)' fill='%233B6656' fill-opacity='.05' d='M0 300 C120 230 200 170 300 210 C380 240 430 150 520 120 C600 95 660 190 760 200 C860 210 900 120 1000 100 C1100 80 1180 180 1280 170 C1360 162 1400 140 1440 150 L1440 400 L0 400Z'/%3E%3Cpath filter='url(%23b)' fill='%232A2925' fill-opacity='.045' d='M0 340 C140 300 220 260 330 285 C430 308 500 240 600 235 C700 230 760 300 880 300 C990 300 1050 250 1160 255 C1270 260 1340 300 1440 290 L1440 400 L0 400Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+}
+body::after{
+  content:'';position:fixed;right:5vw;top:96px;width:min(30vw,340px);aspect-ratio:1;pointer-events:none;z-index:-1;opacity:.5;filter:none;height:auto;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M152 46 C126 22 72 22 46 52 C20 82 26 136 62 160 C98 184 150 170 168 132 C180 106 174 82 160 64' fill='none' stroke='%232A2925' stroke-opacity='.07' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* Tipografia: títulos como caligrafia serena, mais ar entre as linhas */
+h1,h2,h3,h4,.brand-title,.display-title{color:var(--text-strong);font-weight:600;letter-spacing:.01em}
+.page-content{animation:taoFade .7s ease}
+@keyframes taoFade{from{opacity:0}to{opacity:1}}
+
+/* Navegação: papel com uma linha de tinta */
+.navbar{background:rgba(246,242,233,.88);border-bottom:1px solid var(--ink-line);backdrop-filter:blur(14px)}
+.navbar-links button{border-radius:0;position:relative;color:var(--text-secondary)}
+.navbar-links button:hover,.navbar-links button.active{background:transparent;color:var(--text-strong)}
+.navbar-links button.active::after{content:'';position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--seal);opacity:.8}
+
+/* Cartões: planos, borda fina, sem pular ao passar o mouse */
+.card,.form-card,.progress-card,.lesson-item{background:rgba(251,248,241,.86);border:1px solid var(--border);box-shadow:none}
+.card:hover{transform:none;box-shadow:var(--shadow-md)}
+.lesson-item:hover{background:var(--surface)}
+
+/* Títulos de seção com um pequeno selo vermelho */
+.guia-section h2,.section-title{position:relative}
+.guia-section h2 i,.section-title i{color:var(--seal);opacity:.85}
+.guia-section h2::after,.section-title::after{content:'';flex:1;height:1px;margin-left:8px;background:linear-gradient(90deg,var(--ink-line),transparent)}
+
+/* Saudação do Seu Guia: um ensō atrás do Barão */
+.zen-hero{background:transparent;border:none;box-shadow:none;padding-left:8px}
+.zen-hero::before{background:none}
+.zen-hero::after{display:none}
+.zen-hero-avatar{position:relative;background:transparent;border:none;box-shadow:none}
+.zen-hero>img.zen-hero-avatar,.guia-avatar{
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M150 44 C124 20 70 22 46 52 C20 84 28 138 64 160 C100 182 152 168 168 130 C178 104 172 80 158 62' fill='none' stroke='%232A2925' stroke-opacity='.22' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center/118% no-repeat;
+  padding:10px;box-shadow:none;
+}
+.guia-avatar{width:96px;height:96px;object-fit:contain}
+.guia-header{position:relative}
+
+/* Botões: tinta verde, cantos discretos */
+.btn{border-radius:var(--radius-sm);letter-spacing:.01em}
+.btn-primary,.study-timer-pill{background:var(--primary);box-shadow:none}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-accent{background:var(--primary)}
+.btn-accent:hover{background:var(--primary-hover)}
+.btn-secondary{background:transparent;border:1px solid var(--border-warm)}
+
+/* Campos e etiquetas */
+input,textarea,select{background:rgba(255,253,248,.8);border-color:var(--border-warm);border-radius:var(--radius-sm)}
+.card-tag,.tag,.macro-badge,.zen-pill{background:transparent;border:1px solid var(--border-warm);color:var(--text-secondary)}
+
+/* Barras de progresso: um traço de pincel */
+.card-progress-bar,.progress-bar-full{background:rgba(42,41,37,.07);height:4px}
+.card-progress-bar .fill,.progress-bar-full .fill{background:linear-gradient(90deg,var(--primary),var(--jade-soft))}
+
+/* Tela de entrada */
+.login-card{background:rgba(251,248,241,.92);border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+
+/* Línguas mantêm o tom de terracota, mais suave */
+body.track-languages{--primary:#A9643A;--primary-hover:#8F5330;--primary-light:rgba(169,100,58,.09);--jade-soft:#C99470}
+
+@media (prefers-reduced-motion:reduce){.page-content{animation:none}}
+@media(max-width:768px){body::after{display:none}}
