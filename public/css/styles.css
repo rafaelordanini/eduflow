@@ -542,3 +542,6 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .lp-chart-base{stroke:var(--border,#e6e1d6);stroke-width:1;vector-effect:non-scaling-stroke}
 .lp-chart circle{fill:var(--primary,#2f5d50)}
 .lp-chart-legend{display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-muted,#888)}
+.lang-tabs{margin:8px 0 22px}
+.lang-tabs .lp-chip{font-size:.95rem;padding:8px 18px}
+.lang-grid{align-items:start}
