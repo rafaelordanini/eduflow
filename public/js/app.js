@@ -355,7 +355,10 @@ var BARON_POSES = {
     reading:  '/baron-reading-sm.png',
     thumbsup: '/baron-thumbsup-sm.png',
     thinking: '/baron-thinking-sm.png',
-    winking:  '/baron-winking-sm.png'
+    winking:  '/baron-winking-sm.png',
+    waving:   '/baron-waving-sm.png',
+    celebrating: '/baron-celebrating-sm.png',
+    listening: '/baron-listening-sm.png'
 };
 var BARON_TIPS = [
     // Síntese editorial dos Guias dos Aprovados de 2013 a 2025.
@@ -1757,7 +1760,7 @@ function conferirResposta(qi) {
     }).catch(function() {});
     if (gabEl) {
         gabEl.className = 'questao-gabarito show ' + (correct ? 'correct' : 'wrong');
-        var baronImg = correct ? '/baron-thumbsup-sm.png' : '/baron-thinking-sm.png';
+        var baronImg = correct ? '/baron-celebrating-sm.png' : '/baron-thinking-sm.png';
         var baronMsg = correct
             ? ['Excelente! Domínio de diplomata!','Perfeito! O Barão aprova!','Correto! Conhecimento sólido!','Muito bem! Assim se passa no CACD!'][Math.floor(Math.random()*4)]
             : ['Estude este ponto com atenção.','O Barão sugere rever este tema.','Não desanime — revise e avance!','Este tópico cai muito no CACD.'][Math.floor(Math.random()*4)];
@@ -3511,7 +3514,7 @@ function renderStudentGuia() {
     app.innerHTML = renderNavbar(studentNav()) + '<div class="container"><div class="page-content guia-page">' +
         '<div class="guia-header">' +
           '<p id="topo-clima" class="topo-clima" aria-live="polite"></p>' +
-          '<img src="/baron-thumbsup-sm.png" alt="Barão" class="guia-avatar" onerror="this.src=\'/baron-avatar.png\'">' +
+          '<img src="/baron-waving-sm.png" alt="Barão" class="guia-avatar" onerror="this.src=\'/baron-avatar.png\'">' +
           '<div><p class="guia-kicker">Seu Guia</p><h1>Olá' + (firstName ? ', ' + firstName : '') + '</h1>' +
           '<div id="guia-status" class="guia-status"><i class="fas fa-spinner fa-spin"></i> Olhando seu plano…</div></div>' +
         '</div>' +
