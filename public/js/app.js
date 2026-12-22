@@ -3333,18 +3333,24 @@ function lpScoreChart(list) {
     var pts = list.slice().reverse();
     if (pts.length < 2) return '';
     var total = Number(pts[pts.length - 1].total) || 1;
-    var w = 300, h = 80, pad = 10;
+    var w = 300, h = 80, pad = 14;
+    // A escala vai da menor à maior nota, para a evolução aparecer mesmo quando é de poucos pontos.
+    var vals = pts.map(function(a) { return Number(a.score) || 0; });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var span = Math.max(hi - lo, total * 0.1);
+    lo = Math.max(0, lo - span * 0.25); hi = Math.min(total, hi + span * 0.25);
+    if (hi <= lo) hi = lo + 1;
     var xy = pts.map(function(a, i) {
         var x = pad + (w - 2 * pad) * (i / (pts.length - 1));
-        var y = h - pad - (h - 2 * pad) * Math.max(0, Math.min(1, Number(a.score) / (Number(a.total) || total)));
+        var y = h - pad - (h - 2 * pad) * ((Number(a.score) - lo) / (hi - lo));
         return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
     });
     var line = xy.map(function(p) { return p.join(','); }).join(' ');
     var dots = xy.map(function(p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3"><title>' + fmtData(pts[i].created_at) + ': ' + lpNum(pts[i].score) + ' de ' + lpNum(pts[i].total) + '</title></circle>'; }).join('');
     return '<svg class="lp-chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="Nota ao longo do tempo">' +
-        '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" class="lp-chart-base"/>' +
+        '<line x1="' + pad + '" y1="' + (h - 4) + '" x2="' + (w - pad) + '" y2="' + (h - 4) + '" class="lp-chart-base"/>' +
         '<polyline points="' + line + '" class="lp-chart-line"/>' + dots + '</svg>' +
-        '<div class="lp-chart-legend"><span>' + fmtData(pts[0].created_at) + '</span><span>' + fmtData(pts[pts.length - 1].created_at) + '</span></div>';
+        '<div class="lp-chart-legend"><span>' + fmtData(pts[0].created_at) + ': <strong>' + lpNum(pts[0].score) + '</strong></span><span>' + fmtData(pts[pts.length - 1].created_at) + ': <strong>' + lpNum(pts[pts.length - 1].score) + '</strong></span></div>';
 }
 
 function renderAttempts() {
