@@ -1,11 +1,11 @@
 /* ============================================================
    Paisagem do topo que acompanha a hora e o clima, e a linha
    com a data do dia e a temperatura.
-   Clima: Open-Meteo (gratuito, sem chave), para Guarulhos/São Paulo.
+   Clima: Open-Meteo (gratuito, sem chave), para São Paulo.
    ============================================================ */
 (function() {
-  var LAT = -23.45, LON = -46.53;
-  var CACHE_KEY = 'eduflow.clima';
+  var LAT = -23.55, LON = -46.63; // São Paulo (centro)
+  var CACHE_KEY = 'eduflow.clima.sp';
   var CACHE_MS = 15 * 60 * 1000;
   var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
@@ -36,7 +36,10 @@
     if (codigo != null) {
       if (codigo === 45 || codigo === 48) return noite ? '12-noite-com-neblina' : '09-neblina';
       if ((codigo >= 51 && codigo <= 67) || (codigo >= 80 && codigo <= 82) || codigo >= 95) return noite ? '11-noite-chuvosa' : '08-chuva';
-      if (codigo === 3) return noite ? '10-noite-nublada' : '07-nublado';
+      // Céu encoberto só quando quase não se vê sol: o código 3 do serviço
+      // aparece mesmo com sol entre nuvens, então a cobertura precisa passar de 85%.
+      var nuvens = clima.nuvens;
+      if (codigo === 3 && (nuvens == null || nuvens >= 85)) return noite ? '10-noite-nublada' : '07-nublado';
     }
     if (noite) return '06-noite';
     if (minAgora < nascer + 60) return '01-amanhecer';
@@ -58,7 +61,7 @@
     var cached = lerCache();
     if (cached) return Promise.resolve(cached);
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
-      '&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=1';
+      '&current=temperature_2m,weather_code,cloud_cover&daily=sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=1';
     return fetch(url).then(function(r) {
       if (!r.ok) throw new Error('clima ' + r.status);
       return r.json();
@@ -66,6 +69,7 @@
       var dados = {
         temp: j.current && typeof j.current.temperature_2m === 'number' ? Math.round(j.current.temperature_2m) : null,
         codigo: j.current ? j.current.weather_code : null,
+        nuvens: j.current && typeof j.current.cloud_cover === 'number' ? j.current.cloud_cover : null,
         nascer: j.daily && j.daily.sunrise ? j.daily.sunrise[0] : null,
         por: j.daily && j.daily.sunset ? j.daily.sunset[0] : null
       };
@@ -87,7 +91,7 @@
   }
 
   function linhaData(t) {
-    return DIAS[t.semana] + ', ' + t.dia + '-' + t.mes + '-' + t.ano;
+    return DIAS[t.semana] + ', ' + t.dia + '/' + t.mes + '/' + t.ano;
   }
 
   function preencherTopo(t, clima) {

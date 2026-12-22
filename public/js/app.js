@@ -1134,16 +1134,16 @@ function avancarPlanoParaProximoDia() {
 // então o portal só abre o app ou o site.
 var NOJI_URL = 'https://noji.io/decks';
 
-// Datas sempre como DD-MM-AAAA (pedido do Rafael). Aceita "AAAA-MM-DD", ISO com hora ou Date.
+// Datas sempre como DD/MM/AAAA (pedido do Rafael). Aceita "AAAA-MM-DD", ISO com hora ou Date.
 function fmtData(value) {
     if (!value) return '';
     var m = typeof value === 'string' && value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (m) return m[3] + '-' + m[2] + '-' + m[1];
+    if (m) return m[3] + '/' + m[2] + '/' + m[1];
     var d = value instanceof Date ? value : new Date(value);
     if (isNaN(d.getTime())) return String(value);
     var parts = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d);
     function get(t) { return (parts.find(function(x) { return x.type === t; }) || {}).value || ''; }
-    return get('day') + '-' + get('month') + '-' + get('year');
+    return get('day') + '/' + get('month') + '/' + get('year');
 }
 
 function renderMasterWeekPanel(macro, opts) {

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <title>Manhã clara</title><desc>Luz fresca, verde-sálvia. Variação da paisagem em aguada do EduFlow.</desc>
 <defs>
-<linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="24%"><stop offset="0" stop-color="#FFFDF7"/><stop offset=".57" stop-color="#F1F5EC"/><stop offset="1" stop-color="#E0EAE1"/></linearGradient>
-<linearGradient id="mist" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#FAFBF5" stop-opacity="0"/><stop offset=".58" stop-color="#FAFBF5" stop-opacity="0.73"/><stop offset="1" stop-color="#FAFBF5" stop-opacity="0"/></linearGradient>
-<radialGradient id="glow"><stop offset="0" stop-color="#D8A75F" stop-opacity=".16"/><stop offset="1" stop-color="#D8A75F" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="24%"><stop offset="0" stop-color="#FFFBF0"/><stop offset=".55" stop-color="#E6F0F5"/><stop offset="1" stop-color="#CFE3EE"/></linearGradient>
+<linearGradient id="mist" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#FAFBF5" stop-opacity="0"/><stop offset=".58" stop-color="#FAFBF5" stop-opacity="0.45"/><stop offset="1" stop-color="#FAFBF5" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#F2C46A" stop-opacity=".45"/><stop offset="1" stop-color="#F2C46A" stop-opacity="0"/></radialGradient>
 <linearGradient id="veil" x1="0%" x2="100%"><stop offset="0" stop-color="#FDFCFA" stop-opacity="0.43"/><stop offset=".55" stop-color="#FDFCFA" stop-opacity=".02"/><stop offset="1" stop-color="#FDFCFA" stop-opacity="0"/></linearGradient>
 <filter id="wash" x="-8%" y="-15%" width="116%" height="130%"><feGaussianBlur stdDeviation="2.2"/></filter>
 <filter id="wash2" x="-8%" y="-15%" width="116%" height="130%"><feGaussianBlur stdDeviation="5"/></filter>
@@ -12,7 +12,7 @@
 <rect width="1200" height="260" fill="url(#sky)"/>
 
 
-<ellipse cx="930" cy="61" rx="87" ry="77" fill="url(#glow)"/><circle cx="930" cy="61" r="25" fill="#D8A75F" opacity="0.48"/>
+<ellipse cx="930" cy="61" rx="87" ry="77" fill="url(#glow)"/><circle cx="930" cy="61" r="27" fill="#F0B94E" opacity="0.92"/>
 
 
 <path filter="url(#wash2)" fill="#7E9B88" fill-opacity="0.23" d="M0 170 C80 150 130 95 200 110 C260 122 300 70 370 60 C440 50 480 120 560 125 C630 130 680 80 760 72 C840 64 880 118 960 120 C1040 122 1100 90 1200 98 L1200 260 L0 260Z"/>

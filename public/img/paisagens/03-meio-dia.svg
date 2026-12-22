@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <title>Meio-dia</title><desc>Marfim, céu claro e sol alto. Variação da paisagem em aguada do EduFlow.</desc>
 <defs>
-<linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="24%"><stop offset="0" stop-color="#FDFCFA"/><stop offset=".57" stop-color="#EFF5F6"/><stop offset="1" stop-color="#E4EDF0"/></linearGradient>
-<linearGradient id="mist" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#F9FAF6" stop-opacity="0"/><stop offset=".58" stop-color="#F9FAF6" stop-opacity="0.73"/><stop offset="1" stop-color="#F9FAF6" stop-opacity="0"/></linearGradient>
-<radialGradient id="glow"><stop offset="0" stop-color="#E4B552" stop-opacity=".16"/><stop offset="1" stop-color="#E4B552" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="24%"><stop offset="0" stop-color="#F7FBFD"/><stop offset=".55" stop-color="#DDEDF6"/><stop offset="1" stop-color="#C6DFEE"/></linearGradient>
+<linearGradient id="mist" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#F9FAF6" stop-opacity="0"/><stop offset=".58" stop-color="#F9FAF6" stop-opacity="0.45"/><stop offset="1" stop-color="#F9FAF6" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#F5C85A" stop-opacity=".45"/><stop offset="1" stop-color="#E4B552" stop-opacity="0"/></radialGradient>
 <linearGradient id="veil" x1="0%" x2="100%"><stop offset="0" stop-color="#FDFCFA" stop-opacity="0.43"/><stop offset=".55" stop-color="#FDFCFA" stop-opacity=".02"/><stop offset="1" stop-color="#FDFCFA" stop-opacity="0"/></linearGradient>
 <filter id="wash" x="-8%" y="-15%" width="116%" height="130%"><feGaussianBlur stdDeviation="2.2"/></filter>
 <filter id="wash2" x="-8%" y="-15%" width="116%" height="130%"><feGaussianBlur stdDeviation="5"/></filter>
@@ -12,7 +12,7 @@
 <rect width="1200" height="260" fill="url(#sky)"/>
 
 
-<ellipse cx="946" cy="30" rx="87" ry="77" fill="url(#glow)"/><circle cx="946" cy="30" r="25" fill="#E4B552" opacity="0.53"/>
+<ellipse cx="946" cy="30" rx="87" ry="77" fill="url(#glow)"/><circle cx="946" cy="34" r="27" fill="#F2BE45" opacity="0.92"/>
 
 
 <path filter="url(#wash2)" fill="#7D9E91" fill-opacity="0.21" d="M0 170 C80 150 130 95 200 110 C260 122 300 70 370 60 C440 50 480 120 560 125 C630 130 680 80 760 72 C840 64 880 118 960 120 C1040 122 1100 90 1200 98 L1200 260 L0 260Z"/>
