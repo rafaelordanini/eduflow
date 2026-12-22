@@ -79,3 +79,16 @@ test('plano salvo antes do Noji ganha a revisão diária ao ser refeito', () => 
   const next = rescheduleGridPlan(plan, subjects, lessons, '2026-12-21');
   assert.ok(next.semanas.flatMap(w => w.materias).some(i => i.id === 'noji-2026-12-21'));
 });
+
+test('aula dada como vista por um plano antigo, mas não vista no progresso, volta na ordem', () => {
+  // PI: aulas 1 e 2 vistas; o plano antigo também marcava a 3 como vista por engano.
+  const plan = buildGridPlan(subjects, lessons, { startDate: '2026-12-21', seenLessonIds: ['1', '2', '3'] });
+  const firstBefore = plan.semanas.flatMap(w => w.materias).filter(i => i.tipo === 'estudo' && i.subject_id === 1)
+    .sort((a, b) => a.data.localeCompare(b.data))[0];
+  assert.strictEqual(String(firstBefore.lesson_id), '4');
+  const next = rescheduleGridPlan(plan, subjects, lessons, '2026-12-22', { seenLessonIds: new Set(['1', '2']) });
+  const pi = next.semanas.flatMap(w => w.materias).filter(i => i.tipo === 'estudo' && i.subject_id === 1 && !i.done)
+    .sort((a, b) => a.data.localeCompare(b.data));
+  assert.strictEqual(String(pi[0].lesson_id), '3');
+  assert.ok(!next.aulasVistas.includes('3'));
+});
