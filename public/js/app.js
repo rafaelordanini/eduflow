@@ -187,7 +187,14 @@ function enableVisualPreview() {
         if (url.indexOf('/api/activity?resource=performance') === 0) return delayed(performance);
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise' && body.language === 'EN') return delayed({ language:'EN', kind:'versao', size:'', level:1, origem:'aula', fonte:'Exemplo do modo preview', titulo:'Política externa', instrucao:'Translate the text into English.', texto:'O Brasil sempre defendeu o multilateralismo e a solução pacífica das controvérsias, princípio que está presente na Constituição desde 1988.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
-        if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true });
+        if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
+        if (url.indexOf('/api/baron-chat?attempts=1') === 0) {
+            if (url.indexOf('language=ES') < 0) return delayed({ attempts: [] });
+            var hist = [[30, 'Prova do CACD 2024', 31], [27, 'Prova do CACD 2022', 34.5], [20, 'Ser y estar en textos diplomáticos', 36], [12, 'Prova do CACD 2024', 38.5, 1], [5, 'Prova do CACD 2021', 41]];
+            return delayed({ attempts: hist.map(function(h, i) { return { id: i + 1, language: 'ES', kind: 'versao', size: '', title: h[1], origem: 'prova', score: h[2], total: 50, redo_of: h[3] || null, created_at: new Date(Date.now() - h[0] * 86400000).toISOString() }; }).reverse()
+                .concat([{ id: 9, language: 'ES', kind: 'resumo', size: '', title: 'Prova do CACD 2023', origem: 'prova', score: 33, total: 50, redo_of: null, created_at: new Date(Date.now() - 8 * 86400000).toISOString() }]) });
+        }
+        if (url.indexOf('/api/baron-chat?attempt=') === 0) return delayed({ attempt: { id: Number(url.split('attempt=')[1]) || 1, language: 'ES', kind: 'versao', size: '', title: 'Prova do CACD 2024', origem: 'prova', fonte: 'Guia de Estudo 2024 (exemplo do modo preview)', instruction: 'Verta o texto para o espanhol.', source_text: 'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos "ver" e "olhar", bem como da referência aos olhos dos personagens.', reference: '', answer: PREVIEW_SAMPLE_GRADE.segments ? PREVIEW_SAMPLE_GRADE.segments.map(function(x) { return x.t; }).join('') : '', grade: PREVIEW_SAMPLE_GRADE, score: PREVIEW_SAMPLE_GRADE.score, total: 50, redo_of: null, created_at: new Date(Date.now() - 30 * 86400000).toISOString() } });
         if (url.indexOf('/api/baron-chat?glossary=1') === 0 && url.indexOf('language=EN') > 0) return delayed({ entries: PREVIEW_SAMPLE_GRADE_EN.errors.map(function(e, i) { return { id: 100 + i, language: 'EN', original: e.original, wrong: e.trecho, correct: e.correcao, note: e.explicacao, example: e.exemplo, error_type: e.tipo, source: 'Versão: Política externa', times: 1, first_seen: new Date().toISOString(), last_seen: new Date().toISOString(), study: e.estudo }; }) });
         if (url.indexOf('/api/baron-chat?glossary=1') === 0) return delayed({ entries: url.indexOf('language=FR') > 0 ? [] : PREVIEW_SAMPLE_GRADE.errors.map(function(e, i) {
             return { id: i + 1, language: 'ES', original: e.original || ['Nesta pesquisa', 'atenta-se para o', 'personagens', 'o que', 'a importância para o autor em criar', 'personagens', 'grande necessidade', 'descobertas', 'do sentido da visão'][i] || '', wrong: e.trecho, correct: e.correcao, note: e.explicacao, example: e.exemplo, error_type: e.tipo, study: e.estudo, source: 'Versão: Prova do CACD 2024', times: e.trecho === 'personages' ? 2 : 1, last_seen: '2026-12-22T14:00:00Z' };
@@ -3256,8 +3263,12 @@ function renderGuiaLangPractice() {
     box.innerHTML = '<div class="lp-chips">' + chips + '</div>' + buttons + '<div id="lp-box-guia" class="lp-box"></div>' +
         '<div class="lp-row"><button type="button" class="btn btn-sm lp-secondary" onclick="toggleGlossary()"><i class="fas fa-book"></i> Caderno de correções</button>' +
         '<span class="lp-meta">Seus erros dos treinos, com a forma certa, sem repetir.</span></div>' +
-        '<div id="lp-glossary" class="lp-box"></div>';
+        '<div id="lp-glossary" class="lp-box"></div>' +
+        '<div class="lp-row"><button type="button" class="btn btn-sm lp-secondary" onclick="toggleAttempts()"><i class="fas fa-clock-rotate-left"></i> Histórico de treinos</button>' +
+        '<span class="lp-meta">Cada texto que você fez, com a correção e a nota, para rever ou refazer.</span></div>' +
+        '<div id="lp-history" class="lp-box"></div>';
     if (_lp.glossaryOpen) renderGlossary();
+    if (_lp.historyOpen) renderAttempts();
 }
 
 // ── Caderno de correções ────────────────────────────────────────────
@@ -3305,6 +3316,106 @@ function renderGlossary() {
                         (e.source ? ' · ' + escapeHtml(e.source) : '') + '</div></td></tr>';
             }).join('') + '</tbody></table>';
     });
+}
+
+// ── Histórico de treinos ────────────────────────────────────────────
+function toggleAttempts() {
+    _lp.historyOpen = !_lp.historyOpen;
+    if (!_lp.historyLang) _lp.historyLang = _lp.chosenLang || _lp.todayLang || 'ES';
+    if (_lp.historyOpen) renderAttempts();
+    else { var b = document.getElementById('lp-history'); if (b) b.innerHTML = ''; }
+}
+
+var LP_KIND_LABEL = { versao: 'Versão', resumo: 'Resumo', redacao: 'Redação' };
+
+// Gráfico simples da nota ao longo do tempo, um por tipo de exercício.
+function lpScoreChart(list) {
+    var pts = list.slice().reverse();
+    if (pts.length < 2) return '';
+    var total = Number(pts[pts.length - 1].total) || 1;
+    var w = 300, h = 80, pad = 10;
+    var xy = pts.map(function(a, i) {
+        var x = pad + (w - 2 * pad) * (i / (pts.length - 1));
+        var y = h - pad - (h - 2 * pad) * Math.max(0, Math.min(1, Number(a.score) / (Number(a.total) || total)));
+        return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    });
+    var line = xy.map(function(p) { return p.join(','); }).join(' ');
+    var dots = xy.map(function(p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3"><title>' + fmtData(pts[i].created_at) + ': ' + lpNum(pts[i].score) + ' de ' + lpNum(pts[i].total) + '</title></circle>'; }).join('');
+    return '<svg class="lp-chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="Nota ao longo do tempo">' +
+        '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" class="lp-chart-base"/>' +
+        '<polyline points="' + line + '" class="lp-chart-line"/>' + dots + '</svg>' +
+        '<div class="lp-chart-legend"><span>' + fmtData(pts[0].created_at) + '</span><span>' + fmtData(pts[pts.length - 1].created_at) + '</span></div>';
+}
+
+function renderAttempts() {
+    var box = document.getElementById('lp-history');
+    if (!box) return;
+    var code = _lp.historyLang || 'ES';
+    var chips = Object.keys(PRACTICE_LANGS).map(function(c) {
+        return '<button type="button" class="lp-chip' + (c === code ? ' active' : '') + '" onclick="_lp.historyLang=\'' + c + '\';renderAttempts()">' + PRACTICE_LANGS[c].name + '</button>';
+    }).join('');
+    box.innerHTML = '<div class="lp-exercise"><div class="lp-chips">' + chips + '</div><div id="lp-history-list"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></div>';
+    API.request('GET', '/api/baron-chat?attempts=1&language=' + code).catch(function() { return { attempts: [], unavailable: true }; }).then(function(data) {
+        var list = document.getElementById('lp-history-list');
+        if (!list) return;
+        var items = (data && data.attempts) || [];
+        if (!items.length) {
+            list.innerHTML = '<p class="lp-meta">' + (data && data.unavailable ? 'O histórico ainda não está disponível.' : 'Nenhum treino de ' + PRACTICE_LANGS[code].name.toLowerCase() + ' guardado ainda. Cada texto que você corrigir a partir de agora entra aqui.') + '</p>';
+            return;
+        }
+        var html = '';
+        Object.keys(LP_KIND_LABEL).forEach(function(k) {
+            var ofKind = items.filter(function(a) { return a.kind === k; });
+            if (!ofKind.length) return;
+            var best = ofKind.reduce(function(m, a) { return Number(a.score) > Number(m.score) ? a : m; }, ofKind[0]);
+            html += '<div class="lp-history-kind"><div class="lp-title">' + LP_KIND_LABEL[k] + '</div>' +
+                '<div class="lp-meta">' + ofKind.length + ' ' + (ofKind.length === 1 ? 'treino' : 'treinos') + ' · última nota ' + lpNum(ofKind[0].score) + ' de ' + lpNum(ofKind[0].total) + ' · melhor ' + lpNum(best.score) + '</div>' +
+                lpScoreChart(ofKind) +
+                '<ul class="lp-history">' + ofKind.map(function(a) {
+                    return '<li><div class="lp-history-row"><div style="min-width:0"><strong>' + escapeHtml(a.title || 'Treino') + '</strong>' +
+                        '<div class="lp-meta">' + fmtData(a.created_at) + (a.size === 'prova' ? ' · tamanho da prova' : '') + (a.redo_of ? ' · refeito' : '') + '</div></div>' +
+                        '<span class="lp-history-score">' + lpNum(a.score) + ' de ' + lpNum(a.total) + '</span></div>' +
+                        '<div class="lp-history-actions"><button type="button" class="lp-chip" onclick="viewAttempt(' + a.id + ', this)"><i class="fas fa-eye"></i> Ver correção</button>' +
+                        '<button type="button" class="lp-chip" onclick="redoAttempt(' + a.id + ')"><i class="fas fa-rotate-left"></i> Refazer</button></div>' +
+                        '<div id="lp-attempt-' + a.id + '"></div></li>';
+                }).join('') + '</ul></div>';
+        });
+        list.innerHTML = html;
+    });
+}
+
+function loadAttempt(id) {
+    _lp.attempts = _lp.attempts || {};
+    if (_lp.attempts[id]) return Promise.resolve(_lp.attempts[id]);
+    return API.request('GET', '/api/baron-chat?attempt=' + id).then(function(r) { _lp.attempts[id] = r.attempt; return r.attempt; });
+}
+
+function viewAttempt(id) {
+    var slot = document.getElementById('lp-attempt-' + id);
+    if (!slot) return;
+    if (slot.innerHTML) { slot.innerHTML = ''; return; }
+    slot.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div>';
+    loadAttempt(id).then(function(a) {
+        slot.innerHTML = '<div class="lp-correction">' +
+            (a.instruction ? '<p class="lp-instruction">' + escapeHtml(a.instruction) + '</p>' : '') +
+            (a.source_text ? '<details class="lp-model"><summary>Texto original</summary><div class="lp-source">' + formatBaronText(a.source_text) + '</div></details>' : '') +
+            '<details class="lp-model"><summary>Sua resposta</summary><div class="lp-clean">' + lpText(a.answer || '') + '</div></details>' +
+            (a.grade ? renderPracticeGrade(a.grade) : '') + '</div>';
+    }).catch(function(err) {
+        slot.innerHTML = '<p class="lp-meta">Não consegui abrir esse treino' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '.</p>';
+    });
+}
+
+function redoAttempt(id) {
+    loadAttempt(id).then(function(a) {
+        _lp.chosenLang = a.language;
+        renderGuiaLangPractice();
+        renderPracticeExercise('guia', {
+            language: a.language, kind: a.kind, size: a.size || '', titulo: a.title || 'Treino', instrucao: a.instruction || '',
+            texto: a.source_text || '', referencia: a.reference || '', origem: a.origem || '', fonte: a.fonte || '',
+            redoOf: a.id, prev: { score: a.score, total: a.total, date: a.created_at, answer: a.answer }
+        });
+    }).catch(function(err) { showToast('Não consegui abrir esse treino' + (err && err.message ? ': ' + err.message : ''), 'error'); });
 }
 
 // Indicações da professora de espanhol (doc "LEITURAS ESPANHOL" no Drive): teoria e exercícios gratuitos no Lingolia
@@ -3360,13 +3471,23 @@ function startPractice(where, params) {
     box.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> ' +
         (params.source === 'prova' ? 'Buscando um trecho das provas anteriores…' : 'Preparando o exercício…') + '</div>';
     API.request('POST', '/api/baron-chat', Object.assign({ action: 'exercise' }, params)).then(function(ex) {
+        renderPracticeExercise(where, ex);
+    }).catch(function(err) {
+        box.innerHTML = '<p class="lp-meta">Não consegui preparar o exercício agora' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '. Tente de novo.</p>';
+    });
+}
+
+function renderPracticeExercise(where, ex) {
+        var box = document.getElementById('lp-box-' + where);
+        if (!box) return;
         _lp.boxes[where] = ex;
         var meta = [];
-        if (ex.origem === 'prova') meta.push(escapeHtml(ex.fonte || ''));
+        if (ex.origem === 'prova' && ex.fonte) meta.push(escapeHtml(ex.fonte));
         if (ex.aula) meta.push('Aula: ' + escapeHtml(ex.aula));
         if (ex.foco) meta.push('Foco: ' + escapeHtml(ex.foco));
-        meta.push('Nível ' + ex.level + ' de 5');
-        box.innerHTML = '<div class="lp-exercise">' +
+        if (ex.level) meta.push('Nível ' + ex.level + ' de 5');
+        var prev = ex.prev ? '<div class="lp-redo-note"><i class="fas fa-rotate-left"></i> Você está refazendo este texto. Da outra vez, em ' + fmtData(ex.prev.date) + ', a nota foi ' + lpNum(ex.prev.score) + ' de ' + lpNum(ex.prev.total) + '. Sua resposta anterior fica guardada para comparar depois.</div>' : '';
+        box.innerHTML = '<div class="lp-exercise">' + prev +
             '<div class="lp-title">' + escapeHtml(ex.titulo) + '</div>' +
             '<div class="lp-meta">' + meta.join(' · ') + '</div>' +
             (ex.semResumo ? '<div class="lp-meta">Não consegui ler o resumo desta aula, então usei só o título dela.</div>' : '') +
@@ -3375,9 +3496,7 @@ function startPractice(where, params) {
             '<textarea id="lp-answer-' + where + '" rows="' + (ex.size === 'prova' ? 16 : 6) + '" placeholder="Escreva aqui…"></textarea>' +
             '<div class="lp-actions"><button class="btn btn-primary btn-sm" id="lp-send-' + where + '" onclick="submitPractice(\'' + where + '\')"><i class="fas fa-check"></i> Corrigir</button></div>' +
             '<div id="lp-correction-' + where + '"></div></div>';
-    }).catch(function(err) {
-        box.innerHTML = '<p class="lp-meta">Não consegui preparar o exercício agora' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '. Tente de novo.</p>';
-    });
+        if (ex.prev) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function submitPractice(where) {
@@ -3392,11 +3511,20 @@ function submitPractice(where) {
     out.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> O Barão está corrigindo…</div>';
     API.request('POST', '/api/baron-chat', {
         action: 'correct', language: ex.language, kind: ex.kind, titulo: ex.titulo,
-        instrucao: ex.instrucao, texto: ex.texto, resposta: answer, referencia: ex.referencia || '', size: ex.size || ''
+        instrucao: ex.instrucao, texto: ex.texto, resposta: answer, referencia: ex.referencia || '', size: ex.size || '',
+        origem: ex.origem || '', fonte: ex.fonte || '', redoOf: ex.redoOf || ''
     }).then(function(r) {
-        out.innerHTML = '<div class="lp-correction">' + (r.grade ? renderPracticeGrade(r.grade) : formatBaronText(r.correction)) +
+        var compare = '';
+        if (ex.prev && r.grade) {
+            var diff = Math.round((Number(r.grade.score) - Number(ex.prev.score)) * 100) / 100;
+            compare = '<div class="lp-redo-note"><strong>Antes: ' + lpNum(ex.prev.score) + ' de ' + lpNum(ex.prev.total) + ' (' + fmtData(ex.prev.date) + '). Agora: ' + lpNum(r.grade.score) + ' de ' + lpNum(r.grade.total) + '.</strong> ' +
+                (diff > 0 ? 'Você subiu ' + lpNum(diff) + ' ponto' + (diff === 1 ? '' : 's') + '.' : diff < 0 ? 'Ficou ' + lpNum(-diff) + ' abaixo da outra vez.' : 'A mesma nota da outra vez.') +
+                '<details class="lp-model"><summary>Ver sua resposta anterior</summary><div class="lp-clean">' + lpText(ex.prev.answer || '') + '</div></details></div>';
+        }
+        out.innerHTML = '<div class="lp-correction">' + compare + (r.grade ? renderPracticeGrade(r.grade) : formatBaronText(r.correction)) +
             (r.grade && r.grade.errors && r.grade.errors.length && r.glossarySaved !== false ? '<p class="lp-meta"><i class="fas fa-book"></i> Os erros foram guardados no seu caderno de correções.</p>' : '') + '</div>';
         if (_lp.glossaryOpen) renderGlossary();
+        if (_lp.historyOpen) renderAttempts();
     }).catch(function(err) {
         out.innerHTML = '<p class="lp-meta">A correção falhou' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '. Seu texto continua aqui; tente de novo.</p>';
     }).then(function() { if (btn) btn.disabled = false; });

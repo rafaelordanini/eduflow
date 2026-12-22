@@ -74,3 +74,28 @@ test('espanhol aponta o capítulo da GBE', () => {
   assert.strictEqual(g.errors[0].estudo.book, 'Gramática básica del estudiante de español');
   assert.ok(g.errors[0].estudo.ref.includes('4F'));
 });
+
+test('saveAttempt guarda a tentativa com nota e só liga a um treino anterior do mesmo aluno', async () => {
+  const practice = require('../lib/language-practice');
+  const inserted = [];
+  const fake = {
+    from() {
+      const q = {
+        _f: {},
+        select() { return q; },
+        eq(k, v) { q._f[k] = v; return q; },
+        async maybeSingle() { return { data: q._f.id === 7 && q._f.user_id === 6 ? { id: 7 } : null }; },
+        insert(row) { inserted.push(row); return { select() { return { async single() { return { data: { id: 42 }, error: null }; } }; } }; }
+      };
+      return q;
+    }
+  };
+  const grade = { score: 31.5, total: 50 };
+  const id = await practice.saveAttempt(fake, 6, { language: 'ES', kind: 'versao', title: 'Prova', text: 'Texto', answer: 'Respuesta', grade, redoOf: 7 });
+  assert.strictEqual(id, 42);
+  assert.strictEqual(inserted[0].score, 31.5);
+  assert.strictEqual(inserted[0].total, 50);
+  assert.strictEqual(inserted[0].redo_of, 7);
+  await practice.saveAttempt(fake, 5, { language: 'ES', kind: 'versao', answer: 'x', grade, redoOf: 7 });
+  assert.strictEqual(inserted[1].redo_of, null);
+});
