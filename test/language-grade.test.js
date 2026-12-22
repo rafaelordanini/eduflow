@@ -68,3 +68,9 @@ test('cada erro traz o capítulo do manual quando o tema é conhecido', () => {
   const es = p.gradeCorrection({ code: 'ES', kind: 'versao', size: '', answer: 'el que', parsed: { erros: [{ trecho: 'el que', correcao: 'lo que', tipo: 'gramatica', tema: 'articles' }], fto: 20 } });
   assert.strictEqual(es.errors[0].estudo, null);
 });
+
+test('espanhol aponta o capítulo da GBE', () => {
+  const g = p.gradeCorrection({ code: 'ES', kind: 'versao', size: '', answer: 'grande necessidad', parsed: { erros: [{ trecho: 'grande necessidad', correcao: 'gran necesidad', tipo: 'gramatica', tema: 'apocope' }], fto: 20 } });
+  assert.strictEqual(g.errors[0].estudo.book, 'Gramática básica del estudiante de español');
+  assert.ok(g.errors[0].estudo.ref.includes('4F'));
+});
