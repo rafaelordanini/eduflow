@@ -545,3 +545,4 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .lang-tabs{margin:8px 0 22px}
 .lang-tabs .lp-chip{font-size:.95rem;padding:8px 18px}
 .lang-grid{align-items:start}
+@media(min-width:769px){.navbar-links{gap:2px}.navbar-links button{padding-left:9px;padding-right:9px}}
