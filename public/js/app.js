@@ -188,6 +188,14 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise' && body.language === 'EN') return delayed({ language:'EN', kind:'versao', size:'', level:1, origem:'aula', fonte:'Exemplo do modo preview', titulo:'Política externa', instrucao:'Translate the text into English.', texto:'O Brasil sempre defendeu o multilateralismo e a solução pacífica das controvérsias, princípio que está presente na Constituição desde 1988.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
+        if (url.indexOf('/api/baron-chat?notebooks=1') === 0) return delayed({ notebooks: [
+            { id: 'previewBookEs01', name: '717255262-Gramatica-Basica-Del-Espanol-A1-B2-1-276 (1)', folder: 'Espanhol', modifiedTime: '2025-10-01T13:39:34Z', subject_id: 90, subject_name: 'Espanhol' },
+            { id: 'previewNoteEs01', name: 'Caderno Espanhol', folder: 'ESP / ESP', modifiedTime: '2025-03-31T23:50:51Z', subject_id: 90, subject_name: 'Espanhol' },
+            { id: 'previewNoteEs02', name: 'Caderno Espanhol', folder: 'Espanhol', modifiedTime: '2025-03-31T23:06:28Z', subject_id: 90, subject_name: 'Espanhol' },
+            { id: 'previewBookEn01', name: 'English Grammar In Use', folder: 'Inglês', modifiedTime: '2025-03-31T23:19:08Z', subject_id: 91, subject_name: 'Inglês' },
+            { id: 'previewNoteEn01', name: 'Caderno de Inglês', folder: 'Inglês', modifiedTime: '2025-03-31T23:06:18Z', subject_id: 91, subject_name: 'Inglês' },
+            { id: 'previewNoteFr01', name: 'Caderno Francês', folder: 'FR', modifiedTime: '2025-03-31T23:48:54Z', subject_id: 92, subject_name: 'Francês' }
+        ] });
         if (url.indexOf('/api/baron-chat?attempts=1') === 0) {
             if (url.indexOf('language=ES') < 0) return delayed({ attempts: [] });
             var hist = [[30, 'Prova do CACD 2024', 31], [27, 'Prova do CACD 2022', 34.5], [20, 'Ser y estar en textos diplomáticos', 36], [12, 'Prova do CACD 2024', 38.5, 1], [5, 'Prova do CACD 2021', 41]];
@@ -3319,8 +3327,8 @@ function renderStudentLanguages() {
           '<section class="guia-section"><h2><i class="fas fa-clock-rotate-left"></i> Histórico de treinos</h2>' +
             '<p class="guia-hint">Cada texto que você fez, com a correção e a nota, para rever ou refazer.</p>' +
             '<div class="card guia-card"><div id="lp-history"></div></div></section>' +
-          '<section class="guia-section"><h2><i class="fas fa-pen-to-square"></i> Seus cadernos de ' + lang.name + '</h2>' +
-            '<p class="guia-hint">Os cadernos do GoodNotes desta língua. O Barão lê as últimas páginas e monta uma revisão.</p>' +
+          '<section class="guia-section"><h2><i class="fas fa-pen-to-square"></i> Seu caderno de ' + lang.name + '</h2>' +
+            '<p class="guia-hint">O seu caderno do GoodNotes desta língua, para ler aqui mesmo.</p>' +
             '<div id="guia-notebooks" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando seus cadernos…</div></div></section>' +
         '</div></div>' +
     '</div></div>';
@@ -3697,7 +3705,7 @@ function renderGuiaNotebooks(onlyLang) {
     }).then(function(data) {
         box = document.getElementById('guia-notebooks');
         if (!box) return;
-        var list = (data && data.notebooks) || [];
+        var list = ownNotebooks((data && data.notebooks) || []);
         if (onlyLang) {
             list = list.filter(function(nb) { return practiceLangCode(nb.subject_name) === onlyLang; });
             if (!list.length && !(data && data.message)) {
@@ -3714,7 +3722,7 @@ function renderGuiaNotebooks(onlyLang) {
             return '<div class="lp-row" style="align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-color,#eee)">' +
                 '<div style="min-width:0"><strong>' + escapeHtml(nb.name) + '</strong>' +
                   '<div class="lp-meta">' + (nb.folder ? escapeHtml(nb.folder) + ' · ' : '') + 'atualizado em ' + escapeHtml(when) + '</div></div>' +
-                '<button type="button" class="lp-chip" onclick="reviewNotebook(' + _js(nb.id) + ', this)"><i class="fas fa-wand-magic-sparkles"></i> Revisar minhas anotações</button>' +
+                '<button type="button" class="lp-chip" onclick="openNotebookViewer(' + _js(nb.id) + ',' + _js(nb.name) + ')"><i class="fas fa-book-open"></i> Abrir caderno</button>' +
             '</div>';
         };
         // Cadernos ligados a uma matéria primeiro; o resto da pasta fica recolhido.
@@ -3727,11 +3735,123 @@ function renderGuiaNotebooks(onlyLang) {
             if (!g) { g = { name: nb.subject_name, items: [] }; groups.push(g); }
             g.items.push(nb);
         });
+        if (onlyLang) { box.innerHTML = list.map(row).join(''); return; }
         box.innerHTML = (groups.length ? groups.map(function(g) {
                 return '<div style="margin:10px 0 2px;font-weight:600">' + escapeHtml(g.name) + ' <span class="lp-meta">(' + g.items.length + ')</span></div>' + g.items.map(row).join('');
             }).join('') : '<p class="lp-meta">Nenhum caderno dentro de uma pasta com nome de matéria. Os outros arquivos da pasta estão abaixo.</p>') +
             (others.length ? '<details style="margin-top:8px"><summary class="lp-meta">Outros arquivos da pasta (' + others.length + ')</summary>' + others.map(row).join('') + '</details>' : '') +
-            '<div id="guia-notebook-review" style="margin-top:12px"></div>';
+            '';
+    });
+}
+
+// Nas línguas, a pasta do GoodNotes também guarda os livros em PDF; só o caderno
+// do aluno ("Caderno ...") aparece, e, se houver cópias, só a mais recente.
+function ownNotebooks(list) {
+    var seen = {};
+    return (list || []).filter(function(nb) {
+        var lang = practiceLangCode(nb.subject_name);
+        if (!lang) return true;
+        if (!/^caderno/i.test(String(nb.name || '').trim())) return false;
+        if (seen[lang]) return false;
+        seen[lang] = true;
+        return true;
+    });
+}
+
+// Janela de leitura do caderno: o PDF vem do Drive em pedaços pelo portal e o
+// pdf.js desenha as páginas aqui mesmo, sem baixar o arquivo.
+var PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+var PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (window._pdfjsLoading) return window._pdfjsLoading;
+    window._pdfjsLoading = new Promise(function(resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = PDFJS_URL;
+        sc.onload = function() { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER; resolve(window.pdfjsLib); };
+        sc.onerror = function() { window._pdfjsLoading = null; reject(new Error('não consegui carregar o leitor de PDF')); };
+        document.head.appendChild(sc);
+    });
+    return window._pdfjsLoading;
+}
+
+function fetchNotebookPdf(fileId, onProgress) {
+    if (API.getToken() === 'preview-token') {
+        return fetch('https://cdn.jsdelivr.net/gh/mozilla/pdf.js@v3.11.174/web/compressed.tracemonkey-pldi-09.pdf').then(function(r) { return r.arrayBuffer(); });
+    }
+    var chunks = [];
+    function part(n) {
+        return fetch('/api/baron-chat?notebookPdf=' + encodeURIComponent(fileId) + '&part=' + n, { headers: { Authorization: 'Bearer ' + API.getToken() } }).then(function(r) {
+            if (!r.ok) return r.json().catch(function() { return {}; }).then(function(d) { throw new Error(d.error || ('erro ' + r.status)); });
+            var parts = parseInt(r.headers.get('X-Notebook-Parts') || '1', 10);
+            return r.arrayBuffer().then(function(buf) {
+                chunks.push(new Uint8Array(buf));
+                if (onProgress) onProgress(n + 1, parts);
+                return n + 1 < parts ? part(n + 1) : null;
+            });
+        });
+    }
+    return part(0).then(function() {
+        var total = chunks.reduce(function(s, c) { return s + c.length; }, 0);
+        var all = new Uint8Array(total), off = 0;
+        chunks.forEach(function(c) { all.set(c, off); off += c.length; });
+        return all.buffer;
+    });
+}
+
+function closeNotebookViewer() {
+    var el = document.getElementById('nb-viewer');
+    if (el) el.remove();
+    document.body.style.overflow = '';
+    _nbViewerToken = (_nbViewerToken || 0) + 1;
+}
+var _nbViewerToken = 0;
+function openNotebookViewer(fileId, name) {
+    closeNotebookViewer();
+    var myToken = _nbViewerToken;
+    var wrap = document.createElement('div');
+    wrap.id = 'nb-viewer';
+    wrap.className = 'nb-viewer';
+    wrap.innerHTML = '<div class="nb-viewer-bar"><strong>' + escapeHtml(name || 'Caderno') + '</strong>' +
+        '<span id="nb-viewer-info" class="lp-meta"></span>' +
+        '<button type="button" class="lp-chip" id="nb-viewer-last" style="display:none" onclick="var p=document.querySelectorAll(\'#nb-viewer-pages canvas\');if(p.length)p[p.length-1].scrollIntoView({behavior:\'smooth\'})"><i class="fas fa-arrow-down"></i> Última página</button>' +
+        '<button type="button" class="nb-viewer-close" onclick="closeNotebookViewer()" aria-label="Fechar"><i class="fas fa-xmark"></i></button></div>' +
+        '<div id="nb-viewer-pages" class="nb-viewer-pages"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Abrindo o caderno…</div></div>';
+    document.body.appendChild(wrap);
+    document.body.style.overflow = 'hidden';
+    var pagesBox = document.getElementById('nb-viewer-pages');
+    var info = document.getElementById('nb-viewer-info');
+    Promise.all([loadPdfJs(), fetchNotebookPdf(fileId, function(done, total) {
+        if (info && total > 1) info.textContent = 'carregando ' + Math.round(done / total * 100) + '%';
+    })]).then(function(r) {
+        return r[0].getDocument({ data: new Uint8Array(r[1]) }).promise;
+    }).then(function(pdf) {
+        if (myToken !== _nbViewerToken) return;
+        pagesBox.innerHTML = '';
+        info.textContent = pdf.numPages + (pdf.numPages === 1 ? ' página' : ' páginas');
+        var last = document.getElementById('nb-viewer-last');
+        if (last && pdf.numPages > 2) last.style.display = '';
+        var width = Math.min(pagesBox.clientWidth - 24, 900);
+        var ratio = window.devicePixelRatio || 1;
+        var n = 1;
+        (function next() {
+            if (n > pdf.numPages || myToken !== _nbViewerToken) return;
+            var num = n++;
+            pdf.getPage(num).then(function(page) {
+                var base = page.getViewport({ scale: 1 });
+                var scale = width / base.width;
+                var vp = page.getViewport({ scale: scale * ratio });
+                var canvas = document.createElement('canvas');
+                canvas.width = vp.width; canvas.height = vp.height;
+                canvas.style.width = Math.round(vp.width / ratio) + 'px';
+                canvas.title = 'Página ' + num;
+                pagesBox.appendChild(canvas);
+                return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+            }).then(next, next);
+        })();
+    }).catch(function(err) {
+        if (myToken !== _nbViewerToken) return;
+        pagesBox.innerHTML = '<p class="lp-meta" style="padding:20px">Não consegui abrir o caderno' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '.</p>';
     });
 }
 
@@ -3887,7 +4007,7 @@ function renderStudentGuia() {
             '<section class="guia-section"><h2><i class="fas fa-language"></i> Treino de línguas</h2>' +
               '<div id="guia-lang-shortcut" class="card guia-card"></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-pen-nib"></i> Seus cadernos</h2>' +
-              '<p class="guia-hint">Os cadernos do GoodNotes no seu Drive. O Barão lê as últimas páginas e monta uma revisão com as suas anotações.</p>' +
+              '<p class="guia-hint">Os cadernos do GoodNotes no seu Drive, para ler aqui mesmo.</p>' +
               '<div id="guia-notebooks" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando seus cadernos…</div></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-book-open-reader"></i> Das provas e dos Guias de Estudo</h2>' +
               '<p class="guia-hint">Trechos dos guias dos aprovados e questões oficiais ligados às suas aulas de hoje e ao seu ponto mais fraco.</p>' +
