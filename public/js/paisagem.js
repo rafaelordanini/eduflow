@@ -5,7 +5,7 @@
    ============================================================ */
 (function() {
   var LAT = -23.55, LON = -46.63; // São Paulo (centro)
-  var CACHE_KEY = 'eduflow.clima.sp';
+  var CACHE_KEY = 'eduflow.clima.sp2';
   var CACHE_MS = 15 * 60 * 1000;
   var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
@@ -35,11 +35,14 @@
     var codigo = clima ? clima.codigo : null;
     if (codigo != null) {
       if (codigo === 45 || codigo === 48) return noite ? '12-noite-com-neblina' : '09-neblina';
-      if ((codigo >= 51 && codigo <= 67) || (codigo >= 80 && codigo <= 82) || codigo >= 95) return noite ? '11-noite-chuvosa' : '08-chuva';
+      // Chuva só quando está chovendo agora: o código de chuva do serviço vem
+      // também com pancadas previstas para a hora, mesmo com sol e 0 mm.
+      var codigoChuva = (codigo >= 51 && codigo <= 67) || (codigo >= 80 && codigo <= 82) || codigo >= 95;
+      if (codigoChuva && clima.chuvaMm != null && clima.chuvaMm > 0) return noite ? '11-noite-chuvosa' : '08-chuva';
       // Céu encoberto só quando quase não se vê sol: o código 3 do serviço
       // aparece mesmo com sol entre nuvens, então a cobertura precisa passar de 85%.
       var nuvens = clima.nuvens;
-      if (codigo === 3 && (nuvens == null || nuvens >= 85)) return noite ? '10-noite-nublada' : '07-nublado';
+      if ((codigo === 3 || codigoChuva) && (nuvens == null || nuvens >= 85)) return noite ? '10-noite-nublada' : '07-nublado';
     }
     if (noite) return '06-noite';
     if (minAgora < nascer + 60) return '01-amanhecer';
@@ -61,7 +64,7 @@
     var cached = lerCache();
     if (cached) return Promise.resolve(cached);
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
-      '&current=temperature_2m,weather_code,cloud_cover&daily=sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=1';
+      '&current=temperature_2m,weather_code,cloud_cover,precipitation&daily=sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=1';
     return fetch(url).then(function(r) {
       if (!r.ok) throw new Error('clima ' + r.status);
       return r.json();
@@ -70,6 +73,7 @@
         temp: j.current && typeof j.current.temperature_2m === 'number' ? Math.round(j.current.temperature_2m) : null,
         codigo: j.current ? j.current.weather_code : null,
         nuvens: j.current && typeof j.current.cloud_cover === 'number' ? j.current.cloud_cover : null,
+        chuvaMm: j.current && typeof j.current.precipitation === 'number' ? j.current.precipitation : null,
         nascer: j.daily && j.daily.sunrise ? j.daily.sunrise[0] : null,
         por: j.daily && j.daily.sunset ? j.daily.sunset[0] : null
       };
@@ -99,6 +103,8 @@
     if (!el) return;
     var temp = clima && clima.temp != null ? ' · ' + clima.temp + ' °C' : '';
     el.textContent = linhaData(t) + temp;
+    // Detalhe do clima ao passar o dedo ou o mouse, para conferir o que o serviço mandou.
+    if (clima) el.title = 'Clima em São Paulo: código ' + clima.codigo + ', nuvens ' + clima.nuvens + '%, chuva agora ' + clima.chuvaMm + ' mm';
   }
 
   function atualizarPaisagemEClima() {
