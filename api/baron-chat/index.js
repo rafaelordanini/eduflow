@@ -174,7 +174,7 @@ module.exports = async function handler(req, res) {
         // GET ?glossary=1&language=ES: caderno de correções do aluno
         if (req.method === 'GET' && req.query && req.query.glossary) {
             let q = getSupabase().from('language_glossary')
-                .select('id, language, original, wrong, correct, note, error_type, source, times, first_seen, last_seen')
+                .select('id, language, original, wrong, correct, note, example, error_type, source, times, first_seen, last_seen')
                 .eq('user_id', user.id).order('last_seen', { ascending: false }).limit(500);
             if (req.query.language && practice.LANGS[req.query.language]) q = q.eq('language', req.query.language);
             const { data, error } = await q;

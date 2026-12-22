@@ -187,7 +187,7 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: PREVIEW_SAMPLE_GRADE, glossarySaved: true });
         if (url.indexOf('/api/baron-chat?glossary=1') === 0) return delayed({ entries: url.indexOf('language=EN') > 0 || url.indexOf('language=FR') > 0 ? [] : PREVIEW_SAMPLE_GRADE.errors.map(function(e, i) {
-            return { id: i + 1, language: 'ES', original: e.original || ['Nesta pesquisa', 'atenta-se para o', 'personagens', 'o que', 'a importância para o autor em criar', 'personagens', 'grande necessidade', 'descobertas', 'do sentido da visão'][i] || '', wrong: e.trecho, correct: e.correcao, note: e.explicacao, error_type: e.tipo, source: 'Versão: Prova do CACD 2024', times: e.trecho === 'personages' ? 2 : 1, last_seen: '2026-12-22T14:00:00Z' };
+            return { id: i + 1, language: 'ES', original: e.original || ['Nesta pesquisa', 'atenta-se para o', 'personagens', 'o que', 'a importância para o autor em criar', 'personagens', 'grande necessidade', 'descobertas', 'do sentido da visão'][i] || '', wrong: e.trecho, correct: e.correcao, note: e.explicacao, example: e.exemplo, error_type: e.tipo, source: 'Versão: Prova do CACD 2024', times: e.trecho === 'personages' ? 2 : 1, last_seen: '2026-12-22T14:00:00Z' };
         }).filter(function(e, i, a) { return a.findIndex(function(x) { return x.wrong === e.wrong; }) === i; }) });
         if (url.indexOf('/api/baron-chat') === 0) return delayed({ reply:'Modo preview ativo. Navegue livremente para revisar o visual.' });
         return delayed({});
@@ -3287,7 +3287,7 @@ function renderGlossary() {
                 return '<tr><td>' + escapeHtml(e.original || '—') + '</td>' +
                     '<td><del class="lp-wrong">' + escapeHtml(e.wrong) + '</del></td>' +
                     '<td><strong class="lp-right">' + escapeHtml(e.correct) + '</strong>' +
-                      (e.note ? '<div class="lp-meta">' + escapeHtml(e.note) + '</div>' : '') +
+                      (e.note ? '<div class="lp-meta">' + escapeHtml(e.note) + '</div>' : '') + (e.example ? '<div class="lp-example">Exemplo: <em>' + escapeHtml(e.example) + '</em></div>' : '') +
                       '<div class="lp-meta">' + (code === 'ALL' && PRACTICE_LANGS[e.language] ? PRACTICE_LANGS[e.language].name + ' · ' : '') +
                         escapeHtml(LP_TYPE_LABEL[e.error_type] || e.error_type || '') + ' · ' + fmtData(e.last_seen) +
                         (e.times > 1 ? ' · <strong>errou ' + e.times + ' vezes</strong>' : '') +
@@ -3412,21 +3412,21 @@ function renderPracticeGrade(g) {
         rows.push(['Correção e propriedade da linguagem (CGPL)', lpNum(g.cgpl) + ' de ' + g.cgplMax, g.cgplMax + ' − 0,5 × ' + g.ne + ' erro(s) de língua']);
         if (g.linesEstimate) rows.push(['Linhas abaixo do mínimo (PTL)', g.ptl ? '−' + lpNum(g.ptl) : '0', 'cerca de ' + g.linesEstimate + ' linhas, pelo número de palavras']);
     }
-    var html = '<p class="lp-score"><strong>Nota na escala da banca: ' + lpNum(g.score) + ' de ' + g.total + '</strong></p>' +
-        '<table class="lp-criteria">' + rows.map(function(r) {
-            return '<tr><td>' + escapeHtml(r[0]) + (r[2] ? '<div class="lp-meta">' + escapeHtml(r[2]) + '</div>' : '') + '</td><td class="lp-criteria-n">' + escapeHtml(r[1]) + '</td></tr>';
-        }).join('') + '</table>';
-    html += '<p><strong>' + (g.kind === 'versao' ? 'Tradução com correções incorporadas' : 'Seu texto com correções incorporadas') + ':</strong></p><div class="lp-marked">' + (g.segments || []).map(function(sg) {
+    var html = '<p><strong>' + (g.kind === 'versao' ? 'Tradução com correções incorporadas' : 'Seu texto com correções incorporadas') + ':</strong></p><div class="lp-marked">' + (g.segments || []).map(function(sg) {
         if (sg.certo == null) return lpText(sg.t);
         return '<del class="lp-wrong">' + lpText(sg.t) + '</del> <strong class="lp-right">' + lpText(sg.certo) + '</strong>';
     }).join('') + '</div>';
     if (!(g.errors || []).length) html += '<p class="lp-meta">Nenhum erro marcado.</p>';
-    html += '<p><strong>Versão corrigida:</strong></p><div class="lp-clean">' + lpText(g.corrected) + '</div>';
     if ((g.errors || []).length) {
         html += '<p><strong>Erros (' + g.errors.length + '):</strong></p><ul class="lp-errors">' + g.errors.map(function(e) {
-            return '<li><del class="lp-wrong">' + escapeHtml(e.trecho) + '</del> → <strong class="lp-right">' + escapeHtml(e.correcao) + '</strong> <span class="lp-tag">' + escapeHtml(LP_TYPE_LABEL[e.tipo] || e.tipo) + '</span>' + (e.explicacao ? ': ' + escapeHtml(e.explicacao) : '') + '</li>';
+            return '<li><del class="lp-wrong">' + escapeHtml(e.trecho) + '</del> → <strong class="lp-right">' + escapeHtml(e.correcao) + '</strong> <span class="lp-tag">' + escapeHtml(LP_TYPE_LABEL[e.tipo] || e.tipo) + '</span>' + (e.explicacao ? '<div>' + escapeHtml(e.explicacao) + '</div>' : '') + (e.exemplo ? '<div class="lp-example">Exemplo: <em>' + escapeHtml(e.exemplo) + '</em></div>' : '') + '</li>';
         }).join('') + '</ul>';
     }
+    html += '<p class="lp-score"><strong>Nota na escala da banca: ' + lpNum(g.score) + ' de ' + g.total + '</strong></p>' +
+        '<table class="lp-criteria">' + rows.map(function(r) {
+            return '<tr><td>' + escapeHtml(r[0]) + (r[2] ? '<div class="lp-meta">' + escapeHtml(r[2]) + '</div>' : '') + '</td><td class="lp-criteria-n">' + escapeHtml(r[1]) + '</td></tr>';
+        }).join('') + '</table>';
+    html += '<p><strong>Versão corrigida:</strong></p><div class="lp-clean">' + lpText(g.corrected) + '</div>';
     if ((g.omissoes || []).length) {
         html += '<p><strong>Omissões:</strong></p><ul class="lp-errors">' + g.omissoes.map(function(o) {
             return '<li>"' + escapeHtml(o.trecho) + '" <span class="lp-tag">' + (o.tipo === 2 ? 'tipo 2, −1' : 'tipo 1, −0,5') + '</span></li>';

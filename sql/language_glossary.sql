@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS language_glossary (
   wrong TEXT NOT NULL,
   correct TEXT NOT NULL,
   note TEXT,
+  example TEXT,
   error_type VARCHAR(30),
   source TEXT,
   times INTEGER NOT NULL DEFAULT 1,
