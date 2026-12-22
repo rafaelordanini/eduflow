@@ -175,6 +175,8 @@ function enableVisualPreview() {
     API.cancelSimulado = function() { return delayed({ ok: true }); };
     API.getActiveSimulado = function() { return delayed({ simulado: null }); };
     API.getOngoingSimulados = function() { return delayed({ simulados: [] }); };
+    // Exemplo fixo de correção, só no modo preview, para revisar o visual sem chamar a IA.
+    var PREVIEW_SAMPLE_GRADE = {"language": "ES", "kind": "versao", "total": 50, "ne": 9, "cgpl": 20.5, "cgplMax": 25, "errors": [{"trecho": "pesquisa", "correcao": "investigación", "tipo": "falso cognato", "explicacao": "Em espanhol, \"pesquisa\" é a investigação da polícia; a pesquisa acadêmica é \"investigación\".", "exemplo": "Este estudio es fruto de una larga investigación.", "original": ""}, {"trecho": "atentase para el", "correcao": "se presta atención al", "tipo": "gramatica", "explicacao": "Em espanhol, atentar-se a é \"prestar atención a\"; \"atentar\" quer dizer cometer um atentado. E a + el vira al.", "exemplo": "Conviene prestar atención al contexto.", "original": ""}, {"trecho": "personages", "correcao": "personajes", "tipo": "ortografia", "explicacao": "grafia com j.", "exemplo": "Los personajes de Guimarães Rosa miran el mundo.", "original": ""}, {"trecho": "el que", "correcao": "lo que", "tipo": "gramatica", "explicacao": "o relativo neutro é \"lo que\".", "exemplo": "Lo que importa es la constancia.", "original": ""}, {"trecho": "para el autor en crear", "correcao": "que tiene para el autor crear", "tipo": "portunhol", "explicacao": "\"importância em criar\" é construção portuguesa.", "exemplo": "Es importante leer todos los días.", "original": ""}, {"trecho": "personages", "correcao": "personajes", "tipo": "ortografia", "explicacao": "grafia com j.", "exemplo": "Los personajes de Guimarães Rosa miran el mundo.", "original": ""}, {"trecho": "grande necessidad", "correcao": "gran necesidad", "tipo": "gramatica", "explicacao": "apócope de \"grande\" antes de substantivo singular; \"necesidad\" com um s.", "exemplo": "Tiene una gran necesidad de aprender.", "original": ""}, {"trecho": "descobertas", "correcao": "descubrimientos", "tipo": "portunhol", "explicacao": "\"descoberta\" não existe em espanhol.", "exemplo": "Los descubrimientos científicos cambiaron el mundo.", "original": ""}, {"trecho": "de lo sentido de la vision", "correcao": "del sentido de la vista", "tipo": "gramatica", "explicacao": "Em espanhol, de + el vira del, e o sentido da visão é \"la vista\" (\"visión\" leva acento).", "exemplo": "El sentido de la vista es fundamental para el pintor.", "original": ""}], "segments": [{"t": "En esta "}, {"t": "pesquisa", "certo": "investigación", "tipo": "falso cognato"}, {"t": ", "}, {"t": "atentase para el", "certo": "se presta atención al", "tipo": "gramatica"}, {"t": " uso constante, en algunas obras rosianas, de los verbos \"ver\" y \"mirar\", así como de la referencia a los ojos de los "}, {"t": "personages", "certo": "personajes", "tipo": "ortografia"}, {"t": " - "}, {"t": "el que", "certo": "lo que", "tipo": "gramatica"}, {"t": " nos parece desvelar la importancia "}, {"t": "para el autor en crear", "certo": "que tiene para el autor crear", "tipo": "portunhol"}, {"t": " "}, {"t": "personages", "certo": "personajes", "tipo": "ortografia"}, {"t": " que tienen "}, {"t": "grande necessidad", "certo": "gran necesidad", "tipo": "gramatica"}, {"t": " de captar el mundo y hacer "}, {"t": "descobertas", "certo": "descubrimientos", "tipo": "portunhol"}, {"t": ", a partir, especialmente, "}, {"t": "de lo sentido de la vision", "certo": "del sentido de la vista", "tipo": "gramatica"}, {"t": "."}], "corrected": "En esta investigación, se presta atención al uso constante, en algunas obras rosianas, de los verbos \"ver\" y \"mirar\", así como de la referencia a los ojos de los personajes - lo que nos parece desvelar la importancia que tiene para el autor crear personajes que tienen gran necesidad de captar el mundo y hacer descubrimientos, a partir, especialmente, del sentido de la vista.", "revisar": ["apócope (gran, buen, primer)", "relativo neutro \"lo que\""], "modelo": "", "fto": 20, "ftoMax": 25, "ftoNote": "O sentido do original foi mantido; perdeu nuance em \"atenta-se para\", vertido por um verbo que não existe.", "omissoes": [], "omissionPenalty": 0, "score": 40.5};
     API.request = function(method, url, body) {
         if (url.indexOf('/api/plans?kind=macro') === 0) return delayed({ created_at:'2026-06-06T12:00:00Z', data_prova:'2027-08-06', plan_json:macroPlan });
         if (url.indexOf('/api/plans?kind=daily') === 0 && method === 'GET') return delayed([todayPlan]);
@@ -182,6 +184,11 @@ function enableVisualPreview() {
         if (url.indexOf('/api/activity?resource=performance&action=macro') === 0) return delayed({ data_prova:'2026-06-07', plan_json:macroPlan });
         if (url.indexOf('/api/activity?resource=performance&action=study') === 0) return delayed([{subject:'História do Brasil',duration_minutes:70,started_at:'2026-06-16T12:00:00Z'},{subject:'Português',duration_minutes:45,started_at:'2026-06-15T12:00:00Z'}]);
         if (url.indexOf('/api/activity?resource=performance') === 0) return delayed(performance);
+        if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
+        if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: PREVIEW_SAMPLE_GRADE, glossarySaved: true });
+        if (url.indexOf('/api/baron-chat?glossary=1') === 0) return delayed({ entries: url.indexOf('language=EN') > 0 || url.indexOf('language=FR') > 0 ? [] : PREVIEW_SAMPLE_GRADE.errors.map(function(e, i) {
+            return { id: i + 1, language: 'ES', original: e.original || ['Nesta pesquisa', 'atenta-se para o', 'personagens', 'o que', 'a importância para o autor em criar', 'personagens', 'grande necessidade', 'descobertas', 'do sentido da visão'][i] || '', wrong: e.trecho, correct: e.correcao, note: e.explicacao, example: e.exemplo, error_type: e.tipo, source: 'Versão: Prova do CACD 2024', times: e.trecho === 'personages' ? 2 : 1, last_seen: '2026-12-22T14:00:00Z' };
+        }).filter(function(e, i, a) { return a.findIndex(function(x) { return x.wrong === e.wrong; }) === i; }) });
         if (url.indexOf('/api/baron-chat') === 0) return delayed({ reply:'Modo preview ativo. Navegue livremente para revisar o visual.' });
         return delayed({});
     };
@@ -355,7 +362,10 @@ var BARON_POSES = {
     reading:  '/baron-reading-sm.png',
     thumbsup: '/baron-thumbsup-sm.png',
     thinking: '/baron-thinking-sm.png',
-    winking:  '/baron-winking-sm.png'
+    winking:  '/baron-winking-sm.png',
+    waving:   '/baron-waving-sm.png',
+    celebrating: '/baron-celebrating-sm.png',
+    listening: '/baron-listening-sm.png'
 };
 var BARON_TIPS = [
     // Síntese editorial dos Guias dos Aprovados de 2013 a 2025.
@@ -1134,16 +1144,16 @@ function avancarPlanoParaProximoDia() {
 // então o portal só abre o app ou o site.
 var NOJI_URL = 'https://noji.io/decks';
 
-// Datas sempre como DD-MM-AAAA (pedido do Rafael). Aceita "AAAA-MM-DD", ISO com hora ou Date.
+// Datas sempre como DD/MM/AAAA (pedido do Rafael). Aceita "AAAA-MM-DD", ISO com hora ou Date.
 function fmtData(value) {
     if (!value) return '';
     var m = typeof value === 'string' && value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (m) return m[3] + '-' + m[2] + '-' + m[1];
+    if (m) return m[3] + '/' + m[2] + '/' + m[1];
     var d = value instanceof Date ? value : new Date(value);
     if (isNaN(d.getTime())) return String(value);
     var parts = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d);
     function get(t) { return (parts.find(function(x) { return x.type === t; }) || {}).value || ''; }
-    return get('day') + '-' + get('month') + '-' + get('year');
+    return get('day') + '/' + get('month') + '/' + get('year');
 }
 
 function renderMasterWeekPanel(macro, opts) {
@@ -1757,7 +1767,7 @@ function conferirResposta(qi) {
     }).catch(function() {});
     if (gabEl) {
         gabEl.className = 'questao-gabarito show ' + (correct ? 'correct' : 'wrong');
-        var baronImg = correct ? '/baron-thumbsup-sm.png' : '/baron-thinking-sm.png';
+        var baronImg = correct ? '/baron-celebrating-sm.png' : '/baron-thinking-sm.png';
         var baronMsg = correct
             ? ['Excelente! Domínio de diplomata!','Perfeito! O Barão aprova!','Correto! Conhecimento sólido!','Muito bem! Assim se passa no CACD!'][Math.floor(Math.random()*4)]
             : ['Estude este ponto com atenção.','O Barão sugere rever este tema.','Não desanime — revise e avance!','Este tópico cai muito no CACD.'][Math.floor(Math.random()*4)];
@@ -3240,7 +3250,50 @@ function renderGuiaLangPractice() {
         row += '<button type="button" class="lp-link" onclick="startPractice(\'guia\',{language:\'' + code + '\',kind:\'' + k[0] + '\',source:\'' + (k[0] === 'redacao' ? 'aula' : 'prova') + '\',size:\'prova\'})">Simulado no tamanho da prova</button>';
         return row + '</div>';
     }).join('');
-    box.innerHTML = '<div class="lp-chips">' + chips + '</div>' + buttons + '<div id="lp-box-guia" class="lp-box"></div>';
+    box.innerHTML = '<div class="lp-chips">' + chips + '</div>' + buttons + '<div id="lp-box-guia" class="lp-box"></div>' +
+        '<div class="lp-row"><button type="button" class="btn btn-sm lp-secondary" onclick="toggleGlossary()"><i class="fas fa-book"></i> Caderno de correções</button>' +
+        '<span class="lp-meta">Seus erros dos treinos, com a forma certa, sem repetir.</span></div>' +
+        '<div id="lp-glossary" class="lp-box"></div>';
+    if (_lp.glossaryOpen) renderGlossary();
+}
+
+// ── Caderno de correções ────────────────────────────────────────────
+function toggleGlossary() {
+    _lp.glossaryOpen = !_lp.glossaryOpen;
+    if (!_lp.glossaryLang) _lp.glossaryLang = _lp.chosenLang || _lp.todayLang || 'ES';
+    if (_lp.glossaryOpen) renderGlossary();
+    else { var b = document.getElementById('lp-glossary'); if (b) b.innerHTML = ''; }
+}
+
+function renderGlossary() {
+    var box = document.getElementById('lp-glossary');
+    if (!box) return;
+    var code = _lp.glossaryLang || 'ES';
+    var chips = Object.keys(PRACTICE_LANGS).concat(['ALL']).map(function(c) {
+        return '<button type="button" class="lp-chip' + (c === code ? ' active' : '') + '" onclick="_lp.glossaryLang=\'' + c + '\';renderGlossary()">' + (c === 'ALL' ? 'Todas' : PRACTICE_LANGS[c].name) + '</button>';
+    }).join('');
+    box.innerHTML = '<div class="lp-exercise"><div class="lp-chips">' + chips + '</div><div id="lp-glossary-list"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></div>';
+    API.request('GET', '/api/baron-chat?glossary=1' + (code === 'ALL' ? '' : '&language=' + code)).catch(function() { return { entries: [], unavailable: true }; }).then(function(data) {
+        var list = document.getElementById('lp-glossary-list');
+        if (!list) return;
+        var entries = (data && data.entries) || [];
+        if (!entries.length) {
+            list.innerHTML = '<p class="lp-meta">' + (data && data.unavailable ? 'O caderno ainda não está disponível.' : 'Nenhum erro guardado ainda. Cada correção de versão, resumo ou redação entra aqui.') + '</p>';
+            return;
+        }
+        list.innerHTML = '<p class="lp-meta">' + entries.length + ' ' + (entries.length === 1 ? 'entrada' : 'entradas') + ', as mais recentes primeiro.</p>' +
+            '<table class="lp-glossary"><thead><tr><th>Português</th><th>Você escreveu</th><th>Forma certa</th></tr></thead><tbody>' +
+            entries.map(function(e) {
+                return '<tr><td>' + escapeHtml(e.original || '—') + '</td>' +
+                    '<td><del class="lp-wrong">' + escapeHtml(e.wrong) + '</del></td>' +
+                    '<td><strong class="lp-right">' + escapeHtml(e.correct) + '</strong>' +
+                      (e.note ? '<div class="lp-meta">' + escapeHtml(e.note) + '</div>' : '') + (e.example ? '<div class="lp-example">Exemplo: <em>' + escapeHtml(e.example) + '</em></div>' : '') +
+                      '<div class="lp-meta">' + (code === 'ALL' && PRACTICE_LANGS[e.language] ? PRACTICE_LANGS[e.language].name + ' · ' : '') +
+                        escapeHtml(LP_TYPE_LABEL[e.error_type] || e.error_type || '') + ' · ' + fmtData(e.last_seen) +
+                        (e.times > 1 ? ' · <strong>errou ' + e.times + ' vezes</strong>' : '') +
+                        (e.source ? ' · ' + escapeHtml(e.source) : '') + '</div></td></tr>';
+            }).join('') + '</tbody></table>';
+    });
 }
 
 // Indicações da professora de espanhol (doc "LEITURAS ESPANHOL" no Drive): teoria e exercícios gratuitos no Lingolia
@@ -3328,12 +3381,60 @@ function submitPractice(where) {
     out.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> O Barão está corrigindo…</div>';
     API.request('POST', '/api/baron-chat', {
         action: 'correct', language: ex.language, kind: ex.kind, titulo: ex.titulo,
-        instrucao: ex.instrucao, texto: ex.texto, resposta: answer, referencia: ex.referencia || ''
+        instrucao: ex.instrucao, texto: ex.texto, resposta: answer, referencia: ex.referencia || '', size: ex.size || ''
     }).then(function(r) {
-        out.innerHTML = '<div class="lp-correction">' + formatBaronText(r.correction) + '</div>';
+        out.innerHTML = '<div class="lp-correction">' + (r.grade ? renderPracticeGrade(r.grade) : formatBaronText(r.correction)) +
+            (r.grade && r.grade.errors && r.grade.errors.length && r.glossarySaved !== false ? '<p class="lp-meta"><i class="fas fa-book"></i> Os erros foram guardados no seu caderno de correções.</p>' : '') + '</div>';
+        if (_lp.glossaryOpen) renderGlossary();
     }).catch(function(err) {
         out.innerHTML = '<p class="lp-meta">A correção falhou' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '. Seu texto continua aqui; tente de novo.</p>';
     }).then(function() { if (btn) btn.disabled = false; });
+}
+
+// Correção na escala da banca: notas por critério, o texto do aluno marcado
+// (erro riscado em vermelho, forma certa em verde), versão corrigida e lista de erros.
+var LP_TYPE_LABEL = { sentido: 'sentido', gramatica: 'gramática', ortografia: 'ortografia', acentuacao: 'acentuação', vocabulario: 'vocabulário', regencia: 'regência', portunhol: 'portunhol', 'falso cognato': 'falso cognato', registro: 'registro', pontuacao: 'pontuação' };
+function lpNum(n) { return String(Math.round(Number(n || 0) * 100) / 100).replace('.', ','); }
+function lpText(t) { return escapeHtml(t).replace(/\n/g, '<br>'); }
+function renderPracticeGrade(g) {
+    var rows = [];
+    if (g.kind === 'versao') {
+        rows.push(['Fidelidade ao original (FTO)', lpNum(g.fto) + ' de ' + g.ftoMax, g.ftoNote]);
+        rows.push(['Correção e propriedade da linguagem (CGPL)', lpNum(g.cgpl) + ' de ' + g.cgplMax, g.cgplMax + ' − 0,5 × ' + g.ne + ' erro(s) de língua']);
+        rows.push(['Omissões', g.omissionPenalty ? '−' + lpNum(g.omissionPenalty) : '0', '0,5 por omissão pequena; 1 por frase ou trecho']);
+    } else if (g.kind === 'resumo') {
+        rows.push(['Capacidade de síntese e concisão (CSC)', lpNum(g.csc) + ' de ' + g.cscMax, g.cscNote]);
+        rows.push(['Correção e propriedade da linguagem (CGPL)', lpNum(g.cgpl) + ' de ' + g.cgplMax, g.cgplMax + ' − 0,5 × ' + g.ne + ' erro(s) de língua']);
+    } else {
+        rows.push(['Apresentação, estilo e coerência (A)', lpNum(g.a) + ' de ' + g.aMax, '']);
+        rows.push(['Argumentação (B)', lpNum(g.b) + ' de ' + g.bMax, '']);
+        rows.push(['Análise e reflexão (C)', lpNum(g.c) + ' de ' + g.cMax, g.abcNote]);
+        rows.push(['Correção e propriedade da linguagem (CGPL)', lpNum(g.cgpl) + ' de ' + g.cgplMax, g.cgplMax + ' − 0,5 × ' + g.ne + ' erro(s) de língua']);
+        if (g.linesEstimate) rows.push(['Linhas abaixo do mínimo (PTL)', g.ptl ? '−' + lpNum(g.ptl) : '0', 'cerca de ' + g.linesEstimate + ' linhas, pelo número de palavras']);
+    }
+    var html = '<p><strong>' + (g.kind === 'versao' ? 'Tradução com correções incorporadas' : 'Seu texto com correções incorporadas') + ':</strong></p><div class="lp-marked">' + (g.segments || []).map(function(sg) {
+        if (sg.certo == null) return lpText(sg.t);
+        return '<del class="lp-wrong">' + lpText(sg.t) + '</del> <strong class="lp-right">' + lpText(sg.certo) + '</strong>';
+    }).join('') + '</div>';
+    if (!(g.errors || []).length) html += '<p class="lp-meta">Nenhum erro marcado.</p>';
+    if ((g.errors || []).length) {
+        html += '<p><strong>Erros (' + g.errors.length + '):</strong></p><ul class="lp-errors">' + g.errors.map(function(e) {
+            return '<li><del class="lp-wrong">' + escapeHtml(e.trecho) + '</del> → <strong class="lp-right">' + escapeHtml(e.correcao) + '</strong> <span class="lp-tag">' + escapeHtml(LP_TYPE_LABEL[e.tipo] || e.tipo) + '</span>' + (e.explicacao ? '<div>' + escapeHtml(e.explicacao) + '</div>' : '') + (e.exemplo ? '<div class="lp-example">Exemplo: <em>' + escapeHtml(e.exemplo) + '</em></div>' : '') + '</li>';
+        }).join('') + '</ul>';
+    }
+    html += '<p class="lp-score"><strong>Nota na escala da banca: ' + lpNum(g.score) + ' de ' + g.total + '</strong></p>' +
+        '<table class="lp-criteria">' + rows.map(function(r) {
+            return '<tr><td>' + escapeHtml(r[0]) + (r[2] ? '<div class="lp-meta">' + escapeHtml(r[2]) + '</div>' : '') + '</td><td class="lp-criteria-n">' + escapeHtml(r[1]) + '</td></tr>';
+        }).join('') + '</table>';
+    html += '<p><strong>Versão corrigida:</strong></p><div class="lp-clean">' + lpText(g.corrected) + '</div>';
+    if ((g.omissoes || []).length) {
+        html += '<p><strong>Omissões:</strong></p><ul class="lp-errors">' + g.omissoes.map(function(o) {
+            return '<li>"' + escapeHtml(o.trecho) + '" <span class="lp-tag">' + (o.tipo === 2 ? 'tipo 2, −1' : 'tipo 1, −0,5') + '</span></li>';
+        }).join('') + '</ul>';
+    }
+    if ((g.revisar || []).length) html += '<p><strong>O que revisar:</strong> ' + g.revisar.map(escapeHtml).join('; ') + '</p>';
+    if (g.modelo) html += '<details class="lp-model"><summary>' + (g.kind === 'resumo' ? 'Um resumo modelo' : 'Uma versão modelo') + '</summary><div class="lp-clean">' + lpText(g.modelo) + '</div></details>';
+    return html;
 }
 
 // ── Cadernos do GoodNotes ───────────────────────────────────────────
@@ -3510,7 +3611,8 @@ function renderStudentGuia() {
     var firstName = state.user && state.user.name ? escapeHtml(state.user.name.split(' ')[0]) : '';
     app.innerHTML = renderNavbar(studentNav()) + '<div class="container"><div class="page-content guia-page">' +
         '<div class="guia-header">' +
-          '<img src="/baron-thumbsup-sm.png" alt="Barão" class="guia-avatar" onerror="this.src=\'/baron-avatar.png\'">' +
+          '<p id="topo-clima" class="topo-clima" aria-live="polite"></p>' +
+          '<img src="/baron-waving-sm.png" alt="Barão" class="guia-avatar" onerror="this.src=\'/baron-avatar.png\'">' +
           '<div><p class="guia-kicker">Seu Guia</p><h1>Olá' + (firstName ? ', ' + firstName : '') + '</h1>' +
           '<div id="guia-status" class="guia-status"><i class="fas fa-spinner fa-spin"></i> Olhando seu plano…</div></div>' +
         '</div>' +
@@ -3551,6 +3653,7 @@ function renderStudentGuia() {
           '</section>' +
         '</div>' +
     '</div></div>';
+    if (window.atualizarPaisagemEClima) window.atualizarPaisagemEClima();
 
     API.request('GET', '/api/plans?kind=macro').catch(function() { return null; }).then(function(macro) {
         var st = guiaStatus(macro && macro.plan_json);

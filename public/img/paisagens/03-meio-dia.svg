@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+<title>Meio-dia</title><desc>Marfim, céu claro e sol alto. Variação da paisagem em aguada do EduFlow.</desc>
+<defs>
+<linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="24%"><stop offset="0" stop-color="#F7FBFD"/><stop offset=".55" stop-color="#DDEDF6"/><stop offset="1" stop-color="#C6DFEE"/></linearGradient>
+<linearGradient id="mist" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#F9FAF6" stop-opacity="0"/><stop offset=".58" stop-color="#F9FAF6" stop-opacity="0.45"/><stop offset="1" stop-color="#F9FAF6" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#F5C85A" stop-opacity=".45"/><stop offset="1" stop-color="#E4B552" stop-opacity="0"/></radialGradient>
+<linearGradient id="veil" x1="0%" x2="100%"><stop offset="0" stop-color="#FDFCFA" stop-opacity="0.43"/><stop offset=".55" stop-color="#FDFCFA" stop-opacity=".02"/><stop offset="1" stop-color="#FDFCFA" stop-opacity="0"/></linearGradient>
+<filter id="wash" x="-8%" y="-15%" width="116%" height="130%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="wash2" x="-8%" y="-15%" width="116%" height="130%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="cloud" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1200" height="260" fill="url(#sky)"/>
+
+
+<ellipse cx="946" cy="30" rx="87" ry="77" fill="url(#glow)"/><circle cx="946" cy="34" r="27" fill="#F2BE45" opacity="0.92"/>
+
+
+<path filter="url(#wash2)" fill="#7D9E91" fill-opacity="0.21" d="M0 170 C80 150 130 95 200 110 C260 122 300 70 370 60 C440 50 480 120 560 125 C630 130 680 80 760 72 C840 64 880 118 960 120 C1040 122 1100 90 1200 98 L1200 260 L0 260Z"/>
+<rect y="118" width="1200" height="66" fill="url(#mist)"/>
+<path filter="url(#wash)" fill="#53796A" fill-opacity="0.29" d="M0 210 C90 196 150 150 230 162 C300 172 330 128 400 122 C470 116 510 176 600 180 C690 184 720 140 800 136 C880 132 930 184 1020 186 C1100 188 1150 168 1200 172 L1200 260 L0 260Z"/>
+<rect y="182" width="1200" height="45" fill="url(#mist)"/>
+<path filter="url(#wash)" fill="#426254" fill-opacity="0.31" d="M0 244 C120 234 190 212 290 218 C380 224 420 238 520 236 C620 234 680 214 780 216 C880 218 940 240 1040 238 C1110 236 1160 228 1200 230 L1200 260 L0 260Z"/>
+
+<g stroke="#3E594C" stroke-opacity="0.43" stroke-linecap="round" fill="none"><path d="M1080 236 L1080 196" stroke-width="2.4"/><path d="M1080 204 C1068 202 1062 206 1056 210 M1080 204 C1092 200 1098 204 1104 208 M1080 214 C1066 212 1060 216 1052 220 M1080 214 C1094 211 1100 214 1108 218 M1080 196 C1074 194 1070 197 1066 200 M1080 196 C1087 193 1090 196 1094 198" stroke-width="2"/></g>
+
+<rect width="1200" height="260" fill="url(#veil)"/>
+</svg>

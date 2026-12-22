@@ -171,6 +171,17 @@ module.exports = async function handler(req, res) {
             return res.status(200).json({ material });
         }
 
+        // GET ?glossary=1&language=ES: caderno de correções do aluno
+        if (req.method === 'GET' && req.query && req.query.glossary) {
+            let q = getSupabase().from('language_glossary')
+                .select('id, language, original, wrong, correct, note, example, error_type, source, times, first_seen, last_seen')
+                .eq('user_id', user.id).order('last_seen', { ascending: false }).limit(500);
+            if (req.query.language && practice.LANGS[req.query.language]) q = q.eq('language', req.query.language);
+            const { data, error } = await q;
+            if (error) return res.status(200).json({ entries: [], unavailable: true });
+            return res.status(200).json({ entries: data || [] });
+        }
+
         // GET ?notebooks=1: cadernos do GoodNotes que o portal consegue ler
         if (req.method === 'GET' && req.query && req.query.notebooks) {
             try {
@@ -242,18 +253,34 @@ module.exports = async function handler(req, res) {
         if (req.body && req.body.action === 'correct') {
             const { language, kind, instrucao, texto, resposta, referencia, titulo } = req.body;
             if (!practice.LANGS[language] || !resposta || !String(resposta).trim()) return res.status(400).json({ error: 'Escreva sua resposta antes de pedir a correção.' });
-            const rawCorrection = await callDeepSeek(practice.correctionPrompt({
+            if (!practice.CRITERIA[kind] || !practice.CRITERIA[kind][language]) return res.status(400).json({ error: 'Esse tipo de exercício não cai nessa língua.' });
+            const answer = String(resposta).slice(0, 12000);
+            const raw = await callDeepSeek(practice.correctionPrompt({
                 code: language, kind, instruction: instrucao, text: String(texto || '').slice(0, 9000),
-                answer: String(resposta).slice(0, 12000), reference: String(referencia || '').slice(0, 6000)
-            }), { model: 'deepseek-v4-pro', maxTokens: 3500 });
-            const correction = practice.cleanCorrection(rawCorrection, resposta);
+                answer, reference: String(referencia || '').slice(0, 6000)
+            }), { model: 'deepseek-v4-pro', maxTokens: 5000, json: true });
+            let grade;
+            try {
+                grade = practice.gradeCorrection({ code: language, kind, size: req.body.size, answer, parsed: practice.parseJson(raw) });
+            } catch (e) {
+                console.error('Practice grade parse error:', e.message);
+                return res.status(502).json({ error: 'A correção veio incompleta. Tente de novo.' });
+            }
+            const correction = practice.gradeToText(grade);
             const tag = '[Treino de ' + practice.LANGS[language].name + ' – ' + (practice.KIND_LABEL[kind] || kind) + (titulo ? ': ' + titulo : '') + ']';
             const { error: saveError } = await getSupabase().from('baron_messages').insert([
                 { user_id: user.id, role: 'user', created_at: new Date(Date.now() - 1000).toISOString(), content: tag + '\n' + String(resposta).trim().slice(0, 4000) },
                 { user_id: user.id, role: 'assistant', created_at: new Date().toISOString(), content: correction }
             ]);
             if (saveError) console.error('Practice save error:', saveError);
-            return res.status(200).json({ correction });
+            let glossarySaved = true;
+            try {
+                await practice.saveGlossary(getSupabase(), user.id, grade, (practice.KIND_LABEL[kind] || kind) + (titulo ? ': ' + titulo : ''));
+            } catch (e) {
+                glossarySaved = false;
+                console.error('Glossary save error:', e.message || e);
+            }
+            return res.status(200).json({ correction, grade, glossarySaved });
         }
 
         const { message } = req.body || {};
