@@ -3416,7 +3416,7 @@ function renderPracticeGrade(g) {
         '<table class="lp-criteria">' + rows.map(function(r) {
             return '<tr><td>' + escapeHtml(r[0]) + (r[2] ? '<div class="lp-meta">' + escapeHtml(r[2]) + '</div>' : '') + '</td><td class="lp-criteria-n">' + escapeHtml(r[1]) + '</td></tr>';
         }).join('') + '</table>';
-    html += '<p><strong>Seu texto, corrigido:</strong></p><div class="lp-marked">' + (g.segments || []).map(function(sg) {
+    html += '<p><strong>' + (g.kind === 'versao' ? 'Tradução com correções incorporadas' : 'Seu texto com correções incorporadas') + ':</strong></p><div class="lp-marked">' + (g.segments || []).map(function(sg) {
         if (sg.certo == null) return lpText(sg.t);
         return '<del class="lp-wrong">' + lpText(sg.t) + '</del> <strong class="lp-right">' + lpText(sg.certo) + '</strong>';
     }).join('') + '</div>';
