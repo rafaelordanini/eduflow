@@ -4,11 +4,11 @@
    basta tirar o <link> deste arquivo do index.html.
    ============================================================ */
 :root{
-  --bg:#F3EEE3;--bg-secondary:#ECE5D6;--surface:#FBF8F1;--surface-hover:#F1ECE0;
+  --bg:#FBFAF7;--bg-secondary:#F5F3EE;--surface:#FFFFFF;--surface-hover:#F6F5F1;
   --primary:#3B6656;--primary-hover:#2E5244;--primary-light:rgba(59,102,86,.09);
   --accent:#A8865A;--accent-hover:#8E7049;--accent-light:rgba(168,134,90,.13);
   --seal:#A9432F;--text:#2A2925;--text-strong:#1E1D1A;--text-secondary:#5F5B52;--text-muted:#8A857A;
-  --border:#E2DACA;--border-warm:#DDD3C0;--mist:#C9D6CC;--jade-soft:#6E9584;
+  --border:#E8E5DE;--border-warm:#E3DFD6;--mist:#C9D6CC;--jade-soft:#6E9584;
   --shadow-sm:0 1px 2px rgba(42,41,37,.04);--shadow-md:0 6px 18px rgba(42,41,37,.06);--shadow-lg:0 14px 40px rgba(42,41,37,.08);
   --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:22px;--transition:.35s ease;
   --ink-line:rgba(42,41,37,.14);
@@ -18,14 +18,14 @@
 body{
   background-color:var(--bg);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .31 0 0 0 0 .24 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 80% 0%,rgba(201,214,204,.35),transparent 45%),
-    linear-gradient(180deg,#F6F2E9,#F1EBDF);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .4 0 0 0 0 .38 0 0 0 .025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 80% 0%,rgba(214,226,219,.30),transparent 45%),
+    linear-gradient(180deg,#FDFCFA,#F8F7F3);
   letter-spacing:.005em;
 }
 body::before{
   content:'';position:fixed;inset:auto 0 0 0;top:auto;height:42vh;pointer-events:none;z-index:-1;opacity:1;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23b)' fill='%233B6656' fill-opacity='.05' d='M0 300 C120 230 200 170 300 210 C380 240 430 150 520 120 C600 95 660 190 760 200 C860 210 900 120 1000 100 C1100 80 1180 180 1280 170 C1360 162 1400 140 1440 150 L1440 400 L0 400Z'/%3E%3Cpath filter='url(%23b)' fill='%232A2925' fill-opacity='.045' d='M0 340 C140 300 220 260 330 285 C430 308 500 240 600 235 C700 230 760 300 880 300 C990 300 1050 250 1160 255 C1270 260 1340 300 1440 290 L1440 400 L0 400Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23b)' fill='%233B6656' fill-opacity='.035' d='M0 300 C120 230 200 170 300 210 C380 240 430 150 520 120 C600 95 660 190 760 200 C860 210 900 120 1000 100 C1100 80 1180 180 1280 170 C1360 162 1400 140 1440 150 L1440 400 L0 400Z'/%3E%3Cpath filter='url(%23b)' fill='%232A2925' fill-opacity='.03' d='M0 340 C140 300 220 260 330 285 C430 308 500 240 600 235 C700 230 760 300 880 300 C990 300 1050 250 1160 255 C1270 260 1340 300 1440 290 L1440 400 L0 400Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;
 }
 body::after{
   content:'';position:fixed;left:3vw;right:auto;top:auto;bottom:6vh;width:min(22vw,260px);height:min(22vw,260px);pointer-events:none;z-index:-1;opacity:.35;filter:none;
@@ -38,13 +38,13 @@ h1,h2,h3,h4,.brand-title,.display-title{color:var(--text-strong);font-weight:600
 @keyframes taoFade{from{opacity:0}to{opacity:1}}
 
 /* Navegação: papel com uma linha de tinta */
-.navbar{background:rgba(246,242,233,.88);border-bottom:1px solid var(--ink-line);backdrop-filter:blur(14px)}
+.navbar{background:rgba(253,252,250,.9);border-bottom:1px solid var(--ink-line);backdrop-filter:blur(14px)}
 .navbar-links button{border-radius:0;position:relative;color:var(--text-secondary)}
 .navbar-links button:hover,.navbar-links button.active{background:transparent;color:var(--text-strong)}
 .navbar-links button.active::after{content:'';position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--seal);opacity:.8}
 
 /* Cartões: planos, borda fina, sem pular ao passar o mouse */
-.card,.form-card,.progress-card,.lesson-item{background:rgba(251,248,241,.86);border:1px solid var(--border);box-shadow:none}
+.card,.form-card,.progress-card,.lesson-item{background:#FFFFFF;border:1px solid var(--border);box-shadow:none}
 .card:hover{transform:none;box-shadow:var(--shadow-md)}
 .lesson-item:hover{background:var(--surface)}
 
@@ -74,7 +74,7 @@ h1,h2,h3,h4,.brand-title,.display-title{color:var(--text-strong);font-weight:600
 .btn-secondary{background:transparent;border:1px solid var(--border-warm)}
 
 /* Campos e etiquetas */
-input,textarea,select{background:rgba(255,253,248,.8);border-color:var(--border-warm);border-radius:var(--radius-sm)}
+input,textarea,select{background:#FFFFFF;border-color:var(--border-warm);border-radius:var(--radius-sm)}
 .card-tag,.tag,.macro-badge,.zen-pill{background:transparent;border:1px solid var(--border-warm);color:var(--text-secondary)}
 
 /* Barras de progresso: um traço de pincel */
@@ -82,7 +82,7 @@ input,textarea,select{background:rgba(255,253,248,.8);border-color:var(--border-
 .card-progress-bar .fill,.progress-bar-full .fill{background:linear-gradient(90deg,var(--primary),var(--jade-soft))}
 
 /* Tela de entrada */
-.login-card{background:rgba(251,248,241,.92);border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+.login-card{background:rgba(255,255,255,.95);border:1px solid var(--border);box-shadow:var(--shadow-lg)}
 
 /* Línguas mantêm o tom de terracota, mais suave */
 body.track-languages{--primary:#A9643A;--primary-hover:#8F5330;--primary-light:rgba(169,100,58,.09);--jade-soft:#C99470}
@@ -101,18 +101,18 @@ body.track-languages{--primary:#A9643A;--primary-hover:#8F5330;--primary-light:r
   background:url("../img/paisagem.svg") center bottom/cover no-repeat;
   border:1px solid var(--border);
 }
-.guia-header::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,241,230,.78) 0%,rgba(246,241,230,.35) 45%,rgba(246,241,230,0) 70%);pointer-events:none}
+.guia-header::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(253,252,250,.85) 0%,rgba(253,252,250,.4) 45%,rgba(253,252,250,0) 70%);pointer-events:none}
 .guia-header>*{position:relative;z-index:1}
 .guia-header h1{font-size:3rem;color:var(--text-strong)}
 .guia-kicker{color:var(--seal)!important;letter-spacing:.18em}
-.guia-status{background:rgba(251,248,241,.9)!important;border-color:var(--border-warm)!important}
+.guia-status{background:rgba(255,255,255,.92)!important;border-color:var(--border-warm)!important}
 
 /* Topo de Matérias e das outras páginas: a mesma paisagem, mais baixa */
 .subjects-intro,.zen-page-title{
   position:relative;padding:30px 32px 26px;border-radius:var(--radius-lg);overflow:hidden;
   background:url("../img/paisagem.svg") center bottom/cover no-repeat;border:1px solid var(--border);
 }
-.subjects-intro::after,.zen-page-title::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,241,230,.85),rgba(246,241,230,.4) 55%,rgba(246,241,230,.1));pointer-events:none}
+.subjects-intro::after,.zen-page-title::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(253,252,250,.9),rgba(253,252,250,.45) 55%,rgba(253,252,250,.1));pointer-events:none}
 .subjects-intro>*,.zen-page-title>*{position:relative;z-index:1}
 
 /* Títulos de seção: tinta escura com um selo vermelho quadrado */
@@ -132,12 +132,12 @@ body.track-languages{--primary:#A9643A;--primary-hover:#8F5330;--primary-light:r
 hr{border:none;height:10px;background:url("../img/pincel.svg") left center/100% 100% no-repeat}
 
 /* Cartões: cor de papel, sem sombra e com mais espaço */
-.card,.form-card,.progress-card,.lesson-item,.guia-card{background:#FAF6EC;box-shadow:none!important}
+.card,.form-card,.progress-card,.lesson-item,.guia-card{background:#FFFFFF;box-shadow:none!important}
 .card:hover{box-shadow:none!important;border-color:var(--border-warm)}
 .guia-section{margin-bottom:38px}
 .grid{gap:26px}
 .lesson-list{gap:12px}
-.guia-chat{background:#FAF6EC;box-shadow:none}
+.guia-chat{background:#FFFFFF;box-shadow:none}
 
 @media(max-width:768px){
   .guia-header{min-height:180px;padding:22px 20px}
