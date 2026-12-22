@@ -552,4 +552,5 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .navbar-brand span{grid-column:2;align-self:end}
 .navbar-brand::after{position:static;margin:0;grid-column:2;align-self:start;line-height:1.1;white-space:nowrap}
 .navbar-inner > div:first-child{margin-right:14px}
-@media(max-width:1180px){.navbar-brand::after{display:none}.navbar-brand span{align-self:center;grid-row:1 / span 2}}
+@media(max-width:1360px){.navbar-brand::after{display:none}.navbar-brand span{align-self:center;grid-row:1 / span 2}}
+@media(min-width:769px) and (max-width:1180px){.navbar-user > span{display:none}}
