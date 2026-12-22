@@ -3331,12 +3331,58 @@ function submitPractice(where) {
     out.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> O Barão está corrigindo…</div>';
     API.request('POST', '/api/baron-chat', {
         action: 'correct', language: ex.language, kind: ex.kind, titulo: ex.titulo,
-        instrucao: ex.instrucao, texto: ex.texto, resposta: answer, referencia: ex.referencia || ''
+        instrucao: ex.instrucao, texto: ex.texto, resposta: answer, referencia: ex.referencia || '', size: ex.size || ''
     }).then(function(r) {
-        out.innerHTML = '<div class="lp-correction">' + formatBaronText(r.correction) + '</div>';
+        out.innerHTML = '<div class="lp-correction">' + (r.grade ? renderPracticeGrade(r.grade) : formatBaronText(r.correction)) + '</div>';
     }).catch(function(err) {
         out.innerHTML = '<p class="lp-meta">A correção falhou' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '. Seu texto continua aqui; tente de novo.</p>';
     }).then(function() { if (btn) btn.disabled = false; });
+}
+
+// Correção na escala da banca: notas por critério, o texto do aluno marcado
+// (erro riscado em vermelho, forma certa em verde), versão corrigida e lista de erros.
+var LP_TYPE_LABEL = { sentido: 'sentido', gramatica: 'gramática', ortografia: 'ortografia', acentuacao: 'acentuação', vocabulario: 'vocabulário', regencia: 'regência', portunhol: 'portunhol', 'falso cognato': 'falso cognato', registro: 'registro', pontuacao: 'pontuação' };
+function lpNum(n) { return String(Math.round(Number(n || 0) * 100) / 100).replace('.', ','); }
+function lpText(t) { return escapeHtml(t).replace(/\n/g, '<br>'); }
+function renderPracticeGrade(g) {
+    var rows = [];
+    if (g.kind === 'versao') {
+        rows.push(['Fidelidade ao original (FTO)', lpNum(g.fto) + ' de ' + g.ftoMax, g.ftoNote]);
+        rows.push(['Correção e propriedade da linguagem (CGPL)', lpNum(g.cgpl) + ' de ' + g.cgplMax, g.cgplMax + ' − 0,5 × ' + g.ne + ' erro(s) de língua']);
+        rows.push(['Omissões', g.omissionPenalty ? '−' + lpNum(g.omissionPenalty) : '0', '0,5 por omissão pequena; 1 por frase ou trecho']);
+    } else if (g.kind === 'resumo') {
+        rows.push(['Capacidade de síntese e concisão (CSC)', lpNum(g.csc) + ' de ' + g.cscMax, g.cscNote]);
+        rows.push(['Correção e propriedade da linguagem (CGPL)', lpNum(g.cgpl) + ' de ' + g.cgplMax, g.cgplMax + ' − 0,5 × ' + g.ne + ' erro(s) de língua']);
+    } else {
+        rows.push(['Apresentação, estilo e coerência (A)', lpNum(g.a) + ' de ' + g.aMax, '']);
+        rows.push(['Argumentação (B)', lpNum(g.b) + ' de ' + g.bMax, '']);
+        rows.push(['Análise e reflexão (C)', lpNum(g.c) + ' de ' + g.cMax, g.abcNote]);
+        rows.push(['Correção e propriedade da linguagem (CGPL)', lpNum(g.cgpl) + ' de ' + g.cgplMax, g.cgplMax + ' − 0,5 × ' + g.ne + ' erro(s) de língua']);
+        if (g.linesEstimate) rows.push(['Linhas abaixo do mínimo (PTL)', g.ptl ? '−' + lpNum(g.ptl) : '0', 'cerca de ' + g.linesEstimate + ' linhas, pelo número de palavras']);
+    }
+    var html = '<p class="lp-score"><strong>Nota na escala da banca: ' + lpNum(g.score) + ' de ' + g.total + '</strong></p>' +
+        '<table class="lp-criteria">' + rows.map(function(r) {
+            return '<tr><td>' + escapeHtml(r[0]) + (r[2] ? '<div class="lp-meta">' + escapeHtml(r[2]) + '</div>' : '') + '</td><td class="lp-criteria-n">' + escapeHtml(r[1]) + '</td></tr>';
+        }).join('') + '</table>';
+    html += '<p><strong>Seu texto, corrigido:</strong></p><div class="lp-marked">' + (g.segments || []).map(function(sg) {
+        if (sg.certo == null) return lpText(sg.t);
+        return '<del class="lp-wrong">' + lpText(sg.t) + '</del> <strong class="lp-right">' + lpText(sg.certo) + '</strong>';
+    }).join('') + '</div>';
+    if (!(g.errors || []).length) html += '<p class="lp-meta">Nenhum erro marcado.</p>';
+    html += '<p><strong>Versão corrigida:</strong></p><div class="lp-clean">' + lpText(g.corrected) + '</div>';
+    if ((g.errors || []).length) {
+        html += '<p><strong>Erros (' + g.errors.length + '):</strong></p><ul class="lp-errors">' + g.errors.map(function(e) {
+            return '<li><del class="lp-wrong">' + escapeHtml(e.trecho) + '</del> → <strong class="lp-right">' + escapeHtml(e.correcao) + '</strong> <span class="lp-tag">' + escapeHtml(LP_TYPE_LABEL[e.tipo] || e.tipo) + '</span>' + (e.explicacao ? ': ' + escapeHtml(e.explicacao) : '') + '</li>';
+        }).join('') + '</ul>';
+    }
+    if ((g.omissoes || []).length) {
+        html += '<p><strong>Omissões:</strong></p><ul class="lp-errors">' + g.omissoes.map(function(o) {
+            return '<li>"' + escapeHtml(o.trecho) + '" <span class="lp-tag">' + (o.tipo === 2 ? 'tipo 2, −1' : 'tipo 1, −0,5') + '</span></li>';
+        }).join('') + '</ul>';
+    }
+    if ((g.revisar || []).length) html += '<p><strong>O que revisar:</strong> ' + g.revisar.map(escapeHtml).join('; ') + '</p>';
+    if (g.modelo) html += '<details class="lp-model"><summary>' + (g.kind === 'resumo' ? 'Um resumo modelo' : 'Uma versão modelo') + '</summary><div class="lp-clean">' + lpText(g.modelo) + '</div></details>';
+    return html;
 }
 
 // ── Cadernos do GoodNotes ───────────────────────────────────────────
