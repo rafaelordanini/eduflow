@@ -554,3 +554,11 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .navbar-inner > div:first-child{margin-right:14px}
 @media(max-width:1360px){.navbar-brand::after{display:none}.navbar-brand span{align-self:center;grid-row:1 / span 2}}
 @media(min-width:769px) and (max-width:1180px){.navbar-user > span{display:none}}
+.nb-viewer{position:fixed;inset:0;z-index:2000;background:rgba(30,32,30,.92);display:flex;flex-direction:column}
+.nb-viewer-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--surface,#fbfaf6);border-bottom:1px solid var(--border,#e6e1d6)}
+.nb-viewer-bar strong{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-viewer-bar .lp-meta{flex:1}
+.nb-viewer-close{border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--text,#333);padding:4px 8px}
+.nb-viewer-pages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px;-webkit-overflow-scrolling:touch}
+.nb-viewer-pages canvas{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3);max-width:100%;height:auto}
+.nb-viewer-pages .loading-spinner{color:#eee}

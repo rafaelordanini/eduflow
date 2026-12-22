@@ -207,6 +207,24 @@ module.exports = async function handler(req, res) {
             return res.status(200).json({ attempt: data });
         }
 
+        // GET ?notebookPdf=ID&part=N: um pedaço do PDF do caderno, para a janela de leitura no site
+        if (req.method === 'GET' && req.query && req.query.notebookPdf) {
+            const fileId = String(req.query.notebookPdf);
+            if (!/^[A-Za-z0-9_-]{10,}$/.test(fileId)) return res.status(400).json({ error: 'Caderno inválido.' });
+            try {
+                const { data: subjects } = await getSupabase().from('subjects').select('id, name');
+                const chunk = await goodnotes.notebookPdfChunk(fileId, parseInt(req.query.part || '0', 10), subjects || []);
+                res.setHeader('Content-Type', 'application/octet-stream');
+                res.setHeader('X-Notebook-Parts', String(chunk.parts));
+                res.setHeader('X-Notebook-Size', String(chunk.size));
+                res.setHeader('Cache-Control', 'private, no-store');
+                return res.status(200).send(chunk.buffer);
+            } catch (err) {
+                if (err instanceof goodnotes.NotebookAccessError) return res.status(404).json({ error: err.message });
+                throw err;
+            }
+        }
+
         // GET ?notebooks=1: cadernos do GoodNotes que o portal consegue ler
         if (req.method === 'GET' && req.query && req.query.notebooks) {
             try {
