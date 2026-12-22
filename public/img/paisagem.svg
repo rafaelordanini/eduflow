@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6F1E6"/>
+      <stop offset="1" stop-color="#EDE5D4"/>
+    </linearGradient>
+    <linearGradient id="nevoa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3EDE1" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#F3EDE1" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#F3EDE1" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="aguada" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="aguada2" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="260" fill="url(#ceu)"/>
+  <circle cx="930" cy="70" r="30" fill="#A9432F" fill-opacity=".55"/>
+  <path filter="url(#aguada2)" fill="#5F7A6E" fill-opacity=".28"
+        d="M0 170 C80 150 130 95 200 110 C260 122 300 70 370 60 C440 50 480 120 560 125 C630 130 680 80 760 72 C840 64 880 118 960 120 C1040 122 1100 90 1200 98 L1200 260 L0 260Z"/>
+  <rect y="118" width="1200" height="60" fill="url(#nevoa)"/>
+  <path filter="url(#aguada)" fill="#3B5A4E" fill-opacity=".42"
+        d="M0 210 C90 196 150 150 230 162 C300 172 330 128 400 122 C470 116 510 176 600 180 C690 184 720 140 800 136 C880 132 930 184 1020 186 C1100 188 1150 168 1200 172 L1200 260 L0 260Z"/>
+  <rect y="182" width="1200" height="40" fill="url(#nevoa)"/>
+  <path filter="url(#aguada)" fill="#2A2925" fill-opacity=".55"
+        d="M0 244 C120 234 190 212 290 218 C380 224 420 238 520 236 C620 234 680 214 780 216 C880 218 940 240 1040 238 C1110 236 1160 228 1200 230 L1200 260 L0 260Z"/>
+  <g stroke="#2A2925" stroke-opacity=".6" stroke-linecap="round" fill="none">
+    <path d="M1080 236 L1080 196" stroke-width="2.4"/>
+    <path d="M1080 204 C1068 202 1062 206 1056 210 M1080 204 C1092 200 1098 204 1104 208 M1080 214 C1066 212 1060 216 1052 220 M1080 214 C1094 211 1100 214 1108 218 M1080 196 C1074 194 1070 197 1066 200 M1080 196 C1087 193 1090 196 1094 198" stroke-width="2"/>
+  </g>
+</svg>
