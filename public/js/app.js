@@ -188,6 +188,7 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise' && body.language === 'EN') return delayed({ language:'EN', kind:'versao', size:'', level:1, origem:'aula', fonte:'Exemplo do modo preview', titulo:'Política externa', instrucao:'Translate the text into English.', texto:'O Brasil sempre defendeu o multilateralismo e a solução pacífica das controvérsias, princípio que está presente na Constituição desde 1988.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
+        if (url.indexOf('/api/baron-chat?lessonSummary=') === 0) return delayed({ summary: 'Ciclo do Ouro (séc. XVIII): descoberta das minas em Minas Gerais, Goiás e Mato Grosso; deslocamento do eixo econômico para o Centro-Sul; transferência da capital para o Rio de Janeiro em 1763.\n\nReformas Pombalinas: centralização administrativa, expulsão dos jesuítas (1759), criação das companhias de comércio e reorganização do fisco (derrama, quinto).\n\nPontos de prova: relação entre mineração e urbanização; Inconfidência Mineira como reação à cobrança fiscal.' });
         if (url.indexOf('/api/baron-chat?notebooks=1') === 0) return delayed({ notebooks: [
             { id: 'previewBookEs01', name: '717255262-Gramatica-Basica-Del-Espanol-A1-B2-1-276 (1)', folder: 'Espanhol', modifiedTime: '2025-10-01T13:39:34Z', subject_id: 90, subject_name: 'Espanhol' },
             { id: 'previewNoteEs01', name: 'Caderno Espanhol', folder: 'ESP / ESP', modifiedTime: '2025-03-31T23:50:51Z', subject_id: 90, subject_name: 'Espanhol' },
@@ -1265,8 +1266,9 @@ function renderMasterWeekPanel(macro, opts) {
                     m.duration_minutes ? m.duration_minutes + ' min' : '',
                     m.parte ? 'parte ' + m.parte + ' de ' + m.partes : ''].filter(Boolean).join(' · ')) + '</div>' : '') + scheduled +
             '</div>' +
-            '<div class="planner-actions">' + (!isDone ? actBtns : '') + '</div>' +
-            '<button class="btn btn-secondary btn-sm" style="width:40px;height:40px;padding:0;justify-content:center" title="Expandir"><i class="fas fa-chevron-down"></i></button>' +
+            '<div class="planner-actions">' + actBtns + '</div>' +
+            '<button class="btn btn-secondary btn-sm planner-expand" style="width:40px;height:40px;padding:0;justify-content:center" title="Ver detalhes da aula" aria-expanded="false" onclick="togglePlannerDetail(this,' + _js(mId) + ',' + _jsNull(isRead ? null : m.lesson_id) + ')"><i class="fas fa-chevron-down"></i></button>' +
+            '<div class="planner-detail" hidden>' + plannerDetailHtml(m) + '</div>' +
         '</div>';
     }).join('');
 
@@ -2563,6 +2565,47 @@ function buildMateriaHtml(m) {
           '</div>' +
         '</div>' +
     '</div>';
+}
+
+// Detalhes de um item do Hoje: atividades, horário e, ao abrir, o resumo da aula.
+function plannerDetailHtml(m) {
+    var atvs = (m.atividades || []).map(function(a) {
+        return '<li>' + escapeHtml(a.descricao || a.tipo || '') + (a.horas ? ' <span style="color:var(--text-muted)">(' + String(a.horas).replace('.', ',') + ' h)</span>' : '') + '</li>';
+    }).join('');
+    var info = [m.lesson_title && m.lesson_title !== m.topico ? 'Aula: ' + m.lesson_title : '',
+        m.duration_minutes ? 'Duração: ' + m.duration_minutes + ' min' + (m.duracao_estimada ? ' (estimada)' : '') : '',
+        m.parte ? 'Parte ' + m.parte + ' de ' + m.partes : ''].filter(Boolean);
+    return (atvs ? '<div class="planner-detail-title">O que fazer</div><ul class="planner-detail-list">' + atvs + '</ul>' : '') +
+        (info.length ? '<div class="planner-detail-info">' + escapeHtml(info.join(' · ')) + '</div>' : '') +
+        (m.lesson_id && m.tipo !== 'leitura' && m.tipo !== 'revisao_diaria' ? '<div class="planner-detail-title">Resumo da aula</div><div class="planner-detail-summary" data-lesson="' + escapeHtml(String(m.lesson_id)) + '"></div>' : '');
+}
+
+var _lessonSummaryCache = {};
+function togglePlannerDetail(btn, itemId, lessonId) {
+    var card = btn.closest('.planner-task');
+    var box = card && card.querySelector('.planner-detail');
+    if (!box) return;
+    var open = box.hidden;
+    box.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.innerHTML = '<i class="fas fa-chevron-' + (open ? 'up' : 'down') + '"></i>';
+    if (!open || !lessonId) return;
+    var target = box.querySelector('.planner-detail-summary');
+    if (!target || target.dataset.loaded) return;
+    target.dataset.loaded = '1';
+    var show = function(text) {
+        if (!text) {
+            target.innerHTML = '<span style="color:var(--text-muted)">Não encontrei o resumo desta aula no Drive.</span>';
+            return;
+        }
+        var paras = String(text).split(/\n{2,}/).slice(0, 12).map(function(p) { return '<p>' + escapeHtml(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+        target.innerHTML = '<div class="planner-summary-text">' + paras + '</div>';
+    };
+    if (_lessonSummaryCache[lessonId] != null) return show(_lessonSummaryCache[lessonId]);
+    target.innerHTML = '<span style="color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Buscando o resumo…</span>';
+    API.request('GET', '/api/baron-chat?lessonSummary=' + encodeURIComponent(lessonId))
+        .then(function(r) { _lessonSummaryCache[lessonId] = (r && r.summary) || ''; show(_lessonSummaryCache[lessonId]); })
+        .catch(function() { target.dataset.loaded = ''; target.innerHTML = '<span style="color:var(--text-muted)">Não consegui buscar o resumo agora. Tente de novo.</span>'; });
 }
 
 function renderMacroPlan(plano, container) {
