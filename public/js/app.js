@@ -3510,6 +3510,7 @@ function renderStudentGuia() {
     var firstName = state.user && state.user.name ? escapeHtml(state.user.name.split(' ')[0]) : '';
     app.innerHTML = renderNavbar(studentNav()) + '<div class="container"><div class="page-content guia-page">' +
         '<div class="guia-header">' +
+          '<p id="topo-clima" class="topo-clima" aria-live="polite"></p>' +
           '<img src="/baron-thumbsup-sm.png" alt="Barão" class="guia-avatar" onerror="this.src=\'/baron-avatar.png\'">' +
           '<div><p class="guia-kicker">Seu Guia</p><h1>Olá' + (firstName ? ', ' + firstName : '') + '</h1>' +
           '<div id="guia-status" class="guia-status"><i class="fas fa-spinner fa-spin"></i> Olhando seu plano…</div></div>' +
@@ -3551,6 +3552,7 @@ function renderStudentGuia() {
           '</section>' +
         '</div>' +
     '</div></div>';
+    if (window.atualizarPaisagemEClima) window.atualizarPaisagemEClima();
 
     API.request('GET', '/api/plans?kind=macro').catch(function() { return null; }).then(function(macro) {
         var st = guiaStatus(macro && macro.plan_json);
