@@ -52,3 +52,19 @@ test('caderno de correções não repete o mesmo erro na mesma correção', () =
   assert.strictEqual(entries[0].original, 'personagens');
   assert.strictEqual(entries[0].wrong_key, 'personages');
 });
+
+test('cada erro traz o capítulo do manual quando o tema é conhecido', () => {
+  const answer = 'The Brazil has defended peace.';
+  const g = p.gradeCorrection({ code: 'EN', kind: 'versao', size: '', answer, parsed: { erros: [
+    { trecho: 'The Brazil', correcao: 'Brazil', tipo: 'gramatica', tema: 'articles' },
+    { trecho: 'peace', correcao: 'peace and order', tipo: 'vocabulario', tema: 'inventado' }
+  ], fto: 15, omissoes: [] } });
+  assert.strictEqual(g.errors[0].estudo.ref, 'unidades 72 a 78');
+  assert.ok(g.errors[0].estudo.link.startsWith('https://learnenglish.britishcouncil.org/'));
+  assert.strictEqual(g.errors[1].estudo, null);
+  const ge = p.glossaryEntries(g, 'x');
+  assert.strictEqual(ge[0].topic, 'articles');
+  assert.strictEqual(ge[1].topic, null);
+  const es = p.gradeCorrection({ code: 'ES', kind: 'versao', size: '', answer: 'el que', parsed: { erros: [{ trecho: 'el que', correcao: 'lo que', tipo: 'gramatica', tema: 'articles' }], fto: 20 } });
+  assert.strictEqual(es.errors[0].estudo, null);
+});
