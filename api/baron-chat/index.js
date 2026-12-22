@@ -4,6 +4,7 @@ const { retrieveKnowledge, materialFor } = require('../../lib/baron-knowledge');
 const goodnotes = require('../../lib/goodnotes');
 const { studyDayIso: todayIso } = require('../../lib/macro-plan');
 const practice = require('../../lib/language-practice');
+const studyRefs = require('../../lib/study-refs');
 const { fetchDriveLessonSummary } = require('../../lib/drive-summary');
 
 async function callDeepSeek(messages, { model = 'deepseek-flash', maxTokens = 1500, json = false } = {}) {
@@ -173,13 +174,18 @@ module.exports = async function handler(req, res) {
 
         // GET ?glossary=1&language=ES: caderno de correções do aluno
         if (req.method === 'GET' && req.query && req.query.glossary) {
-            let q = getSupabase().from('language_glossary')
-                .select('id, language, original, wrong, correct, note, example, error_type, source, times, first_seen, last_seen')
-                .eq('user_id', user.id).order('last_seen', { ascending: false }).limit(500);
-            if (req.query.language && practice.LANGS[req.query.language]) q = q.eq('language', req.query.language);
-            const { data, error } = await q;
+            const cols = 'id, language, original, wrong, correct, note, example, error_type, source, times, first_seen, last_seen';
+            const run = (fields) => {
+                let q = getSupabase().from('language_glossary').select(fields)
+                    .eq('user_id', user.id).order('last_seen', { ascending: false }).limit(500);
+                if (req.query.language && practice.LANGS[req.query.language]) q = q.eq('language', req.query.language);
+                return q;
+            };
+            let { data, error } = await run(cols + ', topic');
+            if (error && /topic/i.test(String(error.message || ''))) ({ data, error } = await run(cols));
             if (error) return res.status(200).json({ entries: [], unavailable: true });
-            return res.status(200).json({ entries: data || [] });
+            const entries = (data || []).map(r => Object.assign({}, r, { study: studyRefs.studyFor(r.language, r.topic) }));
+            return res.status(200).json({ entries });
         }
 
         // GET ?notebooks=1: cadernos do GoodNotes que o portal consegue ler
