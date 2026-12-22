@@ -171,6 +171,17 @@ module.exports = async function handler(req, res) {
             return res.status(200).json({ material });
         }
 
+        // GET ?glossary=1&language=ES: caderno de correções do aluno
+        if (req.method === 'GET' && req.query && req.query.glossary) {
+            let q = getSupabase().from('language_glossary')
+                .select('id, language, original, wrong, correct, note, error_type, source, times, first_seen, last_seen')
+                .eq('user_id', user.id).order('last_seen', { ascending: false }).limit(500);
+            if (req.query.language && practice.LANGS[req.query.language]) q = q.eq('language', req.query.language);
+            const { data, error } = await q;
+            if (error) return res.status(200).json({ entries: [], unavailable: true });
+            return res.status(200).json({ entries: data || [] });
+        }
+
         // GET ?notebooks=1: cadernos do GoodNotes que o portal consegue ler
         if (req.method === 'GET' && req.query && req.query.notebooks) {
             try {
@@ -262,7 +273,14 @@ module.exports = async function handler(req, res) {
                 { user_id: user.id, role: 'assistant', created_at: new Date().toISOString(), content: correction }
             ]);
             if (saveError) console.error('Practice save error:', saveError);
-            return res.status(200).json({ correction, grade });
+            let glossarySaved = true;
+            try {
+                await practice.saveGlossary(getSupabase(), user.id, grade, (practice.KIND_LABEL[kind] || kind) + (titulo ? ': ' + titulo : ''));
+            } catch (e) {
+                glossarySaved = false;
+                console.error('Glossary save error:', e.message || e);
+            }
+            return res.status(200).json({ correction, grade, glossarySaved });
         }
 
         const { message } = req.body || {};

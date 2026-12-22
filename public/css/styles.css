@@ -522,3 +522,7 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .lp-errors li{margin-bottom:6px}
 .lp-tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:10px;background:var(--surface-2,#eef1ee);color:var(--text-secondary)}
 .lp-model summary{cursor:pointer;font-weight:700;margin-bottom:8px}
+.lp-glossary{width:100%;border-collapse:collapse;font-size:.86rem}
+.lp-glossary th{text-align:left;font-size:.75rem;color:var(--text-muted);font-weight:600;padding:6px 8px 6px 0;border-bottom:1px solid var(--border)}
+.lp-glossary td{padding:8px 8px 8px 0;border-bottom:1px solid var(--border);vertical-align:top}
+@media(max-width:600px){.lp-glossary thead{display:none}.lp-glossary tr{display:block;padding:8px 0;border-bottom:1px solid var(--border)}.lp-glossary td{display:block;border:none;padding:2px 0}}

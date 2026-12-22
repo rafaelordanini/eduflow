@@ -185,7 +185,10 @@ function enableVisualPreview() {
         if (url.indexOf('/api/activity?resource=performance&action=study') === 0) return delayed([{subject:'História do Brasil',duration_minutes:70,started_at:'2026-06-16T12:00:00Z'},{subject:'Português',duration_minutes:45,started_at:'2026-06-15T12:00:00Z'}]);
         if (url.indexOf('/api/activity?resource=performance') === 0) return delayed(performance);
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
-        if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: PREVIEW_SAMPLE_GRADE });
+        if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: PREVIEW_SAMPLE_GRADE, glossarySaved: true });
+        if (url.indexOf('/api/baron-chat?glossary=1') === 0) return delayed({ entries: url.indexOf('language=EN') > 0 || url.indexOf('language=FR') > 0 ? [] : PREVIEW_SAMPLE_GRADE.errors.map(function(e, i) {
+            return { id: i + 1, language: 'ES', original: e.original || ['Nesta pesquisa', 'atenta-se para o', 'personagens', 'o que', 'a importância para o autor em criar', 'personagens', 'grande necessidade', 'descobertas', 'do sentido da visão'][i] || '', wrong: e.trecho, correct: e.correcao, note: e.explicacao, error_type: e.tipo, source: 'Versão: Prova do CACD 2024', times: e.trecho === 'personages' ? 2 : 1, last_seen: '2026-12-22T14:00:00Z' };
+        }).filter(function(e, i, a) { return a.findIndex(function(x) { return x.wrong === e.wrong; }) === i; }) });
         if (url.indexOf('/api/baron-chat') === 0) return delayed({ reply:'Modo preview ativo. Navegue livremente para revisar o visual.' });
         return delayed({});
     };
@@ -3247,7 +3250,50 @@ function renderGuiaLangPractice() {
         row += '<button type="button" class="lp-link" onclick="startPractice(\'guia\',{language:\'' + code + '\',kind:\'' + k[0] + '\',source:\'' + (k[0] === 'redacao' ? 'aula' : 'prova') + '\',size:\'prova\'})">Simulado no tamanho da prova</button>';
         return row + '</div>';
     }).join('');
-    box.innerHTML = '<div class="lp-chips">' + chips + '</div>' + buttons + '<div id="lp-box-guia" class="lp-box"></div>';
+    box.innerHTML = '<div class="lp-chips">' + chips + '</div>' + buttons + '<div id="lp-box-guia" class="lp-box"></div>' +
+        '<div class="lp-row"><button type="button" class="btn btn-sm lp-secondary" onclick="toggleGlossary()"><i class="fas fa-book"></i> Caderno de correções</button>' +
+        '<span class="lp-meta">Seus erros dos treinos, com a forma certa, sem repetir.</span></div>' +
+        '<div id="lp-glossary" class="lp-box"></div>';
+    if (_lp.glossaryOpen) renderGlossary();
+}
+
+// ── Caderno de correções ────────────────────────────────────────────
+function toggleGlossary() {
+    _lp.glossaryOpen = !_lp.glossaryOpen;
+    if (!_lp.glossaryLang) _lp.glossaryLang = _lp.chosenLang || _lp.todayLang || 'ES';
+    if (_lp.glossaryOpen) renderGlossary();
+    else { var b = document.getElementById('lp-glossary'); if (b) b.innerHTML = ''; }
+}
+
+function renderGlossary() {
+    var box = document.getElementById('lp-glossary');
+    if (!box) return;
+    var code = _lp.glossaryLang || 'ES';
+    var chips = Object.keys(PRACTICE_LANGS).concat(['ALL']).map(function(c) {
+        return '<button type="button" class="lp-chip' + (c === code ? ' active' : '') + '" onclick="_lp.glossaryLang=\'' + c + '\';renderGlossary()">' + (c === 'ALL' ? 'Todas' : PRACTICE_LANGS[c].name) + '</button>';
+    }).join('');
+    box.innerHTML = '<div class="lp-exercise"><div class="lp-chips">' + chips + '</div><div id="lp-glossary-list"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></div>';
+    API.request('GET', '/api/baron-chat?glossary=1' + (code === 'ALL' ? '' : '&language=' + code)).catch(function() { return { entries: [], unavailable: true }; }).then(function(data) {
+        var list = document.getElementById('lp-glossary-list');
+        if (!list) return;
+        var entries = (data && data.entries) || [];
+        if (!entries.length) {
+            list.innerHTML = '<p class="lp-meta">' + (data && data.unavailable ? 'O caderno ainda não está disponível.' : 'Nenhum erro guardado ainda. Cada correção de versão, resumo ou redação entra aqui.') + '</p>';
+            return;
+        }
+        list.innerHTML = '<p class="lp-meta">' + entries.length + ' ' + (entries.length === 1 ? 'entrada' : 'entradas') + ', as mais recentes primeiro.</p>' +
+            '<table class="lp-glossary"><thead><tr><th>Português</th><th>Você escreveu</th><th>Forma certa</th></tr></thead><tbody>' +
+            entries.map(function(e) {
+                return '<tr><td>' + escapeHtml(e.original || '—') + '</td>' +
+                    '<td><del class="lp-wrong">' + escapeHtml(e.wrong) + '</del></td>' +
+                    '<td><strong class="lp-right">' + escapeHtml(e.correct) + '</strong>' +
+                      (e.note ? '<div class="lp-meta">' + escapeHtml(e.note) + '</div>' : '') +
+                      '<div class="lp-meta">' + (code === 'ALL' && PRACTICE_LANGS[e.language] ? PRACTICE_LANGS[e.language].name + ' · ' : '') +
+                        escapeHtml(LP_TYPE_LABEL[e.error_type] || e.error_type || '') + ' · ' + fmtData(e.last_seen) +
+                        (e.times > 1 ? ' · <strong>errou ' + e.times + ' vezes</strong>' : '') +
+                        (e.source ? ' · ' + escapeHtml(e.source) : '') + '</div></td></tr>';
+            }).join('') + '</tbody></table>';
+    });
 }
 
 // Indicações da professora de espanhol (doc "LEITURAS ESPANHOL" no Drive): teoria e exercícios gratuitos no Lingolia
@@ -3337,7 +3383,9 @@ function submitPractice(where) {
         action: 'correct', language: ex.language, kind: ex.kind, titulo: ex.titulo,
         instrucao: ex.instrucao, texto: ex.texto, resposta: answer, referencia: ex.referencia || '', size: ex.size || ''
     }).then(function(r) {
-        out.innerHTML = '<div class="lp-correction">' + (r.grade ? renderPracticeGrade(r.grade) : formatBaronText(r.correction)) + '</div>';
+        out.innerHTML = '<div class="lp-correction">' + (r.grade ? renderPracticeGrade(r.grade) : formatBaronText(r.correction)) +
+            (r.grade && r.grade.errors && r.grade.errors.length && r.glossarySaved !== false ? '<p class="lp-meta"><i class="fas fa-book"></i> Os erros foram guardados no seu caderno de correções.</p>' : '') + '</div>';
+        if (_lp.glossaryOpen) renderGlossary();
     }).catch(function(err) {
         out.innerHTML = '<p class="lp-meta">A correção falhou' + (err && err.message ? ' (' + escapeHtml(err.message) + ')' : '') + '. Seu texto continua aqui; tente de novo.</p>';
     }).then(function() { if (btn) btn.disabled = false; });

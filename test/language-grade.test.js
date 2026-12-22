@@ -40,3 +40,15 @@ test('resumo arredonda a CSC em múltiplos de 5', () => {
   assert.strictEqual(g.csc, 20);
   assert.strictEqual(g.score, 45);
 });
+
+test('caderno de correções não repete o mesmo erro na mesma correção', () => {
+  const g = { language: 'ES', errors: [
+    { trecho: 'personages', correcao: 'personajes', tipo: 'ortografia', explicacao: 'j', original: 'personagens' },
+    { trecho: 'Personages', correcao: 'personajes', tipo: 'ortografia', explicacao: 'j', original: 'personagens' },
+    { trecho: 'pesquisa', correcao: 'investigación', tipo: 'falso cognato', explicacao: 'x', original: 'pesquisa' }
+  ] };
+  const entries = p.glossaryEntries(g, 'Versão');
+  assert.strictEqual(entries.length, 2);
+  assert.strictEqual(entries[0].original, 'personagens');
+  assert.strictEqual(entries[0].wrong_key, 'personages');
+});
