@@ -5,7 +5,7 @@
    ============================================================ */
 (function() {
   var LAT = -23.55, LON = -46.63; // São Paulo (centro)
-  var CACHE_KEY = 'eduflow.clima.sp2';
+  var CACHE_KEY = 'eduflow.clima.sp3';
   var CACHE_MS = 15 * 60 * 1000;
   var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
@@ -38,11 +38,13 @@
       // Chuva só quando está chovendo agora: o código de chuva do serviço vem
       // também com pancadas previstas para a hora, mesmo com sol e 0 mm.
       var codigoChuva = (codigo >= 51 && codigo <= 67) || (codigo >= 80 && codigo <= 82) || codigo >= 95;
-      if (codigoChuva && clima.chuvaMm != null && clima.chuvaMm > 0) return noite ? '11-noite-chuvosa' : '08-chuva';
+      var nuvens = clima.nuvens;
+      // Pede prova forte: chuva de pelo menos 0,5 mm agora e céu bem coberto.
+      // Garoa prevista pelo modelo num dia de sol não troca a paisagem.
+      if (codigoChuva && clima.chuvaMm != null && clima.chuvaMm >= 0.5 && nuvens != null && nuvens >= 80) return noite ? '11-noite-chuvosa' : '08-chuva';
       // Céu encoberto só quando quase não se vê sol: o código 3 do serviço
       // aparece mesmo com sol entre nuvens, então a cobertura precisa passar de 85%.
-      var nuvens = clima.nuvens;
-      if ((codigo === 3 || codigoChuva) && (nuvens == null || nuvens >= 85)) return noite ? '10-noite-nublada' : '07-nublado';
+      if ((codigo === 3 || codigoChuva) && nuvens != null && nuvens >= 90) return noite ? '10-noite-nublada' : '07-nublado';
     }
     if (noite) return '06-noite';
     if (minAgora < nascer + 60) return '01-amanhecer';
@@ -105,6 +107,15 @@
     el.textContent = linhaData(t) + temp;
     // Detalhe do clima ao passar o dedo ou o mouse, para conferir o que o serviço mandou.
     if (clima) el.title = 'Clima em São Paulo: código ' + clima.codigo + ', nuvens ' + clima.nuvens + '%, chuva agora ' + clima.chuvaMm + ' mm';
+    if (el.dataset.detalhe === '1' && el.title) el.textContent += ' · ' + el.title.replace('Clima em São Paulo: ', '') + ' · imagem ' + (atual || '');
+    if (!el.dataset.toque) {
+      el.dataset.toque = '1';
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function() {
+        el.dataset.detalhe = el.dataset.detalhe === '1' ? '' : '1';
+        preencherTopo(agoraSP(), lerCache());
+      });
+    }
   }
 
   function atualizarPaisagemEClima() {
