@@ -1865,8 +1865,9 @@ function setupLessonVideo(lesson, prog, lid) {
     var lastSaved = prog.current_time_seconds || 0;
     var video = null, gaveUp = false, metaTimer = null, stallTimer = null, retries = 0, alive = true;
 
-    function fallback() {
+    function fallback(reason) {
         if (gaveUp || !alive) return;
+        box.setAttribute('data-fallback', typeof reason === 'string' ? reason : (reason && reason.type) || (reason && reason.message) || 'erro');
         gaveUp = true;
         clearTimeout(metaTimer); clearTimeout(stallTimer);
         if (video) { try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {} }
@@ -1922,7 +1923,7 @@ function setupLessonVideo(lesson, prog, lid) {
     window.addEventListener('pagehide', onPageHide);
 
     API.request('GET', '/api/baron-chat?videoUrl=' + encodeURIComponent(lid)).then(function(r) {
-        if (!alive || !r || !r.url) return fallback();
+        if (!alive || !r || !r.url) return fallback('sem-url');
         video = document.createElement('video');
         video.controls = true;
         video.preload = 'metadata';
@@ -1931,7 +1932,7 @@ function setupLessonVideo(lesson, prog, lid) {
         video.src = r.url;
         box.innerHTML = '';
         box.appendChild(video);
-        metaTimer = setTimeout(fallback, 20000);
+        metaTimer = setTimeout(function() { fallback('tempo'); }, 20000);
         var first = true;
         video.addEventListener('loadedmetadata', function() {
             clearTimeout(metaTimer);
@@ -1949,7 +1950,7 @@ function setupLessonVideo(lesson, prog, lid) {
             }
         });
         video.addEventListener('error', function() {
-            if (first) return fallback();
+            if (first) return fallback('video-erro-' + (video.error ? video.error.code : '?'));
             recover();
         });
         video.addEventListener('waiting', function() {
