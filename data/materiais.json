@@ -1,0 +1,690 @@
+{
+ "updated": "2026-12-23",
+ "sections": [
+  {
+   "id": "tps",
+   "title": "Provas da 1ª fase (TPS)",
+   "icon": "fa-file-lines",
+   "intro": "Cadernos e gabaritos de 2003 a 2026. Para um simulado parecido com a prova, imprima a folha de respostas do TPS em Folhas de resposta.",
+   "groups": [
+    {
+     "title": "CACD 2026",
+     "note": "Cebraspe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "16G5ZRHwHagnVW48i3CCf42Soyiesf85f",
+       "size": 2000789
+      }
+     ]
+    },
+    {
+     "title": "CACD 2025",
+     "note": "Cebraspe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1qV75-1GR-0ItrUXdqMF5paO8qi-m1gvp",
+       "size": 1337114
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1rINdEfP0EolaBwUG2F_nAEEjClkDX3Kx",
+       "size": 185645
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1TA3lGQI4UDM6W23rVz0D_jHzyXSSfYu-",
+       "size": 178470
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1bWz86kg_5DfUpH4r8H3iMBFF7139ZH4s",
+       "size": 998625
+      }
+     ]
+    },
+    {
+     "title": "CACD 2024",
+     "note": "Cebraspe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "13KcEQabJcI9Tbgvzngcg9PMR1i44S4kM",
+       "size": 1436830
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1dzL7K4ghDQGuYRI4jY0mPt0IKfJpXKGp",
+       "size": 446649
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1gARERp3OUytcF8fdnLLT8uYiA8cZH7-K",
+       "size": 307079
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1LGDVwtqykghtOs91_X2y0a5WGBnjee_9",
+       "size": 700265
+      }
+     ]
+    },
+    {
+     "title": "CACD 2023",
+     "note": "Iades",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1qAu1RoVED4alsKRyUloR7yi_TH_xq7EP",
+       "size": 2274287
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1a19EyAGC0itmJhZLd0mQP8daB3sgwOHu",
+       "size": 804744
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1SEqLYgAc2qzfNTxMphI_7IyMBJ9hk8hi",
+       "size": 810609
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1doWSQ8xtk78-MWhA3HIW6Grjw4W_HqR6",
+       "size": 1040894
+      }
+     ]
+    },
+    {
+     "title": "CACD 2022",
+     "note": "Iades",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "17B5QPpYcGPeyIWXNPmCSSIXcuLvRsi73",
+       "size": 1272454
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1pl6lL7ot6mPmcFSO5OJPpd7YHzTxpw4q",
+       "size": 1067002
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1JdRZ44AN_vmhABOiAHRTIAznvNoreum7",
+       "size": 1108111
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1T4x2R8DT4LmXFJe_IkmOP-ze2q6ZqzH4",
+       "size": 612114
+      }
+     ]
+    },
+    {
+     "title": "CACD 2020",
+     "note": "Iades",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "19hTg2iuPaUsMTo5zTACLWMmzORvTYMA2",
+       "size": 1269154
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1LtmxfklPy5iSXTzXWJcLMtHecdcQYquN",
+       "size": 1075983
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1x1X9cuZRsXXv5ltI0vWuaRFsnmDOD38Y",
+       "size": 1067327
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1c71LZNIuI1M6vJs8ewJ0-CvyHQ5hHqwH",
+       "size": 543160
+      }
+     ]
+    },
+    {
+     "title": "CACD 2019",
+     "note": "Iades",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1ckhn4tnLXcznRCqCMDjJT-qUZQNNGwmj",
+       "size": 2389690
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1mSuMGFbDQDh4oTXve-JYF2iIdRNwChJ5",
+       "size": 986327
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1yWozDlUJqO-TFVcip7f9TLNlu0KvGuKd",
+       "size": 474618
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1y2D6tBuf_xa8V4denOLpcPDCqDGsGCNE",
+       "size": 1267684
+      }
+     ]
+    },
+    {
+     "title": "CACD 2018",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "14QcBYdsXLVu3konbZ4i6Zz-dddFTGMeo",
+       "size": 555496
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1Kh4pAhPeDGbkUZUsiaLZwJVKseRQyyhd",
+       "size": 167912
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1yIH5YfFl_JVLzoXYDbm-FAoj7zi8g_Ik",
+       "size": 173275
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1OlMBzhfj7QPVNa2hMCeGCQvsmWsgBZ__",
+       "size": 349722
+      }
+     ]
+    },
+    {
+     "title": "CACD 2017",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1NNBJVYYJhMeFt9GaMxTy8UaAloVkUd91",
+       "size": 753807
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1VWMk3gx83NWfivpPfi3kpdnaK1bYxitV",
+       "size": 176715
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1W8dX-o08i6DXna5dUtJ7GdpN6oMbU1VJ",
+       "size": 141817
+      },
+      {
+       "label": "Gabarito",
+       "drive": "10fQgIYVxZsOzKAFrmrZxSxVlJ-FFs8Ud",
+       "size": 449581
+      }
+     ]
+    },
+    {
+     "title": "CACD 2016",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1E7DNbUdyntvrKsdeMEoNXA8fukQSZh-A",
+       "size": 653816
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1b607x5IFz5oufOgk_BwDMqjiK_urkzWh",
+       "size": 120622
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1iz2lQVADzf1fO0KpJ0i4Xdr_nRbmffsh",
+       "size": 121533
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1mg2Irr7DoJXz5tpfV85L_6vTexc8DDaT",
+       "size": 429444
+      }
+     ]
+    },
+    {
+     "title": "CACD 2015",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "17uTRJ9X0SgJX8fSjzBHeOLQMOwzVqyvK",
+       "size": 578501
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1WYBXKRl3yzS32UFgAoaw0ug4NjNTnWsB",
+       "size": 134601
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1IDQya83v4lNSlfOY0a1RbK-IQC9wQYuK",
+       "size": 266081
+      },
+      {
+       "label": "Gabarito",
+       "drive": "15wAYigx7ekjh4Zo1_dE46PlFbTW8vypK",
+       "size": 189637
+      }
+     ]
+    },
+    {
+     "title": "CACD 2014",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1iJ_qBfqnyeNliq8oZiz2ra0ftooXX2FE",
+       "size": 850201
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1Xzaq9FFRqhw1hm-YgelEIpK7gA_5cSIz",
+       "size": 300725
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1iNPBXQF0WERmtT9PgzA83zET2I-4-jkV",
+       "size": 293305
+      },
+      {
+       "label": "Gabarito",
+       "drive": "101VsyczzojqW9KShDO3n2BxXg6wSW2pt",
+       "size": 270342
+      }
+     ]
+    },
+    {
+     "title": "CACD 2013",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1CvBn1lBPsJTshGoK_qkCLBKPIAxXP2xl",
+       "size": 928953
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1ceibz1YEVt_uNnRu_QBU1Suz0pODB7Ef",
+       "size": 360042
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "10WdXDUTFD-Oq0iI_1e04XF-E-1LEk7OV",
+       "size": 380109
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1Agt4oyi-Q-4YxSYCjmNQjTTqX5B0cElf",
+       "size": 203536
+      }
+     ]
+    },
+    {
+     "title": "CACD 2012",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1EWD68SC_DQOnKgXS1beXjD2vzPO2IcLw",
+       "size": 2146825
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1AlsrBOYaYGlJ11O0RVpTvQyA5G1y72m3",
+       "size": 295100
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1blVKJ8BkD24bFasE9BXGblyqNJHlMulc",
+       "size": 1459436
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1rdmv_IAxR0grTWxCQk-0YcGKi63GNeKI",
+       "size": 407749
+      }
+     ]
+    },
+    {
+     "title": "CACD 2011",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "11J9naOs8ehcdxEFd5167Atnzlz6rUPLh",
+       "size": 5469307
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1iGgV1951TILa8jUXuPPEuXGFcm4wp58l",
+       "size": 2663214
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1ZjCFqsm2ym4X23H4EGx-9HYazCcmnFsH",
+       "size": 2649235
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1mD04ktgf_hgxnguRt37nyQ0_r3ktmfap",
+       "size": 181370
+      }
+     ]
+    },
+    {
+     "title": "CACD 2010",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1pZynGhqSqYnf2Y__PP1S1vxA9zL0AC4T",
+       "size": 1193312
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1bPbonbg9fV9b3BYfVCykp-6g95GD7jO1",
+       "size": 556716
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1xjQ_-8Vou_URnLXydhM-P3fbIs9CPTkN",
+       "size": 551392
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1k7oy41VbziNOJ-0dcHiigHDC_fGlsI-j",
+       "size": 95360
+      }
+     ]
+    },
+    {
+     "title": "CACD 2009",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "16DzoOJb_jGSDSVRuYeZt541GIRAPwYGE",
+       "size": 927486
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1uHpZsXMhKtFX6XDn64-PVuu0qXac9AGq",
+       "size": 380173
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1rDH090eNOcLwH-jUQAorJ4Jzh9-3F1Hx",
+       "size": 446819
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1TQtazUqQCz72DXKCbrzUQL2xSxjfiPsw",
+       "size": 110695
+      }
+     ]
+    },
+    {
+     "title": "CACD 2008",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1nbs6icaCn5gLeDUlyDfgPawyDmqpy_51",
+       "size": 1058338
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1c_iZLsGAqYX0-Z4Srh1iR7zVJCHRmwBH",
+       "size": 568421
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1J-YfBpqzLepJToxsrRqVxl8LemsOjLgQ",
+       "size": 425201
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1ogy4vTRGV7YQa4kpmeBItbp5WVoAn0ea",
+       "size": 72055
+      }
+     ]
+    },
+    {
+     "title": "CACD 2007",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1zwRTuZbdDff-SRLLcSQ-ObwgnZYl0Ou0",
+       "size": 1189216
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1UDxB2-o4B49m3vehCjEBXYp2dJ6nTORj",
+       "size": 593503
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1ziXmU9_ef_2YzzRh0uV4SSuVwFRwmAYL",
+       "size": 551059
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1NRh90qtWmyxouF22n0Z6_zPg74v2e62k",
+       "size": 52921
+      }
+     ]
+    },
+    {
+     "title": "CACD 2006",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1hRZj9NW1uCc1qwIFyp_ls8iaEf6lDfLz",
+       "size": 589329
+      },
+      {
+       "label": "Caderno da manhã",
+       "drive": "1SYZAeZof7Dk4rLOaizmiW216jghf0Rj7",
+       "size": 264091
+      },
+      {
+       "label": "Caderno da tarde",
+       "drive": "1zSubpLlsaa_NXy1FJPtiW31_mBzd8ZjP",
+       "size": 262321
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1U5a5w_yB5lTGLDxGEmVr_VZbvEpwEQrA",
+       "size": 66368
+      }
+     ]
+    },
+    {
+     "title": "CACD 2005",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1_2vhDv53RJ6VDQ-CpulKdPOpsfAUTLKl",
+       "size": 596511
+      },
+      {
+       "label": "Caderno de questões",
+       "drive": "1J6YHHuQ5WHEoXK1Eu7whvglbPJ2vxSeB",
+       "size": 568092
+      },
+      {
+       "label": "Gabarito",
+       "drive": "1aMmjDl-X-yZe1cBSxJ3NCEu5kczKwdI_",
+       "size": 36558
+      }
+     ]
+    },
+    {
+     "title": "CACD 2004",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "1b90TgW9uM8wYH9ZUj2LsvlFBk-s7rx91",
+       "size": 546807
+      },
+      {
+       "label": "Caderno de questões",
+       "drive": "1gUzklJi83qmH71FYLYxOZsB3vEnTO5Ug",
+       "size": 509963
+      },
+      {
+       "label": "Gabarito",
+       "drive": "11mH-QIuwrVTAIswzflf-cFn8NRGBhMuQ",
+       "size": 41524
+      }
+     ]
+    },
+    {
+     "title": "CACD 2003",
+     "note": "Cespe",
+     "items": [
+      {
+       "label": "Prova completa",
+       "drive": "18rLdrUH_N6fYNqv6MRT_wsx6bmw2gAd3",
+       "size": 834010
+      },
+      {
+       "label": "Caderno de questões",
+       "drive": "1vvQEK6NdReIAqE9QCFuqz72R_F__Q5n5",
+       "size": 807157
+      },
+      {
+       "label": "Gabarito",
+       "drive": "13DXKi4dZTxd4qfZxEw6uhWrfjJ06N3ND",
+       "size": 28036
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guias",
+   "title": "Guias de Estudo",
+   "icon": "fa-book-open",
+   "intro": "As questões da 2ª fase com as respostas de quem passou e, nos anos mais recentes, os padrões de resposta da banca. Os guias de 2013 a 2018, 2024 e 2025 também estão dentro do treino de dissertativa.",
+   "groups": [
+    {
+     "title": "Guias em PDF",
+     "items": [
+      {
+       "label": "CACD 2022 · Guia da Ema Oblíqua e Dissimulada",
+       "drive": "1srSfjudZwKUuem7UmztehCw4fWNrcoOC",
+       "size": 12984685
+      },
+      {
+       "label": "CACD 2020-21 · Guia do Jacaré Esmerado",
+       "drive": "12EYMSjaLM_Uy6m1ABhsV8mf26Ti_0ZlY",
+       "size": 8865321
+      },
+      {
+       "label": "CACD 2019 · Guia da Esperança Equilibrista",
+       "drive": "1unqkpYIPhBt8aGYr0V7Pgfq8HYuPTK2z",
+       "size": 3612139
+      },
+      {
+       "label": "CACD 2018 · Guia da Capivara Cética",
+       "drive": "1ujs3dCyym2awax0UCaA5-2oog2HvUGww",
+       "size": 4564208
+      },
+      {
+       "label": "CACD 2017 · Guia do Canarinho Pistola",
+       "drive": "14xV1D9j3eE0u7jvpigpBjfJGfdVKvcg2",
+       "size": 2394366
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "folhas",
+   "title": "Folhas de resposta",
+   "icon": "fa-pen-ruler",
+   "intro": "Para imprimir e treinar à mão, no formato do Cebraspe.",
+   "groups": [
+    {
+     "title": "Para imprimir",
+     "items": [
+      {
+       "label": "Discursiva · 60 linhas (30 pontos)",
+       "print": "essay60"
+      },
+      {
+       "label": "Discursiva · 40 linhas (20 pontos)",
+       "print": "essay40"
+      },
+      {
+       "label": "TPS · caderno da manhã (itens 1 a 120)",
+       "print": "tps1"
+      },
+      {
+       "label": "TPS · caderno da tarde (itens 121 a 240)",
+       "print": "tps2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mentor",
+   "title": "Do seu mentor",
+   "icon": "fa-user-graduate",
+   "private": true,
+   "intro": "Só você vê esta parte.",
+   "groups": [
+    {
+     "title": "Planilhas",
+     "items": [
+      {
+       "label": "Grade de estudos CACD 8h-16h",
+       "drive": "1Bcwh4BkeH4hJW1u148azIfEfAY43peJX",
+       "size": 16163,
+       "kind": "xlsx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linguas",
+   "title": "Manuais de línguas",
+   "icon": "fa-language",
+   "groups": [
+    {
+     "title": "Francês",
+     "items": [
+      {
+       "label": "Manual do Candidato · Francês (FUNAG)",
+       "drive": "1PcEuTLhKyH9BtTScqp51NhKcG8QrivCN",
+       "size": 2708245
+      },
+      {
+       "label": "Manual de Francês Diplomático (2007)",
+       "drive": "186ftq0IqVDg1y_OGB0ytCbyqi5Xv7sJP",
+       "size": 273266
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

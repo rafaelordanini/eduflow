@@ -190,6 +190,7 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
         if (url.indexOf('/api/baron-chat?videoUrl=') === 0) return delayed({ url: null });
+        if (url.indexOf('/api/baron-chat?materials=1') === 0) return fetch('/preview/materiais.json').then(function(r) { return r.json(); });
         if (url.indexOf('/api/baron-chat?essays=') === 0) return fetch('/preview/discursivas-hb.json').then(function(r) { return r.json(); }).then(function(all) { return { subject: 'História do Brasil', corrigidas: {}, questions: all.map(function(q) { return { id: q.id, ano: q.ano, numero: q.numero, linhas: q.linhas, linhasOriginal: q.linhas_original || q.linhas, valor: q.valor, tema: q.tema, quesitos: q.quesitos.length }; }) }; });
         if (url.indexOf('/api/baron-chat?essay=') === 0) { var eid = decodeURIComponent(url.split('essay=')[1]); return fetch('/preview/discursivas-hb.json').then(function(r) { return r.json(); }).then(function(all) { var q = all.find(function(x) { return x.id === eid; }); return { id: q.id, ano: q.ano, numero: q.numero, tema: q.tema, linhas: q.linhas, linhasOriginal: q.linhas_original || q.linhas, valor: q.valor, enunciado: q.enunciado, quesitos: q.quesitos, quesitosFonte: q.quesitos_fonte || 'banca' }; }); }
         // Na prévia da Vercel, a leitura da folha e a correção chamam a IA de verdade, sem gravar nada.
@@ -943,7 +944,7 @@ function renderNavbar(links) {
     return '<nav class="navbar"><div class="navbar-inner"><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><div class="navbar-brand" onclick="navigate(\''+home+'\')"><div class="logo" style="background:transparent;padding:0;width:32px;height:32px"><img src="/baron-avatar.png" style="width:32px;height:32px;border-radius:50%;object-fit:cover" onerror="this.style.display=\'none\'"></div><span>Barão</span></div>'+backBtn+'</div><div class="navbar-links">'+lh+'</div><div class="navbar-user">'+timerBtn+'<div class="avatar">'+escapeHtml(initial)+'</div><span>'+escapeHtml(state.user?state.user.name:'')+'</span><button class="logout-btn" onclick="handleLogout()" title="Sair"><i class="fas fa-sign-out-alt"></i></button></div></div></nav>';
 }
 function adminNav() { return [{ view:'admin-dashboard',icon:'fa-th-large',label:'Matérias' },{ view:'admin-users',icon:'fa-users-cog',label:'Usuários' },{ view:'admin-schema',icon:'fa-database',label:'Schema' }]; }
-function studentNav() { return [{view:'student-guia',icon:'fa-user-tie',label:'Seu Guia'},{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-languages',icon:'fa-language',label:'Línguas'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'}]; }
+function studentNav() { return [{view:'student-guia',icon:'fa-user-tie',label:'Seu Guia'},{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-languages',icon:'fa-language',label:'Línguas'},{view:'student-materials',icon:'fa-folder-open',label:'Materiais'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'}]; }
 
 /* ============================================================
    VIEW: RESET PASSWORD
@@ -1649,21 +1650,97 @@ function renderEssayQuestion() {
 // Folha de resposta para imprimir: 30 linhas numeradas por página, como as do Cebraspe.
 function printEssaySheet() {
     var q = _essay.q; if (!q) return;
-    var perPage = 30, pages = Math.ceil(q.linhas / perPage), html = '';
+    printAnswerSheet({ linhas: q.linhas, info: 'Prova escrita discursiva · ' + escapeHtml(ESSAY_SUBJECTS[_essay.code]) + ' · Questão ' + q.numero + ' (CACD ' + q.ano + ') · ' + q.valor + ' pontos',
+        title: 'CACD ' + q.ano + ', questão ' + q.numero, footer: 'treino de dissertativa' });
+}
+function printAnswerSheet(o) {
+    var perPage = 30, pages = Math.ceil(o.linhas / perPage), html = '';
     for (var p = 0; p < pages; p++) {
         var rows = '';
-        for (var i = p * perPage + 1; i <= Math.min(q.linhas, (p + 1) * perPage); i++) rows += '<tr><td class="n">' + i + '</td><td class="l"></td></tr>';
-        html += '<section class="pg"><header><div class="t">CONCURSO DE ADMISSÃO À CARREIRA DE DIPLOMATA</div><div class="s">Prova escrita discursiva · ' + escapeHtml(ESSAY_SUBJECTS[_essay.code]) + ' · Questão ' + q.numero + ' (CACD ' + q.ano + ') · ' + q.valor + ' pontos</div>' +
-            '<div class="w">Texto definitivo. Escreva só dentro das linhas numeradas. Não assine nem faça marcas que identifiquem você: a prova seria anulada. O que passar da linha ' + q.linhas + ' não é considerado.</div></header>' +
-            '<table>' + rows + '</table><footer>Folha ' + (p + 1) + ' de ' + pages + ' · Barão · treino de dissertativa</footer></section>';
+        for (var i = p * perPage + 1; i <= Math.min(o.linhas, (p + 1) * perPage); i++) rows += '<tr><td class="n">' + i + '</td><td class="l"></td></tr>';
+        html += '<section class="pg"><header><div class="t">CONCURSO DE ADMISSÃO À CARREIRA DE DIPLOMATA</div><div class="s">' + o.info + '</div>' +
+            '<div class="w">Texto definitivo. Escreva só dentro das linhas numeradas. Não assine nem faça marcas que identifiquem você: a prova seria anulada. O que passar da linha ' + o.linhas + ' não é considerado.</div></header>' +
+            '<table>' + rows + '</table><footer>Folha ' + (p + 1) + ' de ' + pages + ' · Barão · ' + o.footer + '</footer></section>';
     }
-    var doc = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Folha de resposta · CACD ' + q.ano + ', questão ' + q.numero + '</title><style>' +
+    var doc = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Folha de resposta · ' + o.title + '</title><style>' +
         '@page{size:A4;margin:12mm 12mm 10mm 12mm}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111}' +
         '.pg{page-break-after:always;height:274mm;display:flex;flex-direction:column}.pg:last-child{page-break-after:auto}' +
         'header{border:1.5px solid #111;padding:2.5mm 3mm;margin-bottom:3mm}.t{font-weight:bold;font-size:11pt;letter-spacing:.3px}.s{font-size:9.5pt;margin-top:1mm}.w{font-size:8pt;margin-top:1.5mm;color:#333}' +
         'table{border-collapse:collapse;width:100%;flex:1}td{border-bottom:.6px solid #777;height:7.6mm}td.n{width:9mm;text-align:right;padding-right:2mm;font-size:8pt;color:#444;border-right:1.2px solid #111;border-bottom-color:#bbb}' +
         'td.l{padding-left:2mm}footer{font-size:7.5pt;color:#555;text-align:right;margin-top:2mm}' +
         '</style></head><body>' + html + '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
+    var w = window.open('', '_blank');
+    if (!w) { showToast('O navegador bloqueou a janela da folha. Permita janelas deste site e tente de novo.', 'error'); return; }
+    w.document.open(); w.document.write(doc); w.document.close();
+}
+
+/* ============================================================
+   VIEW: MATERIAIS — provas, guias, folhas de resposta e o material do mentor.
+   A lista vem de data/materiais.json (pelo servidor, só para quem está logado);
+   os arquivos abrem no Google Drive do aluno. Para acrescentar um material,
+   basta pôr uma linha nesse arquivo.
+   ============================================================ */
+function materialOpenKey(id) { return 'eduflow.materials.open.' + id; }
+function materialIsOpen(id, dflt) { try { var v = localStorage.getItem(materialOpenKey(id)); return v === null ? dflt : v === '1'; } catch (e) { return dflt; } }
+function rememberMaterialOpen(el, id) { try { localStorage.setItem(materialOpenKey(id), el.open ? '1' : '0'); } catch (e) {} }
+function materialSize(n) { if (!n) return ''; return n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function materialItemHtml(it) {
+    if (it.print) {
+        return '<button type="button" class="mat-item" onclick="printMaterialSheet(\'' + it.print + '\')"><i class="fas fa-print"></i><span>' + escapeHtml(it.label) + '</span><em>Imprimir</em></button>';
+    }
+    var icon = it.kind === 'xlsx' ? 'fa-file-excel' : 'fa-file-pdf';
+    var href = 'https://drive.google.com/file/d/' + encodeURIComponent(it.drive) + '/view';
+    return '<a class="mat-item" href="' + href + '" target="_blank" rel="noopener"><i class="fas ' + icon + '"></i><span>' + escapeHtml(it.label) + '</span><em>' + materialSize(it.size) + '</em></a>';
+}
+function renderStudentMaterials() {
+    var app = document.getElementById('app');
+    app.innerHTML = renderNavbar(studentNav()) + '<div class="container"><div class="page-content"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></div>';
+    API.request('GET', '/api/baron-chat?materials=1').then(function(data) {
+        var sections = (data.sections || []).map(function(sec, si) {
+            var groups = (sec.groups || []).map(function(g) {
+                var head = '<div class="mat-group-title">' + escapeHtml(g.title) + (g.note ? ' <span>' + escapeHtml(g.note) + '</span>' : '') + '</div>';
+                return '<div class="mat-group">' + head + '<div class="mat-items">' + (g.items || []).map(materialItemHtml).join('') + '</div></div>';
+            }).join('');
+            var open = materialIsOpen(sec.id, si === 0);
+            return '<details class="card mat-section"' + (open ? ' open' : '') + ' ontoggle="rememberMaterialOpen(this,\'' + sec.id + '\')">' +
+                '<summary><i class="fas ' + (sec.icon || 'fa-folder') + '"></i> ' + escapeHtml(sec.title) + (sec.private ? ' <span class="mat-lock"><i class="fas fa-lock"></i> só você</span>' : '') + '<i class="fas fa-chevron-down mat-chev"></i></summary>' +
+                (sec.intro ? '<p class="mat-intro">' + escapeHtml(sec.intro) + '</p>' : '') + groups + '</details>';
+        }).join('');
+        app.innerHTML = renderNavbar(studentNav()) + '<div class="container"><div class="page-content">' +
+            '<div class="subjects-intro"><div><h1 style="font-size:3.25rem;margin-bottom:8px">Materiais</h1>' +
+            '<p class="page-subtitle">Provas, gabaritos, guias e folhas de resposta num lugar só. Os arquivos abrem no seu Google Drive.</p><div class="decor-line"></div></div></div>' +
+            sections + '</div></div>';
+    }).catch(function(err) {
+        app.querySelector('.page-content').innerHTML = '<div class="card">Não consegui carregar os materiais agora. ' + escapeHtml((err && err.message) || '') + '</div>';
+    });
+}
+function printMaterialSheet(kind) {
+    if (kind === 'essay60') return printAnswerSheet({ linhas: 60, info: 'Prova escrita discursiva · questão de 30 pontos · até 60 linhas', title: 'discursiva de 60 linhas', footer: 'materiais' });
+    if (kind === 'essay40') return printAnswerSheet({ linhas: 40, info: 'Prova escrita discursiva · questão de 20 pontos · até 40 linhas', title: 'discursiva de 40 linhas', footer: 'materiais' });
+    if (kind === 'tps1') return printTpsSheet(1, 120, 'manhã');
+    if (kind === 'tps2') return printTpsSheet(121, 240, 'tarde');
+}
+// Folha de respostas do TPS no formato do Cebraspe (2024 e 2025): itens de certo ou errado, 120 por caderno.
+function printTpsSheet(first, last, turno) {
+    var cols = 4, perCol = Math.ceil((last - first + 1) / cols), colsHtml = '';
+    for (var c = 0; c < cols; c++) {
+        var rows = '';
+        for (var i = first + c * perCol; i <= Math.min(last, first + (c + 1) * perCol - 1); i++) {
+            rows += '<tr><td class="n">' + i + '</td><td><span class="b">C</span></td><td><span class="b">E</span></td></tr>';
+        }
+        colsHtml += '<table>' + rows + '</table>';
+    }
+    var doc = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Folha de respostas · TPS · caderno da ' + turno + '</title><style>' +
+        '@page{size:A4;margin:10mm}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111}' +
+        'header{border:1.5px solid #111;padding:2.5mm 3mm;margin-bottom:3mm}.t{font-weight:bold;font-size:11pt}.s{font-size:9.5pt;margin-top:1mm}.w{font-size:8pt;margin-top:1.5mm;color:#333}' +
+        '.cols{display:flex;gap:4mm}table{border-collapse:collapse;flex:1}td{height:7.4mm;text-align:center;border-bottom:.5px solid #ccc}td.n{font-size:8pt;width:11mm;text-align:right;padding-right:2mm;color:#333;border-right:1px solid #111}' +
+        '.b{display:inline-block;width:7mm;height:4.6mm;line-height:4.4mm;border:1px solid #111;border-radius:2.3mm;font-size:7pt;color:#666}' +
+        'footer{font-size:7.5pt;color:#555;text-align:right;margin-top:2mm}' +
+        '</style></head><body><header><div class="t">CONCURSO DE ADMISSÃO À CARREIRA DE DIPLOMATA</div>' +
+        '<div class="s">Teste de pré-seleção (TPS) · folha de respostas · caderno da ' + turno + ' · itens ' + first + ' a ' + last + '</div>' +
+        '<div class="w">Para cada item, pinte por inteiro o campo C (certo) ou o campo E (errado). Deixe em branco o item que você não quiser responder. Não faça outras marcas na folha.</div></header>' +
+        '<div class="cols">' + colsHtml + '</div><footer>Modelo do Cebraspe (2024 e 2025) · Barão · materiais</footer>' +
+        '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
     var w = window.open('', '_blank');
     if (!w) { showToast('O navegador bloqueou a janela da folha. Permita janelas deste site e tente de novo.', 'error'); return; }
     w.document.open(); w.document.write(doc); w.document.close();
@@ -4667,6 +4744,7 @@ function render() {
         case 'student-guia':           renderStudentGuia(); break;
         case 'student-languages':      renderStudentLanguages(); break;
         case 'student-essay':          renderStudentEssay(); break;
+        case 'student-materials':      renderStudentMaterials(); break;
         default:                       renderLoginView();
     }
 }
