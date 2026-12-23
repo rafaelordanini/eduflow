@@ -586,3 +586,54 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .guia-fold[open] > summary h2{margin-bottom:12px}
 .guia-fold .guia-fold-icon{order:3;margin-left:8px;font-size:.85rem;opacity:.6;transition:transform .2s}
 .guia-fold[open] .guia-fold-icon{transform:rotate(180deg)}
+
+/* Treinamento de dissertativa */
+.essay-cta{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 20px;padding:16px 20px;border:none;border-radius:14px;background:linear-gradient(135deg,#A9432F,#8B3524);color:#FDFCFA;text-align:left;cursor:pointer;box-shadow:0 10px 22px rgba(169,67,47,.22);transition:transform .15s,box-shadow .15s}
+.essay-cta:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(169,67,47,.3)}
+.essay-cta>i:first-child{font-size:1.4rem;opacity:.95}
+.essay-cta span{flex:1;display:flex;flex-direction:column;gap:2px}
+.essay-cta strong{font-size:1.05rem}
+.essay-cta small{opacity:.88;font-size:.85rem}
+.essay-rule{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px;border-left:4px solid #A9432F}
+.essay-rule>i{color:#A9432F;font-size:1.2rem;margin-top:3px}
+.essay-rule p{margin:6px 0 0;color:var(--text-secondary);line-height:1.55}
+.essay-year{margin-bottom:22px}
+.essay-year h3{font-size:1.15rem;margin:0 0 10px}
+.essay-item{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;width:100%;text-align:left;margin-bottom:10px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;color:inherit}
+.essay-item:hover{border-color:#A9432F}
+.essay-item-num{grid-row:span 2;font-weight:700;color:#A9432F;white-space:nowrap}
+.essay-item-tema{font-weight:600}
+.essay-item-meta{font-size:.85rem;color:var(--text-muted)}
+.essay-statement{white-space:normal;line-height:1.65;margin-bottom:14px}
+.essay-quesitos{margin:0 0 18px}
+.essay-quesitos summary{cursor:pointer;font-weight:600;color:#A9432F}
+.essay-quesitos ol{margin:10px 0 0;padding-left:20px}
+.essay-quesitos li{margin-bottom:6px}
+.essay-quesitos li span{margin-right:8px}
+.essay-quesitos li b{color:var(--text-muted);font-weight:600}
+.essay-quesitos li b::after{content:' pts'}
+.essay-write textarea{width:100%;margin-top:10px;padding:14px;border:1px solid var(--border);border-radius:12px;font:inherit;line-height:1.7;resize:vertical;background:var(--surface)}
+.essay-counter{margin-top:8px;font-size:.85rem;color:var(--text-muted)}
+.essay-counter.over{color:#A9432F;font-weight:600}
+.essay-actions{margin-top:14px;display:flex;justify-content:flex-end}
+.essay-result{margin-top:20px}
+.essay-score{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.essay-score-n{font-size:2.6rem;font-weight:700;line-height:1}
+.essay-score.good .essay-score-n{color:#2F6F62}.essay-score.mid .essay-score-n{color:#B07D2B}.essay-score.low .essay-score-n{color:#A9432F}
+.essay-score-of{color:var(--text-muted)}
+.essay-summary{color:var(--text-secondary);line-height:1.6}
+.essay-warn{color:#A9432F;font-weight:600}
+.essay-qs{margin:16px 0}
+.essay-q{padding:12px 14px;border-radius:10px;margin-bottom:8px;border-left:4px solid var(--border);background:rgba(0,0,0,.02)}
+.essay-q.full{border-left-color:#2F6F62}.essay-q.part{border-left-color:#B07D2B}.essay-q.zero{border-left-color:#A9432F}
+.essay-q-head{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.essay-q-head b{white-space:nowrap}
+.essay-q p{margin:6px 0 0;color:var(--text-secondary);line-height:1.55}
+.essay-block h4{margin:16px 0 6px;font-size:1rem}
+.essay-block h4 i{color:#A9432F;margin-right:6px}
+.essay-block ul{margin:0;padding-left:20px;line-height:1.6}
+.essay-ref{margin-top:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:0 16px}
+.essay-ref summary{cursor:pointer;padding:14px 0;font-weight:600}
+.essay-ref summary i{color:#A9432F;margin-right:6px}
+.essay-ref>div{padding:0 0 14px;line-height:1.7;color:var(--text-secondary)}
+.essay-src{font-size:.8rem;color:var(--text-muted);margin:0 0 14px}

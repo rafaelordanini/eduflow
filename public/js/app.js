@@ -190,6 +190,18 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
         if (url.indexOf('/api/baron-chat?videoUrl=') === 0) return delayed({ url: null });
+        if (url.indexOf('/api/baron-chat?essays=') === 0) return fetch('/preview/discursivas-hb.json').then(function(r) { return r.json(); }).then(function(all) { return { subject: 'História do Brasil', questions: all.map(function(q) { return { id: q.id, ano: q.ano, numero: q.numero, linhas: q.linhas, valor: q.valor, tema: (q.enunciado.match(/(?:disserte|discorra|redija um texto dissertativo)[^.]*?(?:sobre|a respeito d[aoe]s?|acerca d[aoe]s?|concernente à)\s+([^.:]+)/i) || [0, q.enunciado.slice(0, 80)])[1], quesitos: q.quesitos.length }; }) }; });
+        if (url.indexOf('/api/baron-chat?essay=') === 0) { var eid = decodeURIComponent(url.split('essay=')[1]); return fetch('/preview/discursivas-hb.json').then(function(r) { return r.json(); }).then(function(all) { var q = all.find(function(x) { return x.id === eid; }); return { id: q.id, ano: q.ano, numero: q.numero, linhas: q.linhas, valor: q.valor, enunciado: q.enunciado, quesitos: q.quesitos }; }); }
+        if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'essay_correct') return fetch('/preview/discursivas-hb.json').then(function(r) { return r.json(); }).then(function(all) {
+            var q = all.find(function(x) { return x.id === body.id; });
+            var notas = q.quesitos.map(function(x, i) { return i % 3 === 2 ? Math.round(x.max * 0.4 * 4) / 4 : (i % 3 === 1 ? Math.round(x.max * 0.75 * 4) / 4 : x.max); });
+            var words = (body.resposta.match(/\S+/g) || []).length;
+            return new Promise(function(res) { setTimeout(function() { res({ grade: {
+                total: notas.reduce(function(a, b) { return a + b; }, 0), valor: q.valor, linhasEstimadas: Math.ceil(words / 12), linhasMax: q.linhas, passouLimite: Math.ceil(words / 12) > q.linhas,
+                quesitos: q.quesitos.map(function(x, i) { return { numero: i + 1, texto: x.texto, max: x.max, nota: notas[i], comentario: notas[i] >= x.max ? 'Quesito completo, com datas e agentes certos (exemplo do modo prévia).' : 'Faltou explicar a consequência para a política externa (exemplo do modo prévia).' }; }),
+                errosFactuais: [], pontosFortes: ['Exemplo do modo prévia: boa contextualização inicial.'], melhorar: ['Exemplo do modo prévia: ligue cada quesito à política externa.'], historiografia: ['Exemplo do modo prévia: Amado Cervo e Clodoaldo Bueno, História da Política Exterior do Brasil.'],
+                comentario: 'Correção de exemplo do modo prévia, sem chamar a IA.' }, padrao: q.padrao, melhor: q.melhor, fonte: q.fonte }); }, 600); });
+        });
         if (url.indexOf('/api/baron-chat?lessonSummary=') === 0) return delayed({ summary: 'Ciclo do Ouro (séc. XVIII): descoberta das minas em Minas Gerais, Goiás e Mato Grosso; deslocamento do eixo econômico para o Centro-Sul; transferência da capital para o Rio de Janeiro em 1763.\n\nReformas Pombalinas: centralização administrativa, expulsão dos jesuítas (1759), criação das companhias de comércio e reorganização do fisco (derrama, quinto).\n\nPontos de prova: relação entre mineração e urbanização; Inconfidência Mineira como reação à cobrança fiscal.' });
         if (url.indexOf('/api/baron-chat?notebooks=1') === 0) return delayed({ notebooks: [
             { id: 'previewBookEs01', name: '717255262-Gramatica-Basica-Del-Espanol-A1-B2-1-276 (1)', folder: 'Espanhol', modifiedTime: '2025-10-01T13:39:34Z', subject_id: 90, subject_name: 'Espanhol' },
@@ -1509,9 +1521,144 @@ function renderStudentSubject(preserveScroll) {
         }).join('') + '</div>' : '<div class="empty-state" style="padding:40px"><i class="fas fa-video"></i><h3>Nenhuma aula disponível</h3></div>';
         var subjLang = isLanguageSubject(subject.name);
         applyTrackTheme(subjLang);
-        app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="breadcrumb"><a onclick="openSubjectsTrack(\''+(subjLang?'languages':'core')+'\',\''+(practiceLangCode(subject.name)||'')+'\')">'+(subjLang?'Línguas':'Matérias')+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(subject.name)+'</span></div><div class="page-header"><h1>'+escapeHtml(subject.name)+'</h1><p class="page-subtitle">Use as setas para mudar a ordem ou escolha a posição de uma aula.</p></div>'+lh+'</div></div>';
+        app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="breadcrumb"><a onclick="openSubjectsTrack(\''+(subjLang?'languages':'core')+'\',\''+(practiceLangCode(subject.name)||'')+'\')">'+(subjLang?'Línguas':'Matérias')+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(subject.name)+'</span></div><div class="page-header"><h1>'+escapeHtml(subject.name)+'</h1><p class="page-subtitle">Use as setas para mudar a ordem ou escolha a posição de uma aula.</p></div>'+essayButtonHtml(subject)+lh+'</div></div>';
         if (typeof preserveScroll === 'number') window.scrollTo(0, preserveScroll);
     }).catch(function(err) { showToast(err.message,'error'); });
+}
+
+/* ============================================================
+   TREINAMENTO DE DISSERTATIVA (2ª fase), por matéria
+   ============================================================ */
+var ESSAY_SUBJECTS = { HB: 'História do Brasil' };
+function essayCodeOf(name) {
+    var n = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (/historia do brasil/.test(n)) return 'HB';
+    return null;
+}
+var _essay = { code: null, subjectId: null, list: [], q: null, result: null };
+function essayButtonHtml(subject) {
+    var code = essayCodeOf(subject.name);
+    if (!code) return '';
+    return '<button type="button" class="essay-cta" onclick="openEssayTraining(' + subject.id + ')">' +
+        '<i class="fas fa-feather-pointed"></i><span><strong>Treinamento de dissertativa</strong>' +
+        '<small>Questões da 2ª fase dos últimos CACDs, corrigidas pelos quesitos da banca</small></span>' +
+        '<i class="fas fa-chevron-right"></i></button>';
+}
+function openEssayTraining(subjectId) { navigate('student-essay', { subjectId: subjectId }); }
+function essayDraftKey(id) { return 'eduflow.essay.' + id; }
+function essayFmt(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
+
+function renderStudentEssay() {
+    var sid = state.selectedSubjectId;
+    var app = document.getElementById('app');
+    var nav = renderNavbar([{view:'student-dashboard',icon:'fa-th-large',label:'Matérias'}]);
+    app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></div>';
+    API.getSubjects().then(function(subjects) {
+        var subject = subjects.find(function(s) { return s.id === sid; });
+        var code = subject && essayCodeOf(subject.name);
+        if (!code) { navigate('student-dashboard'); return; }
+        _essay.code = code; _essay.subjectId = sid; _essay.q = null; _essay.result = null;
+        return API.request('GET', '/api/baron-chat?essays=' + code).then(function(r) {
+            _essay.list = r.questions || [];
+            var byYear = {};
+            _essay.list.forEach(function(q) { (byYear[q.ano] = byYear[q.ano] || []).push(q); });
+            var years = Object.keys(byYear).sort().reverse();
+            var listHtml = years.map(function(y) {
+                return '<div class="essay-year"><h3>CACD ' + y + '</h3>' + byYear[y].map(function(q) {
+                    var hasDraft = false; try { hasDraft = !!localStorage.getItem(essayDraftKey(q.id)); } catch (e) {}
+                    var tema = q.tema ? q.tema.charAt(0).toUpperCase() + q.tema.slice(1) : '';
+                    return '<button type="button" class="essay-item" onclick="openEssayQuestion(\'' + q.id + '\')">' +
+                        '<span class="essay-item-num">Questão ' + q.numero + '</span>' +
+                        '<span class="essay-item-tema">' + escapeHtml(tema) + '</span>' +
+                        '<span class="essay-item-meta">até ' + q.linhas + ' linhas · ' + q.valor + ' pontos' + (hasDraft ? ' · <em>rascunho salvo</em>' : '') + '</span></button>';
+                }).join('') + '</div>';
+            }).join('');
+            app.innerHTML = nav + '<div class="container"><div class="page-content essay-page">' +
+                '<div class="breadcrumb"><a onclick="openSubjectsTrack(\'core\',\'\')">Matérias</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="navigate(\'student-subject\',{subjectId:' + sid + '})">' + escapeHtml(subject.name) + '</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>Treinamento de dissertativa</span></div>' +
+                '<div class="page-header"><h1>Treinamento de dissertativa</h1><p class="page-subtitle">' + escapeHtml(subject.name) + ': escolha uma questão, escreva sua resposta e o Barão corrige quesito por quesito, como a banca.</p></div>' +
+                '<div class="card essay-rule"><i class="fas fa-scale-balanced"></i><div><strong>Como a banca corrige</strong><p>Pelo edital de 2026, a nota é só de domínio do conteúdo: a soma dos quesitos, até 30 pontos (60 linhas) ou 20 pontos (40 linhas). O que passar do limite de linhas não conta. A correção também olha contexto, análise e historiografia, que é o que separa as notas máximas nos guias dos aprovados.</p></div></div>' +
+                '<div class="essay-list">' + listHtml + '</div></div></div>';
+        });
+    }).catch(function(err) { showToast(err.message, 'error'); });
+}
+
+function openEssayQuestion(id) {
+    var page = document.querySelector('.essay-page');
+    if (page) page.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Abrindo a questão…</div>';
+    API.request('GET', '/api/baron-chat?essay=' + encodeURIComponent(id)).then(function(q) {
+        _essay.q = q; _essay.result = null;
+        renderEssayQuestion();
+        window.scrollTo(0, 0);
+    }).catch(function(err) { showToast(err.message, 'error'); renderStudentEssay(); });
+}
+
+function renderEssayQuestion() {
+    var q = _essay.q, page = document.querySelector('.essay-page');
+    if (!q || !page) return;
+    var draft = ''; try { draft = localStorage.getItem(essayDraftKey(q.id)) || ''; } catch (e) {}
+    var quesitos = q.quesitos.map(function(x, i) { return '<li><span>' + escapeHtml(x.texto) + '</span><b>' + essayFmt(x.max) + '</b></li>'; }).join('');
+    page.innerHTML =
+        '<div class="breadcrumb"><a onclick="navigate(\'student-subject\',{subjectId:' + _essay.subjectId + '})">' + escapeHtml(ESSAY_SUBJECTS[_essay.code]) + '</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="renderStudentEssay()">Treinamento de dissertativa</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>CACD ' + q.ano + ', questão ' + q.numero + '</span></div>' +
+        '<div class="page-header"><h1>CACD ' + q.ano + ', questão ' + q.numero + '</h1><p class="page-subtitle">Até ' + q.linhas + ' linhas · ' + q.valor + ' pontos</p></div>' +
+        '<div class="card essay-statement">' + escapeHtml(q.enunciado).replace(/\n/g, '<br>') + '</div>' +
+        '<details class="essay-quesitos"><summary>Quesitos e valores (' + q.quesitos.length + ')</summary><ol>' + quesitos + '</ol></details>' +
+        '<div class="card essay-write">' +
+            '<label for="essay-answer"><strong>Sua resposta</strong></label>' +
+            '<textarea id="essay-answer" rows="18" placeholder="Escreva aqui como escreveria na prova…">' + escapeHtml(draft) + '</textarea>' +
+            '<div class="essay-counter" id="essay-counter"></div>' +
+            '<div class="essay-actions"><button type="button" class="btn btn-primary" id="essay-submit" onclick="submitEssay()"><i class="fas fa-check-double"></i> Corrigir como a banca</button></div>' +
+        '</div><div id="essay-result"></div>';
+    var ta = document.getElementById('essay-answer');
+    ta.addEventListener('input', function() { updateEssayCounter(); try { localStorage.setItem(essayDraftKey(q.id), ta.value); } catch (e) {} });
+    updateEssayCounter();
+    if (_essay.result) renderEssayResult();
+}
+
+function updateEssayCounter() {
+    var ta = document.getElementById('essay-answer'), el = document.getElementById('essay-counter');
+    if (!ta || !el || !_essay.q) return;
+    var words = (ta.value.trim().match(/\S+/g) || []).length;
+    var lines = Math.ceil(words / 12);
+    var over = lines > _essay.q.linhas;
+    el.className = 'essay-counter' + (over ? ' over' : '');
+    el.textContent = words + ' palavras · cerca de ' + lines + ' de ' + _essay.q.linhas + ' linhas' + (over ? ' · passou do limite, e a banca não lê o que passar' : '') + ' (contando 12 palavras por linha, a média dos aprovados à mão)';
+}
+
+function submitEssay() {
+    var ta = document.getElementById('essay-answer'), btn = document.getElementById('essay-submit');
+    if (!ta || !_essay.q) return;
+    var text = ta.value.trim();
+    if ((text.match(/\S+/g) || []).length < 40) { showToast('Escreva sua resposta antes de pedir a correção.', 'error'); return; }
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Corrigindo… leva cerca de 1 minuto';
+    API.request('POST', '/api/baron-chat', { action: 'essay_correct', id: _essay.q.id, resposta: text }).then(function(r) {
+        _essay.result = r;
+        renderEssayResult();
+        var res = document.getElementById('essay-result'); if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function(err) { showToast(err.message || 'Não consegui corrigir agora. Tente de novo.', 'error'); })
+      .then(function() { btn.disabled = false; btn.innerHTML = '<i class="fas fa-rotate"></i> Corrigir de novo'; });
+}
+
+function renderEssayResult() {
+    var r = _essay.result, el = document.getElementById('essay-result');
+    if (!r || !el) return;
+    var g = r.grade;
+    var pct = g.valor ? g.total / g.valor : 0;
+    var tone = pct >= 0.8 ? 'good' : pct >= 0.5 ? 'mid' : 'low';
+    var rows = g.quesitos.map(function(x) {
+        var full = x.nota >= x.max;
+        return '<div class="essay-q ' + (full ? 'full' : x.nota > 0 ? 'part' : 'zero') + '"><div class="essay-q-head"><span>' + x.numero + '. ' + escapeHtml(x.texto) + '</span><b>' + essayFmt(x.nota) + ' / ' + essayFmt(x.max) + '</b></div>' + (x.comentario ? '<p>' + escapeHtml(x.comentario) + '</p>' : '') + '</div>';
+    }).join('');
+    var list = function(title, icon, arr) { return arr && arr.length ? '<div class="essay-block"><h4><i class="fas ' + icon + '"></i> ' + title + '</h4><ul>' + arr.map(function(t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></div>' : ''; };
+    var erros = g.errosFactuais && g.errosFactuais.length ? '<div class="essay-block"><h4><i class="fas fa-triangle-exclamation"></i> Erros factuais</h4><ul>' + g.errosFactuais.map(function(e) { return '<li><s>' + escapeHtml(e.trecho) + '</s> → <strong>' + escapeHtml(e.correcao) + '</strong></li>'; }).join('') + '</ul></div>' : '';
+    var limite = g.passouLimite ? '<p class="essay-warn">Sua resposta tem cerca de ' + g.linhasEstimadas + ' linhas, acima do limite de ' + g.linhasMax + '. Na prova, a banca desconsidera o que passar.</p>' : '';
+    var padrao = r.padrao ? '<details class="essay-ref"><summary><i class="fas fa-book"></i> Padrão de resposta da banca</summary><div>' + escapeHtml(r.padrao).replace(/\n/g, '<br>') + '</div></details>' : '';
+    var melhor = r.melhor && r.melhor.texto ? '<details class="essay-ref"><summary><i class="fas fa-medal"></i> Resposta com ' + (r.melhor.nota != null ? essayFmt(r.melhor.nota) + ' pontos' : 'nota máxima') + ' no guia: ' + escapeHtml(r.melhor.nome || 'Anônimo') + '</summary><div>' + escapeHtml(r.melhor.texto).replace(/\n/g, '<br><br>') + '</div><p class="essay-src">Fonte: Guia de Estudo ' + escapeHtml(r.fonte || '') + '</p></details>' : '';
+    el.innerHTML = '<div class="card essay-result">' +
+        '<div class="essay-score ' + tone + '"><span class="essay-score-n">' + essayFmt(g.total) + '</span><span class="essay-score-of">de ' + essayFmt(g.valor) + ' pontos</span></div>' +
+        (g.comentario ? '<p class="essay-summary">' + escapeHtml(g.comentario) + '</p>' : '') + limite +
+        '<div class="essay-qs">' + rows + '</div>' + erros +
+        list('O que funcionou', 'fa-thumbs-up', g.pontosFortes) + list('Para a próxima', 'fa-arrow-trend-up', g.melhorar) + list('Historiografia que caberia', 'fa-book-open', g.historiografia) +
+        '</div>' + padrao + melhor;
 }
 
 /* ============================================================
@@ -4373,7 +4520,7 @@ function render() {
     stopLessonVideo();
     var floatBtn = document.getElementById('baron-float');
     if (floatBtn) floatBtn.style.display = (state.user && state.view !== 'login' && state.view !== 'reset' && state.view !== 'student-guia') ? 'block' : 'none';
-    if (['student-dashboard', 'student-subject', 'student-lesson'].indexOf(state.view) === -1) applyTrackTheme(false);
+    if (['student-dashboard', 'student-subject', 'student-lesson', 'student-essay'].indexOf(state.view) === -1) applyTrackTheme(false);
     switch (state.view) {
         case 'login':             renderLoginView(); break;
         case 'reset':             renderResetView(); break;
@@ -4390,6 +4537,7 @@ function render() {
         case 'student-performance':    renderStudentPerformance(); break;
         case 'student-guia':           renderStudentGuia(); break;
         case 'student-languages':      renderStudentLanguages(); break;
+        case 'student-essay':          renderStudentEssay(); break;
         default:                       renderLoginView();
     }
 }

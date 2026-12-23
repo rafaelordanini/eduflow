@@ -7,6 +7,7 @@ const practice = require('../../lib/language-practice');
 const studyRefs = require('../../lib/study-refs');
 const { fetchDriveLessonSummary } = require('../../lib/drive-summary');
 const lessonVideo = require('../../lib/lesson-video');
+const essays = require('../../lib/essay-practice');
 
 async function callDeepSeek(messages, { model = 'deepseek-flash', maxTokens = 1500, json = false } = {}) {
     const apiKey = process.env.DEEPSEEK_API_KEY;
@@ -192,6 +193,20 @@ module.exports = async function handler(req, res) {
             return res.status(200).json({ material });
         }
 
+        // GET ?essays=HB: questões dissertativas da matéria; ?essay=ID: uma questão (sem o padrão de resposta)
+        if (req.method === 'GET' && req.query && req.query.essays) {
+            const code = String(req.query.essays);
+            if (!essays.SUBJECTS[code]) return res.status(404).json({ error: 'Essa matéria ainda não tem treino de dissertativa.' });
+            return res.status(200).json({ subject: essays.SUBJECTS[code].name, questions: essays.publicList(code) });
+        }
+        if (req.method === 'GET' && req.query && req.query.essay) {
+            const id = String(req.query.essay);
+            const code = id.split('-')[0];
+            const q = essays.SUBJECTS[code] && essays.publicQuestion(code, id);
+            if (!q) return res.status(404).json({ error: 'Questão não encontrada.' });
+            return res.status(200).json(q);
+        }
+
         // GET ?glossary=1&language=ES: caderno de correções do aluno
         if (req.method === 'GET' && req.query && req.query.glossary) {
             const cols = 'id, language, original, wrong, correct, note, example, error_type, source, times, first_seen, last_seen';
@@ -324,6 +339,30 @@ module.exports = async function handler(req, res) {
             } catch (err) {
                 return res.status(err.status || 500).json({ error: err.message });
             }
+        }
+
+        if (req.body && req.body.action === 'essay_correct') {
+            const id = String(req.body.id || '');
+            const code = id.split('-')[0];
+            const q = essays.SUBJECTS[code] && essays.fullQuestion(code, id);
+            if (!q) return res.status(404).json({ error: 'Questão não encontrada.' });
+            const answer = String(req.body.resposta || '').trim().slice(0, 16000);
+            if (essays.wordCount(answer) < 40) return res.status(400).json({ error: 'Escreva sua resposta antes de pedir a correção (pelo menos algumas linhas).' });
+            const raw = await callDeepSeek(essays.correctionPrompt({ code, question: q, answer }), { model: 'deepseek-v4-pro', maxTokens: 4000, json: true });
+            let grade;
+            try {
+                grade = essays.gradeCorrection({ question: q, answer, parsed: practice.parseJson(raw) });
+            } catch (e) {
+                console.error('Essay grade parse error:', e.message);
+                return res.status(502).json({ error: 'A correção veio incompleta. Tente de novo.' });
+            }
+            const tag = '[Treino de dissertativa – ' + essays.SUBJECTS[code].name + ': CACD ' + q.ano + ', questão ' + q.numero + ']';
+            const { error: saveError } = await getSupabase().from('baron_messages').insert([
+                { user_id: user.id, role: 'user', created_at: new Date(Date.now() - 1000).toISOString(), content: tag + '\n' + answer.slice(0, 6000) },
+                { user_id: user.id, role: 'assistant', created_at: new Date().toISOString(), content: essays.gradeToText(grade, q) }
+            ]);
+            if (saveError) console.error('Essay save error:', saveError);
+            return res.status(200).json({ grade, padrao: q.padrao, melhor: q.melhor, fonte: q.fonte });
         }
 
         if (req.body && req.body.action === 'correct') {
