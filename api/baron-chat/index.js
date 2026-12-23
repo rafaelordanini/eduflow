@@ -207,6 +207,19 @@ module.exports = async function handler(req, res) {
             return res.status(200).json({ attempt: data });
         }
 
+        // GET ?lessonSummary=ID: o resumo da aula (arquivo _resumo no Drive), para abrir no card do Seu Guia
+        if (req.method === 'GET' && req.query && req.query.lessonSummary) {
+            const id = Number(req.query.lessonSummary);
+            if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'Aula inválida.' });
+            const { data: lesson } = await getSupabase().from('lessons')
+                .select('id,title,order_index,drive_url,embed_url').eq('id', id).maybeSingle();
+            if (!lesson) return res.status(404).json({ error: 'Não achei essa aula.' });
+            let summary = '';
+            try { summary = await fetchDriveLessonSummary(lesson) || ''; } catch (err) { console.error('Lesson summary error:', err.message); }
+            res.setHeader('Cache-Control', 'private, max-age=600');
+            return res.status(200).json({ summary: summary.slice(0, 20000) });
+        }
+
         // GET ?notebookPdf=ID&part=N: um pedaço do PDF do caderno, para a janela de leitura no site
         if (req.method === 'GET' && req.query && req.query.notebookPdf) {
             const fileId = String(req.query.notebookPdf);
