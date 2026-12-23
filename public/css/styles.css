@@ -637,3 +637,32 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .essay-ref summary i{color:#A9432F;margin-right:6px}
 .essay-ref>div{padding:0 0 14px;line-height:1.7;color:var(--text-secondary)}
 .essay-src{font-size:.8rem;color:var(--text-muted);margin:0 0 14px}
+/* Treino de dissertativa: feitas, folha à mão e leitura */
+.essay-progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;color:var(--text-secondary)}
+.essay-progress strong{color:var(--text-primary)}
+.essay-progress-bar{flex:1;min-width:120px;height:6px;border-radius:6px;background:var(--border);overflow:hidden}
+.essay-progress-bar span{display:block;height:100%;background:#2F6F62;border-radius:6px}
+.essay-row{display:flex;align-items:stretch;gap:10px;margin-bottom:10px}
+.essay-row .essay-item{margin-bottom:0;flex:1}
+.essay-row.done .essay-item{opacity:.72}
+.essay-row.done .essay-item-num{color:#2F6F62}
+.essay-check{display:flex;align-items:center;justify-content:center;width:44px;flex:0 0 44px;border:1px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer}
+.essay-check input{position:absolute;opacity:0;width:1px;height:1px}
+.essay-check span{width:22px;height:22px;border:2px solid var(--text-muted);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.essay-check input:checked+span{background:#2F6F62;border-color:#2F6F62}
+.essay-check input:checked+span::after{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.essay-check input:focus-visible+span{outline:2px solid #A9432F;outline-offset:2px}
+.essay-step{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.essay-step-n{flex:0 0 30px;height:30px;border-radius:50%;background:#A9432F;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.essay-step-body{flex:1;min-width:0}
+.essay-step-body p{margin:6px 0 10px;color:var(--text-secondary);line-height:1.55}
+.essay-step textarea{width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:.95rem;line-height:1.75;resize:vertical;background:var(--surface);white-space:pre;overflow-x:auto}
+.essay-upload{position:relative;overflow:hidden;cursor:pointer}
+.essay-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.essay-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.essay-thumbs figure{margin:0;width:96px;text-align:center}
+.essay-thumbs img{width:96px;height:128px;object-fit:cover;border:1px solid var(--border);border-radius:8px;background:#fff}
+.essay-thumbs figcaption{font-size:.75rem;color:var(--text-muted);margin-top:4px}
+.essay-note{font-size:.88rem;color:var(--text-secondary);background:rgba(169,67,47,.07);border-radius:8px;padding:8px 12px}
+.essay-muted{color:var(--text-muted);font-size:.9rem}
+@media (max-width:600px){.essay-step{gap:10px}.essay-step-n{flex-basis:26px;height:26px;font-size:.9rem}}

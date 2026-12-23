@@ -141,7 +141,11 @@ module.exports = async function handler(req, res) {
             catch (err) { console.error('Lesson video error:', err.message); return res.status(502).json({ error: 'Não consegui buscar o vídeo no Drive.' }); }
         }
 
-        const user = requireAuth(req, res);
+        // Só nas prévias da Vercel (protegidas por login da Vercel): testar a leitura da
+        // folha e a correção sem conta do EduFlow. Não grava nada. Não existe em produção.
+        const essayTest = process.env.VERCEL_ENV === 'preview' && req.method === 'POST' && req.headers['x-essay-test'] === '1' &&
+            req.body && ['essay_ocr', 'essay_correct'].includes(req.body.action);
+        const user = essayTest ? { id: null, test: true } : requireAuth(req, res);
         if (!user) return;
 
         // GET ?videoUrl=ID: endereço assinado do vídeo da aula
@@ -197,7 +201,15 @@ module.exports = async function handler(req, res) {
         if (req.method === 'GET' && req.query && req.query.essays) {
             const code = String(req.query.essays);
             if (!essays.SUBJECTS[code]) return res.status(404).json({ error: 'Essa matéria ainda não tem treino de dissertativa.' });
-            return res.status(200).json({ subject: essays.SUBJECTS[code].name, questions: essays.publicList(code) });
+            // Questões já corrigidas (contam como feitas em qualquer aparelho)
+            const { data: done } = await getSupabase().from('baron_messages').select('content')
+                .eq('user_id', user.id).eq('role', 'user').like('content', '[Treino de dissertativa – ' + essays.SUBJECTS[code].name + ': CACD %').limit(500);
+            const corrigidas = {};
+            (done || []).forEach(function(m) {
+                const mm = String(m.content).match(/CACD (\d{4}), questão (\d)/);
+                if (mm) { const qid = code + '-' + mm[1] + '-' + mm[2]; corrigidas[qid] = (corrigidas[qid] || 0) + 1; }
+            });
+            return res.status(200).json({ subject: essays.SUBJECTS[code].name, questions: essays.publicList(code), corrigidas });
         }
         if (req.method === 'GET' && req.query && req.query.essay) {
             const id = String(req.query.essay);
@@ -341,21 +353,42 @@ module.exports = async function handler(req, res) {
             }
         }
 
+        // Folha de resposta escrita à mão: lê as páginas (fotos ou PDF convertido em imagens no navegador)
+        if (req.body && req.body.action === 'essay_ocr') {
+            const id = String(req.body.id || '');
+            const code = id.split('-')[0];
+            const q = essays.SUBJECTS[code] && essays.fullQuestion(code, id);
+            if (!q) return res.status(404).json({ error: 'Questão não encontrada.' });
+            const images = (Array.isArray(req.body.images) ? req.body.images : [])
+                .filter(u => typeof u === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(u)).slice(0, 6);
+            if (!images.length) return res.status(400).json({ error: 'Envie a folha de resposta em PDF ou em fotos.' });
+            const raw = await callDeepSeek(essays.ocrPrompt({ question: q, images }), { model: 'deepseek-flash', maxTokens: 6000, json: true });
+            let out;
+            try { out = essays.parseOcr(practice.parseJson(raw)); } catch (e) { console.error('Essay OCR parse error:', e.message); return res.status(502).json({ error: 'Não consegui ler a folha. Tente uma foto mais nítida.' }); }
+            if (!out.linhas.length) return res.status(422).json({ error: 'Não encontrei texto escrito na folha. Confira se a foto está nítida e inteira.' });
+            return res.status(200).json(out);
+        }
+
         if (req.body && req.body.action === 'essay_correct') {
             const id = String(req.body.id || '');
             const code = id.split('-')[0];
             const q = essays.SUBJECTS[code] && essays.fullQuestion(code, id);
             if (!q) return res.status(404).json({ error: 'Questão não encontrada.' });
-            const answer = String(req.body.resposta || '').trim().slice(0, 16000);
+            // Com a folha lida linha a linha, conta as linhas de verdade e, como a banca,
+            // desconsidera o que passar do limite.
+            const folha = Array.isArray(req.body.linhas) ? req.body.linhas.map(x => String(x || '')).slice(0, 200) : null;
+            const usadas = folha ? folha.filter(x => x.trim()).length : null;
+            const answer = (folha ? essays.linesToText(folha.filter(x => x.trim()).slice(0, q.linhas)) : String(req.body.resposta || '').trim()).slice(0, 16000);
             if (essays.wordCount(answer) < 40) return res.status(400).json({ error: 'Escreva sua resposta antes de pedir a correção (pelo menos algumas linhas).' });
-            const raw = await callDeepSeek(essays.correctionPrompt({ code, question: q, answer }), { model: 'deepseek-v4-pro', maxTokens: 4000, json: true });
+            const raw = await callDeepSeek(essays.correctionPrompt({ code, question: q, answer, manuscrita: !!folha }), { model: 'deepseek-v4-pro', maxTokens: 4000, json: true });
             let grade;
             try {
-                grade = essays.gradeCorrection({ question: q, answer, parsed: practice.parseJson(raw) });
+                grade = essays.gradeCorrection({ question: q, answer, parsed: practice.parseJson(raw), linhasFolha: usadas });
             } catch (e) {
                 console.error('Essay grade parse error:', e.message);
                 return res.status(502).json({ error: 'A correção veio incompleta. Tente de novo.' });
             }
+            if (user.test) return res.status(200).json({ grade, padrao: q.padrao, melhor: q.melhor, fonte: q.fonte, teste: true });
             const tag = '[Treino de dissertativa – ' + essays.SUBJECTS[code].name + ': CACD ' + q.ano + ', questão ' + q.numero + ']';
             const { error: saveError } = await getSupabase().from('baron_messages').insert([
                 { user_id: user.id, role: 'user', created_at: new Date(Date.now() - 1000).toISOString(), content: tag + '\n' + answer.slice(0, 6000) },
