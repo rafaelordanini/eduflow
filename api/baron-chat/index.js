@@ -268,8 +268,16 @@ module.exports = async function handler(req, res) {
                 .select('id,title,order_index,drive_url,embed_url').eq('id', id).maybeSingle();
             if (!lesson) return res.status(404).json({ error: 'Não achei essa aula.' });
             let summary = '';
-            try { summary = await fetchDriveLessonSummary(lesson) || ''; } catch (err) { console.error('Lesson summary error:', err.message); }
-            res.setHeader('Cache-Control', 'private, max-age=600');
+            try { summary = await fetchDriveLessonSummary(lesson) || ''; } catch (err) {
+                console.error('Lesson summary error:', err.code || '', err.message);
+                // Sem resumo na pasta: resposta vazia de verdade. Qualquer outra falha do Drive é erro,
+                // para o site poder tentar de novo depois.
+                if (!(err && (err.code === 'SUMMARY_NOT_FOUND' || err.code === 'FOLDER_NOT_FOUND'))) {
+                    res.setHeader('Cache-Control', 'no-store');
+                    return res.status(502).json({ error: 'O Drive não respondeu agora. Tente de novo.' });
+                }
+            }
+            res.setHeader('Cache-Control', summary ? 'private, max-age=600' : 'no-store');
             return res.status(200).json({ summary: summary.slice(0, 20000) });
         }
 

@@ -2217,6 +2217,9 @@ function setupLessonVideo(lesson, prog, lid) {
     var resumeAt = (!prog.completed && prog.current_time_seconds > 5) ? prog.current_time_seconds : 0;
     var lastSaved = prog.current_time_seconds || 0;
     var video = null, gaveUp = false, metaTimer = null, stallTimer = null, retries = 0, alive = true;
+    // Só grava a posição depois que o vídeo está no ponto certo; antes disso o tempo do vídeo é 0
+    // e gravar apagaria onde você parou.
+    var positioned = false;
 
     function fallback(reason) {
         if (gaveUp || !alive) return;
@@ -2239,7 +2242,7 @@ function setupLessonVideo(lesson, prog, lid) {
     }
 
     function save(viaKeepalive) {
-        if (!video || gaveUp || !(video.currentTime >= 0)) return;
+        if (!video || gaveUp || !positioned || !(video.currentTime >= 0)) return;
         var sec = Math.floor(video.currentTime);
         if (Math.abs(sec - lastSaved) < 5) return;
         lastSaved = sec;
@@ -2250,14 +2253,19 @@ function setupLessonVideo(lesson, prog, lid) {
 
     function recover() {
         // Vídeo parado esperando dados: recomeça a busca do mesmo ponto.
-        if (!video || gaveUp || retries >= 3) return;
+        if (!video || gaveUp) return;
+        // Depois de 3 tentativas, grava onde estava e abre o player do Drive.
+        if (retries >= 3) { save(true); return fallback('falhou-3x'); }
         retries++;
         var t = video.currentTime, wasPlaying = !video.paused;
+        if (positioned) save(true);
+        positioned = false;
         var src = video.currentSrc || video.src;
         video.src = src;
         video.addEventListener('loadedmetadata', function once() {
             video.removeEventListener('loadedmetadata', once);
             try { video.currentTime = t; } catch (e) {}
+            positioned = true;
             if (wasPlaying) video.play().catch(function() {});
         });
     }
@@ -2292,13 +2300,17 @@ function setupLessonVideo(lesson, prog, lid) {
             if (!first) return;
             first = false;
             showTime(resumeAt || 0);
+            if (!(resumeAt && resumeAt < video.duration - 10)) positioned = true;
             if (resumeAt && resumeAt < video.duration - 10) {
-                try { video.currentTime = resumeAt; } catch (e) {}
+                video.addEventListener('seeked', function onSeek() {
+                    if (Math.abs(video.currentTime - resumeAt) < 5) { positioned = true; video.removeEventListener('seeked', onSeek); }
+                });
+                try { video.currentTime = resumeAt; } catch (e) { positioned = true; }
                 var rb = document.getElementById('lesson-resume');
                 if (rb) {
                     rb.style.display = '';
                     rb.innerHTML = '<i class="fas fa-play-circle"></i><span>Retomando de <strong>' + formatTime(resumeAt) + '</strong>.</span> <button class="btn btn-secondary btn-sm" id="lesson-restart">Começar do início</button>';
-                    document.getElementById('lesson-restart').onclick = function() { video.currentTime = 0; rb.style.display = 'none'; };
+                    document.getElementById('lesson-restart').onclick = function() { positioned = true; video.currentTime = 0; rb.style.display = 'none'; };
                 }
             }
         });
@@ -3090,7 +3102,7 @@ function togglePlannerDetail(btn, itemId, lessonId) {
     if (_lessonSummaryCache[lessonId] != null) return show(_lessonSummaryCache[lessonId]);
     target.innerHTML = '<span style="color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Buscando o resumo…</span>';
     API.request('GET', '/api/baron-chat?lessonSummary=' + encodeURIComponent(lessonId))
-        .then(function(r) { _lessonSummaryCache[lessonId] = (r && r.summary) || ''; show(_lessonSummaryCache[lessonId]); })
+        .then(function(r) { var t = (r && r.summary) || ''; if (t) _lessonSummaryCache[lessonId] = t; else target.dataset.loaded = ''; show(t); })
         .catch(function() { target.dataset.loaded = ''; target.innerHTML = '<span style="color:var(--text-muted)">Não consegui buscar o resumo agora. Tente de novo.</span>'; });
 }
 
