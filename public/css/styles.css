@@ -684,5 +684,5 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .mat-item span{flex:1}
 .mat-item em{font-style:normal;font-size:.75rem;color:var(--text-muted)}
 /* Com Materiais no menu: o nome sai do topo (fica só a inicial) e o topo ganha um pouco de largura */
-@media(min-width:769px){.navbar-inner{max-width:1320px}.navbar-user > span{display:none}}
+@media(min-width:769px){.navbar-inner{max-width:1320px}.navbar-user > span:not(#navbar-study-timer){display:none}.navbar-user > #navbar-study-timer{display:inline}}
 @media(min-width:769px) and (max-width:1199px){.navbar-links button i{display:none}.navbar-user .btn-accent{padding:10px 14px}}
