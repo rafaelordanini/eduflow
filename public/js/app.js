@@ -1505,7 +1505,7 @@ function renderStudentSubject(preserveScroll) {
             var sc = p&&p.completed?'complete':(p&&p.current_time_seconds>0?'in-progress':'pending');
             var si = p&&p.completed?'fa-check-circle':(p&&p.current_time_seconds>0?'fa-clock':'fa-circle');
             var sl = p&&p.completed?'Concluída':(p&&p.current_time_seconds>0?formatTime(p.current_time_seconds):'Não iniciada');
-            return '<div class="lesson-item clickable" onclick="navigate(\'student-lesson\',{lessonId:'+l.id+'})" style="cursor:pointer"><div class="order-num">'+l.order_index+'</div><div class="lesson-info"><div class="lesson-title">'+escapeHtml(l.title)+'</div><div class="lesson-meta">'+l.duration_minutes+' min &middot; '+sl+'</div></div><div class="status-icon '+sc+'"><i class="fas '+si+'"></i></div><div class="lesson-actions">'+renderLessonOrderButtons(l,index,lessons.length)+'<button type="button" class="danger" title="Excluir aula permanentemente" aria-label="Excluir aula '+escapeHtml(l.title)+' permanentemente" onclick="event.stopPropagation();handleDeleteLessonApi('+l.id+',\''+escapeHtml(l.title).replace(/'/g,"\\'")+'\')"><i class="fas fa-trash"></i></button></div></div>';
+            return '<div class="lesson-item clickable" onclick="navigate(\'student-lesson\',{lessonId:'+l.id+'})" style="cursor:pointer"><div class="order-num">'+l.order_index+'</div><div class="lesson-info"><div class="lesson-title">'+escapeHtml(l.title)+'</div><div class="lesson-meta">'+(l.duration_minutes>0?l.duration_minutes+' min &middot; ':'')+sl+'</div></div><div class="status-icon '+sc+'"><i class="fas '+si+'"></i></div><div class="lesson-actions">'+renderLessonOrderButtons(l,index,lessons.length)+'<button type="button" class="danger" title="Excluir aula permanentemente" aria-label="Excluir aula '+escapeHtml(l.title)+' permanentemente" onclick="event.stopPropagation();handleDeleteLessonApi('+l.id+',\''+escapeHtml(l.title).replace(/'/g,"\\'")+'\')"><i class="fas fa-trash"></i></button></div></div>';
         }).join('') + '</div>' : '<div class="empty-state" style="padding:40px"><i class="fas fa-video"></i><h3>Nenhuma aula disponível</h3></div>';
         var subjLang = isLanguageSubject(subject.name);
         applyTrackTheme(subjLang);
@@ -3145,9 +3145,11 @@ function renderStudentPerformance() {
     Promise.all([
         API.request('GET', '/api/activity?resource=performance'),
         API.request('GET', '/api/activity?resource=performance&action=macro'),
-        API.request('GET', '/api/activity?resource=performance&action=study')
+        API.request('GET', '/api/activity?resource=performance&action=study'),
+        API.getSubjects().catch(function() { return []; })
     ]).then(function(results) {
         var data = results[0];
+        var totalSubjects = Math.max((results[3] || []).length, (data && data.overall && data.overall.subjects_with_data) || 0) || 11;
         var macro = results[1];
         var sessions = results[2] || [];
         var area = document.getElementById('perf-area');
@@ -3163,7 +3165,7 @@ function renderStudentPerformance() {
         var overallHtml = '<h2 class="section-title"><i class="fas fa-chart-pie"></i>Estatísticas Gerais</h2><div class="zen-stats-grid">' +
             '<div class="card stat-card"><div class="stat-card-inner"><div class="stat-icon"><i class="fas fa-clipboard-check"></i></div><div><div class="stat-value">' + overall.total + '</div><div class="stat-label">Questões Respondidas</div></div></div><div class="perf-bar"><div class="perf-bar-fill" style="width:' + (overall.total ? 100 : 0) + '%"></div></div><div style="font-size:.82rem;color:var(--text-muted)">' + overall.correct + ' acertos de ' + overall.total + ' questões</div></div>' +
             '<div class="card stat-card"><div class="stat-card-inner"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div><div class="stat-value" style="color:' + perfColor + '">' + overall.accuracy + '%</div><div class="stat-label">Aproveitamento Geral</div></div></div><div class="perf-bar"><div class="perf-bar-fill" style="width:' + overall.accuracy + '%;background:' + perfColor + '"></div></div><div style="font-size:.82rem;color:var(--text-muted)">' + overall.correct + ' acertos de ' + overall.total + ' questões</div></div>' +
-            '<div class="card stat-card"><div class="stat-card-inner"><div class="stat-icon"><i class="fas fa-book-open"></i></div><div><div class="stat-value">' + overall.subjects_with_data + '</div><div class="stat-label">Matérias Praticadas</div></div></div><div class="perf-bar"><div class="perf-bar-fill" style="width:' + Math.min(100, (overall.subjects_with_data || 0) / 9 * 100) + '%"></div></div><div style="font-size:.82rem;color:var(--text-muted)">' + (overall.subjects_with_data || 0) + ' de 9 matérias praticadas</div></div>' +
+            '<div class="card stat-card"><div class="stat-card-inner"><div class="stat-icon"><i class="fas fa-book-open"></i></div><div><div class="stat-value">' + overall.subjects_with_data + '</div><div class="stat-label">Matérias Praticadas</div></div></div><div class="perf-bar"><div class="perf-bar-fill" style="width:' + Math.min(100, (overall.subjects_with_data || 0) / totalSubjects * 100) + '%"></div></div><div style="font-size:.82rem;color:var(--text-muted)">' + (overall.subjects_with_data || 0) + ' de ' + totalSubjects + ' matérias praticadas</div></div>' +
         '</div>';
 
         // Baron recommendation
@@ -3547,7 +3549,7 @@ function renderLangLessons(code) {
                 var ic = p && p.completed ? 'fa-check-circle' : (p && p.current_time_seconds > 0 ? 'fa-clock' : 'fa-circle');
                 return '<div class="lesson-item clickable" style="cursor:pointer" onclick="navigate(\'student-lesson\',{subjectId:' + subject.id + ',lessonId:' + l.id + '})">' +
                     '<div class="order-num">' + l.order_index + '</div><div class="lesson-info"><div class="lesson-title">' + escapeHtml(l.title) + '</div>' +
-                    '<div class="lesson-meta">' + (l.duration_minutes || 0) + ' min</div></div><div class="status-icon ' + st + '"><i class="fas ' + ic + '"></i></div></div>';
+                    '<div class="lesson-meta">' + (l.duration_minutes > 0 ? l.duration_minutes + ' min' : '') + '</div></div><div class="status-icon ' + st + '"><i class="fas ' + ic + '"></i></div></div>';
             };
             box.innerHTML = '<div class="lp-meta" style="margin-bottom:6px">' + done + ' de ' + lessons.length + ' aulas concluídas</div>' +
                 '<div class="card-progress-bar" style="margin-bottom:12px"><div class="fill" style="width:' + pct + '%"></div></div>' +
@@ -3922,14 +3924,32 @@ function renderGuiaNotebooks(onlyLang) {
 
 // Nas línguas, a pasta do GoodNotes também guarda os livros em PDF; só o caderno
 // do aluno ("Caderno ...") aparece, e, se houver cópias, só a mais recente.
+// Seção do Seu Guia que abre e fecha; lembra como você deixou.
+function guiaFold(key, title, body) {
+    var open = false;
+    try { open = localStorage.getItem('eduflow.fold.' + key) === '1'; } catch (e) {}
+    return '<details class="guia-section guia-fold"' + (open ? ' open' : '') + ' ontoggle="try{localStorage.setItem(\'eduflow.fold.' + key + '\', this.open ? \'1\' : \'0\')}catch(e){}">' +
+        '<summary><h2>' + title + '<i class="fas fa-chevron-down guia-fold-icon"></i></h2></summary>' + body + '</details>';
+}
+
 function ownNotebooks(list) {
-    var seen = {};
+    // A lista vem do mais recente para o mais antigo. Línguas: só o caderno
+    // (os livros de gramática ficam de fora), um por língua. Todas as matérias:
+    // o mesmo caderno salvo em duas pastas aparece uma vez só (o mais recente),
+    // e PDFs quase vazios (caderno novo sem nada escrito) não aparecem.
+    var seenLang = {}, seenName = {};
+    var norm = function(v) { return String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\.pdf$/i, '').replace(/\s*\(\d+\)$/, '').trim().toLowerCase(); };
     return (list || []).filter(function(nb) {
+        if (nb.size && nb.size < 20000) return false;
+        var key = (nb.subject_name || '') + '|' + norm(nb.name);
+        if (seenName[key]) return false;
         var lang = practiceLangCode(nb.subject_name);
-        if (!lang) return true;
-        if (!/^caderno/i.test(String(nb.name || '').trim())) return false;
-        if (seen[lang]) return false;
-        seen[lang] = true;
+        if (lang) {
+            if (!/^caderno/i.test(String(nb.name || '').trim())) return false;
+            if (seenLang[lang]) return false;
+            seenLang[lang] = true;
+        }
+        seenName[key] = true;
         return true;
     });
 }
@@ -4175,19 +4195,19 @@ function renderStudentGuia() {
             '<section class="guia-section"><h2><i class="fas fa-calendar-day"></i> Hoje</h2>' +
               '<a class="btn btn-secondary btn-sm guia-noji-btn" style="margin:0 0 12px;display:inline-flex;gap:6px;align-items:center" href="' + NOJI_URL + '" target="_blank" rel="noopener"><i class="fas fa-layer-group"></i> Revisar no Noji</a>' +
               '<div id="master-week-panel"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></section>' +
-            '<section class="guia-section"><h2><i class="fas fa-dumbbell"></i> Exercícios sugeridos</h2>' +
-              '<div id="guia-suggestions" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-rotate-left"></i> Revisão da semana</h2>' +
               '<p class="guia-hint">As questões que você errou nos últimos 7 dias. Refaça cada uma; quando acertar, ela sai da lista. Os cartões vão para o Noji.</p>' +
               '<div id="guia-errors" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
+            '<section class="guia-section"><h2><i class="fas fa-dumbbell"></i> Exercícios sugeridos</h2>' +
+              '<div id="guia-suggestions" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-language"></i> Treino de línguas</h2>' +
               '<div id="guia-lang-shortcut" class="card guia-card"></div></section>' +
-            '<section class="guia-section"><h2><i class="fas fa-pen-nib"></i> Seus cadernos</h2>' +
+            guiaFold('cadernos', '<i class="fas fa-pen-nib"></i> Seus cadernos',
               '<p class="guia-hint">Os cadernos do GoodNotes no seu Drive, para ler aqui mesmo.</p>' +
-              '<div id="guia-notebooks" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando seus cadernos…</div></div></section>' +
-            '<section class="guia-section"><h2><i class="fas fa-book-open-reader"></i> Das provas e dos Guias de Estudo</h2>' +
+              '<div id="guia-notebooks" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando seus cadernos…</div></div>') +
+            guiaFold('material', '<i class="fas fa-book-open-reader"></i> Das provas e dos Guias de Estudo',
               '<p class="guia-hint">Trechos dos guias dos aprovados e questões oficiais ligados às suas aulas de hoje e ao seu ponto mais fraco.</p>' +
-              '<div id="guia-material"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando material…</div></div></section>' +
+              '<div id="guia-material"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando material…</div></div>') +
           '</div>' +
           '<section class="guia-section guia-chat-section"><h2><i class="fas fa-comments"></i> Converse com o Barão</h2>' +
             '<div class="card guia-chat">' +
