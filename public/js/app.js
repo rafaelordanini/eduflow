@@ -1701,7 +1701,7 @@ function renderStudentMaterials() {
                 var head = '<div class="mat-group-title">' + escapeHtml(g.title) + (g.note ? ' <span>' + escapeHtml(g.note) + '</span>' : '') + '</div>';
                 return '<div class="mat-group">' + head + '<div class="mat-items">' + (g.items || []).map(materialItemHtml).join('') + '</div></div>';
             }).join('');
-            var open = materialIsOpen(sec.id, si === 0);
+            var open = materialIsOpen(sec.id, false);
             return '<details class="card mat-section"' + (open ? ' open' : '') + ' ontoggle="rememberMaterialOpen(this,\'' + sec.id + '\')">' +
                 '<summary><i class="fas ' + (sec.icon || 'fa-folder') + '"></i> ' + escapeHtml(sec.title) + (sec.private ? ' <span class="mat-lock"><i class="fas fa-lock"></i> só você</span>' : '') + '<i class="fas fa-chevron-down mat-chev"></i></summary>' +
                 (sec.intro ? '<p class="mat-intro">' + escapeHtml(sec.intro) + '</p>' : '') + groups + '</details>';
