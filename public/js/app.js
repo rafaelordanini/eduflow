@@ -190,6 +190,10 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
         if (url.indexOf('/api/baron-chat?videoUrl=') === 0) return delayed({ url: null });
+        if (url.indexOf('/api/baron-chat?essays=') === 0) return fetch('/preview/discursivas-hb.json').then(function(r) { return r.json(); }).then(function(all) { return { subject: 'História do Brasil', corrigidas: {}, questions: all.map(function(q) { return { id: q.id, ano: q.ano, numero: q.numero, linhas: q.linhas, linhasOriginal: q.linhas_original || q.linhas, valor: q.valor, tema: q.tema, quesitos: q.quesitos.length }; }) }; });
+        if (url.indexOf('/api/baron-chat?essay=') === 0) { var eid = decodeURIComponent(url.split('essay=')[1]); return fetch('/preview/discursivas-hb.json').then(function(r) { return r.json(); }).then(function(all) { var q = all.find(function(x) { return x.id === eid; }); return { id: q.id, ano: q.ano, numero: q.numero, tema: q.tema, linhas: q.linhas, linhasOriginal: q.linhas_original || q.linhas, valor: q.valor, enunciado: q.enunciado, quesitos: q.quesitos, quesitosFonte: q.quesitos_fonte || 'banca' }; }); }
+        // Na prévia da Vercel, a leitura da folha e a correção chamam a IA de verdade, sem gravar nada.
+        if (url.indexOf('/api/baron-chat') === 0 && body && (body.action === 'essay_ocr' || body.action === 'essay_correct')) return fetch('/api/baron-chat', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-essay-test': '1' }, body: JSON.stringify(body) }).then(function(r) { return r.json().then(function(j) { if (!r.ok) throw new Error(j.error || 'Erro na prévia'); return j; }); });
         if (url.indexOf('/api/baron-chat?lessonSummary=') === 0) return delayed({ summary: 'Ciclo do Ouro (séc. XVIII): descoberta das minas em Minas Gerais, Goiás e Mato Grosso; deslocamento do eixo econômico para o Centro-Sul; transferência da capital para o Rio de Janeiro em 1763.\n\nReformas Pombalinas: centralização administrativa, expulsão dos jesuítas (1759), criação das companhias de comércio e reorganização do fisco (derrama, quinto).\n\nPontos de prova: relação entre mineração e urbanização; Inconfidência Mineira como reação à cobrança fiscal.' });
         if (url.indexOf('/api/baron-chat?notebooks=1') === 0) return delayed({ notebooks: [
             { id: 'previewBookEs01', name: '717255262-Gramatica-Basica-Del-Espanol-A1-B2-1-276 (1)', folder: 'Espanhol', modifiedTime: '2025-10-01T13:39:34Z', subject_id: 90, subject_name: 'Espanhol' },
@@ -1509,9 +1513,281 @@ function renderStudentSubject(preserveScroll) {
         }).join('') + '</div>' : '<div class="empty-state" style="padding:40px"><i class="fas fa-video"></i><h3>Nenhuma aula disponível</h3></div>';
         var subjLang = isLanguageSubject(subject.name);
         applyTrackTheme(subjLang);
-        app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="breadcrumb"><a onclick="openSubjectsTrack(\''+(subjLang?'languages':'core')+'\',\''+(practiceLangCode(subject.name)||'')+'\')">'+(subjLang?'Línguas':'Matérias')+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(subject.name)+'</span></div><div class="page-header"><h1>'+escapeHtml(subject.name)+'</h1><p class="page-subtitle">Use as setas para mudar a ordem ou escolha a posição de uma aula.</p></div>'+lh+'</div></div>';
+        app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="breadcrumb"><a onclick="openSubjectsTrack(\''+(subjLang?'languages':'core')+'\',\''+(practiceLangCode(subject.name)||'')+'\')">'+(subjLang?'Línguas':'Matérias')+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(subject.name)+'</span></div><div class="page-header"><h1>'+escapeHtml(subject.name)+'</h1><p class="page-subtitle">Use as setas para mudar a ordem ou escolha a posição de uma aula.</p></div>'+essayButtonHtml(subject)+lh+'</div></div>';
         if (typeof preserveScroll === 'number') window.scrollTo(0, preserveScroll);
     }).catch(function(err) { showToast(err.message,'error'); });
+}
+
+/* ============================================================
+   TREINAMENTO DE DISSERTATIVA (2ª fase), por matéria
+   O treino é à mão: o aluno imprime a folha de resposta, escreve,
+   fotografa ou digitaliza, o Barão lê a letra linha a linha e corrige
+   pelos quesitos da banca.
+   ============================================================ */
+var ESSAY_SUBJECTS = { HB: 'História do Brasil' };
+function essayCodeOf(name) {
+    var n = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (/historia do brasil/.test(n)) return 'HB';
+    return null;
+}
+var _essay = { code: null, subjectId: null, list: [], corrigidas: {}, q: null, result: null, pages: [], ocr: null };
+function essayButtonHtml(subject) {
+    var code = essayCodeOf(subject.name);
+    if (!code) return '';
+    return '<button type="button" class="essay-cta" onclick="openEssayTraining(' + subject.id + ')">' +
+        '<i class="fas fa-feather-pointed"></i><span><strong>Treinamento de dissertativa</strong>' +
+        '<small>Questões da 2ª fase das provas do Cespe, escritas à mão e corrigidas pelos quesitos da banca</small></span>' +
+        '<i class="fas fa-chevron-right"></i></button>';
+}
+function openEssayTraining(subjectId) { navigate('student-essay', { subjectId: subjectId }); }
+function essayDraftKey(id) { return 'eduflow.essay.' + id; }
+function essayDoneKey(id) { return 'eduflow.essay.done.' + id; }
+function essayFmt(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
+// Feita: marcada à mão neste aparelho, ou já corrigida (vale em qualquer aparelho).
+// Desmarcar à mão vale mesmo para uma questão já corrigida.
+function essayIsDone(id) {
+    var v = null; try { v = localStorage.getItem(essayDoneKey(id)); } catch (e) {}
+    if (v === '1') return true;
+    if (v === '0') return false;
+    return !!(_essay.corrigidas && _essay.corrigidas[id]);
+}
+function toggleEssayDone(id, el) {
+    try { localStorage.setItem(essayDoneKey(id), el.checked ? '1' : '0'); } catch (e) {}
+    var item = el.closest('.essay-row'); if (item) item.classList.toggle('done', el.checked);
+    updateEssayProgress();
+}
+function updateEssayProgress() {
+    var el = document.getElementById('essay-progress');
+    if (!el) return;
+    var done = _essay.list.filter(function(q) { return essayIsDone(q.id); }).length;
+    el.innerHTML = '<strong>' + done + ' de ' + _essay.list.length + '</strong> questões feitas' +
+        '<span class="essay-progress-bar"><span style="width:' + (_essay.list.length ? Math.round(done / _essay.list.length * 100) : 0) + '%"></span></span>';
+}
+
+function renderStudentEssay() {
+    var sid = state.selectedSubjectId;
+    var app = document.getElementById('app');
+    var nav = renderNavbar([{view:'student-dashboard',icon:'fa-th-large',label:'Matérias'}]);
+    app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></div>';
+    API.getSubjects().then(function(subjects) {
+        var subject = subjects.find(function(s) { return s.id === sid; });
+        var code = subject && essayCodeOf(subject.name);
+        if (!code) { navigate('student-dashboard'); return; }
+        _essay.code = code; _essay.subjectId = sid; _essay.q = null; _essay.result = null; _essay.pages = []; _essay.ocr = null;
+        return API.request('GET', '/api/baron-chat?essays=' + code).then(function(r) {
+            _essay.list = r.questions || [];
+            _essay.corrigidas = r.corrigidas || {};
+            var byYear = {};
+            _essay.list.forEach(function(q) { (byYear[q.ano] = byYear[q.ano] || []).push(q); });
+            var years = Object.keys(byYear).sort().reverse();
+            var listHtml = years.map(function(y) {
+                return '<div class="essay-year"><h3>CACD ' + y + '</h3>' + byYear[y].map(function(q) {
+                    var done = essayIsDone(q.id);
+                    var vezes = _essay.corrigidas[q.id];
+                    return '<div class="essay-row' + (done ? ' done' : '') + '">' +
+                        '<label class="essay-check" title="Marcar como feita"><input type="checkbox"' + (done ? ' checked' : '') + ' onchange="toggleEssayDone(\'' + q.id + '\', this)" aria-label="Questão ' + q.numero + ' de ' + y + ' feita"><span></span></label>' +
+                        '<button type="button" class="essay-item" onclick="openEssayQuestion(\'' + q.id + '\')">' +
+                        '<span class="essay-item-num">Questão ' + q.numero + '</span>' +
+                        '<span class="essay-item-tema">' + escapeHtml(q.tema || '') + '</span>' +
+                        '<span class="essay-item-meta">até ' + q.linhas + ' linhas · ' + q.valor + ' pontos' + (vezes ? ' · corrigida ' + (vezes > 1 ? vezes + ' vezes' : '1 vez') : '') + '</span></button></div>';
+                }).join('') + '</div>';
+            }).join('');
+            app.innerHTML = nav + '<div class="container"><div class="page-content essay-page">' +
+                '<div class="breadcrumb"><a onclick="openSubjectsTrack(\'core\',\'\')">Matérias</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="navigate(\'student-subject\',{subjectId:' + sid + '})">' + escapeHtml(subject.name) + '</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>Treinamento de dissertativa</span></div>' +
+                '<div class="page-header"><h1>Treinamento de dissertativa</h1><p class="page-subtitle">' + escapeHtml(subject.name) + ': as questões das provas do Cespe (2013 a 2018, 2024 e 2025). Você imprime a folha, escreve à mão e envia; o Barão lê sua letra e corrige quesito por quesito, como a banca.</p></div>' +
+                '<div class="card essay-rule"><i class="fas fa-scale-balanced"></i><div><strong>Como a banca corrige</strong><p>Pelo edital de 2026, a nota é só de domínio do conteúdo: a soma dos quesitos, até 30 pontos (60 linhas) ou 20 pontos (40 linhas). O que passar do limite de linhas não conta. As questões de 2013 a 2018 tinham 90 ou 60 linhas; aqui elas seguem o limite de 2026, para você treinar no tamanho da sua prova.</p></div></div>' +
+                '<div class="essay-progress" id="essay-progress"></div>' +
+                '<div class="essay-list">' + listHtml + '</div></div></div>';
+            updateEssayProgress();
+        });
+    }).catch(function(err) { showToast(err.message, 'error'); });
+}
+
+function openEssayQuestion(id) {
+    var page = document.querySelector('.essay-page');
+    if (page) page.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Abrindo a questão…</div>';
+    API.request('GET', '/api/baron-chat?essay=' + encodeURIComponent(id)).then(function(q) {
+        _essay.q = q; _essay.result = null; _essay.pages = []; _essay.ocr = null;
+        renderEssayQuestion();
+        window.scrollTo(0, 0);
+    }).catch(function(err) { showToast(err.message, 'error'); renderStudentEssay(); });
+}
+
+function renderEssayQuestion() {
+    var q = _essay.q, page = document.querySelector('.essay-page');
+    if (!q || !page) return;
+    var draft = ''; try { draft = localStorage.getItem(essayDraftKey(q.id)) || ''; } catch (e) {}
+    var quesitos = q.quesitos.map(function(x) { return '<li><span>' + escapeHtml(x.texto) + '</span><b>' + essayFmt(x.max) + '</b></li>'; }).join('');
+    var fonteQ = q.quesitosFonte === 'comando' ? '<p class="essay-note">A banca deste ano não publicou os quesitos. Estes foram montados a partir do comando da questão, para organizar a correção.</p>' : '';
+    var linhasNota = q.linhasOriginal && q.linhasOriginal !== q.linhas ? ' (na prova de ' + q.ano + ', eram ' + q.linhasOriginal + ')' : '';
+    page.innerHTML =
+        '<div class="breadcrumb"><a onclick="navigate(\'student-subject\',{subjectId:' + _essay.subjectId + '})">' + escapeHtml(ESSAY_SUBJECTS[_essay.code]) + '</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="renderStudentEssay()">Treinamento de dissertativa</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>CACD ' + q.ano + ', questão ' + q.numero + '</span></div>' +
+        '<div class="page-header"><h1>CACD ' + q.ano + ', questão ' + q.numero + '</h1><p class="page-subtitle">' + escapeHtml(q.tema || '') + ' · até ' + q.linhas + ' linhas' + linhasNota + ' · ' + q.valor + ' pontos</p></div>' +
+        '<div class="card essay-statement">' + escapeHtml(q.enunciado).replace(/\n/g, '<br>') + '</div>' +
+        '<details class="essay-quesitos"><summary>Quesitos e valores (' + q.quesitos.length + ')</summary>' + fonteQ + '<ol>' + quesitos + '</ol></details>' +
+        '<div class="card essay-step"><div class="essay-step-n">1</div><div class="essay-step-body"><strong>Imprima a folha de resposta e escreva à mão</strong>' +
+            '<p>A folha segue o modelo do Cebraspe: ' + q.linhas + ' linhas numeradas, em ' + Math.ceil(q.linhas / 30) + ' páginas. Não escreva seu nome nem faça marcas fora das linhas, como na prova.</p>' +
+            '<button type="button" class="btn btn-secondary" onclick="printEssaySheet()"><i class="fas fa-print"></i> Imprimir folha de resposta</button></div></div>' +
+        '<div class="card essay-step"><div class="essay-step-n">2</div><div class="essay-step-body"><strong>Envie a folha escrita</strong>' +
+            '<p>Um PDF digitalizado ou fotos de cada página, de frente e com boa luz. Pode mandar até 6 páginas.</p>' +
+            '<label class="btn btn-secondary essay-upload"><i class="fas fa-file-arrow-up"></i> Escolher PDF ou fotos<input type="file" id="essay-file" accept="application/pdf,image/*" multiple onchange="onEssayFiles(this)"></label>' +
+            '<div class="essay-thumbs" id="essay-thumbs"></div>' +
+            '<div class="essay-actions"><button type="button" class="btn btn-primary" id="essay-ocr" onclick="readEssaySheet()" disabled><i class="fas fa-glasses"></i> Ler minha letra</button></div></div></div>' +
+        '<div class="card essay-step" id="essay-review"' + (draft ? '' : ' hidden') + '><div class="essay-step-n">3</div><div class="essay-step-body"><strong>Confira o que eu li</strong>' +
+            '<p>Cada linha aqui é uma linha da sua folha, e <b>§</b> marca o começo de parágrafo. Corrija só o que eu li errado, sem melhorar o texto, porque a correção vale para o que está no papel.</p>' +
+            '<p class="essay-note" id="essay-ocr-note" hidden></p>' +
+            '<textarea id="essay-answer" rows="20" spellcheck="false">' + escapeHtml(draft) + '</textarea>' +
+            '<div class="essay-counter" id="essay-counter"></div>' +
+            '<div class="essay-actions"><button type="button" class="btn btn-primary" id="essay-submit" onclick="submitEssay()"><i class="fas fa-check-double"></i> Corrigir como a banca</button></div></div></div>' +
+        '<div id="essay-result"></div>';
+    var ta = document.getElementById('essay-answer');
+    ta.addEventListener('input', function() { updateEssayCounter(); try { localStorage.setItem(essayDraftKey(q.id), ta.value); } catch (e) {} });
+    updateEssayCounter();
+    if (_essay.result) renderEssayResult();
+}
+
+// Folha de resposta para imprimir: 30 linhas numeradas por página, como as do Cebraspe.
+function printEssaySheet() {
+    var q = _essay.q; if (!q) return;
+    var perPage = 30, pages = Math.ceil(q.linhas / perPage), html = '';
+    for (var p = 0; p < pages; p++) {
+        var rows = '';
+        for (var i = p * perPage + 1; i <= Math.min(q.linhas, (p + 1) * perPage); i++) rows += '<tr><td class="n">' + i + '</td><td class="l"></td></tr>';
+        html += '<section class="pg"><header><div class="t">CONCURSO DE ADMISSÃO À CARREIRA DE DIPLOMATA</div><div class="s">Prova escrita discursiva · ' + escapeHtml(ESSAY_SUBJECTS[_essay.code]) + ' · Questão ' + q.numero + ' (CACD ' + q.ano + ') · ' + q.valor + ' pontos</div>' +
+            '<div class="w">Texto definitivo. Escreva só dentro das linhas numeradas. Não assine nem faça marcas que identifiquem você: a prova seria anulada. O que passar da linha ' + q.linhas + ' não é considerado.</div></header>' +
+            '<table>' + rows + '</table><footer>Folha ' + (p + 1) + ' de ' + pages + ' · Barão · treino de dissertativa</footer></section>';
+    }
+    var doc = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Folha de resposta · CACD ' + q.ano + ', questão ' + q.numero + '</title><style>' +
+        '@page{size:A4;margin:12mm 12mm 10mm 12mm}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111}' +
+        '.pg{page-break-after:always;height:274mm;display:flex;flex-direction:column}.pg:last-child{page-break-after:auto}' +
+        'header{border:1.5px solid #111;padding:2.5mm 3mm;margin-bottom:3mm}.t{font-weight:bold;font-size:11pt;letter-spacing:.3px}.s{font-size:9.5pt;margin-top:1mm}.w{font-size:8pt;margin-top:1.5mm;color:#333}' +
+        'table{border-collapse:collapse;width:100%;flex:1}td{border-bottom:.6px solid #777;height:7.6mm}td.n{width:9mm;text-align:right;padding-right:2mm;font-size:8pt;color:#444;border-right:1.2px solid #111;border-bottom-color:#bbb}' +
+        'td.l{padding-left:2mm}footer{font-size:7.5pt;color:#555;text-align:right;margin-top:2mm}' +
+        '</style></head><body>' + html + '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
+    var w = window.open('', '_blank');
+    if (!w) { showToast('O navegador bloqueou a janela da folha. Permita janelas deste site e tente de novo.', 'error'); return; }
+    w.document.open(); w.document.write(doc); w.document.close();
+}
+
+// Páginas enviadas: o PDF vira imagens aqui no navegador (pdf.js), e fotos são reduzidas,
+// para caber no envio e a leitura sair rápida.
+function onEssayFiles(input) {
+    var files = Array.prototype.slice.call(input.files || []);
+    var thumbs = document.getElementById('essay-thumbs'), btn = document.getElementById('essay-ocr');
+    if (!files.length) return;
+    _essay.pages = [];
+    thumbs.innerHTML = '<span class="essay-muted"><i class="fas fa-spinner fa-spin"></i> Preparando as páginas…</span>';
+    btn.disabled = true;
+    var chain = Promise.resolve();
+    files.forEach(function(f) {
+        chain = chain.then(function() { return /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name) ? essayPdfPages(f) : essayImagePage(f).then(function(u) { return [u]; }); })
+            .then(function(urls) { _essay.pages = _essay.pages.concat(urls); });
+    });
+    chain.then(function() {
+        if (_essay.pages.length > 6) { showToast('Usei só as 6 primeiras páginas.', 'info'); _essay.pages = _essay.pages.slice(0, 6); }
+        thumbs.innerHTML = _essay.pages.map(function(u, i) { return '<figure><img src="' + u + '" alt="Página ' + (i + 1) + '"><figcaption>Página ' + (i + 1) + '</figcaption></figure>'; }).join('');
+        btn.disabled = !_essay.pages.length;
+    }).catch(function(err) { thumbs.innerHTML = ''; showToast('Não consegui abrir o arquivo: ' + (err.message || err), 'error'); });
+}
+function essayCanvasToJpeg(canvas) {
+    var max = 1600, w = canvas.width, h = canvas.height, k = Math.min(1, max / Math.max(w, h));
+    if (k < 1) { var c2 = document.createElement('canvas'); c2.width = Math.round(w * k); c2.height = Math.round(h * k); c2.getContext('2d').drawImage(canvas, 0, 0, c2.width, c2.height); canvas = c2; }
+    return canvas.toDataURL('image/jpeg', 0.72);
+}
+function essayImagePage(file) {
+    return new Promise(function(resolve, reject) {
+        var url = URL.createObjectURL(file), img = new Image();
+        img.onload = function() { var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); URL.revokeObjectURL(url); resolve(essayCanvasToJpeg(c)); };
+        img.onerror = function() { URL.revokeObjectURL(url); reject(new Error('formato de imagem que o navegador não abre (tente JPG ou PNG)')); };
+        img.src = url;
+    });
+}
+function essayPdfPages(file) {
+    return Promise.all([loadPdfJs(), file.arrayBuffer()]).then(function(r) {
+        return r[0].getDocument({ data: r[1] }).promise.then(function(pdf) {
+            var urls = [], n = Math.min(pdf.numPages, 6), chain = Promise.resolve();
+            for (var i = 1; i <= n; i++) (function(i) {
+                chain = chain.then(function() { return pdf.getPage(i); }).then(function(pg) {
+                    var vp = pg.getViewport({ scale: 1 }), scale = 1600 / Math.max(vp.width, vp.height);
+                    var v = pg.getViewport({ scale: scale }), c = document.createElement('canvas');
+                    c.width = Math.round(v.width); c.height = Math.round(v.height);
+                    var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+                    return pg.render({ canvasContext: ctx, viewport: v }).promise.then(function() { urls.push(essayCanvasToJpeg(c)); });
+                });
+            })(i);
+            return chain.then(function() { return urls; });
+        });
+    });
+}
+function readEssaySheet() {
+    var btn = document.getElementById('essay-ocr');
+    if (!_essay.pages.length || !_essay.q) return;
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Lendo sua letra… leva uns 30 segundos';
+    API.request('POST', '/api/baron-chat', { action: 'essay_ocr', id: _essay.q.id, images: _essay.pages }).then(function(r) {
+        _essay.ocr = r;
+        var box = document.getElementById('essay-review'), ta = document.getElementById('essay-answer'), note = document.getElementById('essay-ocr-note');
+        box.hidden = false;
+        ta.value = (r.linhas || []).join('\n');
+        try { localStorage.setItem(essayDraftKey(_essay.q.id), ta.value); } catch (e) {}
+        var illeg = (ta.value.match(/\[ilegível\]/g) || []).length;
+        var msg = [r.observacao, illeg ? 'Não consegui ler ' + illeg + (illeg > 1 ? ' trechos, marcados' : ' trecho, marcado') + ' como [ilegível].' : ''].filter(Boolean).join(' ');
+        note.hidden = !msg; note.textContent = msg;
+        updateEssayCounter();
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function(err) { showToast(err.message || 'Não consegui ler a folha agora. Tente de novo.', 'error'); })
+      .then(function() { btn.disabled = false; btn.innerHTML = '<i class="fas fa-glasses"></i> Ler de novo'; });
+}
+
+function essayLines() {
+    var ta = document.getElementById('essay-answer');
+    return ta ? ta.value.split('\n').map(function(l) { return l.replace(/\s+$/, ''); }).filter(function(l) { return l.trim(); }) : [];
+}
+function updateEssayCounter() {
+    var el = document.getElementById('essay-counter');
+    if (!el || !_essay.q) return;
+    var n = essayLines().length, max = _essay.q.linhas, over = n > max;
+    el.className = 'essay-counter' + (over ? ' over' : '');
+    el.textContent = n + ' de ' + max + ' linhas' + (over ? '. A banca não lê o que passa da linha ' + max + ', e a correção também não vai ler.' : '');
+}
+
+function submitEssay() {
+    var btn = document.getElementById('essay-submit');
+    if (!_essay.q) return;
+    var linhas = essayLines();
+    if ((linhas.join(' ').match(/\S+/g) || []).length < 40) { showToast('Envie e confira sua folha antes de pedir a correção.', 'error'); return; }
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Corrigindo… leva cerca de 1 minuto';
+    API.request('POST', '/api/baron-chat', { action: 'essay_correct', id: _essay.q.id, linhas: linhas }).then(function(r) {
+        _essay.result = r;
+        _essay.corrigidas[_essay.q.id] = (_essay.corrigidas[_essay.q.id] || 0) + 1;
+        try { localStorage.setItem(essayDoneKey(_essay.q.id), '1'); } catch (e) {}
+        renderEssayResult();
+        var res = document.getElementById('essay-result'); if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function(err) { showToast(err.message || 'Não consegui corrigir agora. Tente de novo.', 'error'); })
+      .then(function() { btn.disabled = false; btn.innerHTML = '<i class="fas fa-rotate"></i> Corrigir de novo'; });
+}
+
+function renderEssayResult() {
+    var r = _essay.result, el = document.getElementById('essay-result');
+    if (!r || !el) return;
+    var g = r.grade;
+    var pct = g.valor ? g.total / g.valor : 0;
+    var tone = pct >= 0.8 ? 'good' : pct >= 0.5 ? 'mid' : 'low';
+    var rows = g.quesitos.map(function(x) {
+        var full = x.nota >= x.max;
+        return '<div class="essay-q ' + (full ? 'full' : x.nota > 0 ? 'part' : 'zero') + '"><div class="essay-q-head"><span>' + x.numero + '. ' + escapeHtml(x.texto) + '</span><b>' + essayFmt(x.nota) + ' / ' + essayFmt(x.max) + '</b></div>' + (x.comentario ? '<p>' + escapeHtml(x.comentario) + '</p>' : '') + '</div>';
+    }).join('');
+    var list = function(title, icon, arr) { return arr && arr.length ? '<div class="essay-block"><h4><i class="fas ' + icon + '"></i> ' + title + '</h4><ul>' + arr.map(function(t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></div>' : ''; };
+    var erros = g.errosFactuais && g.errosFactuais.length ? '<div class="essay-block"><h4><i class="fas fa-triangle-exclamation"></i> Erros factuais</h4><ul>' + g.errosFactuais.map(function(e) { return '<li><s>' + escapeHtml(e.trecho) + '</s> → <strong>' + escapeHtml(e.correcao) + '</strong></li>'; }).join('') + '</ul></div>' : '';
+    var linhasTxt = (g.linhasContadas ? 'Sua folha tem ' + g.linhasEstimadas + ' linhas' : 'Sua resposta tem cerca de ' + g.linhasEstimadas + ' linhas') + ' de ' + g.linhasMax + ' possíveis.';
+    var limite = g.passouLimite ? '<p class="essay-warn">' + linhasTxt + ' O que passou da linha ' + g.linhasMax + ' ficou fora da correção, como na prova.</p>' : '<p class="essay-muted">' + linhasTxt + '</p>';
+    var padrao = r.padrao ? '<details class="essay-ref"><summary><i class="fas fa-book"></i> Padrão de resposta da banca</summary><div>' + escapeHtml(r.padrao).replace(/\n/g, '<br>') + '</div></details>' : '';
+    var melhor = r.melhor && r.melhor.texto ? '<details class="essay-ref"><summary><i class="fas fa-medal"></i> Resposta com ' + (r.melhor.nota != null ? essayFmt(r.melhor.nota) + ' pontos' : 'nota máxima') + ' no guia: ' + escapeHtml(r.melhor.nome || 'Anônimo') + '</summary><div>' + escapeHtml(r.melhor.texto).replace(/\n/g, '<br><br>') + '</div><p class="essay-src">Fonte: Guia de Estudo ' + escapeHtml(r.fonte || '') + '</p></details>' : '';
+    el.innerHTML = '<div class="card essay-result">' +
+        '<div class="essay-score ' + tone + '"><span class="essay-score-n">' + essayFmt(g.total) + '</span><span class="essay-score-of">de ' + essayFmt(g.valor) + ' pontos</span></div>' +
+        (g.comentario ? '<p class="essay-summary">' + escapeHtml(g.comentario) + '</p>' : '') + limite +
+        '<div class="essay-qs">' + rows + '</div>' + erros +
+        list('O que funcionou', 'fa-thumbs-up', g.pontosFortes) + list('Para a próxima', 'fa-arrow-trend-up', g.melhorar) + list('Historiografia que caberia', 'fa-book-open', g.historiografia) +
+        '</div>' + padrao + melhor;
 }
 
 /* ============================================================
@@ -4373,7 +4649,7 @@ function render() {
     stopLessonVideo();
     var floatBtn = document.getElementById('baron-float');
     if (floatBtn) floatBtn.style.display = (state.user && state.view !== 'login' && state.view !== 'reset' && state.view !== 'student-guia') ? 'block' : 'none';
-    if (['student-dashboard', 'student-subject', 'student-lesson'].indexOf(state.view) === -1) applyTrackTheme(false);
+    if (['student-dashboard', 'student-subject', 'student-lesson', 'student-essay'].indexOf(state.view) === -1) applyTrackTheme(false);
     switch (state.view) {
         case 'login':             renderLoginView(); break;
         case 'reset':             renderResetView(); break;
@@ -4390,6 +4666,7 @@ function render() {
         case 'student-performance':    renderStudentPerformance(); break;
         case 'student-guia':           renderStudentGuia(); break;
         case 'student-languages':      renderStudentLanguages(); break;
+        case 'student-essay':          renderStudentEssay(); break;
         default:                       renderLoginView();
     }
 }
