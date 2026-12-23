@@ -1547,7 +1547,7 @@ function essayButtonHtml(subject) {
     if (!code) return '';
     return '<button type="button" class="essay-cta" onclick="openEssayTraining(' + subject.id + ')">' +
         '<i class="fas fa-feather-pointed"></i><span><strong>Treinamento de dissertativa</strong>' +
-        '<small>Questões da 2ª fase das provas do Cespe, escritas à mão e corrigidas pelos quesitos da banca</small></span>' +
+        '<small>' + (code === 'PT' ? 'Redações e resumos da 2ª fase das provas do Cespe, escritos à mão e corrigidos como a banca' : 'Questões da 2ª fase das provas do Cespe, escritas à mão e corrigidas pelos quesitos da banca') + '</small></span>' +
         '<i class="fas fa-chevron-right"></i></button>';
 }
 // Nome de cada item: questão N, ou redação e resumo em Português
@@ -1574,7 +1574,7 @@ function updateEssayProgress() {
     var el = document.getElementById('essay-progress');
     if (!el) return;
     var done = _essay.list.filter(function(q) { return essayIsDone(q.id); }).length;
-    el.innerHTML = '<strong>' + done + ' de ' + _essay.list.length + '</strong> questões feitas' +
+    el.innerHTML = '<strong>' + done + ' de ' + _essay.list.length + '</strong> ' + (_essay.code === 'PT' ? 'textos feitos' : 'questões feitas') +
         '<span class="essay-progress-bar"><span style="width:' + (_essay.list.length ? Math.round(done / _essay.list.length * 100) : 0) + '%"></span></span>';
 }
 
@@ -1599,18 +1599,18 @@ function renderStudentEssay() {
                     var done = essayIsDone(q.id);
                     var vezes = _essay.corrigidas[q.id];
                     return '<div class="essay-row' + (done ? ' done' : '') + '">' +
-                        '<label class="essay-check" title="Marcar como feita"><input type="checkbox"' + (done ? ' checked' : '') + ' onchange="toggleEssayDone(\'' + q.id + '\', this)" aria-label="' + essayLabelCap(q) + ' de ' + y + ' feita"><span></span></label>' +
+                        '<label class="essay-check" title="Marcar como feita"><input type="checkbox"' + (done ? ' checked' : '') + ' onchange="toggleEssayDone(\'' + q.id + '\', this)" aria-label="' + essayLabelCap(q) + ' de ' + y + (q.tipo === 'resumo' ? ' feito' : ' feita') + '"><span></span></label>' +
                         '<button type="button" class="essay-item" onclick="openEssayQuestion(\'' + q.id + '\')">' +
                         '<span class="essay-item-num">' + essayLabelCap(q) + '</span>' +
                         '<span class="essay-item-tema">' + escapeHtml(q.tema || '') + '</span>' +
-                        '<span class="essay-item-meta">até ' + q.linhas + ' linhas · ' + q.valor + ' pontos' + (vezes ? ' · corrigida ' + (vezes > 1 ? vezes + ' vezes' : '1 vez') : '') + '</span></button></div>';
+                        '<span class="essay-item-meta">' + (q.linhasMin ? q.linhasMin + ' a ' : 'até ') + q.linhas + ' linhas · ' + q.valor + ' pontos' + (vezes ? ' · corrigida ' + (vezes > 1 ? vezes + ' vezes' : '1 vez') : '') + '</span></button></div>';
                 }).join('') + '</div>';
             }).join('');
             app.innerHTML = nav + '<div class="container"><div class="page-content essay-page">' +
                 '<div class="breadcrumb"><a onclick="openSubjectsTrack(\'core\',\'\')">Matérias</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="navigate(\'student-subject\',{subjectId:' + sid + '})">' + escapeHtml(subject.name) + '</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>Treinamento de dissertativa</span></div>' +
-                '<div class="page-header"><h1>Treinamento de dissertativa</h1><p class="page-subtitle">' + escapeHtml(subject.name) + (code === 'PT' ? ': as redações das provas do Cespe (2013 a 2018, 2024 e 2025) e os resumos de 2024 e 2025.' : ': as questões das provas do Cespe (2013 a 2018, 2024 e 2025).') + ' Você imprime a folha, escreve à mão e envia; o Barão lê sua letra e corrige como a banca.</p></div>' +
+                '<div class="page-header"><h1>Treinamento de dissertativa</h1><p class="page-subtitle">' + (code === 'DIR' ? 'Direito interno e internacional, que caem juntos na prova de Direito' : escapeHtml(subject.name)) + (code === 'PT' ? ': as redações das provas do Cespe (2013 a 2018, 2024 e 2025) e os resumos de 2024 e 2025.' : ': as questões das provas do Cespe (2013 a 2018, 2024 e 2025).') + ' Você imprime a folha, escreve à mão e envia; o Barão lê sua letra e corrige como a banca.</p></div>' +
                 (code === 'PT' ? '<div class="card essay-rule"><i class="fas fa-scale-balanced"></i><div><strong>Como a banca corrige</strong><p>Pelo edital de 2026, a redação vale 70 pontos e tem de 65 a 70 linhas; o resumo vale 30 pontos e tem até 30 linhas. A nota soma o conteúdo e a correção da língua, que perde meio ponto por erro, e na redação cada linha abaixo de 65 tira 1 ponto. As redações de 2013 a 2018 valiam 60 pontos e tinham de 600 a 650 palavras; aqui elas seguem o formato de 2026.</p></div></div>' : '') +
-                '<div class="card essay-rule"' + (code === 'PT' ? ' hidden' : '') + '><i class="fas fa-scale-balanced"></i><div><strong>Como a banca corrige</strong><p>Pelo edital de 2026, a nota é só de domínio do conteúdo: a soma dos quesitos, até 30 pontos (60 linhas) ou 20 pontos (40 linhas). O que passar do limite de linhas não conta. As questões de 2013 a 2018 tinham 90 ou 60 linhas; aqui elas seguem o limite de 2026, para você treinar no tamanho da sua prova.</p></div></div>' +
+                (code === 'PT' ? '' : '<div class="card essay-rule"><i class="fas fa-scale-balanced"></i><div><strong>Como a banca corrige</strong><p>Pelo edital de 2026, a nota é só de domínio do conteúdo: a soma dos quesitos, até 30 pontos (60 linhas) ou 20 pontos (40 linhas). O que passar do limite de linhas não conta. As questões de 2013 a 2018 tinham 90 ou 60 linhas; aqui elas seguem o limite de 2026, para você treinar no tamanho da sua prova.</p></div></div>') +
                 '<div class="essay-progress" id="essay-progress"></div>' +
                 '<div class="essay-list">' + listHtml + '</div></div></div>';
             updateEssayProgress();
@@ -1642,7 +1642,7 @@ function renderEssayQuestion() {
         '<div class="card essay-statement">' + escapeHtml(q.enunciado).replace(/\n/g, '<br>') + '</div>' +
         '<details class="essay-quesitos"><summary>' + (q.cgpl ? 'Como a nota é dada' : 'Quesitos e valores (' + q.quesitos.length + ')') + '</summary>' + fonteQ + '<ol>' + quesitos + '</ol></details>' +
         '<div class="card essay-step"><div class="essay-step-n">1</div><div class="essay-step-body"><strong>Imprima a folha de resposta e escreva à mão</strong>' +
-            '<p>A folha segue o modelo do Cebraspe: ' + q.linhas + ' linhas numeradas, em ' + Math.ceil(q.linhas / 30) + ' páginas. Não escreva seu nome nem faça marcas fora das linhas, como na prova.</p>' +
+            '<p>A folha segue o modelo do Cebraspe: ' + q.linhas + ' linhas numeradas, em ' + Math.ceil(q.linhas / 30) + (q.linhas > 30 ? ' páginas' : ' página') + '. Não escreva seu nome nem faça marcas fora das linhas, como na prova.</p>' +
             '<button type="button" class="btn btn-secondary" onclick="printEssaySheet()"><i class="fas fa-print"></i> Imprimir folha de resposta</button></div></div>' +
         '<div class="card essay-step"><div class="essay-step-n">2</div><div class="essay-step-body"><strong>Envie a folha escrita</strong>' +
             '<p>Um PDF digitalizado ou fotos de cada página, de frente e com boa luz. Pode mandar até 6 páginas.</p>' +
