@@ -1873,7 +1873,7 @@ function setupLessonVideo(lesson, prog, lid) {
         if (video) { try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {} }
         box.innerHTML = '<iframe src="' + escapeHtml(lesson.embed_url) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
         var note = document.getElementById('lesson-autosave-note');
-        if (note) note.textContent = 'Não consegui tocar a aula pelo site agora, então abri o player do Drive. Nele, o minuto não é guardado sozinho: use o ajuste à mão abaixo.';
+        if (note) note.textContent = 'Não consegui tocar a aula pelo site agora, então abri o player do Drive. Nele, o minuto não é guardado sozinho: use o ajuste à mão abaixo.' + (isVisualPreview() ? ' [' + box.getAttribute('data-fallback') + ']' : '');
         var details = document.querySelector('.manual-progress');
         if (details) details.open = true;
         var rb = document.getElementById('lesson-resume');
