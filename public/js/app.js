@@ -80,6 +80,7 @@ function isVisualPreview() {
 }
 
 function enableVisualPreview() {
+    window.EDUFLOW_PREVIEW = true;
     var previewUser = { id: 1, name: 'Rafael Ordinani', username: 'rafael', role: 'student' };
     var subjects = [
         {id:1,name:'Português',description:'Gramática, literatura, interpretação e redação.'},
@@ -191,8 +192,9 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
         if (url.indexOf('/api/baron-chat?videoUrl=') === 0) return delayed({ url: null });
         if (url.indexOf('/api/baron-chat?materials=1') === 0) return fetch('/preview/materiais.json').then(function(r) { return r.json(); });
-        if (url.indexOf('/api/baron-chat?essays=') === 0) return fetch('/preview/discursivas-hb.json').then(function(r) { return r.json(); }).then(function(all) { return { subject: 'História do Brasil', corrigidas: {}, questions: all.map(function(q) { return { id: q.id, ano: q.ano, numero: q.numero, linhas: q.linhas, linhasOriginal: q.linhas_original || q.linhas, valor: q.valor, tema: q.tema, quesitos: q.quesitos.length }; }) }; });
-        if (url.indexOf('/api/baron-chat?essay=') === 0) { var eid = decodeURIComponent(url.split('essay=')[1]); return fetch('/preview/discursivas-hb.json').then(function(r) { return r.json(); }).then(function(all) { var q = all.find(function(x) { return x.id === eid; }); return { id: q.id, ano: q.ano, numero: q.numero, tema: q.tema, linhas: q.linhas, linhasOriginal: q.linhas_original || q.linhas, valor: q.valor, enunciado: q.enunciado, quesitos: q.quesitos, quesitosFonte: q.quesitos_fonte || 'banca' }; }); }
+        // Na prévia, as questões vêm de uma cópia sem padrão de resposta nem resposta modelo
+        if (url.indexOf('/api/baron-chat?essays=') === 0) { var ecode = decodeURIComponent(url.split('essays=')[1]); return fetch('/preview/discursivas-' + ecode.toLowerCase() + '.json').then(function(r) { return r.json(); }).then(function(all) { return { subject: ESSAY_SUBJECTS[ecode], corrigidas: {}, questions: all.map(function(q) { return { id: q.id, ano: q.ano, numero: q.numero, linhas: q.linhas, linhasOriginal: q.linhasOriginal, valor: q.valor, tipo: q.tipo, tema: q.tema, quesitos: q.quesitos.length }; }) }; }); }
+        if (url.indexOf('/api/baron-chat?essay=') === 0) { var eid = decodeURIComponent(url.split('essay=')[1]); return fetch('/preview/discursivas-' + eid.split('-')[0].toLowerCase() + '.json').then(function(r) { return r.json(); }).then(function(all) { return all.find(function(x) { return x.id === eid; }); }); }
         // Na prévia da Vercel, a leitura da folha e a correção chamam a IA de verdade, sem gravar nada.
         if (url.indexOf('/api/baron-chat') === 0 && body && (body.action === 'essay_ocr' || body.action === 'essay_correct')) return fetch('/api/baron-chat', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-essay-test': '1' }, body: JSON.stringify(body) }).then(function(r) { return r.json().then(function(j) { if (!r.ok) throw new Error(j.error || 'Erro na prévia'); return j; }); });
         if (url.indexOf('/api/baron-chat?lessonSummary=') === 0) return delayed({ summary: 'Ciclo do Ouro (séc. XVIII): descoberta das minas em Minas Gerais, Goiás e Mato Grosso; deslocamento do eixo econômico para o Centro-Sul; transferência da capital para o Rio de Janeiro em 1763.\n\nReformas Pombalinas: centralização administrativa, expulsão dos jesuítas (1759), criação das companhias de comércio e reorganização do fisco (derrama, quinto).\n\nPontos de prova: relação entre mineração e urbanização; Inconfidência Mineira como reação à cobrança fiscal.' });
@@ -1525,10 +1527,18 @@ function renderStudentSubject(preserveScroll) {
    fotografa ou digitaliza, o Barão lê a letra linha a linha e corrige
    pelos quesitos da banca.
    ============================================================ */
-var ESSAY_SUBJECTS = { HB: 'História do Brasil' };
+var ESSAY_SUBJECTS = { HB: 'História do Brasil', GEO: 'Geografia', PI: 'Política Internacional', ECO: 'Economia', DIR: 'Direito', PT: 'Português' };
+// O que o Barão sugere citar em cada matéria, depois da correção
+var ESSAY_REFS_LABEL = { PT: 'Repertório que caberia', HB: 'Historiografia que caberia', GEO: 'Autores e conceitos que caberiam', PI: 'Autores e documentos que caberiam', ECO: 'Autores e modelos que caberiam', DIR: 'Normas, casos e doutrina que caberiam' };
 function essayCodeOf(name) {
-    var n = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    var n = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     if (/historia do brasil/.test(n)) return 'HB';
+    if (n === 'portugues') return 'PT';
+    if (n === 'geografia') return 'GEO';
+    if (/politica internacional/.test(n)) return 'PI';
+    if (n === 'economia') return 'ECO';
+    // Direito Interno e Direito Internacional fazem a mesma prova de Direito
+    if (/^direito( intern[oa]| internacional)?$/.test(n)) return 'DIR';
     return null;
 }
 var _essay = { code: null, subjectId: null, list: [], corrigidas: {}, q: null, result: null, pages: [], ocr: null };
@@ -1537,9 +1547,12 @@ function essayButtonHtml(subject) {
     if (!code) return '';
     return '<button type="button" class="essay-cta" onclick="openEssayTraining(' + subject.id + ')">' +
         '<i class="fas fa-feather-pointed"></i><span><strong>Treinamento de dissertativa</strong>' +
-        '<small>Questões da 2ª fase das provas do Cespe, escritas à mão e corrigidas pelos quesitos da banca</small></span>' +
+        '<small>' + (code === 'PT' ? 'Redações e resumos da 2ª fase das provas do Cespe, escritos à mão e corrigidos como a banca' : 'Questões da 2ª fase das provas do Cespe, escritas à mão e corrigidas pelos quesitos da banca') + '</small></span>' +
         '<i class="fas fa-chevron-right"></i></button>';
 }
+// Nome de cada item: questão N, ou redação e resumo em Português
+function essayLabel(q) { return q.tipo === 'redacao' ? 'redação' : q.tipo === 'resumo' ? 'resumo' : 'questão ' + q.numero; }
+function essayLabelCap(q) { var t = essayLabel(q); return t.charAt(0).toUpperCase() + t.slice(1); }
 function openEssayTraining(subjectId) { navigate('student-essay', { subjectId: subjectId }); }
 function essayDraftKey(id) { return 'eduflow.essay.' + id; }
 function essayDoneKey(id) { return 'eduflow.essay.done.' + id; }
@@ -1561,7 +1574,7 @@ function updateEssayProgress() {
     var el = document.getElementById('essay-progress');
     if (!el) return;
     var done = _essay.list.filter(function(q) { return essayIsDone(q.id); }).length;
-    el.innerHTML = '<strong>' + done + ' de ' + _essay.list.length + '</strong> questões feitas' +
+    el.innerHTML = '<strong>' + done + ' de ' + _essay.list.length + '</strong> ' + (_essay.code === 'PT' ? 'textos feitos' : 'questões feitas') +
         '<span class="essay-progress-bar"><span style="width:' + (_essay.list.length ? Math.round(done / _essay.list.length * 100) : 0) + '%"></span></span>';
 }
 
@@ -1586,17 +1599,18 @@ function renderStudentEssay() {
                     var done = essayIsDone(q.id);
                     var vezes = _essay.corrigidas[q.id];
                     return '<div class="essay-row' + (done ? ' done' : '') + '">' +
-                        '<label class="essay-check" title="Marcar como feita"><input type="checkbox"' + (done ? ' checked' : '') + ' onchange="toggleEssayDone(\'' + q.id + '\', this)" aria-label="Questão ' + q.numero + ' de ' + y + ' feita"><span></span></label>' +
+                        '<label class="essay-check" title="Marcar como feita"><input type="checkbox"' + (done ? ' checked' : '') + ' onchange="toggleEssayDone(\'' + q.id + '\', this)" aria-label="' + essayLabelCap(q) + ' de ' + y + (q.tipo === 'resumo' ? ' feito' : ' feita') + '"><span></span></label>' +
                         '<button type="button" class="essay-item" onclick="openEssayQuestion(\'' + q.id + '\')">' +
-                        '<span class="essay-item-num">Questão ' + q.numero + '</span>' +
+                        '<span class="essay-item-num">' + essayLabelCap(q) + '</span>' +
                         '<span class="essay-item-tema">' + escapeHtml(q.tema || '') + '</span>' +
-                        '<span class="essay-item-meta">até ' + q.linhas + ' linhas · ' + q.valor + ' pontos' + (vezes ? ' · corrigida ' + (vezes > 1 ? vezes + ' vezes' : '1 vez') : '') + '</span></button></div>';
+                        '<span class="essay-item-meta">' + (q.linhasMin ? q.linhasMin + ' a ' : 'até ') + q.linhas + ' linhas · ' + q.valor + ' pontos' + (vezes ? ' · corrigida ' + (vezes > 1 ? vezes + ' vezes' : '1 vez') : '') + '</span></button></div>';
                 }).join('') + '</div>';
             }).join('');
             app.innerHTML = nav + '<div class="container"><div class="page-content essay-page">' +
                 '<div class="breadcrumb"><a onclick="openSubjectsTrack(\'core\',\'\')">Matérias</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="navigate(\'student-subject\',{subjectId:' + sid + '})">' + escapeHtml(subject.name) + '</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>Treinamento de dissertativa</span></div>' +
-                '<div class="page-header"><h1>Treinamento de dissertativa</h1><p class="page-subtitle">' + escapeHtml(subject.name) + ': as questões das provas do Cespe (2013 a 2018, 2024 e 2025). Você imprime a folha, escreve à mão e envia; o Barão lê sua letra e corrige quesito por quesito, como a banca.</p></div>' +
-                '<div class="card essay-rule"><i class="fas fa-scale-balanced"></i><div><strong>Como a banca corrige</strong><p>Pelo edital de 2026, a nota é só de domínio do conteúdo: a soma dos quesitos, até 30 pontos (60 linhas) ou 20 pontos (40 linhas). O que passar do limite de linhas não conta. As questões de 2013 a 2018 tinham 90 ou 60 linhas; aqui elas seguem o limite de 2026, para você treinar no tamanho da sua prova.</p></div></div>' +
+                '<div class="page-header"><h1>Treinamento de dissertativa</h1><p class="page-subtitle">' + (code === 'DIR' ? 'Direito interno e internacional, que caem juntos na prova de Direito' : escapeHtml(subject.name)) + (code === 'PT' ? ': as redações das provas do Cespe (2013 a 2018, 2024 e 2025) e os resumos de 2024 e 2025.' : ': as questões das provas do Cespe (2013 a 2018, 2024 e 2025).') + ' Você imprime a folha, escreve à mão e envia; o Barão lê sua letra e corrige como a banca.</p></div>' +
+                (code === 'PT' ? '<div class="card essay-rule"><i class="fas fa-scale-balanced"></i><div><strong>Como a banca corrige</strong><p>Pelo edital de 2026, a redação vale 70 pontos e tem de 65 a 70 linhas; o resumo vale 30 pontos e tem até 30 linhas. A nota soma o conteúdo e a correção da língua, que perde meio ponto por erro, e na redação cada linha abaixo de 65 tira 1 ponto. As redações de 2013 a 2018 valiam 60 pontos e tinham de 600 a 650 palavras; aqui elas seguem o formato de 2026.</p></div></div>' : '') +
+                (code === 'PT' ? '' : '<div class="card essay-rule"><i class="fas fa-scale-balanced"></i><div><strong>Como a banca corrige</strong><p>Pelo edital de 2026, a nota é só de domínio do conteúdo: a soma dos quesitos, até 30 pontos (60 linhas) ou 20 pontos (40 linhas). O que passar do limite de linhas não conta. As questões de 2013 a 2018 tinham 90 ou 60 linhas; aqui elas seguem o limite de 2026, para você treinar no tamanho da sua prova.</p></div></div>') +
                 '<div class="essay-progress" id="essay-progress"></div>' +
                 '<div class="essay-list">' + listHtml + '</div></div></div>';
             updateEssayProgress();
@@ -1619,22 +1633,23 @@ function renderEssayQuestion() {
     if (!q || !page) return;
     var draft = ''; try { draft = localStorage.getItem(essayDraftKey(q.id)) || ''; } catch (e) {}
     var quesitos = q.quesitos.map(function(x) { return '<li><span>' + escapeHtml(x.texto) + '</span><b>' + essayFmt(x.max) + '</b></li>'; }).join('');
-    var fonteQ = q.quesitosFonte === 'comando' ? '<p class="essay-note">A banca deste ano não publicou os quesitos. Estes foram montados a partir do comando da questão, para organizar a correção.</p>' : '';
+    if (q.cgpl) quesitos += '<li><span>Correção gramatical e propriedade da linguagem (CGPL): perde 0,5 por erro</span><b>' + essayFmt(q.cgpl) + '</b></li>';
+    var fonteQ = q.quesitosFonte === 'edital' ? '<p class="essay-note">Os quesitos de conteúdo seguem o que o edital e os padrões de resposta da banca avaliam; a divisão dos pontos entre eles é uma aproximação.</p>' : q.quesitosFonte === 'comando' ? '<p class="essay-note">A banca deste ano não publicou os quesitos. Estes foram montados a partir do comando da questão, para organizar a correção.</p>' : '';
     var linhasNota = q.linhasOriginal && q.linhasOriginal !== q.linhas ? ' (na prova de ' + q.ano + ', eram ' + q.linhasOriginal + ')' : '';
     page.innerHTML =
-        '<div class="breadcrumb"><a onclick="navigate(\'student-subject\',{subjectId:' + _essay.subjectId + '})">' + escapeHtml(ESSAY_SUBJECTS[_essay.code]) + '</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="renderStudentEssay()">Treinamento de dissertativa</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>CACD ' + q.ano + ', questão ' + q.numero + '</span></div>' +
-        '<div class="page-header"><h1>CACD ' + q.ano + ', questão ' + q.numero + '</h1><p class="page-subtitle">' + escapeHtml(q.tema || '') + ' · até ' + q.linhas + ' linhas' + linhasNota + ' · ' + q.valor + ' pontos</p></div>' +
+        '<div class="breadcrumb"><a onclick="navigate(\'student-subject\',{subjectId:' + _essay.subjectId + '})">' + escapeHtml(ESSAY_SUBJECTS[_essay.code]) + '</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="renderStudentEssay()">Treinamento de dissertativa</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>CACD ' + q.ano + ', ' + essayLabel(q) + '</span></div>' +
+        '<div class="page-header"><h1>CACD ' + q.ano + ', ' + essayLabel(q) + '</h1><p class="page-subtitle">' + escapeHtml(q.tema || '') + ' · ' + (q.linhasMin ? q.linhasMin + ' a ' : 'até ') + q.linhas + ' linhas' + linhasNota + ' · ' + q.valor + ' pontos</p></div>' +
         '<div class="card essay-statement">' + escapeHtml(q.enunciado).replace(/\n/g, '<br>') + '</div>' +
-        '<details class="essay-quesitos"><summary>Quesitos e valores (' + q.quesitos.length + ')</summary>' + fonteQ + '<ol>' + quesitos + '</ol></details>' +
+        '<details class="essay-quesitos"><summary>' + (q.cgpl ? 'Como a nota é dada' : 'Quesitos e valores (' + q.quesitos.length + ')') + '</summary>' + fonteQ + '<ol>' + quesitos + '</ol></details>' +
         '<div class="card essay-step"><div class="essay-step-n">1</div><div class="essay-step-body"><strong>Imprima a folha de resposta e escreva à mão</strong>' +
-            '<p>A folha segue o modelo do Cebraspe: ' + q.linhas + ' linhas numeradas, em ' + Math.ceil(q.linhas / 30) + ' páginas. Não escreva seu nome nem faça marcas fora das linhas, como na prova.</p>' +
+            '<p>A folha segue o modelo do Cebraspe: ' + q.linhas + ' linhas numeradas, em ' + Math.ceil(q.linhas / 30) + (q.linhas > 30 ? ' páginas' : ' página') + '. Não escreva seu nome nem faça marcas fora das linhas, como na prova.</p>' +
             '<button type="button" class="btn btn-secondary" onclick="printEssaySheet()"><i class="fas fa-print"></i> Imprimir folha de resposta</button></div></div>' +
         '<div class="card essay-step"><div class="essay-step-n">2</div><div class="essay-step-body"><strong>Envie a folha escrita</strong>' +
             '<p>Um PDF digitalizado ou fotos de cada página, de frente e com boa luz. Pode mandar até 6 páginas.</p>' +
             '<label class="btn btn-secondary essay-upload"><i class="fas fa-file-arrow-up"></i> Escolher PDF ou fotos<input type="file" id="essay-file" accept="application/pdf,image/*" multiple onchange="onEssayFiles(this)"></label>' +
             '<div class="essay-thumbs" id="essay-thumbs"></div>' +
             '<div class="essay-actions"><button type="button" class="btn btn-primary" id="essay-ocr" onclick="readEssaySheet()" disabled><i class="fas fa-glasses"></i> Ler minha letra</button></div></div></div>' +
-        '<div class="card essay-step" id="essay-review"' + (draft ? '' : ' hidden') + '><div class="essay-step-n">3</div><div class="essay-step-body"><strong>Confira o que eu li</strong>' +
+        '<div class="card essay-step" id="essay-review"' + (draft || window.EDUFLOW_PREVIEW ? '' : ' hidden') + '><div class="essay-step-n">3</div><div class="essay-step-body"><strong>Confira o que eu li</strong>' +
             '<p>Cada linha aqui é uma linha da sua folha, e <b>§</b> marca o começo de parágrafo. Corrija só o que eu li errado, sem melhorar o texto, porque a correção vale para o que está no papel.</p>' +
             '<p class="essay-note" id="essay-ocr-note" hidden></p>' +
             '<textarea id="essay-answer" rows="20" spellcheck="false">' + escapeHtml(draft) + '</textarea>' +
@@ -1650,8 +1665,8 @@ function renderEssayQuestion() {
 // Folha de resposta para imprimir: 30 linhas numeradas por página, como as do Cebraspe.
 function printEssaySheet() {
     var q = _essay.q; if (!q) return;
-    printAnswerSheet({ linhas: q.linhas, info: 'Prova escrita discursiva · ' + escapeHtml(ESSAY_SUBJECTS[_essay.code]) + ' · Questão ' + q.numero + ' (CACD ' + q.ano + ') · ' + q.valor + ' pontos',
-        title: 'CACD ' + q.ano + ', questão ' + q.numero, footer: 'treino de dissertativa' });
+    printAnswerSheet({ linhas: q.linhas, info: 'Prova escrita discursiva · ' + escapeHtml(ESSAY_SUBJECTS[_essay.code]) + ' · ' + essayLabelCap(q) + ' (CACD ' + q.ano + ') · ' + q.valor + ' pontos',
+        title: 'CACD ' + q.ano + ', ' + essayLabel(q), footer: 'treino de dissertativa' });
 }
 function printAnswerSheet(o) {
     var perPage = 30, pages = Math.ceil(o.linhas / perPage), html = '';
@@ -1822,9 +1837,9 @@ function essayLines() {
 function updateEssayCounter() {
     var el = document.getElementById('essay-counter');
     if (!el || !_essay.q) return;
-    var n = essayLines().length, max = _essay.q.linhas, over = n > max;
-    el.className = 'essay-counter' + (over ? ' over' : '');
-    el.textContent = n + ' de ' + max + ' linhas' + (over ? '. A banca não lê o que passa da linha ' + max + ', e a correção também não vai ler.' : '');
+    var n = essayLines().length, max = _essay.q.linhas, min = _essay.q.linhasMin, over = n > max, under = min && n > 0 && n < min;
+    el.className = 'essay-counter' + (over || under ? ' over' : '');
+    el.textContent = n + ' de ' + max + ' linhas' + (over ? '. A banca não lê o que passa da linha ' + max + ', e a correção também não vai ler.' : under ? '. Abaixo de ' + min + ' linhas, cada linha que falta tira 1 ponto.' : '');
 }
 
 function submitEssay() {
@@ -1855,15 +1870,20 @@ function renderEssayResult() {
     }).join('');
     var list = function(title, icon, arr) { return arr && arr.length ? '<div class="essay-block"><h4><i class="fas ' + icon + '"></i> ' + title + '</h4><ul>' + arr.map(function(t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></div>' : ''; };
     var erros = g.errosFactuais && g.errosFactuais.length ? '<div class="essay-block"><h4><i class="fas fa-triangle-exclamation"></i> Erros factuais</h4><ul>' + g.errosFactuais.map(function(e) { return '<li><s>' + escapeHtml(e.trecho) + '</s> → <strong>' + escapeHtml(e.correcao) + '</strong></li>'; }).join('') + '</ul></div>' : '';
+    var lg = g.lingua;
+    var linguaHtml = lg ? '<div class="essay-qs"><div class="essay-q ' + (lg.ne === 0 ? 'full' : 'part') + '"><div class="essay-q-head"><span>Correção gramatical e propriedade da linguagem (' + lg.ne + (lg.ne === 1 ? ' erro' : ' erros') + ' × 0,5)</span><b>' + essayFmt(lg.cgpl) + ' / ' + essayFmt(lg.cgplMax) + '</b></div></div>' +
+        (lg.ptl ? '<div class="essay-q zero"><div class="essay-q-head"><span>Linhas abaixo do mínimo de ' + lg.linhasMin + '</span><b>−' + essayFmt(lg.ptl) + '</b></div></div>' : '') + '</div>' +
+        (lg.erros && lg.erros.length ? '<div class="essay-block"><h4><i class="fas fa-spell-check"></i> Erros de língua</h4><ul>' + lg.erros.map(function(e) { return '<li><s>' + escapeHtml(e.trecho) + '</s> → <strong>' + escapeHtml(e.correcao) + '</strong>' + (e.regra ? ' <span class="essay-muted">(' + escapeHtml(e.regra) + ')</span>' : '') + '</li>'; }).join('') + '</ul></div>' : '') : '';
     var linhasTxt = (g.linhasContadas ? 'Sua folha tem ' + g.linhasEstimadas + ' linhas' : 'Sua resposta tem cerca de ' + g.linhasEstimadas + ' linhas') + ' de ' + g.linhasMax + ' possíveis.';
     var limite = g.passouLimite ? '<p class="essay-warn">' + linhasTxt + ' O que passou da linha ' + g.linhasMax + ' ficou fora da correção, como na prova.</p>' : '<p class="essay-muted">' + linhasTxt + '</p>';
     var padrao = r.padrao ? '<details class="essay-ref"><summary><i class="fas fa-book"></i> Padrão de resposta da banca</summary><div>' + escapeHtml(r.padrao).replace(/\n/g, '<br>') + '</div></details>' : '';
-    var melhor = r.melhor && r.melhor.texto ? '<details class="essay-ref"><summary><i class="fas fa-medal"></i> Resposta com ' + (r.melhor.nota != null ? essayFmt(r.melhor.nota) + ' pontos' : 'nota máxima') + ' no guia: ' + escapeHtml(r.melhor.nome || 'Anônimo') + '</summary><div>' + escapeHtml(r.melhor.texto).replace(/\n/g, '<br><br>') + '</div><p class="essay-src">Fonte: Guia de Estudo ' + escapeHtml(r.fonte || '') + '</p></details>' : '';
+    var melhor = r.melhor && r.melhor.texto ? '<details class="essay-ref"><summary><i class="fas fa-medal"></i> ' + (_essay.code === 'PT' ? 'Texto' : 'Resposta') + ' com ' + (r.melhor.nota != null ? essayFmt(r.melhor.nota) + (r.melhor.nota_de && r.melhor.nota_de !== g.valor ? ' de ' + r.melhor.nota_de : '') + ' pontos' : 'nota máxima') + ' no guia: ' + escapeHtml(r.melhor.nome || 'Anônimo') + '</summary><div>' + escapeHtml(r.melhor.texto).replace(/\n/g, '<br><br>') + '</div><p class="essay-src">Fonte: Guia de Estudo ' + escapeHtml(r.fonte || '') + '</p></details>' : '';
     el.innerHTML = '<div class="card essay-result">' +
         '<div class="essay-score ' + tone + '"><span class="essay-score-n">' + essayFmt(g.total) + '</span><span class="essay-score-of">de ' + essayFmt(g.valor) + ' pontos</span></div>' +
         (g.comentario ? '<p class="essay-summary">' + escapeHtml(g.comentario) + '</p>' : '') + limite +
-        '<div class="essay-qs">' + rows + '</div>' + erros +
-        list('O que funcionou', 'fa-thumbs-up', g.pontosFortes) + list('Para a próxima', 'fa-arrow-trend-up', g.melhorar) + list('Historiografia que caberia', 'fa-book-open', g.historiografia) +
+        (lg ? '<p class="essay-muted">Conteúdo: ' + essayFmt(lg.conteudo) + ' de ' + essayFmt(lg.conteudoMax) + ' pontos.</p>' : '') +
+        '<div class="essay-qs">' + rows + '</div>' + linguaHtml + erros +
+        list('O que funcionou', 'fa-thumbs-up', g.pontosFortes) + list('Para a próxima', 'fa-arrow-trend-up', g.melhorar) + list(ESSAY_REFS_LABEL[_essay.code] || 'Referências que caberiam', 'fa-book-open', g.historiografia) +
         '</div>' + padrao + melhor;
 }
 
