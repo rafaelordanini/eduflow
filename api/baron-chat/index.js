@@ -6,6 +6,7 @@ const { studyDayIso: todayIso } = require('../../lib/macro-plan');
 const practice = require('../../lib/language-practice');
 const studyRefs = require('../../lib/study-refs');
 const { fetchDriveLessonSummary } = require('../../lib/drive-summary');
+const lessonVideo = require('../../lib/lesson-video');
 
 async function callDeepSeek(messages, { model = 'deepseek-flash', maxTokens = 1500, json = false } = {}) {
     const apiKey = process.env.DEEPSEEK_API_KEY;
@@ -127,8 +128,27 @@ module.exports = async function handler(req, res) {
         if (cors(req, res)) return;
         if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: 'Método não permitido' });
 
+        // GET ?video=ID&u=&exp=&sig=: pedaço do vídeo da aula para o player do site.
+        // O <video> não manda o login, então o pedido vem assinado (vale algumas horas).
+        if (req.method === 'GET' && req.query && req.query.video) {
+            const ok = lessonVideo.checkSignature(req.query);
+            if (!ok) return res.status(403).json({ error: 'Link do vídeo expirado. Abra a aula de novo.' });
+            const { data: lesson } = await getSupabase().from('lessons')
+                .select('id,drive_url,embed_url').eq('id', ok.lessonId).maybeSingle();
+            if (!lesson) return res.status(404).json({ error: 'Aula não encontrada.' });
+            try { return await lessonVideo.streamChunk(lesson, req.headers.range, res); }
+            catch (err) { console.error('Lesson video error:', err.message); return res.status(502).json({ error: 'Não consegui buscar o vídeo no Drive.' }); }
+        }
+
         const user = requireAuth(req, res);
         if (!user) return;
+
+        // GET ?videoUrl=ID: endereço assinado do vídeo da aula
+        if (req.method === 'GET' && req.query && req.query.videoUrl) {
+            const id = Number(req.query.videoUrl);
+            if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'Aula inválida.' });
+            return res.status(200).json({ url: lessonVideo.makeVideoUrl(id, user.id) });
+        }
 
         // GET ?material=1: trechos dos Guias de Estudo e questões de provas ligados
         // às aulas de hoje e ao tópico mais fraco, para a página Seu Guia.
