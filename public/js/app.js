@@ -101,12 +101,13 @@ function enableVisualPreview() {
     subjects.forEach(function(s) {
         var total = counts[s.id] || 12;
         lessonsBySubject[s.id] = Array.from({length: total}, function(_, i) {
-            return { id: s.id * 1000 + i + 1, subject_id: s.id, title: i === 0 ? 'Ciclo do Ouro e Reformas Pombalinas' : 'Aula ' + (i + 1), duration_minutes: 45, order_index: i + 1 };
+            return { id: s.id * 1000 + i + 1, subject_id: s.id, title: i === 0 ? 'Ciclo do Ouro e Reformas Pombalinas' : 'Aula ' + (i + 1), duration_minutes: 45, order_index: i + 1, embed_url: 'https://drive.google.com/file/d/preview-sample/preview' };
         });
         for (var i = 0; i < (complete[s.id] || 0); i++) {
             progress.push({ lesson_id: s.id * 1000 + i + 1, current_time_seconds: 1200, completed: true, last_accessed: '2026-06-16' });
         }
     });
+    progress.push({ lesson_id: 2002, current_time_seconds: 75, completed: false, last_accessed: '2026-06-16' });
     var macroPlan = {
         resumo:'Todas as 4 aulas foram distribuídas com até 2 aulas por dia, 1 dia de descanso por semana e revisões em D+1, D+7 e D+30.',
         macro_plan_version:5,modoPlanejamento:'aulas_por_dia',aulasPorDia:2,diasDescansoPorSemana:1,dataProva:null,totalAulas:4,totalRevisoes:12,totalDiasEstudo:2,totalDiasAulas:2,totalDias:32,totalSemanas:5,totalHoras:10,dataInicio:'2026-06-06',dataFimAulas:'2026-06-07',dataFim:'2026-07-07',
@@ -188,6 +189,7 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise' && body.language === 'EN') return delayed({ language:'EN', kind:'versao', size:'', level:1, origem:'aula', fonte:'Exemplo do modo preview', titulo:'Política externa', instrucao:'Translate the text into English.', texto:'O Brasil sempre defendeu o multilateralismo e a solução pacífica das controvérsias, princípio que está presente na Constituição desde 1988.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
+        if (url.indexOf('/api/baron-chat?videoUrl=') === 0) return delayed({ url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' });
         if (url.indexOf('/api/baron-chat?lessonSummary=') === 0) return delayed({ summary: 'Ciclo do Ouro (séc. XVIII): descoberta das minas em Minas Gerais, Goiás e Mato Grosso; deslocamento do eixo econômico para o Centro-Sul; transferência da capital para o Rio de Janeiro em 1763.\n\nReformas Pombalinas: centralização administrativa, expulsão dos jesuítas (1759), criação das companhias de comércio e reorganização do fisco (derrama, quinto).\n\nPontos de prova: relação entre mineração e urbanização; Inconfidência Mineira como reação à cobrança fiscal.' });
         if (url.indexOf('/api/baron-chat?notebooks=1') === 0) return delayed({ notebooks: [
             { id: 'previewBookEs01', name: '717255262-Gramatica-Basica-Del-Espanol-A1-B2-1-276 (1)', folder: 'Espanhol', modifiedTime: '2025-10-01T13:39:34Z', subject_id: 90, subject_name: 'Espanhol' },
@@ -1838,6 +1840,135 @@ function updateQuestoesScore() {
     }
 }
 
+/* Player próprio da aula: toca o vídeo do Drive pelo site e guarda sozinho onde parou.
+   Se o vídeo não abrir, volta para o player do Drive (como antes). */
+var _lessonVideoTeardown = null;
+function stopLessonVideo() {
+    if (_lessonVideoTeardown) { try { _lessonVideoTeardown(); } catch (e) {} _lessonVideoTeardown = null; }
+}
+
+function saveLessonPositionKeepalive(lid, seconds) {
+    try {
+        fetch('/api/activity?resource=progress', {
+            method: 'POST', keepalive: true,
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API.getToken() },
+            body: JSON.stringify({ lesson_id: lid, current_time_seconds: seconds })
+        }).catch(function() {});
+    } catch (e) {}
+}
+
+function setupLessonVideo(lesson, prog, lid) {
+    stopLessonVideo();
+    var box = document.getElementById('lesson-video-box');
+    if (!box) return;
+    var resumeAt = (!prog.completed && prog.current_time_seconds > 5) ? prog.current_time_seconds : 0;
+    var lastSaved = prog.current_time_seconds || 0;
+    var video = null, gaveUp = false, metaTimer = null, stallTimer = null, retries = 0, alive = true;
+
+    function fallback() {
+        if (gaveUp || !alive) return;
+        gaveUp = true;
+        clearTimeout(metaTimer); clearTimeout(stallTimer);
+        if (video) { try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {} }
+        box.innerHTML = '<iframe src="' + escapeHtml(lesson.embed_url) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+        var note = document.getElementById('lesson-autosave-note');
+        if (note) note.textContent = 'Não consegui tocar a aula pelo site agora, então abri o player do Drive. Nele, o minuto não é guardado sozinho: use o ajuste à mão abaixo.';
+        var details = document.querySelector('.manual-progress');
+        if (details) details.open = true;
+        var rb = document.getElementById('lesson-resume');
+        if (rb && resumeAt) { rb.style.display = ''; rb.innerHTML = '<i class="fas fa-play-circle"></i><span>Você parou em <strong>' + formatTime(resumeAt) + '</strong>. Avance o vídeo até esse ponto.</span>'; }
+    }
+
+    function showTime(sec) {
+        var el = document.getElementById('lesson-progress-time');
+        if (el) el.textContent = formatTime(sec) + (video && video.duration ? ' / ' + formatTime(Math.floor(video.duration)) : '');
+    }
+
+    function save(viaKeepalive) {
+        if (!video || gaveUp || !(video.currentTime >= 0)) return;
+        var sec = Math.floor(video.currentTime);
+        if (Math.abs(sec - lastSaved) < 5) return;
+        lastSaved = sec;
+        showTime(sec);
+        if (viaKeepalive) saveLessonPositionKeepalive(lid, sec);
+        else API.saveProgress({ lesson_id: lid, current_time_seconds: sec }).catch(function() {});
+    }
+
+    function recover() {
+        // Vídeo parado esperando dados: recomeça a busca do mesmo ponto.
+        if (!video || gaveUp || retries >= 3) return;
+        retries++;
+        var t = video.currentTime, wasPlaying = !video.paused;
+        var src = video.currentSrc || video.src;
+        video.src = src;
+        video.addEventListener('loadedmetadata', function once() {
+            video.removeEventListener('loadedmetadata', once);
+            try { video.currentTime = t; } catch (e) {}
+            if (wasPlaying) video.play().catch(function() {});
+        });
+    }
+
+    function onHidden() { if (document.visibilityState === 'hidden') save(true); }
+    function onPageHide() { save(true); }
+
+    _lessonVideoTeardown = function() {
+        alive = false;
+        clearTimeout(metaTimer); clearTimeout(stallTimer);
+        document.removeEventListener('visibilitychange', onHidden);
+        window.removeEventListener('pagehide', onPageHide);
+        if (video && !gaveUp) { save(true); try { video.pause(); } catch (e) {} }
+    };
+    document.addEventListener('visibilitychange', onHidden);
+    window.addEventListener('pagehide', onPageHide);
+
+    API.request('GET', '/api/baron-chat?videoUrl=' + encodeURIComponent(lid)).then(function(r) {
+        if (!alive || !r || !r.url) return fallback();
+        video = document.createElement('video');
+        video.controls = true;
+        video.preload = 'metadata';
+        video.setAttribute('playsinline', '');
+        video.className = 'lesson-video';
+        video.src = r.url;
+        box.innerHTML = '';
+        box.appendChild(video);
+        metaTimer = setTimeout(fallback, 20000);
+        var first = true;
+        video.addEventListener('loadedmetadata', function() {
+            clearTimeout(metaTimer);
+            if (!first) return;
+            first = false;
+            showTime(resumeAt || 0);
+            if (resumeAt && resumeAt < video.duration - 10) {
+                try { video.currentTime = resumeAt; } catch (e) {}
+                var rb = document.getElementById('lesson-resume');
+                if (rb) {
+                    rb.style.display = '';
+                    rb.innerHTML = '<i class="fas fa-play-circle"></i><span>Retomando de <strong>' + formatTime(resumeAt) + '</strong>.</span> <button class="btn btn-secondary btn-sm" id="lesson-restart">Começar do início</button>';
+                    document.getElementById('lesson-restart').onclick = function() { video.currentTime = 0; rb.style.display = 'none'; };
+                }
+            }
+        });
+        video.addEventListener('error', function() {
+            if (first) return fallback();
+            recover();
+        });
+        video.addEventListener('waiting', function() {
+            clearTimeout(stallTimer);
+            stallTimer = setTimeout(recover, 12000);
+        });
+        ['playing', 'canplay', 'pause', 'seeked'].forEach(function(ev) {
+            video.addEventListener(ev, function() { clearTimeout(stallTimer); if (ev === 'playing') retries = 0; });
+        });
+        video.addEventListener('pause', function() { save(false); });
+        var lastTick = 0;
+        video.addEventListener('timeupdate', function() {
+            var now = Date.now();
+            if (now - lastTick > 20000) { lastTick = now; save(false); }
+        });
+        video.addEventListener('ended', function() { save(false); });
+    }).catch(fallback);
+}
+
 function findLessonAndRender(subjects, lid, prog, nav) {
     // Try each subject until we find the lesson
     var allPromises = subjects.map(function(s) { return API.getLessons(s.id).then(function(ls) { return { subject:s, lessons:ls }; }); });
@@ -1853,8 +1984,8 @@ function findLessonAndRender(subjects, lid, prog, nav) {
         var pp = ts > 0 ? Math.min(100, Math.round(prog.current_time_seconds/ts*100)) : 0;
         if (prog.completed) pp = 100;
         var sm = Math.floor(prog.current_time_seconds/60), ss = prog.current_time_seconds%60;
-        var vh = lesson.embed_url ? '<div class="video-wrapper"><iframe src="'+escapeHtml(lesson.embed_url)+'" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>' : '<div class="video-placeholder"><i class="fas fa-film"></i><p>Nenhum vídeo configurado para esta aula</p></div>';
-        var rb = (prog.current_time_seconds > 0 && !prog.completed) ? '<div class="resume-banner"><i class="fas fa-play-circle"></i><span>Você parou em <strong>'+formatTime(prog.current_time_seconds)+'</strong> — avance o vídeo para essa posição</span></div>' : '';
+        var vh = lesson.embed_url ? '<div class="video-wrapper" id="lesson-video-box"><div class="video-loading"><i class="fas fa-spinner fa-spin"></i> Carregando a aula…</div></div>' : '<div class="video-placeholder"><i class="fas fa-film"></i><p>Nenhum vídeo configurado para esta aula</p></div>';
+        var rb = '<div class="resume-banner" id="lesson-resume" style="display:none"></div>';
         var ci = allLessons.findIndex(function(l){return l.id===lid;});
         var prev = ci>0 ? allLessons[ci-1] : null;
         var next = ci<allLessons.length-1 ? allLessons[ci+1] : null;
@@ -1869,10 +2000,11 @@ function findLessonAndRender(subjects, lid, prog, nav) {
             '<div class="breadcrumb"><a onclick="openSubjectsTrack(\''+(isLanguageSubject(subject.name)?'languages':'core')+'\',\''+(practiceLangCode(subject.name)||'')+'\')">'+(isLanguageSubject(subject.name)?'Línguas':'Matérias')+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><a onclick="navigate(\'student-subject\',{subjectId:'+subject.id+'})">'+escapeHtml(subject.name)+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(lesson.title)+'</span></div>' +
             '<h1 style="font-size:1.5rem;margin-bottom:20px">'+escapeHtml(lesson.title)+'</h1>' + rb + vh +
             readingsHtml +
-            '<div class="progress-card"><h3><i class="fas fa-bookmark"></i> Salvar seu Progresso</h3><p style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px">Registre o minuto e segundo atual do vídeo para retomar de onde parou.</p><div class="time-input-group"><div><label>Minutos</label><input type="number" id="progress-min" min="0" max="999" value="'+sm+'"></div><span class="time-sep">:</span><div><label>Segundos</label><input type="number" id="progress-sec" min="0" max="59" value="'+ss+'"></div><button class="btn btn-primary btn-sm" id="save-progress-btn" style="align-self:flex-end"><i class="fas fa-save"></i> Salvar</button></div><div class="progress-bar-full"><div class="fill" style="width:'+pp+'%"></div></div><div class="progress-info"><span>'+formatTime(prog.current_time_seconds)+' / '+formatTime(ts)+'</span><span>'+pp+'% concluído</span></div><div class="complete-toggle"><label class="toggle-switch"><input type="checkbox" id="complete-toggle" '+(prog.completed?'checked':'')+'><span class="toggle-slider"></span></label><span>Marcar como concluída</span></div>'+(prog.last_accessed?'<div style="margin-top:12px;font-size:.78rem;color:var(--text-muted)"><i class="fas fa-clock"></i> Último acesso: '+new Date(prog.last_accessed).toLocaleString('pt-BR')+'</div>':'')+'</div>' +
+            '<div class="progress-card"><h3><i class="fas fa-bookmark"></i> Seu progresso</h3><p id="lesson-autosave-note" style="font-size:.88rem;color:var(--text-muted);margin-bottom:12px">O site guarda sozinho onde você parou quando você pausa, troca de página ou fecha a aula.</p><details class="manual-progress"><summary>Ajustar o minuto à mão</summary><div class="time-input-group"><div><label>Minutos</label><input type="number" id="progress-min" min="0" max="999" value="'+sm+'"></div><span class="time-sep">:</span><div><label>Segundos</label><input type="number" id="progress-sec" min="0" max="59" value="'+ss+'"></div><button class="btn btn-primary btn-sm" id="save-progress-btn" style="align-self:flex-end"><i class="fas fa-save"></i> Salvar</button></div></details><div class="progress-bar-full"><div class="fill" style="width:'+pp+'%"></div></div><div class="progress-info"><span id="lesson-progress-time">'+formatTime(prog.current_time_seconds)+(ts>0?' / '+formatTime(ts):'')+'</span><span>'+pp+'% concluído</span></div><div class="complete-toggle"><label class="toggle-switch"><input type="checkbox" id="complete-toggle" '+(prog.completed?'checked':'')+'><span class="toggle-slider"></span></label><span>Marcar como concluída</span></div>'+(prog.last_accessed?'<div style="margin-top:12px;font-size:.78rem;color:var(--text-muted)"><i class="fas fa-clock"></i> Último acesso: '+new Date(prog.last_accessed).toLocaleString('pt-BR')+'</div>':'')+'</div>' +
             questionsHtml +
             lnav + '</div></div>';
 
+        if (lesson.embed_url) setupLessonVideo(lesson, prog, lid);
         // Bind progress events
         document.getElementById('save-progress-btn').addEventListener('click', function() {
             var mins=parseInt(document.getElementById('progress-min').value,10)||0;
@@ -4217,6 +4349,7 @@ function sendGuiaMessage() {
    MAIN RENDER
    ============================================================ */
 function render() {
+    stopLessonVideo();
     var floatBtn = document.getElementById('baron-float');
     if (floatBtn) floatBtn.style.display = (state.user && state.view !== 'login' && state.view !== 'reset' && state.view !== 'student-guia') ? 'block' : 'none';
     if (['student-dashboard', 'student-subject', 'student-lesson'].indexOf(state.view) === -1) applyTrackTheme(false);
