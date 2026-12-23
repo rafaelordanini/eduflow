@@ -197,6 +197,12 @@ module.exports = async function handler(req, res) {
             return res.status(200).json({ material });
         }
 
+        // GET ?materials=1: a lista da área Materiais (provas, guias, folhas e o material do mentor).
+        // Os arquivos ficam no Drive do aluno; aqui vai só a lista, para quem está logado.
+        if (req.method === 'GET' && req.query && req.query.materials) {
+            return res.status(200).json(require('../../data/materiais.json'));
+        }
+
         // GET ?essays=HB: questões dissertativas da matéria; ?essay=ID: uma questão (sem o padrão de resposta)
         if (req.method === 'GET' && req.query && req.query.essays) {
             const code = String(req.query.essays);
