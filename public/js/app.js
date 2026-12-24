@@ -2364,8 +2364,9 @@ function updateQuestoesScore() {
 /* Player próprio da aula: toca o vídeo do Drive pelo site e guarda sozinho onde parou.
    Se o vídeo não abrir, volta para o player do Drive (como antes). */
 var _lessonVideoTeardown = null;
-function stopLessonVideo() {
-    if (_lessonVideoTeardown) { try { _lessonVideoTeardown(); } catch (e) {} _lessonVideoTeardown = null; }
+// skipSave: o minuto acabou de ser ajustado à mão; o player não grava o minuto antigo por cima.
+function stopLessonVideo(skipSave) {
+    if (_lessonVideoTeardown) { try { _lessonVideoTeardown(!!skipSave); } catch (e) {} _lessonVideoTeardown = null; }
 }
 
 function saveLessonPositionKeepalive(lid, seconds) {
@@ -2380,7 +2381,11 @@ function saveLessonPositionKeepalive(lid, seconds) {
 
 // Onde você parou também fica guardado neste aparelho, com a hora. Se a internet cair e o
 // envio ao servidor falhar, a aula volta deste ponto e o servidor é atualizado depois.
-function lessonPosKey(lid) { return 'eduflow.lessonPos.' + lid; }
+// Separado por usuário, para quem usa o mesmo navegador não levar o minuto de outra pessoa.
+function lessonPosKey(lid) {
+    var u = typeof state !== 'undefined' && state.user && state.user.id != null ? state.user.id : 'anon';
+    return 'eduflow.lessonPos.' + u + '.' + lid;
+}
 function lessonPosLocal(lid) {
     try { var v = JSON.parse(localStorage.getItem(lessonPosKey(lid)) || 'null'); return v && typeof v.sec === 'number' && typeof v.at === 'number' ? v : null; } catch (e) { return null; }
 }
@@ -2501,13 +2506,13 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
     function onHidden() { if (document.visibilityState === 'hidden') save(true); }
     function onPageHide() { save(true); }
 
-    _lessonVideoTeardown = function() {
+    _lessonVideoTeardown = function(skipSave) {
         alive = false;
         clearTimeout(metaTimer); clearTimeout(stallTimer); clearInterval(watchTimer);
         document.removeEventListener('visibilitychange', onHidden);
         window.removeEventListener('pagehide', onPageHide);
         window.removeEventListener('online', onOnline);
-        if (video && !gaveUp) { save(true); try { video.pause(); } catch (e) {} }
+        if (video && !gaveUp) { if (!skipSave) save(true); try { video.pause(); } catch (e) {} }
         if (stopNetTime) { stopNetTime(); stopNetTime = null; }
     };
     document.addEventListener('visibilitychange', onHidden);
@@ -2648,6 +2653,9 @@ function findLessonAndRender(subjects, lid, prog, nav) {
             var total = mins*60+secs;
             this.disabled=true; this.innerHTML='<i class="fas fa-spinner fa-spin"></i>';
             API.saveProgress({ lesson_id:lid, current_time_seconds:total }).then(function() {
+                // Fecha o player sem gravar o minuto antigo e guarda o novo também no aparelho.
+                stopLessonVideo(true);
+                lessonPosStore(lid, total, true);
                 showToast('Progresso salvo: '+formatTime(total)); render();
             }).catch(function(err) { showToast(err.message,'error'); });
         });
