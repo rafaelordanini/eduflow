@@ -91,3 +91,11 @@ test('o progresso agendado de um texto não grava em outro', () => {
   assert.match(src, /_leitor\.id !== textoId/);
   assert.match(src, /clearTimeout\(_leitor\.salvarProgresso\);\n    _leitor = \{/);
 });
+
+test('Minha biblioteca mostra só as leituras do Barão já lidas, sem importar nada', () => {
+  const src = fs.readFileSync(require('node:path').join(__dirname, '../public/js/leitor.js'), 'utf8');
+  const app = fs.readFileSync(require('node:path').join(__dirname, '../public/js/app.js'), 'utf8');
+  assert.match(src, /function librarySectionHtml\(\)[\s\S]*?filter\(function\(l\) \{ return l\.lido; \}\)/);
+  assert.doesNotMatch(src, /action=library|openLibraryForm|Colar texto|Acrescentar link/);
+  assert.doesNotMatch(app, /loadLibrary|drawLibrary|J\u00e1 lidos|Já lidos/);
+});

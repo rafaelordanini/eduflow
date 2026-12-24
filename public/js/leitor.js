@@ -1,6 +1,6 @@
 /* ============================================================
    LEITOR — o Minhas Leituras dentro do Barão.
-   Abre os textos das Leituras e da biblioteca num modo de leitura limpo,
+   Abre os textos das Leituras num modo de leitura limpo,
    com fonte, tamanho, espaçamento, largura e fundo ajustáveis (guardados
    neste aparelho) e destaques com nota (guardados no banco, em qualquer
    aparelho). Carregado depois de app.js.
@@ -12,7 +12,6 @@ var LEITOR_LARGURAS = { estreita: 600, media: 700, larga: 820 };
 var LEITOR_PADRAO = { fonte: 'serifa', tamanho: 21, linha: 1.75, largura: 'media', fundo: 'papel' };
 
 var _leitor = { id: null, texto: null, destaques: [], leitura: null, selecao: null, salvarProgresso: null };
-var _biblioteca = null;
 
 function leitorPrefs() {
     try { return Object.assign({}, LEITOR_PADRAO, JSON.parse(localStorage.getItem(LEITOR_PREFS_KEY) || '{}')); }
@@ -37,62 +36,21 @@ function openReader(textId) {
     navigate('student-reader');
 }
 
-/* ---------- Biblioteca (na página Leituras) ---------- */
-function libraryItemHtml(t) {
-    var meta = [escapeHtml((t.metadata && t.metadata.siteName) || leitorHost(t.source_url) || 'Texto colado')];
-    if (t.author) meta.push(escapeHtml(t.author));
-    meta.push((t.reading_minutes || 1) + ' min');
-    var prog = Math.round(Number(t.reading_progress || 0) * 100);
-    var estado = t.is_read ? '<span class="rd-tag">lido</span>' : (prog > 2 ? '<span class="rd-tag">' + prog + '% lido</span>' : '');
-    return '<button type="button" class="lib-item" onclick="openReader(\'' + t.id + '\')"><span class="lib-title">' + escapeHtml(t.title) + '</span>' +
-        '<span class="rd-meta">' + meta.join(' · ') + '</span>' + (estado ? '<span class="rd-tags">' + estado + '</span>' : '') + '</button>';
-}
-function drawLibrary() {
-    var box = document.getElementById('library-box');
-    if (!box) return;
-    if (!_biblioteca) { box.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div>'; return; }
-    var weekly = {};
-    ((_readings && _readings.leituras) || []).forEach(function(l) { if (l.texto_id) weekly[l.texto_id] = true; });
-    var list = _biblioteca.filter(function(t) { return !weekly[t.id]; });
-    box.innerHTML = list.length ? '<div class="lib-grid">' + list.map(libraryItemHtml).join('') + '</div>'
-        : '<p class="rd-empty">Nenhum texto guardado ainda. Acrescente um link ou cole um texto.</p>';
-}
-function loadLibrary() {
-    API.request('GET', '/api/activity?resource=readings&action=library').then(function(d) {
-        _biblioteca = d.textos || []; drawLibrary();
-    }).catch(function(err) {
-        var box = document.getElementById('library-box');
-        if (box) box.innerHTML = '<p class="rd-empty">Não consegui carregar a biblioteca. ' + escapeHtml((err && err.message) || '') + '</p>';
-    });
-}
+/* ---------- Minha biblioteca (na página Leituras) ----------
+   Guarda só as leituras do Barão que você já marcou como lidas. Quando um texto
+   é marcado como lido, ele desce para cá e abre uma vaga para a reposição da
+   semana; destaques, notas e progresso continuam com ele. */
 function librarySectionHtml() {
-    return '<section class="card rd-section"><div class="rd-head"><h2>Sua biblioteca</h2>' +
-        '<span class="lib-actions"><button type="button" class="btn btn-secondary btn-sm" onclick="openLibraryForm(\'link\')"><i class="fas fa-link"></i> Acrescentar link</button>' +
-        '<button type="button" class="btn btn-secondary btn-sm" onclick="openLibraryForm(\'paste\')"><i class="fas fa-paste"></i> Colar texto</button></span></div>' +
-        '<p class="rd-why" style="margin-bottom:10px">Textos que você guardou, inclusive os que vieram do Minhas Leituras. Sites com paywall só trazem o começo; nesses casos, cole o texto.</p>' +
-        '<div id="library-form"></div><div id="library-box"></div></section>';
-}
-function openLibraryForm(kind) {
-    var box = document.getElementById('library-form');
-    if (!box) return;
-    box.innerHTML = kind === 'link'
-        ? '<div class="lib-form"><input id="lib-url" type="url" placeholder="Cole o link do artigo (https://…)"><div class="lib-form-actions"><button type="button" class="btn btn-secondary btn-sm" onclick="closeLibraryForm()">Cancelar</button><button type="button" class="btn btn-primary btn-sm" onclick="submitLibraryForm(\'link\', this)">Trazer texto</button></div></div>'
-        : '<div class="lib-form"><input id="lib-title" type="text" placeholder="Título"><textarea id="lib-text" rows="7" placeholder="Cole aqui o texto. Uma linha em branco separa os parágrafos."></textarea><div class="lib-form-actions"><button type="button" class="btn btn-secondary btn-sm" onclick="closeLibraryForm()">Cancelar</button><button type="button" class="btn btn-primary btn-sm" onclick="submitLibraryForm(\'paste\', this)">Guardar</button></div></div>';
-    var first = box.querySelector('input'); if (first) first.focus();
-}
-function closeLibraryForm() { var box = document.getElementById('library-form'); if (box) box.innerHTML = ''; }
-function submitLibraryForm(kind, btn) {
-    var body = kind === 'link'
-        ? { action: 'import', url: (document.getElementById('lib-url').value || '').trim() }
-        : { action: 'paste', title: document.getElementById('lib-title').value, text: document.getElementById('lib-text').value };
-    if (kind === 'link' && !/^https?:\/\//i.test(body.url)) { showToast('Cole um link que comece com https://', 'error'); return; }
-    btn.disabled = true; var label = btn.innerHTML; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-    API.request('POST', '/api/activity?resource=readings', body).then(function(r) {
-        openReader(r.texto_id);
-    }).catch(function(err) {
-        btn.disabled = false; btn.innerHTML = label;
-        showToast((err && err.message) || 'Não consegui guardar o texto.', 'error');
-    });
+    var nomes = {};
+    READING_LANGS.forEach(function(l) { nomes[l[0]] = l[1]; });
+    var lidas = ((_readings && _readings.leituras) || []).filter(function(l) { return l.lido; })
+        .sort(function(a, b) { return String(b.lido_em || '').localeCompare(String(a.lido_em || '')); });
+    var lista = lidas.length ? lidas.map(function(l) {
+        return '<div class="lib-lida"><span class="rd-tag">' + escapeHtml(nomes[l.idioma] || l.idioma) + '</span>' + readingItemHtml(l) + '</div>';
+    }).join('') : '<p class="rd-empty">Ainda vazia. Quando você marcar uma leitura como lida, ela vem para cá.</p>';
+    return '<section class="card rd-section"><div class="rd-head"><h2>Minha biblioteca</h2>' +
+        (lidas.length ? '<span class="rd-count">' + lidas.length + (lidas.length === 1 ? ' texto lido' : ' textos lidos') + '</span>' : '') + '</div>' +
+        '<p class="rd-why" style="margin-bottom:10px">As leituras que você já terminou, com seus destaques e notas.</p>' + lista + '</section>';
 }
 
 /* ---------- Leitor ---------- */
