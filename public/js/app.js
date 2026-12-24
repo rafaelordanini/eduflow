@@ -185,6 +185,7 @@ function enableVisualPreview() {
         if (url.indexOf('/api/plans?kind=daily') === 0 && method === 'GET') return delayed([todayPlan]);
         if (url.indexOf('/api/plans?kind=daily') === 0 && method === 'POST') return delayed(todayPlan.plan_json);
         if (url.indexOf('/api/activity?resource=performance&action=macro') === 0) return delayed({ data_prova:'2026-06-07', plan_json:macroPlan });
+        if (url.indexOf('/api/activity?resource=performance&action=net-time') === 0) return delayed(previewNetTime());
         if (url.indexOf('/api/activity?resource=performance&action=study') === 0) return delayed([{subject:'História do Brasil',duration_minutes:70,started_at:'2026-06-16T12:00:00Z'},{subject:'Português',duration_minutes:45,started_at:'2026-06-15T12:00:00Z'}]);
         if (url.indexOf('/api/activity?resource=performance') === 0) return delayed(performance);
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise' && body.language === 'EN') return delayed({ language:'EN', kind:'versao', size:'', level:1, origem:'aula', fonte:'Exemplo do modo preview', titulo:'Política externa', instrucao:'Translate the text into English.', texto:'O Brasil sempre defendeu o multilateralismo e a solução pacífica das controvérsias, princípio que está presente na Constituição desde 1988.' });
@@ -730,21 +731,32 @@ function stopStudyTimer() {
 function finishStudyTimer(completed) {
     if (!_studyTimerState) return;
     var finishedState = _studyTimerState;
+    // Tempo líquido: só conta o que o relógio de fato correu (pausas ficam de fora).
+    var plannedSec = finishedState.durationMinutes * 60;
+    var ranSec = completed ? plannedSec : Math.max(0, plannedSec - getStudyTimerRemainingSeconds());
+    var ranMin = Math.round(ranSec / 60);
     _studyTimerState = null;
     _studyTimerLastCompleted = completed ? finishedState : null;
     saveStudyTimerState();
     updateStudyTimerUI();
     if (completed) playStudyTimerAlert();
 
+    if (ranSec < 30) {
+        showToast('Menos de 30 segundos: não registrei.', 'info');
+        return;
+    }
     API.request('POST', '/api/activity?resource=performance', {
         subject: finishedState.subject,
-        durationMinutes: finishedState.durationMinutes,
-        startedAt: finishedState.startedAt
+        seconds: ranSec,
+        durationMinutes: Math.max(1, ranMin),
+        source: 'timer',
+        startedAt: finishedState.startedAt,
+        endedAt: new Date().toISOString()
     }).catch(function(){});
 
     var msg = completed
         ? 'Timer concluído: ' + finishedState.durationMinutes + ' min de ' + finishedState.subject + '!'
-        : 'Sessão de ' + finishedState.durationMinutes + ' min de ' + finishedState.subject + ' registrada!';
+        : 'Sessão de ' + (ranMin || 1) + ' min de ' + finishedState.subject + ' registrada!';
     updateStudyTimerUI();
     showToast(msg, 'success');
     baronFloatPose('thumbsup', 4000);
@@ -789,6 +801,8 @@ function updateStudyTimerUI() {
     document.getElementById('timer-start-btn').style.display = (hasCompletion || (isActive && !isPaused)) ? 'none' : 'inline-flex';
     document.getElementById('timer-pause-btn').style.display = isActive ? 'inline-flex' : 'none';
     document.getElementById('timer-cancel-btn').style.display = isActive ? 'inline-flex' : 'none';
+    var stopBtn = document.getElementById('timer-stop-btn');
+    if (stopBtn) stopBtn.style.display = isActive ? 'inline-flex' : 'none';
     document.getElementById('timer-start-btn').innerHTML = isPaused ? '<i class="fas fa-play"></i> Retomar' : '<i class="fas fa-play"></i> Começar';
     document.getElementById('timer-pause-btn').innerHTML = isPaused ? '<i class="fas fa-play"></i> Retomar' : '<i class="fas fa-pause"></i> Pausar';
     document.getElementById('timer-display').textContent = formatTimerSeconds(remaining);
@@ -2333,13 +2347,13 @@ function saveLessonPositionKeepalive(lid, seconds) {
     } catch (e) {}
 }
 
-function setupLessonVideo(lesson, prog, lid) {
+function setupLessonVideo(lesson, prog, lid, subjectName) {
     stopLessonVideo();
     var box = document.getElementById('lesson-video-box');
     if (!box) return;
     var resumeAt = (!prog.completed && prog.current_time_seconds > 5) ? prog.current_time_seconds : 0;
     var lastSaved = prog.current_time_seconds || 0;
-    var video = null, gaveUp = false, metaTimer = null, stallTimer = null, retries = 0, alive = true;
+    var video = null, gaveUp = false, metaTimer = null, stallTimer = null, retries = 0, alive = true, stopNetTime = null;
     // Só grava a posição depois que o vídeo está no ponto certo; antes disso o tempo do vídeo é 0
     // e gravar apagaria onde você parou.
     var positioned = false;
@@ -2402,6 +2416,7 @@ function setupLessonVideo(lesson, prog, lid) {
         document.removeEventListener('visibilitychange', onHidden);
         window.removeEventListener('pagehide', onPageHide);
         if (video && !gaveUp) { save(true); try { video.pause(); } catch (e) {} }
+        if (stopNetTime) { stopNetTime(); stopNetTime = null; }
     };
     document.addEventListener('visibilitychange', onHidden);
     window.addEventListener('pagehide', onPageHide);
@@ -2416,6 +2431,8 @@ function setupLessonVideo(lesson, prog, lid) {
         video.src = r.url;
         box.innerHTML = '';
         box.appendChild(video);
+        // Tempo líquido: soma o tempo em que a aula de fato toca (tempo-liquido.js).
+        if (typeof tlTrackLessonVideo === 'function') stopNetTime = tlTrackLessonVideo(video, subjectName, lid);
         metaTimer = setTimeout(function() { fallback('tempo'); }, 20000);
         var first = true;
         video.addEventListener('loadedmetadata', function() {
@@ -2493,7 +2510,7 @@ function findLessonAndRender(subjects, lid, prog, nav) {
             questionsHtml +
             lnav + '</div></div>';
 
-        if (lesson.embed_url) setupLessonVideo(lesson, prog, lid);
+        if (lesson.embed_url) setupLessonVideo(lesson, prog, lid, subject.name);
         // Bind progress events
         document.getElementById('save-progress-btn').addEventListener('click', function() {
             var mins=parseInt(document.getElementById('progress-min').value,10)||0;
@@ -3741,33 +3758,15 @@ function renderStudentPerformance() {
             weakHtml += '</div>';
         }
 
-        // Study sessions card
-        var studyHtml = '<div class="perf-card zen-study-bar"><div><h3 style="font-size:1.35rem;margin-bottom:4px"><i class="fas fa-torii-gate" style="color:var(--accent);margin-right:8px"></i>Sessão de Estudo</h3><p style="font-size:.86rem;color:var(--text-secondary);margin:0">Mantenha o foco e avance com disciplina.</p></div>';
-        if (!sessions || sessions.length === 0) {
-            studyHtml += '<div class="study-clock">00:00:00</div><button class="btn btn-primary" onclick="openStudyTimer()" style="justify-content:center"><i class="fas fa-play"></i> Iniciar sessão</button><button class="btn btn-secondary" onclick="openStudyTimer()" title="Configurar sessão"><i class="fas fa-gear"></i></button>';
-        } else {
-            var bySubject = {};
-            sessions.forEach(function(s) {
-                bySubject[s.subject] = (bySubject[s.subject] || 0) + s.duration_minutes;
-            });
-            var totalMin = sessions.reduce(function(acc, s) { return acc + s.duration_minutes; }, 0);
-            studyHtml += '<div><div class="study-clock">' + Math.floor(totalMin/60) + 'h ' + (totalMin%60) + 'min</div><div style="font-size:.82rem;color:var(--text-muted);text-align:center">' + sessions.length + ' sessões registradas</div></div><button class="btn btn-primary" onclick="openStudyTimer()" style="justify-content:center"><i class="fas fa-play"></i> Iniciar sessão</button><button class="btn btn-secondary" onclick="openStudyTimer()" title="Configurar sessão"><i class="fas fa-gear"></i></button></div><div class="perf-card">';
-            studyHtml += '<h3 style="margin-bottom:12px">Tempo por matéria</h3>' + Object.entries(bySubject).sort(function(a,b){return b[1]-a[1];}).map(function(e) {
-                var min = e[1];
-                return '<div class="subject-perf-row"><div class="subject-perf-name">' + escapeHtml(e[0]) + '</div>' +
-                    '<div style="font-size:.85rem;color:var(--text-muted)">' + Math.floor(min/60) + 'h ' + (min%60) + 'min</div></div>';
-            }).join('');
-            studyHtml += '<details style="margin-top:12px"><summary style="font-size:.85rem;color:var(--text-muted);cursor:pointer">Ver histórico de sessões</summary>' +
-                '<div style="margin-top:8px;font-size:.82rem">' + sessions.slice(0,10).map(function(s) {
-                    return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)">' +
-                        '<span>' + escapeHtml(s.subject) + '</span>' +
-                        '<span style="color:var(--text-muted)">' + s.duration_minutes + ' min · ' + fmtData(s.started_at) + '</span></div>';
-                }).join('') + '</div></details>';
-        }
-        studyHtml += '</div>';
+        // Study sessions card: cronômetro + tempo líquido da semana (tempo-liquido.js)
+        var studyHtml = '<div class="perf-card zen-study-bar"><div><h3 style="font-size:1.35rem;margin-bottom:4px"><i class="fas fa-torii-gate" style="color:var(--accent);margin-right:8px"></i>Sessão de Estudo</h3><p style="font-size:.86rem;color:var(--text-secondary);margin:0">Mantenha o foco e avance com disciplina.</p></div>' +
+            '<div class="study-clock">' + escapeHtml(_studyTimerState ? formatTimerSeconds(getStudyTimerRemainingSeconds()) : '00:00:00') + '</div><button class="btn btn-primary" onclick="openStudyTimer()" style="justify-content:center"><i class="fas fa-play"></i> Iniciar sessão</button><button class="btn btn-secondary" onclick="openStudyTimer()" title="Configurar sessão"><i class="fas fa-gear"></i></button></div>' +
+            (typeof tlPerfCardHtml === 'function' ? tlPerfCardHtml() : '');
+        void sessions;
 
         area.className = '';
         area.innerHTML = overallHtml + '<div class="zen-two-col" style="margin-top:22px">' + baronRecommendHtml + macroHtml + '</div>' + studyHtml + subjectsHtml + weakHtml;
+        if (typeof tlMountPerfCard === 'function') tlMountPerfCard();
     }).catch(function(err) {
         var area = document.getElementById('perf-area');
         if (area) area.innerHTML = '<div style="color:var(--danger);padding:20px;text-align:center"><i class="fas fa-exclamation-triangle"></i> ' + escapeHtml(err.message) + '</div>';
@@ -4887,6 +4886,7 @@ function render() {
         case 'student-readings':       renderStudentReadings(); break;
         case 'student-reader':         renderStudentReader(); break;
         case 'student-treino-tema':    renderStudentTreinoTema(); break;
+        case 'student-tempo':          renderStudentTempo(); break;
         default:                       renderLoginView();
     }
 }

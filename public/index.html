@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="stylesheet" href="./css/tao.css">
+    <link rel="stylesheet" href="./css/tempo-liquido.css">
 </head>
 <body>
     <div id="app"></div>
@@ -32,7 +33,7 @@
       <img src="/baron-thumbsup-sm.png" id="timer-baron-img" class="study-timer-avatar" onerror="this.style.display='none'">
       <p class="study-timer-kicker">Ritual de concentração</p>
       <h2 id="study-timer-title">Preparar sessão de foco</h2>
-      <p id="timer-helper" class="study-timer-helper">Escolha uma matéria, defina o tempo e deixe o Barão cuidar do relógio.</p>
+      <p id="timer-helper" class="study-timer-helper">Escolha uma matéria, defina o tempo e deixe o Barão cuidar do relógio. Só conta o tempo em que o relógio corre: pause quando sair da mesa.</p>
       <div id="timer-subject-select" class="study-timer-setup">
         <label>Qual matéria você vai estudar?</label>
         <select id="timer-subject">
@@ -62,10 +63,12 @@
         <div class="study-timer-complete-title">Sessão concluída</div>
         <p id="timer-complete-message">Tempo registrado com sucesso.</p>
         <button class="btn btn-primary" onclick="startAnotherStudyTimer(25)"><i class="fas fa-rotate-right"></i> Novo bloco de 25 min</button>
+        <button class="btn btn-secondary" onclick="closeStudyTimer();_tl.weekIdx=0;navigate('student-tempo')"><i class="fas fa-hourglass-half"></i> Ver tempo líquido</button>
       </div>
       <div class="study-timer-actions">
         <button id="timer-start-btn" class="btn btn-primary" onclick="startStudyTimer()" aria-label="Começar timer"><i class="fas fa-play"></i> Começar foco</button>
         <button id="timer-pause-btn" class="btn btn-secondary" onclick="pauseStudyTimer()" style="display:none" aria-label="Pausar ou retomar timer"><i class="fas fa-pause"></i> Pausar</button>
+        <button id="timer-stop-btn" class="btn btn-secondary" onclick="stopStudyTimer()" style="display:none" aria-label="Encerrar e registrar o tempo"><i class="fas fa-flag-checkered"></i> Encerrar e salvar</button>
         <button id="timer-cancel-btn" class="btn btn-danger" onclick="cancelStudyTimer()" style="display:none" aria-label="Cancelar timer"><i class="fas fa-times"></i> Cancelar sessão</button>
         <button class="btn btn-secondary" onclick="closeStudyTimer()">Fechar</button>
       </div>
@@ -76,5 +79,6 @@
     <script src="./js/app.js"></script>
     <script src="./js/treino-tema.js"></script>
     <script src="./js/leitor.js"></script>
+    <script src="./js/tempo-liquido.js"></script>
 </body>
 </html>
