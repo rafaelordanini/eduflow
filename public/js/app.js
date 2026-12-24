@@ -174,7 +174,7 @@ function enableVisualPreview() {
     // Amostra fixa: o que o botão traz do banco para a aula Teoria da firma p2.
     API.generateQuestions = function(data) {
         if (!data || data.lessonId !== 7001) return delayed({ questoes: [] });
-        return fetch('/public/data/preview-questoes.json').then(function(r) { return r.json(); }).then(function(all) {
+        return fetch('/data/preview-questoes.json').then(function(r) { return r.json(); }).then(function(all) {
             var seen = (data.excludeQuestions || []).map(function(q) { return q.id; });
             return { questoes: all.filter(function(q) { return seen.indexOf(q.id) < 0; }).slice(0, 4) };
         });
