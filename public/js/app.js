@@ -1865,17 +1865,14 @@ function readingItemHtml(it) {
 function readingsSectionHtml(code, name) {
     var all = (_readings.leituras || []).filter(function(l) { return l.idioma === code; });
     var open = all.filter(function(l) { return !l.lido; });
-    var done = all.filter(function(l) { return l.lido; });
     var limit = (_readings.limites || {})[code] || 0;
     var list = open.length ? open.map(readingItemHtml).join('') : '<p class="rd-empty">Nada por ler agora. Os próximos textos chegam na reposição da semana.</p>';
-    var doneHtml = done.length ? '<details class="rd-read"><summary>Já lidos (' + done.length + ')</summary>' + done.map(readingItemHtml).join('') + '</details>' : '';
-    return '<section class="card rd-section"><div class="rd-head"><h2>' + name + '</h2><span class="rd-count">' + open.length + ' de ' + limit + ' por ler</span></div>' + list + doneHtml + '</section>';
+    return '<section class="card rd-section"><div class="rd-head"><h2>' + name + '</h2><span class="rd-count">' + open.length + ' de ' + limit + ' por ler</span></div>' + list + '</section>';
 }
 function drawStudentReadings() {
     var box = document.getElementById('readings-box');
     if (!box || !_readings) return;
     box.innerHTML = READING_LANGS.map(function(l) { return readingsSectionHtml(l[0], l[1]); }).join('') + librarySectionHtml();
-    drawLibrary();
 }
 function renderStudentReadings() {
     var app = document.getElementById('app');
@@ -1884,11 +1881,9 @@ function renderStudentReadings() {
         '<div class="subjects-intro"><div><h1 style="font-size:3.25rem;margin-bottom:8px">Leituras</h1>' +
         '<p class="page-subtitle">Textos ligados aos temas da semana no Plano Mestre, para ler aqui mesmo, com destaques e notas. Toda semana a lista é completada até 5 textos em espanhol, 5 em inglês e 1 em francês.</p><div class="decor-line"></div></div></div>' +
         '<div id="readings-box"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></div></div>';
-    _biblioteca = null;
     API.request('GET', '/api/activity?resource=readings').then(function(data) {
         _readings = data;
         drawStudentReadings();
-        loadLibrary();
     }).catch(function(err) {
         var box = document.getElementById('readings-box');
         if (box) box.innerHTML = '<div class="card">Não consegui carregar as leituras agora. ' + escapeHtml((err && err.message) || '') + '</div>';

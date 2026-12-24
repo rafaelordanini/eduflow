@@ -1,138 +1,138 @@
 {
-"limites": {
-"es": 5,
-"en": 5,
-"fr": 1
-},
-"leituras": [
-{
-"id": 1,
-"idioma": "es",
-"titulo": "Un día de estos",
-"autor": "Gabriel García Márquez",
-"fonte": "Ciudad Seva",
-"link": "https://ciudadseva.com/texto/un-dia-de-estos/",
-"publicado_em": null,
-"tema": "Violência política",
-"motivo": "Conto curto, com frases simples e muito diálogo; bom para quem está começando.",
-"paywall": false,
-"lido": false,
-"lido_em": null
-},
-{
-"id": 7,
-"idioma": "en",
-"titulo": "Coal, steel and the engineering of peace",
-"autor": "Diplo Team",
-"fonte": "DiploFoundation",
-"link": "https://www.diplomacy.edu/blog/shared-resources-build-peace/",
-"publicado_em": "2026-12-17",
-"tema": "Operações de paz",
-"motivo": "Como interesses comuns (CECA, Tratado da Antártida, Tratado do Indo) constroem a paz antes da guerra.",
-"paywall": false,
-"lido": false,
-"lido_em": null
-},
-{
-"id": 8,
-"idioma": "en",
-"titulo": "Space weapon testing and the new rules of orbit",
-"autor": "Diplo Team",
-"fonte": "DiploFoundation",
-"link": "https://www.diplomacy.edu/blog/space-weapon-testing-rules-of-orbit/",
-"publicado_em": "2026-12-10",
-"tema": "Direito dos tratados",
-"motivo": "Os limites do Tratado do Espaço de 1967 e a disputa entre tratado novo e normas na ONU.",
-"paywall": false,
-"lido": false,
-"lido_em": null
-},
-{
-"id": 9,
-"idioma": "en",
-"titulo": "Power Is What We Make of It",
-"autor": "Joel H. Rosenthal",
-"fonte": "Carnegie Council",
-"link": "https://www.carnegiecouncil.org/media/series/presidents-desk/power-is-what-we-make-of-it",
-"publicado_em": "2026-12-15",
-"tema": "Teoria das relações internacionais",
-"motivo": "Texto curto sobre poder e ética, com Niebuhr e Morgenthau.",
-"paywall": false,
-"lido": false,
-"lido_em": null
-},
-{
-"id": 5,
-"idioma": "en",
-"titulo": "Moral Dilemmas and Political Tradeoffs in Peacekeeping Operations",
-"autor": "Jean-Marie Guéhenno e Jennifer Welsh",
-"fonte": "Carnegie Council",
-"link": "https://carnegiecouncil.org/media/video/moral-dilemmas-political-tradeoffs-un-peacekeeping",
-"publicado_em": "2025-03-13",
-"tema": "Operações de paz",
-"motivo": "Debate com o ex-chefe das missões de paz da ONU, com transcrição completa.",
-"paywall": false,
-"lido": false,
-"lido_em": null
-},
-{
-"id": 6,
-"idioma": "fr",
-"titulo": "Dans les ruines du sud du Liban, le début d'une zone grise pour les Casques bleus",
-"autor": "AFP",
-"fonte": "La Libre Belgique",
-"link": "https://www.lalibre.be/dernieres-depeches/2026/12/21/dans-les-ruines-du-sud-du-liban-le-debut-dune-zone-grise-pour-les-casques-bleus-FX3RKCSK5RF3NPBKWXLMSTR4VI/",
-"publicado_em": "2026-12-21",
-"tema": "Operações de paz",
-"motivo": "Reportagem curta sobre a saída das tropas da ONU do sul do Líbano.",
-"paywall": false,
-"lido": false,
-"lido_em": null
-}
-],
-"biblioteca": [
-{
-"id": "11111111-1111-4111-8111-111111111111",
-"title": "As operações de paz e a tradição diplomática brasileira",
-"author": "Barão (texto de exemplo)",
-"source_type": "manual",
-"source_url": null,
-"excerpt": "Um texto curto para experimentar o leitor.",
-"reading_minutes": 2,
-"reading_progress": 0,
-"is_read": false,
-"created_at": "2026-12-24T00:00:00Z",
-"metadata": {
-"siteName": "Texto de exemplo"
-},
-"content_html": "<p>Este é um texto de exemplo do modo prévia, para conferir o leitor do Barão sem abrir nenhum site. Ele imita um artigo de política internacional de tamanho médio, com parágrafos longos, como os que aparecem nas provas e nas leituras da semana.</p><p>As operações de paz das Nações Unidas nasceram sem previsão expressa na Carta. Foram construídas pela prática, entre o capítulo VI, que trata da solução pacífica de controvérsias, e o capítulo VII, que trata da ação em caso de ameaça à paz. Por isso se costuma falar, de modo informal, em um capítulo seis e meio.</p><p>Três princípios orientam essas missões desde o início: o consentimento das partes, a imparcialidade e o uso da força apenas em legítima defesa ou em defesa do mandato. Ao longo das décadas, porém, os mandatos ficaram mais amplos e passaram a incluir a proteção de civis, o apoio a eleições e a reconstrução de instituições.</p><p>O Brasil participou de dezenas dessas missões. A mais conhecida foi a do Haiti, entre 2004 e 2017, em que o país comandou o componente militar. A experiência alimentou um debate que interessa diretamente ao concurso: como conciliar a tradição brasileira de não intervenção com a responsabilidade de proteger populações em risco.</p><p>Selecione qualquer trecho deste texto para experimentar os destaques. Depois, use o botão Aa no alto para mudar a fonte, o tamanho da letra, o espaço entre as linhas, a largura da coluna e a cor do fundo. As escolhas ficam guardadas neste aparelho.</p>"
-},
-{
-"id": "22222222-2222-4222-8222-222222222222",
-"title": "Um texto antigo do Minhas Leituras",
-"author": "",
-"source_type": "link",
-"source_url": "https://ciudadseva.com/",
-"excerpt": "",
-"reading_minutes": 6,
-"reading_progress": 0.4,
-"is_read": false,
-"created_at": "2026-09-14T00:00:00Z",
-"metadata": {
-"siteName": "ciudadseva.com"
-},
-"content_html": "<p>Este é um texto de exemplo do modo prévia, para conferir o leitor do Barão sem abrir nenhum site. Ele imita um artigo de política internacional de tamanho médio, com parágrafos longos, como os que aparecem nas provas e nas leituras da semana.</p><p>As operações de paz das Nações Unidas nasceram sem previsão expressa na Carta. Foram construídas pela prática, entre o capítulo VI, que trata da solução pacífica de controvérsias, e o capítulo VII, que trata da ação em caso de ameaça à paz. Por isso se costuma falar, de modo informal, em um capítulo seis e meio.</p><p>Três princípios orientam essas missões desde o início: o consentimento das partes, a imparcialidade e o uso da força apenas em legítima defesa ou em defesa do mandato. Ao longo das décadas, porém, os mandatos ficaram mais amplos e passaram a incluir a proteção de civis, o apoio a eleições e a reconstrução de instituições.</p><p>O Brasil participou de dezenas dessas missões. A mais conhecida foi a do Haiti, entre 2004 e 2017, em que o país comandou o componente militar. A experiência alimentou um debate que interessa diretamente ao concurso: como conciliar a tradição brasileira de não intervenção com a responsabilidade de proteger populações em risco.</p><p>Selecione qualquer trecho deste texto para experimentar os destaques. Depois, use o botão Aa no alto para mudar a fonte, o tamanho da letra, o espaço entre as linhas, a largura da coluna e a cor do fundo. As escolhas ficam guardadas neste aparelho.</p>"
-}
-],
-"destaques": [
-{
-"id": "33333333-3333-4333-8333-333333333333",
-"text_id": "11111111-1111-4111-8111-111111111111",
-"selected_text": "consentimento das partes, a imparcialidade e o uso da força apenas em legítima defesa",
-"note": "Os três princípios clássicos.",
-"color": "#ffe66d",
-"char_start": 612,
-"char_end": 697
-}
-]
+  "limites": {
+    "es": 5,
+    "en": 5,
+    "fr": 1
+  },
+  "leituras": [
+    {
+      "id": 1,
+      "idioma": "es",
+      "titulo": "Un día de estos",
+      "autor": "Gabriel García Márquez",
+      "fonte": "Ciudad Seva",
+      "link": "https://ciudadseva.com/texto/un-dia-de-estos/",
+      "publicado_em": null,
+      "tema": "Violência política",
+      "motivo": "Conto curto, com frases simples e muito diálogo; bom para quem está começando.",
+      "paywall": false,
+      "lido": false,
+      "lido_em": null
+    },
+    {
+      "id": 7,
+      "idioma": "en",
+      "titulo": "Coal, steel and the engineering of peace",
+      "autor": "Diplo Team",
+      "fonte": "DiploFoundation",
+      "link": "https://www.diplomacy.edu/blog/shared-resources-build-peace/",
+      "publicado_em": "2026-12-17",
+      "tema": "Operações de paz",
+      "motivo": "Como interesses comuns (CECA, Tratado da Antártida, Tratado do Indo) constroem a paz antes da guerra.",
+      "paywall": false,
+      "lido": false,
+      "lido_em": null
+    },
+    {
+      "id": 8,
+      "idioma": "en",
+      "titulo": "Space weapon testing and the new rules of orbit",
+      "autor": "Diplo Team",
+      "fonte": "DiploFoundation",
+      "link": "https://www.diplomacy.edu/blog/space-weapon-testing-rules-of-orbit/",
+      "publicado_em": "2026-12-10",
+      "tema": "Direito dos tratados",
+      "motivo": "Os limites do Tratado do Espaço de 1967 e a disputa entre tratado novo e normas na ONU.",
+      "paywall": false,
+      "lido": false,
+      "lido_em": null
+    },
+    {
+      "id": 9,
+      "idioma": "en",
+      "titulo": "Power Is What We Make of It",
+      "autor": "Joel H. Rosenthal",
+      "fonte": "Carnegie Council",
+      "link": "https://www.carnegiecouncil.org/media/series/presidents-desk/power-is-what-we-make-of-it",
+      "publicado_em": "2026-12-15",
+      "tema": "Teoria das relações internacionais",
+      "motivo": "Texto curto sobre poder e ética, com Niebuhr e Morgenthau.",
+      "paywall": false,
+      "lido": false,
+      "lido_em": null
+    },
+    {
+      "id": 5,
+      "idioma": "en",
+      "titulo": "Moral Dilemmas and Political Tradeoffs in Peacekeeping Operations",
+      "autor": "Jean-Marie Guéhenno e Jennifer Welsh",
+      "fonte": "Carnegie Council",
+      "link": "https://carnegiecouncil.org/media/video/moral-dilemmas-political-tradeoffs-un-peacekeeping",
+      "publicado_em": "2025-03-13",
+      "tema": "Operações de paz",
+      "motivo": "Debate com o ex-chefe das missões de paz da ONU, com transcrição completa.",
+      "paywall": false,
+      "lido": true,
+      "lido_em": "2026-12-23T21:10:00Z"
+    },
+    {
+      "id": 6,
+      "idioma": "fr",
+      "titulo": "Dans les ruines du sud du Liban, le début d'une zone grise pour les Casques bleus",
+      "autor": "AFP",
+      "fonte": "La Libre Belgique",
+      "link": "https://www.lalibre.be/dernieres-depeches/2026/12/21/dans-les-ruines-du-sud-du-liban-le-debut-dune-zone-grise-pour-les-casques-bleus-FX3RKCSK5RF3NPBKWXLMSTR4VI/",
+      "publicado_em": "2026-12-21",
+      "tema": "Operações de paz",
+      "motivo": "Reportagem curta sobre a saída das tropas da ONU do sul do Líbano.",
+      "paywall": false,
+      "lido": false,
+      "lido_em": null
+    }
+  ],
+  "biblioteca": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "title": "As operações de paz e a tradição diplomática brasileira",
+      "author": "Barão (texto de exemplo)",
+      "source_type": "manual",
+      "source_url": null,
+      "excerpt": "Um texto curto para experimentar o leitor.",
+      "reading_minutes": 2,
+      "reading_progress": 0,
+      "is_read": false,
+      "created_at": "2026-12-24T00:00:00Z",
+      "metadata": {
+        "siteName": "Texto de exemplo"
+      },
+      "content_html": "<p>Este é um texto de exemplo do modo prévia, para conferir o leitor do Barão sem abrir nenhum site. Ele imita um artigo de política internacional de tamanho médio, com parágrafos longos, como os que aparecem nas provas e nas leituras da semana.</p><p>As operações de paz das Nações Unidas nasceram sem previsão expressa na Carta. Foram construídas pela prática, entre o capítulo VI, que trata da solução pacífica de controvérsias, e o capítulo VII, que trata da ação em caso de ameaça à paz. Por isso se costuma falar, de modo informal, em um capítulo seis e meio.</p><p>Três princípios orientam essas missões desde o início: o consentimento das partes, a imparcialidade e o uso da força apenas em legítima defesa ou em defesa do mandato. Ao longo das décadas, porém, os mandatos ficaram mais amplos e passaram a incluir a proteção de civis, o apoio a eleições e a reconstrução de instituições.</p><p>O Brasil participou de dezenas dessas missões. A mais conhecida foi a do Haiti, entre 2004 e 2017, em que o país comandou o componente militar. A experiência alimentou um debate que interessa diretamente ao concurso: como conciliar a tradição brasileira de não intervenção com a responsabilidade de proteger populações em risco.</p><p>Selecione qualquer trecho deste texto para experimentar os destaques. Depois, use o botão Aa no alto para mudar a fonte, o tamanho da letra, o espaço entre as linhas, a largura da coluna e a cor do fundo. As escolhas ficam guardadas neste aparelho.</p>"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "title": "Um texto antigo do Minhas Leituras",
+      "author": "",
+      "source_type": "link",
+      "source_url": "https://ciudadseva.com/",
+      "excerpt": "",
+      "reading_minutes": 6,
+      "reading_progress": 0.4,
+      "is_read": false,
+      "created_at": "2026-09-14T00:00:00Z",
+      "metadata": {
+        "siteName": "ciudadseva.com"
+      },
+      "content_html": "<p>Este é um texto de exemplo do modo prévia, para conferir o leitor do Barão sem abrir nenhum site. Ele imita um artigo de política internacional de tamanho médio, com parágrafos longos, como os que aparecem nas provas e nas leituras da semana.</p><p>As operações de paz das Nações Unidas nasceram sem previsão expressa na Carta. Foram construídas pela prática, entre o capítulo VI, que trata da solução pacífica de controvérsias, e o capítulo VII, que trata da ação em caso de ameaça à paz. Por isso se costuma falar, de modo informal, em um capítulo seis e meio.</p><p>Três princípios orientam essas missões desde o início: o consentimento das partes, a imparcialidade e o uso da força apenas em legítima defesa ou em defesa do mandato. Ao longo das décadas, porém, os mandatos ficaram mais amplos e passaram a incluir a proteção de civis, o apoio a eleições e a reconstrução de instituições.</p><p>O Brasil participou de dezenas dessas missões. A mais conhecida foi a do Haiti, entre 2004 e 2017, em que o país comandou o componente militar. A experiência alimentou um debate que interessa diretamente ao concurso: como conciliar a tradição brasileira de não intervenção com a responsabilidade de proteger populações em risco.</p><p>Selecione qualquer trecho deste texto para experimentar os destaques. Depois, use o botão Aa no alto para mudar a fonte, o tamanho da letra, o espaço entre as linhas, a largura da coluna e a cor do fundo. As escolhas ficam guardadas neste aparelho.</p>"
+    }
+  ],
+  "destaques": [
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "text_id": "11111111-1111-4111-8111-111111111111",
+      "selected_text": "consentimento das partes, a imparcialidade e o uso da força apenas em legítima defesa",
+      "note": "Os três princípios clássicos.",
+      "color": "#ffe66d",
+      "char_start": 612,
+      "char_end": 697
+    }
+  ]
 }
