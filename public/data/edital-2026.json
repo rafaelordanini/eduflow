@@ -1,0 +1,3555 @@
+{
+ "edital": "CACD 2026",
+ "fonte": "Edital nº 1 do CACD 2026 (Cebraspe, 28/01/2026), Anexo III, sem mudanças de programa nas retificações.",
+ "materias": [
+  {
+   "cod": "PT",
+   "nome": "Português",
+   "fases": "1ª e 2ª fases",
+   "materiasBarao": [
+    "Português"
+   ],
+   "itens": [
+    {
+     "id": "PT-1",
+     "n": "1",
+     "t": "Língua portuguesa: modalidade culta usada contemporaneamente no Brasil",
+     "treino": {
+      "materia": "Português",
+      "temas": [
+       "Sintaxe e morfossintaxe",
+       "Semântica e vocabulário"
+      ]
+     },
+     "itens": [
+      {
+       "id": "PT-1.1",
+       "n": "1.1",
+       "t": "Sistema gráfico: ortografia, acentuação e pontuação; legibilidade",
+       "aulas": [
+        12,
+        29
+       ],
+       "parcial": "As aulas tratam bem da pontuação; ortografia e acentuação aparecem só de passagem."
+      },
+      {
+       "id": "PT-1.2",
+       "n": "1.2",
+       "t": "Morfossintaxe",
+       "aulas": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        188,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+       ]
+      },
+      {
+       "id": "PT-1.3",
+       "n": "1.3",
+       "t": "Semântica",
+       "apoio": [
+        14,
+        30
+       ]
+      },
+      {
+       "id": "PT-1.4",
+       "n": "1.4",
+       "t": "Vocabulário",
+       "aulas": [
+        14
+       ],
+       "parcial": "A aula trata da formação de palavras; o vocabulário vem das leituras."
+      }
+     ]
+    },
+    {
+     "id": "PT-2",
+     "n": "2",
+     "t": "Leitura e produção de textos",
+     "treino": {
+      "materia": "Português",
+      "temas": [
+       "Interpretação de texto",
+       "Coesão e coerência textual",
+       "Redação e estilo"
+      ]
+     },
+     "itens": [
+      {
+       "id": "PT-2.1",
+       "n": "2.1",
+       "t": "Compreensão, interpretação e análise crítica de textos escritos em língua portuguesa"
+      },
+      {
+       "id": "PT-2.2",
+       "n": "2.2",
+       "t": "Conhecimentos de linguística, literatura e estilística: funções da linguagem; níveis de linguagem; variação linguística; gêneros e estilos textuais; textos literários e não literários; denotação e conotação; figuras de linguagem; estrutura textual",
+       "aulas": [
+        10,
+        11,
+        30,
+        31,
+        32,
+        33
+       ]
+      },
+      {
+       "id": "PT-2.3",
+       "n": "2.3",
+       "t": "Redação de textos dissertativos dotados de fundamentação conceitual e factual, consistência argumentativa, progressão temática e referencial, coerência, objetividade, precisão, clareza, concisão, coesão textual e correção gramatical"
+      },
+      {
+       "id": "PT-2.3.1",
+       "n": "2.3.1",
+       "t": "Defeitos de conteúdo: descontextualização, generalização, simplismo, obviedade, paráfrase, cópia, tautologia, contradição"
+      },
+      {
+       "id": "PT-2.3.2",
+       "n": "2.3.2",
+       "t": "Vícios de linguagem e estilo: ruptura de registro linguístico, coloquialismo, barbarismo, anacronismo, rebuscamento, redundância e linguagem estereotipada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cod": "EN",
+   "nome": "Inglês",
+   "fases": "1ª e 2ª fases",
+   "materiasBarao": [
+    "Inglês"
+   ],
+   "itens": [
+    {
+     "id": "EN-F1",
+     "n": "",
+     "t": "Primeira fase",
+     "treino": {
+      "materia": "Inglês",
+      "temas": [
+       "Reading comprehension",
+       "Grammar",
+       "Vocabulary"
+      ]
+     },
+     "itens": [
+      {
+       "id": "EN-F1.1",
+       "n": "1",
+       "t": "Compreensão de textos escritos em língua inglesa",
+       "aulas": [
+        205,
+        211,
+        214,
+        218,
+        220,
+        224,
+        225
+       ],
+       "apoio": [
+        204,
+        216,
+        221
+       ]
+      },
+      {
+       "id": "EN-F1.2",
+       "n": "2",
+       "t": "Itens gramaticais relevantes para compreensão dos conteúdos semânticos",
+       "aulas": [
+        209,
+        210
+       ]
+      }
+     ]
+    },
+    {
+     "id": "EN-F2",
+     "n": "",
+     "t": "Segunda fase",
+     "itens": [
+      {
+       "id": "EN-F2.1",
+       "n": "1",
+       "t": "Redação em língua inglesa: expressão em nível avançado; domínio da gramática; qualidade e propriedade no emprego da linguagem; organização e desenvolvimento de ideias",
+       "aulas": [
+        206,
+        207,
+        208,
+        211,
+        213,
+        217,
+        219,
+        223
+       ],
+       "apoio": [
+        212,
+        226,
+        227
+       ]
+      },
+      {
+       "id": "EN-F2.2",
+       "n": "2",
+       "t": "Versão de um texto em língua portuguesa para a língua inglesa: fidelidade ao texto-fonte, respeito à qualidade e ao registro do texto-fonte e correção morfossintática e lexical",
+       "aulas": [
+        215,
+        222
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cod": "HB",
+   "nome": "História do Brasil",
+   "fases": "1ª e 2ª fases",
+   "materiasBarao": [
+    "História do Brasil"
+   ],
+   "itens": [
+    {
+     "id": "HB-1",
+     "n": "1",
+     "t": "O período colonial",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "Brasil Colônia"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-1.1",
+       "n": "1.1",
+       "t": "A configuração territorial da América Portuguesa",
+       "aulas": [
+        34,
+        35,
+        38
+       ]
+      },
+      {
+       "id": "HB-1.2",
+       "n": "1.2",
+       "t": "As dimensões econômicas e sociais da América Portuguesa",
+       "aulas": [
+        34,
+        37
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-2",
+     "n": "2",
+     "t": "O processo de independência",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "Independência e Império"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-2.1",
+       "n": "2.1",
+       "t": "Movimentos emancipacionistas",
+       "aulas": [
+        40,
+        41
+       ]
+      },
+      {
+       "id": "HB-2.2",
+       "n": "2.2",
+       "t": "A situação política e econômica europeia",
+       "aulas": [
+        41
+       ]
+      },
+      {
+       "id": "HB-2.3",
+       "n": "2.3",
+       "t": "O Brasil sede do Estado monárquico português",
+       "aulas": [
+        41
+       ]
+      },
+      {
+       "id": "HB-2.4",
+       "n": "2.4",
+       "t": "O Constitucionalismo português e a independência do Brasil",
+       "aulas": [
+        43
+       ],
+       "apoio": [
+        44
+       ]
+      },
+      {
+       "id": "HB-2.5",
+       "n": "2.5",
+       "t": "A influência das ideias liberais e sua repercussão no Brasil",
+       "aulas": [
+        40,
+        43
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-3",
+     "n": "3",
+     "t": "O Primeiro Reinado (1822-1831)",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "Independência e Império"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-3.1",
+       "n": "3.1",
+       "t": "A Constituição de 1824",
+       "aulas": [
+        46
+       ]
+      },
+      {
+       "id": "HB-3.2",
+       "n": "3.2",
+       "t": "Quadro político interno",
+       "aulas": [
+        46
+       ]
+      },
+      {
+       "id": "HB-3.3",
+       "n": "3.3",
+       "t": "Política exterior do Primeiro Reinado",
+       "aulas": [
+        50
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-4",
+     "n": "4",
+     "t": "A Regência (1831-1840)",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "Independência e Império"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-4.1",
+       "n": "4.1",
+       "t": "Centralização versus descentralização: reformas institucionais",
+       "aulas": [
+        47
+       ]
+      },
+      {
+       "id": "HB-4.2",
+       "n": "4.2",
+       "t": "O Ato Adicional de 1834 e revoltas provinciais",
+       "aulas": [
+        47
+       ]
+      },
+      {
+       "id": "HB-4.3",
+       "n": "4.3",
+       "t": "A dimensão externa",
+       "aulas": [
+        50
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-5",
+     "n": "5",
+     "t": "O Segundo Reinado (1840-1889)",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "Independência e Império"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-5.1",
+       "n": "5.1",
+       "t": "O Estado centralizado; mudanças institucionais; os partidos políticos e o sistema eleitoral; a questão da unidade territorial",
+       "aulas": [
+        49,
+        52
+       ]
+      },
+      {
+       "id": "HB-5.2",
+       "n": "5.2",
+       "t": "Política externa: as relações com a Europa e os Estados Unidos da América; questões com o Reino Unido; a Guerra do Paraguai",
+       "aulas": [
+        50,
+        56,
+        61
+       ]
+      },
+      {
+       "id": "HB-5.3",
+       "n": "5.3",
+       "t": "A questão da escravidão",
+       "aulas": [
+        59
+       ]
+      },
+      {
+       "id": "HB-5.4",
+       "n": "5.4",
+       "t": "Crise do Estado Monárquico",
+       "aulas": [
+        58,
+        62
+       ]
+      },
+      {
+       "id": "HB-5.5",
+       "n": "5.5",
+       "t": "Sociedade e cultura: população, estrutura social, vida acadêmica, científica e literária",
+       "aulas": [
+        55
+       ]
+      },
+      {
+       "id": "HB-5.6",
+       "n": "5.6",
+       "t": "Economia: a agroexportação; a expansão econômica e o trabalho assalariado; as políticas econômico-financeiras; a política alfandegária e suas consequências",
+       "aulas": [
+        53
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-6",
+     "n": "6",
+     "t": "A Primeira República (1889-1930)",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "Primeira República"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-6.1",
+       "n": "6.1",
+       "t": "A proclamação da República e os governos militares",
+       "aulas": [
+        62,
+        64
+       ]
+      },
+      {
+       "id": "HB-6.2",
+       "n": "6.2",
+       "t": "A Constituição de 1891",
+       "aulas": [
+        64
+       ]
+      },
+      {
+       "id": "HB-6.3",
+       "n": "6.3",
+       "t": "O regime oligárquico: a \"política dos estados\"; coronelismo; sistema eleitoral; sistema partidário; a hegemonia de São Paulo e Minas Gerais",
+       "aulas": [
+        65
+       ]
+      },
+      {
+       "id": "HB-6.4",
+       "n": "6.4",
+       "t": "A economia agroexportadora",
+       "aulas": [
+        297
+       ],
+       "apoio": [
+        65,
+        296
+       ]
+      },
+      {
+       "id": "HB-6.5",
+       "n": "6.5",
+       "t": "A política externa: a obra de Rio Branco; a II Conferência de Paz da Haia (1907); o Brasil e a Grande Guerra de 1914; o Brasil na Liga das Nações",
+       "aulas": [
+        67,
+        71
+       ]
+      },
+      {
+       "id": "HB-6.6",
+       "n": "6.6",
+       "t": "Sociedade e cultura: o Modernismo",
+       "aulas": [
+        68,
+        73
+       ],
+       "apoio": [
+        33
+       ]
+      },
+      {
+       "id": "HB-6.7",
+       "n": "6.7",
+       "t": "A crise dos anos 20 do século XX: tenentismo e revoltas",
+       "aulas": [
+        70
+       ]
+      },
+      {
+       "id": "HB-6.8",
+       "n": "6.8",
+       "t": "A Revolução de 1930",
+       "aulas": [
+        73
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-7",
+     "n": "7",
+     "t": "A Era Vargas (1930-1945)",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "Era Vargas"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-7.1",
+       "n": "7.1",
+       "t": "O processo político e o quadro econômico financeiro",
+       "aulas": [
+        74,
+        76,
+        80
+       ],
+       "apoio": [
+        298
+       ]
+      },
+      {
+       "id": "HB-7.2",
+       "n": "7.2",
+       "t": "A Constituição de 1934",
+       "aulas": [
+        74
+       ]
+      },
+      {
+       "id": "HB-7.3",
+       "n": "7.3",
+       "t": "A Constituição de 1937: o Estado Novo",
+       "aulas": [
+        76
+       ]
+      },
+      {
+       "id": "HB-7.4",
+       "n": "7.4",
+       "t": "O contexto internacional dos anos 1930 e 1940; o Brasil e a Segunda Guerra Mundial",
+       "aulas": [
+        77
+       ]
+      },
+      {
+       "id": "HB-7.5",
+       "n": "7.5",
+       "t": "Industrialização e legislação trabalhista",
+       "aulas": [
+        80
+       ],
+       "apoio": [
+        298
+       ]
+      },
+      {
+       "id": "HB-7.6",
+       "n": "7.6",
+       "t": "Sociedade e cultura",
+       "aulas": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-8",
+     "n": "8",
+     "t": "A República Liberal (1945-1964)",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "República de 1946 e regime militar"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-8.1",
+       "n": "8.1",
+       "t": "A nova ordem política: os partidos políticos e eleições; a Constituição de 1946",
+       "aulas": [
+        81,
+        83
+       ]
+      },
+      {
+       "id": "HB-8.2",
+       "n": "8.2",
+       "t": "Industrialização e urbanização",
+       "aulas": [
+        83
+       ],
+       "apoio": [
+        299
+       ]
+      },
+      {
+       "id": "HB-8.3",
+       "n": "8.3",
+       "t": "Política externa: relações com os EUA; a Guerra Fria; a Operação Pan-Americana; a \"política externa independente\"; o Brasil na ONU; o Brasil no Rio da Prata; o Brasil e a suspensão de Cuba na OEA",
+       "aulas": [
+        81,
+        83,
+        84
+       ],
+       "apoio": [
+        387,
+        388
+       ]
+      },
+      {
+       "id": "HB-8.4",
+       "n": "8.4",
+       "t": "Sociedade e cultura",
+       "aulas": [
+        83
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-9",
+     "n": "9",
+     "t": "O Regime Militar (1964-1985)",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "República de 1946 e regime militar"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-9.1",
+       "n": "9.1",
+       "t": "A Constituição de 1967 e as modificações de 1969",
+       "aulas": [
+        86,
+        87
+       ]
+      },
+      {
+       "id": "HB-9.2",
+       "n": "9.2",
+       "t": "A economia",
+       "aulas": [
+        87,
+        89
+       ],
+       "apoio": [
+        301,
+        302
+       ]
+      },
+      {
+       "id": "HB-9.3",
+       "n": "9.3",
+       "t": "Política externa: relações com os EUA; o \"pragmatismo responsável\"; relações com a América Latina, relações com a África; o Brasil na ONU",
+       "aulas": [
+        91,
+        93
+       ],
+       "apoio": [
+        389
+       ]
+      },
+      {
+       "id": "HB-9.4",
+       "n": "9.4",
+       "t": "Sociedade e cultura",
+       "aulas": [
+        87,
+        92
+       ]
+      },
+      {
+       "id": "HB-9.5",
+       "n": "9.5",
+       "t": "O processo de transição política",
+       "aulas": [
+        89,
+        90
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-10",
+     "n": "10",
+     "t": "O processo democrático a partir de 1985",
+     "treino": {
+      "materia": "História do Brasil",
+      "temas": [
+       "Nova República"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HB-10.1",
+       "n": "10.1",
+       "t": "A Constituição de 1988",
+       "apoio": [
+        310
+       ]
+      },
+      {
+       "id": "HB-10.2",
+       "n": "10.2",
+       "t": "Partidos políticos e eleições"
+      },
+      {
+       "id": "HB-10.3",
+       "n": "10.3",
+       "t": "Transformações econômicas",
+       "aulas": [
+        303,
+        304,
+        305
+       ]
+      },
+      {
+       "id": "HB-10.4",
+       "n": "10.4",
+       "t": "Impactos da globalização",
+       "apoio": [
+        333
+       ]
+      },
+      {
+       "id": "HB-10.5",
+       "n": "10.5",
+       "t": "Mudanças sociais"
+      },
+      {
+       "id": "HB-10.6",
+       "n": "10.6",
+       "t": "Manifestações culturais"
+      },
+      {
+       "id": "HB-10.7",
+       "n": "10.7",
+       "t": "Evolução da política externa",
+       "aulas": [
+        390,
+        391
+       ]
+      },
+      {
+       "id": "HB-10.8",
+       "n": "10.8",
+       "t": "MERCOSUL",
+       "aulas": [
+        399,
+        400
+       ]
+      },
+      {
+       "id": "HB-10.9",
+       "n": "10.9",
+       "t": "O Brasil na ONU",
+       "aulas": [
+        376,
+        378
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HB-11",
+     "n": "11",
+     "t": "Os impactos tecnológicos e digitais nas transformações políticas e sociais do Brasil no século XXI"
+    }
+   ]
+  },
+  {
+   "cod": "HM",
+   "nome": "História Mundial",
+   "fases": "1ª fase",
+   "materiasBarao": [
+    "História Mundial"
+   ],
+   "itens": [
+    {
+     "id": "HM-1",
+     "n": "1",
+     "t": "Estruturas e ideias econômicas",
+     "treino": {
+      "materia": "História Mundial",
+      "temas": [
+       "Revoluções burguesas e industriais"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HM-1.1",
+       "n": "1.1",
+       "t": "Da Revolução Industrial ao capitalismo organizado: séculos XVIII a XX",
+       "aulas": [
+        95,
+        100
+       ]
+      },
+      {
+       "id": "HM-1.2",
+       "n": "1.2",
+       "t": "Características gerais e principais fases do desenvolvimento capitalista (desde aproximadamente 1780)",
+       "aulas": [
+        95,
+        100
+       ],
+       "parcial": "As aulas tratam da primeira e da segunda Revolução Industrial; as fases seguintes do capitalismo ficam de fora."
+      },
+      {
+       "id": "HM-1.3",
+       "n": "1.3",
+       "t": "Principais ideias econômicas: da Fisiocracia ao Liberalismo",
+       "aulas": [
+        95
+       ]
+      },
+      {
+       "id": "HM-1.4",
+       "n": "1.4",
+       "t": "Marxismo",
+       "aulas": [
+        98,
+        100
+       ],
+       "apoio": [
+        409
+       ]
+      },
+      {
+       "id": "HM-1.5",
+       "n": "1.5",
+       "t": "As crises e os mecanismos anticrise: a Crise de 1929 e o New Deal",
+       "aulas": [
+        107
+       ]
+      },
+      {
+       "id": "HM-1.6",
+       "n": "1.6",
+       "t": "A prosperidade no segundo pós-guerra"
+      },
+      {
+       "id": "HM-1.7",
+       "n": "1.7",
+       "t": "Estado de bem-estar social (Welfare State) e sua crise"
+      },
+      {
+       "id": "HM-1.8",
+       "n": "1.8",
+       "t": "O Pós-Fordismo e a acumulação flexível",
+       "aulas": [
+        332,
+        335
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HM-2",
+     "n": "2",
+     "t": "Revoluções",
+     "treino": {
+      "materia": "História Mundial",
+      "temas": [
+       "Revoluções burguesas e industriais",
+       "Revolução Russa e União Soviética"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HM-2.1",
+       "n": "2.1",
+       "t": "A Revolução Francesa e as revoluções burguesas",
+       "aulas": [
+        94,
+        95,
+        96,
+        98
+       ]
+      },
+      {
+       "id": "HM-2.2",
+       "n": "2.2",
+       "t": "Processos de independência na América",
+       "aulas": [
+        101,
+        103
+       ]
+      },
+      {
+       "id": "HM-2.3",
+       "n": "2.3",
+       "t": "Conceitos e características gerais das revoluções contemporâneas"
+      },
+      {
+       "id": "HM-2.4",
+       "n": "2.4",
+       "t": "Anarquismo",
+       "aulas": [
+        100
+       ]
+      },
+      {
+       "id": "HM-2.5",
+       "n": "2.5",
+       "t": "Socialismo",
+       "aulas": [
+        98,
+        100
+       ]
+      },
+      {
+       "id": "HM-2.6",
+       "n": "2.6",
+       "t": "Revoluções no século XX: Rússia e China",
+       "aulas": [
+        106
+       ],
+       "apoio": [
+        112,
+        394
+       ],
+       "parcial": "A aula trata da Rússia; a Revolução Chinesa aparece só de passagem."
+      },
+      {
+       "id": "HM-2.7",
+       "n": "2.7",
+       "t": "Revoluções na América Latina: os casos do México e de Cuba",
+       "aulas": [
+        114,
+        115
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HM-3",
+     "n": "3",
+     "t": "As relações internacionais",
+     "treino": {
+      "materia": "História Mundial",
+      "temas": [
+       "Primeira Guerra Mundial",
+       "Fascismo e Segunda Guerra Mundial",
+       "Guerra Fria"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HM-3.1",
+       "n": "3.1",
+       "t": "Modelos e interpretações",
+       "aulas": [
+        113
+       ]
+      },
+      {
+       "id": "HM-3.2",
+       "n": "3.2",
+       "t": "O Concerto Europeu e sua crise (1815-1918)",
+       "aulas": [
+        96,
+        97,
+        104,
+        113
+       ]
+      },
+      {
+       "id": "HM-3.3",
+       "n": "3.3",
+       "t": "As rivalidades coloniais",
+       "aulas": [
+        100,
+        104
+       ]
+      },
+      {
+       "id": "HM-3.4",
+       "n": "3.4",
+       "t": "Causas da Primeira Guerra Mundial",
+       "aulas": [
+        104,
+        105
+       ]
+      },
+      {
+       "id": "HM-3.5",
+       "n": "3.5",
+       "t": "Os 14 pontos de Wilson",
+       "aulas": [
+        105
+       ]
+      },
+      {
+       "id": "HM-3.6",
+       "n": "3.6",
+       "t": "A Paz de Versalhes e a ordem mundial resultante (1919-1939)",
+       "aulas": [
+        105,
+        106
+       ]
+      },
+      {
+       "id": "HM-3.7",
+       "n": "3.7",
+       "t": "A Liga das Nações",
+       "aulas": [
+        106
+       ],
+       "apoio": [
+        107
+       ]
+      },
+      {
+       "id": "HM-3.8",
+       "n": "3.8",
+       "t": "As causas da Segunda Guerra Mundial",
+       "aulas": [
+        106,
+        107
+       ]
+      },
+      {
+       "id": "HM-3.9",
+       "n": "3.9",
+       "t": "As conferências de Moscou, Teerã, Ialta, Potsdam e São Francisco e a ordem mundial decorrente",
+       "aulas": [
+        108,
+        109
+       ]
+      },
+      {
+       "id": "HM-3.10",
+       "n": "3.10",
+       "t": "Bretton Woods",
+       "aulas": [
+        108
+       ],
+       "apoio": [
+        372,
+        386
+       ]
+      },
+      {
+       "id": "HM-3.11",
+       "n": "3.11",
+       "t": "O Plano Marshall",
+       "aulas": [
+        109
+       ]
+      },
+      {
+       "id": "HM-3.12",
+       "n": "3.12",
+       "t": "A Organização das Nações Unidas",
+       "aulas": [
+        376
+       ]
+      },
+      {
+       "id": "HM-3.13",
+       "n": "3.13",
+       "t": "A Guerra Fria: a noção de bipolaridade (de Truman a Nixon)",
+       "aulas": [
+        109,
+        110
+       ]
+      },
+      {
+       "id": "HM-3.14",
+       "n": "3.14",
+       "t": "Os conflitos localizados",
+       "aulas": [
+        110,
+        111
+       ]
+      },
+      {
+       "id": "HM-3.15",
+       "n": "3.15",
+       "t": "A \"détente\"",
+       "aulas": [
+        110
+       ]
+      },
+      {
+       "id": "HM-3.16",
+       "n": "3.16",
+       "t": "A \"segunda Guerra Fria\" (Reagan-Bush)",
+       "aulas": [
+        110,
+        112
+       ]
+      },
+      {
+       "id": "HM-3.17",
+       "n": "3.17",
+       "t": "A crise e a desagregação do bloco soviético",
+       "aulas": [
+        112
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HM-4",
+     "n": "4",
+     "t": "Colonialismo, imperialismo, políticas de dominação",
+     "treino": {
+      "materia": "História Mundial",
+      "temas": [
+       "Imperialismo e colonialismo"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HM-4.1",
+       "n": "4.1",
+       "t": "O fim do colonialismo do Antigo Regime",
+       "aulas": [
+        101,
+        103
+       ]
+      },
+      {
+       "id": "HM-4.2",
+       "n": "4.2",
+       "t": "A nova expansão europeia",
+       "aulas": [
+        100
+       ]
+      },
+      {
+       "id": "HM-4.3",
+       "n": "4.3",
+       "t": "Os debates acerca da natureza do Imperialismo",
+       "aulas": [
+        100
+       ]
+      },
+      {
+       "id": "HM-4.4",
+       "n": "4.4",
+       "t": "A partilha da África e da Ásia",
+       "aulas": [
+        100
+       ],
+       "apoio": [
+        119
+       ]
+      },
+      {
+       "id": "HM-4.5",
+       "n": "4.5",
+       "t": "O processo de dominação e a reação na Índia, China e Japão",
+       "aulas": [
+        100,
+        102
+       ]
+      },
+      {
+       "id": "HM-4.6",
+       "n": "4.6",
+       "t": "A descolonização",
+       "aulas": [
+        111
+       ],
+       "apoio": [
+        119
+       ]
+      },
+      {
+       "id": "HM-4.7",
+       "n": "4.7",
+       "t": "A Conferência de Bandung",
+       "aulas": [
+        109,
+        110
+       ]
+      },
+      {
+       "id": "HM-4.8",
+       "n": "4.8",
+       "t": "O Não Alinhamento",
+       "aulas": [
+        388
+       ],
+       "apoio": [
+        111
+       ]
+      },
+      {
+       "id": "HM-4.9",
+       "n": "4.9",
+       "t": "O conceito de Terceiro Mundo",
+       "aulas": [
+        109,
+        111
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HM-5",
+     "n": "5",
+     "t": "A evolução política e econômica nas Américas",
+     "treino": {
+      "materia": "História Mundial",
+      "temas": [
+       "História contemporânea"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HM-5.1",
+       "n": "5.1",
+       "t": "A expansão territorial nos EUA",
+       "aulas": [
+        101
+       ]
+      },
+      {
+       "id": "HM-5.2",
+       "n": "5.2",
+       "t": "A Guerra de Secessão",
+       "aulas": [
+        102
+       ]
+      },
+      {
+       "id": "HM-5.3",
+       "n": "5.3",
+       "t": "A constituição das identidades nacionais e dos Estados na América Latina; militarismo e caudilhismo",
+       "aulas": [
+        103
+       ]
+      },
+      {
+       "id": "HM-5.4",
+       "n": "5.4",
+       "t": "A doutrina Monroe e sua aplicação; a política externa dos EUA na América Latina",
+       "aulas": [
+        102,
+        114
+       ]
+      },
+      {
+       "id": "HM-5.5",
+       "n": "5.5",
+       "t": "O Pan-Americanismo",
+       "aulas": [
+        114
+       ]
+      },
+      {
+       "id": "HM-5.6",
+       "n": "5.6",
+       "t": "A OEA e o Tratado do Rio de Janeiro",
+       "aulas": [
+        407
+       ],
+       "apoio": [
+        115
+       ]
+      },
+      {
+       "id": "HM-5.7",
+       "n": "5.7",
+       "t": "As experiências de integração nas Américas",
+       "aulas": [
+        401
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HM-6",
+     "n": "6",
+     "t": "Ideias e regimes políticos",
+     "treino": {
+      "materia": "História Mundial",
+      "temas": [
+       "Fascismo e Segunda Guerra Mundial"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HM-6.1",
+       "n": "6.1",
+       "t": "Grandes correntes ideológicas da política no século XIX: liberalismo e nacionalismo",
+       "aulas": [
+        97,
+        98
+       ]
+      },
+      {
+       "id": "HM-6.2",
+       "n": "6.2",
+       "t": "A construção dos Estados nacionais: os casos da Alemanha e da Itália",
+       "aulas": [
+        98,
+        99
+       ]
+      },
+      {
+       "id": "HM-6.3",
+       "n": "6.3",
+       "t": "Grandes correntes ideológicas da política no século XX: democracia, fascismo, comunismo",
+       "aulas": [
+        106,
+        107
+       ]
+      },
+      {
+       "id": "HM-6.4",
+       "n": "6.4",
+       "t": "Ditaduras e regimes fascistas",
+       "aulas": [
+        106,
+        107
+       ]
+      },
+      {
+       "id": "HM-6.5",
+       "n": "6.5",
+       "t": "O novo nacionalismo e a questão do fundamentalismo contemporâneo",
+       "apoio": [
+        406
+       ]
+      },
+      {
+       "id": "HM-6.6",
+       "n": "6.6",
+       "t": "O liberalismo no século XX",
+       "apoio": [
+        115
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HM-7",
+     "n": "7",
+     "t": "A vida cultural",
+     "treino": {
+      "materia": "História Mundial",
+      "temas": [
+       "História contemporânea"
+      ]
+     },
+     "itens": [
+      {
+       "id": "HM-7.1",
+       "n": "7.1",
+       "t": "O movimento romântico",
+       "aulas": [
+        116
+       ],
+       "apoio": [
+        98
+       ]
+      },
+      {
+       "id": "HM-7.2",
+       "n": "7.2",
+       "t": "A cultura do imperialismo",
+       "aulas": [
+        116
+       ]
+      },
+      {
+       "id": "HM-7.3",
+       "n": "7.3",
+       "t": "As vanguardas europeias",
+       "aulas": [
+        117
+       ]
+      },
+      {
+       "id": "HM-7.4",
+       "n": "7.4",
+       "t": "O modernismo",
+       "aulas": [
+        117,
+        118
+       ]
+      },
+      {
+       "id": "HM-7.5",
+       "n": "7.5",
+       "t": "A pós-modernidade"
+      }
+     ]
+    },
+    {
+     "id": "HM-8",
+     "n": "8",
+     "t": "As relações internacionais no século XXI frente aos novos paradigmas digitais, as redes sociais e as modernas ferramentas tecnológicas de comunicação"
+    }
+   ]
+  },
+  {
+   "cod": "PI",
+   "nome": "Política Internacional",
+   "fases": "1ª e 2ª fases",
+   "materiasBarao": [
+    "Política Internacional"
+   ],
+   "itens": [
+    {
+     "id": "PI-1",
+     "n": "1",
+     "t": "Relações internacionais: conceitos básicos, atores, processos, instituições e principais paradigmas teóricos",
+     "aulas": [
+      408,
+      409
+     ],
+     "treino": {
+      "materia": "Política Internacional",
+      "temas": [
+       "Teoria das Relações Internacionais"
+      ]
+     }
+    },
+    {
+     "id": "PI-2",
+     "n": "2",
+     "t": "A política externa brasileira: evolução desde 1945, principais vertentes e linhas de ação",
+     "aulas": [
+      387,
+      388,
+      389,
+      390,
+      391
+     ],
+     "treino": {
+      "materia": "Política Internacional",
+      "temas": [
+       "Política Externa Brasileira"
+      ]
+     }
+    },
+    {
+     "id": "PI-3",
+     "n": "3",
+     "t": "O Brasil e a América do Sul",
+     "treino": {
+      "materia": "Política Internacional",
+      "temas": [
+       "Integração regional"
+      ]
+     },
+     "itens": [
+      {
+       "id": "PI-3.1",
+       "n": "3.1",
+       "t": "Integração na América do Sul",
+       "aulas": [
+        401
+       ]
+      },
+      {
+       "id": "PI-3.2",
+       "n": "3.2",
+       "t": "O MERCOSUL: origens do processo de integração no Cone Sul",
+       "aulas": [
+        399
+       ]
+      },
+      {
+       "id": "PI-3.3",
+       "n": "3.3",
+       "t": "Objetivos, características e estágio atual de integração",
+       "aulas": [
+        400
+       ]
+      },
+      {
+       "id": "PI-3.4",
+       "n": "3.4",
+       "t": "As iniciativas de integração física, energética, política, econômica e de defesa na América do Sul",
+       "aulas": [
+        396,
+        401
+       ],
+       "parcial": "As aulas citam a UNASUL e a IIRSA, mas não aprofundam energia nem defesa."
+      }
+     ]
+    },
+    {
+     "id": "PI-4",
+     "n": "4",
+     "t": "Argentina: política externa e relações com o Brasil",
+     "aulas": [
+      392
+     ],
+     "apoio": [
+      93
+     ]
+    },
+    {
+     "id": "PI-5",
+     "n": "5",
+     "t": "Relações do Brasil com os demais países do hemisfério",
+     "aulas": [
+      396
+     ]
+    },
+    {
+     "id": "PI-6",
+     "n": "6",
+     "t": "Estados Unidos da América: política externa e relações com o Brasil",
+     "aulas": [
+      393
+     ]
+    },
+    {
+     "id": "PI-7",
+     "n": "7",
+     "t": "União Europeia: origens, evolução histórica, estrutura e funcionamento, situação atual, política externa e relações com o Brasil",
+     "aulas": [
+      402,
+      403
+     ]
+    },
+    {
+     "id": "PI-8",
+     "n": "8",
+     "t": "Rússia: política externa e relações com o Brasil",
+     "aulas": [
+      397
+     ]
+    },
+    {
+     "id": "PI-9",
+     "n": "9",
+     "t": "África: política externa e relações com o Brasil",
+     "aulas": [
+      398
+     ]
+    },
+    {
+     "id": "PI-10",
+     "n": "10",
+     "t": "O Brasil e a Ásia",
+     "itens": [
+      {
+       "id": "PI-10.1",
+       "n": "10.1",
+       "t": "China, Índia e Japão: políticas externas e relações com o Brasil",
+       "aulas": [
+        394,
+        395,
+        397
+       ]
+      }
+     ]
+    },
+    {
+     "id": "PI-11",
+     "n": "11",
+     "t": "O Brasil e o Oriente Médio",
+     "itens": [
+      {
+       "id": "PI-11.1",
+       "n": "11.1",
+       "t": "A questão israelo-palestina",
+       "aulas": [
+        404,
+        405
+       ]
+      },
+      {
+       "id": "PI-11.2",
+       "n": "11.2",
+       "t": "Síria, Iraque, Irã e outras situações nacionais relevantes",
+       "aulas": [
+        406
+       ]
+      }
+     ]
+    },
+    {
+     "id": "PI-12",
+     "n": "12",
+     "t": "A Comunidade dos Países de Língua Portuguesa",
+     "aulas": [
+      407
+     ]
+    },
+    {
+     "id": "PI-13",
+     "n": "13",
+     "t": "O Brasil e a agenda internacional",
+     "treino": {
+      "materia": "Política Internacional",
+      "temas": [
+       "Organizações internacionais",
+       "Diplomacia e ordem internacional"
+      ]
+     },
+     "itens": [
+      {
+       "id": "PI-13.1",
+       "n": "13.1",
+       "t": "O multilateralismo de dimensão universal: a ONU; as conferências internacionais; os órgãos multilaterais",
+       "aulas": [
+        376
+       ]
+      },
+      {
+       "id": "PI-13.2",
+       "n": "13.2",
+       "t": "Desenvolvimento e desenvolvimento sustentável",
+       "aulas": [
+        382
+       ]
+      },
+      {
+       "id": "PI-13.3",
+       "n": "13.3",
+       "t": "Pobreza, insegurança alimentar e fome. Ações de combate à fome"
+      },
+      {
+       "id": "PI-13.4",
+       "n": "13.4",
+       "t": "Meio ambiente",
+       "aulas": [
+        382
+       ]
+      },
+      {
+       "id": "PI-13.5",
+       "n": "13.5",
+       "t": "Mar, espaço e Antártida",
+       "aulas": [
+        357
+       ],
+       "parcial": "A aula trata do mar; o espaço e a Antártida ficam de fora."
+      },
+      {
+       "id": "PI-13.6",
+       "n": "13.6",
+       "t": "Direitos humanos e políticas de identidade: gênero, raça e religião como vetores da política mundial",
+       "aulas": [
+        383
+       ],
+       "parcial": "A aula trata de direitos humanos; gênero, raça e religião aparecem só de passagem."
+      },
+      {
+       "id": "PI-13.7",
+       "n": "13.7",
+       "t": "Migrações internacionais, migrantes, refugiados e apátridas",
+       "aulas": [
+        371
+       ],
+       "apoio": [
+        330,
+        331
+       ]
+      },
+      {
+       "id": "PI-13.8",
+       "n": "13.8",
+       "t": "Comércio internacional, Organização Mundial do Comércio (OMC) e cadeias globais de suprimento",
+       "aulas": [
+        384,
+        385
+       ]
+      },
+      {
+       "id": "PI-13.9",
+       "n": "13.9",
+       "t": "Sistema financeiro internacional",
+       "aulas": [
+        386
+       ]
+      },
+      {
+       "id": "PI-13.10",
+       "n": "13.10",
+       "t": "Desarmamento e não proliferação",
+       "aulas": [
+        381
+       ]
+      },
+      {
+       "id": "PI-13.11",
+       "n": "13.11",
+       "t": "Crimes de guerra e crimes contra a humanidade: genocídio, holocausto e o Tribunal Penal Internacional",
+       "aulas": [
+        370,
+        371
+       ]
+      },
+      {
+       "id": "PI-13.12",
+       "n": "13.12",
+       "t": "Terrorismo",
+       "aulas": [
+        379
+       ]
+      },
+      {
+       "id": "PI-13.13",
+       "n": "13.13",
+       "t": "Narcotráfico, crime transnacional e crimes cibernéticos de alcance global",
+       "aulas": [
+        380
+       ]
+      },
+      {
+       "id": "PI-13.14",
+       "n": "13.14",
+       "t": "Reforma das Nações Unidas",
+       "aulas": [
+        378
+       ]
+      },
+      {
+       "id": "PI-13.15",
+       "n": "13.15",
+       "t": "Operações de paz das Nações Unidas",
+       "aulas": [
+        377,
+        378
+       ]
+      }
+     ]
+    },
+    {
+     "id": "PI-14",
+     "n": "14",
+     "t": "O Brasil e o sistema interamericano",
+     "itens": [
+      {
+       "id": "PI-14.1",
+       "n": "14.1",
+       "t": "A Organização dos Estados Americanos",
+       "aulas": [
+        407
+       ]
+      }
+     ]
+    },
+    {
+     "id": "PI-15",
+     "n": "15",
+     "t": "O Brasil e a formação dos blocos econômicos, a negociação de acordos comerciais e a promoção comercial",
+     "aulas": [
+      385,
+      400
+     ],
+     "parcial": "As aulas tratam de blocos e acordos; a promoção comercial fica de fora."
+    },
+    {
+     "id": "PI-16",
+     "n": "16",
+     "t": "A dimensão da segurança na política exterior do Brasil"
+    },
+    {
+     "id": "PI-17",
+     "n": "17",
+     "t": "O Brasil e as coalizões internacionais: o G-20, o IBAS e o BRICS",
+     "aulas": [
+      386,
+      390,
+      395
+     ]
+    },
+    {
+     "id": "PI-18",
+     "n": "18",
+     "t": "O Brasil e a cooperação Sul-Sul",
+     "aulas": [
+      395
+     ],
+     "apoio": [
+      397
+     ],
+     "parcial": "A aula trata do Fundo IBAS; o restante da cooperação Sul-Sul fica de fora."
+    },
+    {
+     "id": "PI-19",
+     "n": "19",
+     "t": "Cooperação e a diplomacia da saúde"
+    }
+   ]
+  },
+  {
+   "cod": "GEO",
+   "nome": "Geografia",
+   "fases": "1ª e 2ª fases",
+   "materiasBarao": [
+    "Geografia"
+   ],
+   "itens": [
+    {
+     "id": "GEO-1",
+     "n": "1",
+     "t": "História da Geografia",
+     "itens": [
+      {
+       "id": "GEO-1.1",
+       "n": "1.1",
+       "t": "Expansão colonial e pensamento geográfico",
+       "aulas": [
+        322
+       ]
+      },
+      {
+       "id": "GEO-1.2",
+       "n": "1.2",
+       "t": "A Geografia moderna e a questão nacional na Europa",
+       "aulas": [
+        322
+       ]
+      },
+      {
+       "id": "GEO-1.3",
+       "n": "1.3",
+       "t": "As principais correntes teóricas da Geografia",
+       "aulas": [
+        322,
+        323
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GEO-2",
+     "n": "2",
+     "t": "A Geografia da população",
+     "treino": {
+      "materia": "Geografia",
+      "temas": [
+       "População e migrações"
+      ]
+     },
+     "itens": [
+      {
+       "id": "GEO-2.1",
+       "n": "2.1",
+       "t": "Distribuição espacial da população no Brasil e no mundo",
+       "aulas": [
+        328,
+        329
+       ]
+      },
+      {
+       "id": "GEO-2.2",
+       "n": "2.2",
+       "t": "Os grandes movimentos migratórios internacionais e intranacionais",
+       "aulas": [
+        330,
+        331
+       ]
+      },
+      {
+       "id": "GEO-2.3",
+       "n": "2.3",
+       "t": "Dinâmica populacional e indicadores da qualidade de vida das populações",
+       "aulas": [
+        328,
+        329
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GEO-3",
+     "n": "3",
+     "t": "Geografia econômica",
+     "treino": {
+      "materia": "Geografia",
+      "temas": [
+       "Geografia econômica e globalização"
+      ]
+     },
+     "itens": [
+      {
+       "id": "GEO-3.1",
+       "n": "3.1",
+       "t": "Globalização e divisão internacional do trabalho",
+       "aulas": [
+        332,
+        333
+       ]
+      },
+      {
+       "id": "GEO-3.2",
+       "n": "3.2",
+       "t": "Formação e estrutura dos blocos econômicos internacionais",
+       "aulas": [
+        333
+       ],
+       "apoio": [
+        399,
+        402
+       ]
+      },
+      {
+       "id": "GEO-3.3",
+       "n": "3.3",
+       "t": "Energia, logística e reordenamento territorial pós-fordista",
+       "aulas": [
+        332,
+        336,
+        337,
+        338
+       ]
+      },
+      {
+       "id": "GEO-3.4",
+       "n": "3.4",
+       "t": "Disparidades regionais e planejamento no Brasil",
+       "aulas": [
+        345
+       ],
+       "apoio": [
+        334,
+        335,
+        350,
+        351
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GEO-4",
+     "n": "4",
+     "t": "Geografia Agrária",
+     "treino": {
+      "materia": "Geografia",
+      "temas": [
+       "Geografia agrária"
+      ]
+     },
+     "itens": [
+      {
+       "id": "GEO-4.1",
+       "n": "4.1",
+       "t": "Distribuição geográfica da agricultura e pecuária mundiais",
+       "aulas": [
+        339
+       ]
+      },
+      {
+       "id": "GEO-4.2",
+       "n": "4.2",
+       "t": "Estruturação e funcionamento do agronegócio no Brasil e no mundo",
+       "aulas": [
+        340
+       ]
+      },
+      {
+       "id": "GEO-4.3",
+       "n": "4.3",
+       "t": "Estrutura fundiária, uso da terra e relações de produção no campo brasileiro",
+       "aulas": [
+        341
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GEO-5",
+     "n": "5",
+     "t": "Geografia Urbana",
+     "treino": {
+      "materia": "Geografia",
+      "temas": [
+       "Geografia urbana"
+      ]
+     },
+     "itens": [
+      {
+       "id": "GEO-5.1",
+       "n": "5.1",
+       "t": "Processo de urbanização e formação de redes de cidades",
+       "aulas": [
+        324,
+        325
+       ]
+      },
+      {
+       "id": "GEO-5.2",
+       "n": "5.2",
+       "t": "Conurbação, metropolização e cidades-mundiais",
+       "aulas": [
+        324,
+        325
+       ]
+      },
+      {
+       "id": "GEO-5.3",
+       "n": "5.3",
+       "t": "Dinâmica intraurbana das metrópoles brasileiras",
+       "aulas": [
+        327
+       ]
+      },
+      {
+       "id": "GEO-5.4",
+       "n": "5.4",
+       "t": "O papel das cidades médias na modernização do Brasil",
+       "aulas": [
+        326
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GEO-6",
+     "n": "6",
+     "t": "Geografia política",
+     "treino": {
+      "materia": "Geografia",
+      "temas": [
+       "Geopolítica"
+      ]
+     },
+     "itens": [
+      {
+       "id": "GEO-6.1",
+       "n": "6.1",
+       "t": "Teorias geopolíticas e poder mundial",
+       "aulas": [
+        342,
+        343
+       ]
+      },
+      {
+       "id": "GEO-6.2",
+       "n": "6.2",
+       "t": "Temas clássicos da geografia política: as fronteiras e as formas de apropriação política do espaço",
+       "aulas": [
+        344
+       ]
+      },
+      {
+       "id": "GEO-6.3",
+       "n": "6.3",
+       "t": "Relações Estado e território",
+       "aulas": [
+        342,
+        345
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GEO-7",
+     "n": "7",
+     "t": "Geografia e gestão ambiental",
+     "treino": {
+      "materia": "Geografia",
+      "temas": [
+       "Meio ambiente e biomas"
+      ]
+     },
+     "itens": [
+      {
+       "id": "GEO-7.1",
+       "n": "7.1",
+       "t": "O meio ambiente nas relações internacionais: questões conceituais e institucionais",
+       "aulas": [
+        348
+       ],
+       "apoio": [
+        347,
+        382
+       ]
+      },
+      {
+       "id": "GEO-7.2",
+       "n": "7.2",
+       "t": "Macrodivisão natural do espaço brasileiro: biomas, domínios e ecossistemas",
+       "aulas": [
+        346
+       ],
+       "apoio": [
+        350
+       ]
+      },
+      {
+       "id": "GEO-7.3",
+       "n": "7.3",
+       "t": "Política e gestão ambiental no Brasil",
+       "aulas": [
+        349
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cod": "ECO",
+   "nome": "Economia",
+   "fases": "1ª e 2ª fases",
+   "materiasBarao": [
+    "Economia"
+   ],
+   "itens": [
+    {
+     "id": "ECO-1",
+     "n": "1",
+     "t": "Microeconomia",
+     "treino": {
+      "materia": "Economia",
+      "temas": [
+       "Microeconomia"
+      ]
+     },
+     "itens": [
+      {
+       "id": "ECO-1.1",
+       "n": "1.1",
+       "t": "Demanda do Consumidor",
+       "itens": [
+        {
+         "id": "ECO-1.1.1",
+         "n": "1.1.1",
+         "t": "Preferências",
+         "aulas": [
+          278
+         ]
+        },
+        {
+         "id": "ECO-1.1.2",
+         "n": "1.1.2",
+         "t": "Equilíbrio do consumidor",
+         "aulas": [
+          278
+         ]
+        },
+        {
+         "id": "ECO-1.1.3",
+         "n": "1.1.3",
+         "t": "Curva de demanda",
+         "aulas": [
+          278
+         ]
+        },
+        {
+         "id": "ECO-1.1.4",
+         "n": "1.1.4",
+         "t": "Elasticidade-preço e elasticidade-renda",
+         "aulas": [
+          277
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-1.2",
+       "n": "1.2",
+       "t": "Oferta do Produtor",
+       "itens": [
+        {
+         "id": "ECO-1.2.1",
+         "n": "1.2.1",
+         "t": "Fatores de produção",
+         "aulas": [
+          279
+         ]
+        },
+        {
+         "id": "ECO-1.2.2",
+         "n": "1.2.2",
+         "t": "Função de produção",
+         "aulas": [
+          279,
+          280
+         ]
+        },
+        {
+         "id": "ECO-1.2.3",
+         "n": "1.2.3",
+         "t": "Elasticidade-preço da oferta",
+         "aulas": [
+          277
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-1.3",
+       "n": "1.3",
+       "t": "Tipos de Mercados e de bens",
+       "itens": [
+        {
+         "id": "ECO-1.3.1",
+         "n": "1.3.1",
+         "t": "Concorrência perfeita, monopólio e oligopólio",
+         "aulas": [
+          281,
+          282,
+          283
+         ]
+        },
+        {
+         "id": "ECO-1.3.2",
+         "n": "1.3.2",
+         "t": "Determinação de preços e quantidades de equilíbrio",
+         "aulas": [
+          281,
+          282,
+          283
+         ]
+        },
+        {
+         "id": "ECO-1.3.3",
+         "n": "1.3.3",
+         "t": "Tipos de bens",
+         "aulas": [
+          276,
+          278
+         ]
+        },
+        {
+         "id": "ECO-1.3.4",
+         "n": "1.3.4",
+         "t": "Bens públicos",
+         "aulas": [
+          276
+         ]
+        },
+        {
+         "id": "ECO-1.3.5",
+         "n": "1.3.5",
+         "t": "Bens rivais",
+         "aulas": [
+          276
+         ]
+        },
+        {
+         "id": "ECO-1.3.6",
+         "n": "1.3.6",
+         "t": "Recursos comuns e Bens comuns",
+         "aulas": [
+          276
+         ]
+        },
+        {
+         "id": "ECO-1.3.7",
+         "n": "1.3.7",
+         "t": "Externalidades",
+         "aulas": [
+          276
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ECO-2",
+     "n": "2",
+     "t": "Macroeconomia",
+     "treino": {
+      "materia": "Economia",
+      "temas": [
+       "Macroeconomia",
+       "Política monetária e fiscal"
+      ]
+     },
+     "itens": [
+      {
+       "id": "ECO-2.1",
+       "n": "2.1",
+       "t": "Contabilidade Nacional",
+       "itens": [
+        {
+         "id": "ECO-2.1.1",
+         "n": "2.1.1",
+         "t": "Os conceitos de renda e produto",
+         "aulas": [
+          284
+         ]
+        },
+        {
+         "id": "ECO-2.1.2",
+         "n": "2.1.2",
+         "t": "Teorias clássica e keynesiana de determinação da renda",
+         "aulas": [
+          287
+         ]
+        },
+        {
+         "id": "ECO-2.1.3",
+         "n": "2.1.3",
+         "t": "Oferta e demanda agregadas",
+         "aulas": [
+          287
+         ]
+        },
+        {
+         "id": "ECO-2.1.4",
+         "n": "2.1.4",
+         "t": "Agregados macroeconômicos: identidades básicas das contas nacionais",
+         "aulas": [
+          284
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-2.2",
+       "n": "2.2",
+       "t": "Contas externas",
+       "itens": [
+        {
+         "id": "ECO-2.2.1",
+         "n": "2.2.1",
+         "t": "Os conceitos de déficit e superávit nas contas externas",
+         "aulas": [
+          292
+         ]
+        },
+        {
+         "id": "ECO-2.2.2",
+         "n": "2.2.2",
+         "t": "Balanço de pagamentos: a conta de transações correntes, a conta de capital e financeira",
+         "aulas": [
+          292
+         ]
+        },
+        {
+         "id": "ECO-2.2.3",
+         "n": "2.2.3",
+         "t": "Indicadores de Liquidez Externa",
+         "aulas": [
+          292
+         ],
+         "parcial": "A aula trata das reservas internacionais; os outros indicadores ficam de fora."
+        },
+        {
+         "id": "ECO-2.2.4",
+         "n": "2.2.4",
+         "t": "Indicadores de Solvência Externa"
+        }
+       ]
+      },
+      {
+       "id": "ECO-2.3",
+       "n": "2.3",
+       "t": "Economia do Setor Público e Política Fiscal",
+       "itens": [
+        {
+         "id": "ECO-2.3.1",
+         "n": "2.3.1",
+         "t": "Gastos e receitas do governo",
+         "aulas": [
+          290
+         ]
+        },
+        {
+         "id": "ECO-2.3.2",
+         "n": "2.3.2",
+         "t": "Política orçamentária e equilíbrio orçamentário",
+         "aulas": [
+          290
+         ],
+         "apoio": [
+          320
+         ]
+        },
+        {
+         "id": "ECO-2.3.3",
+         "n": "2.3.3",
+         "t": "Conceitos de superávit e déficit público",
+         "aulas": [
+          290
+         ]
+        },
+        {
+         "id": "ECO-2.3.4",
+         "n": "2.3.4",
+         "t": "Abordagem Ricardiana da Dívida Pública",
+         "aulas": [
+          291
+         ]
+        },
+        {
+         "id": "ECO-2.3.5",
+         "n": "2.3.5",
+         "t": "Endividamento e responsabilidade fiscal",
+         "aulas": [
+          290
+         ],
+         "apoio": [
+          320
+         ]
+        },
+        {
+         "id": "ECO-2.3.6",
+         "n": "2.3.6",
+         "t": "Papel do Governo",
+         "aulas": [
+          287,
+          290
+         ]
+        },
+        {
+         "id": "ECO-2.3.7",
+         "n": "2.3.7",
+         "t": "Objetivos e instrumentos de política fiscal",
+         "aulas": [
+          290
+         ]
+        },
+        {
+         "id": "ECO-2.3.8",
+         "n": "2.3.8",
+         "t": "Efeitos fiscais sobre a política monetária",
+         "aulas": [
+          290
+         ],
+         "apoio": [
+          294
+         ],
+         "parcial": "A aula cita a emissão de moeda para pagar a dívida, sem aprofundar."
+        },
+        {
+         "id": "ECO-2.3.9",
+         "n": "2.3.9",
+         "t": "Consumo, investimento, poupança e gasto do governo",
+         "aulas": [
+          284,
+          287
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-2.4",
+       "n": "2.4",
+       "t": "O modelo IS-LM-BP",
+       "aulas": [
+        294
+       ]
+      },
+      {
+       "id": "ECO-2.5",
+       "n": "2.5",
+       "t": "Teoria e Política monetária",
+       "itens": [
+        {
+         "id": "ECO-2.5.1",
+         "n": "2.5.1",
+         "t": "Funções da moeda",
+         "aulas": [
+          288
+         ]
+        },
+        {
+         "id": "ECO-2.5.2",
+         "n": "2.5.2",
+         "t": "Criação e distribuição de moeda",
+         "aulas": [
+          288
+         ]
+        },
+        {
+         "id": "ECO-2.5.3",
+         "n": "2.5.3",
+         "t": "Oferta da moeda e mecanismos de controle",
+         "aulas": [
+          288,
+          289
+         ]
+        },
+        {
+         "id": "ECO-2.5.4",
+         "n": "2.5.4",
+         "t": "Procura da moeda",
+         "aulas": [
+          289
+         ]
+        },
+        {
+         "id": "ECO-2.5.5",
+         "n": "2.5.5",
+         "t": "Tipos de Inflação",
+         "aulas": [
+          289
+         ]
+        },
+        {
+         "id": "ECO-2.5.6",
+         "n": "2.5.6",
+         "t": "Moeda e preços no longo prazo",
+         "aulas": [
+          289
+         ]
+        },
+        {
+         "id": "ECO-2.5.7",
+         "n": "2.5.7",
+         "t": "Teoria Quantitativa da Moeda",
+         "aulas": [
+          289
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-2.6",
+       "n": "2.6",
+       "t": "Política Monetária",
+       "itens": [
+        {
+         "id": "ECO-2.6.1",
+         "n": "2.6.1",
+         "t": "Papel do Banco Central",
+         "aulas": [
+          288,
+          289
+         ]
+        },
+        {
+         "id": "ECO-2.6.2",
+         "n": "2.6.2",
+         "t": "Objetivos e instrumentos de política monetária",
+         "aulas": [
+          289
+         ]
+        },
+        {
+         "id": "ECO-2.6.3",
+         "n": "2.6.3",
+         "t": "Inflação e Taxa de Juros",
+         "aulas": [
+          289
+         ]
+        },
+        {
+         "id": "ECO-2.6.4",
+         "n": "2.6.4",
+         "t": "Política Monetária Não Convencional",
+         "aulas": [
+          289
+         ]
+        },
+        {
+         "id": "ECO-2.6.5",
+         "n": "2.6.5",
+         "t": "Conceitos Básicos da Regulação e Supervisão do Sistema bancário, financeiro e do Mercado de Capitais"
+        }
+       ]
+      },
+      {
+       "id": "ECO-2.7",
+       "n": "2.7",
+       "t": "Crescimento e Desenvolvimento Econômico",
+       "itens": [
+        {
+         "id": "ECO-2.7.1",
+         "n": "2.7.1",
+         "t": "Teorias de Crescimento Econômico",
+         "aulas": [
+          291
+         ]
+        },
+        {
+         "id": "ECO-2.7.2",
+         "n": "2.7.2",
+         "t": "O papel da inovação no crescimento econômico: os modelos Solow e Schumpeteriano",
+         "aulas": [
+          291
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-2.8",
+       "n": "2.8",
+       "t": "Emprego e renda",
+       "itens": [
+        {
+         "id": "ECO-2.8.1",
+         "n": "2.8.1",
+         "t": "Conceito de Desemprego",
+         "aulas": [
+          291
+         ]
+        },
+        {
+         "id": "ECO-2.8.2",
+         "n": "2.8.2",
+         "t": "Tipos de Desemprego",
+         "aulas": [
+          291
+         ]
+        },
+        {
+         "id": "ECO-2.8.3",
+         "n": "2.8.3",
+         "t": "Determinação do nível de emprego",
+         "aulas": [
+          287,
+          291
+         ]
+        },
+        {
+         "id": "ECO-2.8.4",
+         "n": "2.8.4",
+         "t": "Indicadores do mercado de trabalho",
+         "aulas": [
+          291
+         ]
+        },
+        {
+         "id": "ECO-2.8.5",
+         "n": "2.8.5",
+         "t": "Lei de Okun",
+         "aulas": [
+          291
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ECO-3",
+     "n": "3",
+     "t": "Economia internacional",
+     "treino": {
+      "materia": "Economia",
+      "temas": [
+       "Economia internacional"
+      ]
+     },
+     "itens": [
+      {
+       "id": "ECO-3.1",
+       "n": "3.1",
+       "t": "Teorias de Comércio",
+       "itens": [
+        {
+         "id": "ECO-3.1.1",
+         "n": "3.1.1",
+         "t": "Teorias clássicas, Neoclássicas e contemporâneas do comércio internacional",
+         "aulas": [
+          286
+         ],
+         "parcial": "A aula trata das teorias clássicas; as neoclássicas e as contemporâneas ficam de fora."
+        },
+        {
+         "id": "ECO-3.1.2",
+         "n": "3.1.2",
+         "t": "O comércio intrafirma e intra-setorial"
+        },
+        {
+         "id": "ECO-3.1.3",
+         "n": "3.1.3",
+         "t": "O papel das economias de escala e da concorrência imperfeita para o comércio internacional"
+        },
+        {
+         "id": "ECO-3.1.4",
+         "n": "3.1.4",
+         "t": "A crítica de Prebisch e da Cepal",
+         "aulas": [
+          286
+         ]
+        },
+        {
+         "id": "ECO-3.1.5",
+         "n": "3.1.5",
+         "t": "Deterioração dos termos de troca",
+         "aulas": [
+          286
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-3.2",
+       "n": "3.2",
+       "t": "Macroeconomia aberta",
+       "itens": [
+        {
+         "id": "ECO-3.2.1",
+         "n": "3.2.1",
+         "t": "Os fluxos internacionais de bens, capitais e serviços",
+         "aulas": [
+          295
+         ]
+        },
+        {
+         "id": "ECO-3.2.2",
+         "n": "3.2.2",
+         "t": "Regimes de câmbio",
+         "aulas": [
+          293
+         ]
+        },
+        {
+         "id": "ECO-3.2.3",
+         "n": "3.2.3",
+         "t": "Taxa de câmbio nominal e real",
+         "aulas": [
+          293
+         ],
+         "parcial": "A aula cita o câmbio real só de passagem."
+        },
+        {
+         "id": "ECO-3.2.4",
+         "n": "3.2.4",
+         "t": "Determinantes da Política Cambial",
+         "aulas": [
+          293
+         ]
+        },
+        {
+         "id": "ECO-3.2.5",
+         "n": "3.2.5",
+         "t": "A relação poupança externa-crescimento econômico",
+         "aulas": [
+          292,
+          295
+         ]
+        },
+        {
+         "id": "ECO-3.2.6",
+         "n": "3.2.6",
+         "t": "A relação câmbio-juros-inflação",
+         "aulas": [
+          293,
+          294
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-3.3",
+       "n": "3.3",
+       "t": "Efeitos de tarifas, quotas, subsídios e outros instrumentos de política comercial",
+       "aulas": [
+        285
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ECO-4",
+     "n": "4",
+     "t": "História econômica brasileira",
+     "treino": {
+      "materia": "Economia",
+      "temas": [
+       "Economia brasileira"
+      ]
+     },
+     "itens": [
+      {
+       "id": "ECO-4.1",
+       "n": "4.1",
+       "t": "A economia brasileira no Século XIX",
+       "itens": [
+        {
+         "id": "ECO-4.1.1",
+         "n": "4.1.1",
+         "t": "A economia cafeeira",
+         "aulas": [
+          296
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-4.2",
+       "n": "4.2",
+       "t": "Primeira República",
+       "itens": [
+        {
+         "id": "ECO-4.2.1",
+         "n": "4.2.1",
+         "t": "Políticas econômicas e evolução da economia brasileira",
+         "aulas": [
+          297
+         ]
+        },
+        {
+         "id": "ECO-4.2.2",
+         "n": "4.2.2",
+         "t": "Crescimento industrial",
+         "aulas": [
+          297
+         ]
+        },
+        {
+         "id": "ECO-4.2.3",
+         "n": "4.2.3",
+         "t": "Políticas de valorização do café",
+         "aulas": [
+          296,
+          297
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-4.3",
+       "n": "4.3",
+       "t": "A Industrialização Brasileira no Período 1930-1945",
+       "itens": [
+        {
+         "id": "ECO-4.3.1",
+         "n": "4.3.1",
+         "t": "O Modelo de Industrialização por Substituição de Importações (ISI)",
+         "aulas": [
+          298
+         ]
+        },
+        {
+         "id": "ECO-4.3.2",
+         "n": "4.3.2",
+         "t": "Falhas e Críticas ao Modelo de ISI",
+         "aulas": [
+          298,
+          299
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-4.4",
+       "n": "4.4",
+       "t": "A década de 1950",
+       "itens": [
+        {
+         "id": "ECO-4.4.1",
+         "n": "4.4.1",
+         "t": "O Plano SALTE",
+         "aulas": [
+          299
+         ]
+        },
+        {
+         "id": "ECO-4.4.2",
+         "n": "4.4.2",
+         "t": "O Plano de Metas",
+         "aulas": [
+          299
+         ]
+        },
+        {
+         "id": "ECO-4.4.3",
+         "n": "4.4.3",
+         "t": "O pós-guerra e a Nova Fase de Industrialização",
+         "aulas": [
+          299
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-4.5",
+       "n": "4.5",
+       "t": "O Período 1962-1967",
+       "itens": [
+        {
+         "id": "ECO-4.5.1",
+         "n": "4.5.1",
+         "t": "A desaceleração no crescimento",
+         "aulas": [
+          300
+         ]
+        },
+        {
+         "id": "ECO-4.5.2",
+         "n": "4.5.2",
+         "t": "O Plano Trienal de Desenvolvimento Econômico e Social",
+         "aulas": [
+          300
+         ]
+        },
+        {
+         "id": "ECO-4.5.3",
+         "n": "4.5.3",
+         "t": "Reformas do Programa de Ação Econômica do Governo (PAEG)",
+         "aulas": [
+          300
+         ]
+        },
+        {
+         "id": "ECO-4.5.4",
+         "n": "4.5.4",
+         "t": "A Importância das reformas do PAEG para a retomada do crescimento em 1968",
+         "aulas": [
+          300,
+          301
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-4.6",
+       "n": "4.6",
+       "t": "A retomada do crescimento 1968-1973",
+       "itens": [
+        {
+         "id": "ECO-4.6.1",
+         "n": "4.6.1",
+         "t": "Causas do \"Milagre Econômico\"",
+         "aulas": [
+          301
+         ]
+        },
+        {
+         "id": "ECO-4.6.2",
+         "n": "4.6.2",
+         "t": "O Primeiro Plano Nacional de Desenvolvimento (I PND)",
+         "aulas": [
+          301
+         ],
+         "apoio": [
+          302
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-4.7",
+       "n": "4.7",
+       "t": "Desaceleração econômica e o segundo Plano Nacional de Desenvolvimento (II PND)",
+       "aulas": [
+        302
+       ]
+      },
+      {
+       "id": "ECO-4.8",
+       "n": "4.8",
+       "t": "A crise dos anos oitenta",
+       "itens": [
+        {
+         "id": "ECO-4.8.1",
+         "n": "4.8.1",
+         "t": "A interrupção do financiamento externo e as políticas de ajuste",
+         "aulas": [
+          302,
+          303
+         ]
+        },
+        {
+         "id": "ECO-4.8.2",
+         "n": "4.8.2",
+         "t": "Aceleração inflacionária e os planos de combate à inflação",
+         "aulas": [
+          303
+         ]
+        },
+        {
+         "id": "ECO-4.8.3",
+         "n": "4.8.3",
+         "t": "O debate sobre a natureza da inflação no Brasil",
+         "aulas": [
+          303
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ECO-4.9",
+       "n": "4.9",
+       "t": "Economia Brasileira nos anos noventa",
+       "itens": [
+        {
+         "id": "ECO-4.9.1",
+         "n": "4.9.1",
+         "t": "Abertura (comercial e financeira) parcial da economia brasileira",
+         "aulas": [
+          304
+         ]
+        },
+        {
+         "id": "ECO-4.9.2",
+         "n": "4.9.2",
+         "t": "O Plano Real",
+         "aulas": [
+          304,
+          305
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ECO-5",
+     "n": "5",
+     "t": "Bancos digitais, meios de pagamento e os desafios da transição do \"dinheiro de plástico\" para o \"dinheiro digital\" na economia do século XXI"
+    }
+   ]
+  },
+  {
+   "cod": "DIR",
+   "nome": "Direito",
+   "fases": "1ª e 2ª fases",
+   "materiasBarao": [
+    "Direito Interno",
+    "Direito Internacional"
+   ],
+   "itens": [
+    {
+     "id": "DIR-I",
+     "n": "",
+     "t": "Direito interno",
+     "treino": {
+      "materia": "Direito Interno",
+      "temas": [
+       "Direito Constitucional",
+       "Direitos fundamentais",
+       "Poderes e controle de constitucionalidade",
+       "Organização do Estado",
+       "Administração pública"
+      ]
+     },
+     "itens": [
+      {
+       "id": "DIR-1",
+       "n": "1",
+       "t": "Normas jurídicas",
+       "aulas": [
+        306
+       ]
+      },
+      {
+       "id": "DIR-2",
+       "n": "2",
+       "t": "Personalidade jurídica",
+       "aulas": [
+        307
+       ]
+      },
+      {
+       "id": "DIR-3",
+       "n": "3",
+       "t": "Constituição: conceito, classificações, primado da Constituição, controle de constitucionalidade",
+       "aulas": [
+        308,
+        309
+       ]
+      },
+      {
+       "id": "DIR-4",
+       "n": "4",
+       "t": "Estado: elementos, soberania, formas, modelos de divisão de competência com entes subnacionais, sistemas de governo",
+       "aulas": [
+        310
+       ]
+      },
+      {
+       "id": "DIR-5",
+       "n": "5",
+       "t": "Estado democrático de direito. Conceito e objetivos. Divisão de poderes",
+       "aulas": [
+        311
+       ]
+      },
+      {
+       "id": "DIR-6",
+       "n": "6",
+       "t": "Organização e competências dos poderes no Direito Brasileiro",
+       "aulas": [
+        312
+       ]
+      },
+      {
+       "id": "DIR-7",
+       "n": "7",
+       "t": "Processo legislativo brasileiro",
+       "aulas": [
+        313
+       ],
+       "parcial": "A aula de direitos fundamentais resume as fases do processo legislativo; falta estudar cada espécie normativa."
+      },
+      {
+       "id": "DIR-8",
+       "n": "8",
+       "t": "Direitos e garantias fundamentais no ordenamento jurídico brasileiro",
+       "aulas": [
+        313
+       ]
+      },
+      {
+       "id": "DIR-9",
+       "n": "9",
+       "t": "Administração Pública no Brasil. Princípios constitucionais da administração pública e dos servidores públicos. Estrutura da Administração Pública Federal. Atos administrativos. Processo e procedimento administrativo",
+       "aulas": [
+        314,
+        315
+       ]
+      },
+      {
+       "id": "DIR-10",
+       "n": "10",
+       "t": "Licitações e contratos administrativos",
+       "aulas": [
+        316
+       ]
+      },
+      {
+       "id": "DIR-11",
+       "n": "11",
+       "t": "Responsabilidade civil do Estado",
+       "aulas": [
+        317
+       ]
+      },
+      {
+       "id": "DIR-12",
+       "n": "12",
+       "t": "Direitos, deveres e responsabilidades do servidor público. Improbidade administrativa. Regime disciplinar e processo administrativo disciplinar",
+       "aulas": [
+        318
+       ],
+       "parcial": "A improbidade administrativa é só citada na aula."
+      },
+      {
+       "id": "DIR-13",
+       "n": "13",
+       "t": "Regime Jurídico dos Servidores do Serviço Exterior Brasileiro (Lei nº 11.440/2006)",
+       "aulas": [
+        319
+       ]
+      },
+      {
+       "id": "DIR-14",
+       "n": "14",
+       "t": "Finanças públicas. Normas orçamentárias",
+       "aulas": [
+        320
+       ]
+      }
+     ]
+    },
+    {
+     "id": "DIR-II",
+     "n": "",
+     "t": "Direito internacional",
+     "treino": {
+      "materia": "Direito Internacional",
+      "temas": [
+       "Fontes do Direito Internacional",
+       "Organizações internacionais",
+       "Solução de controvérsias internacionais",
+       "Direito do mar",
+       "Direito diplomático e consular",
+       "Responsabilidade internacional"
+      ]
+     },
+     "itens": [
+      {
+       "id": "DIR-15",
+       "n": "15",
+       "t": "Direito Internacional. Desenvolvimento. Direito internacional Público (DIP) e o Direito Interno. Constituição e Direito Internacional. Estados federados e entes federados",
+       "aulas": [
+        352
+       ]
+      },
+      {
+       "id": "DIR-16",
+       "n": "16",
+       "t": "Princípios que regem o Brasil nas relações internacionais (art. 4º CF/1988)"
+      },
+      {
+       "id": "DIR-17",
+       "n": "17",
+       "t": "DIP e direito internacional privado (Lei de Introdução às Normas do Direito Brasileiro)",
+       "aulas": [
+        321
+       ]
+      },
+      {
+       "id": "DIR-18",
+       "n": "18",
+       "t": "Estado. Surgimento e extinção de Estados. Sucessão de Estados. Direitos e Deveres. Soberania. Reconhecimento de Estado e Governo",
+       "aulas": [
+        356,
+        357
+       ]
+      },
+      {
+       "id": "DIR-19",
+       "n": "19",
+       "t": "Território. Formação do território brasileiro",
+       "aulas": [
+        357
+       ],
+       "apoio": [
+        35,
+        38,
+        67
+       ],
+       "parcial": "A aula trata do território no Direito; a formação do território brasileiro está nas aulas de História do Brasil."
+      },
+      {
+       "id": "DIR-20",
+       "n": "20",
+       "t": "Povo. Nacionalidade. Formas de aquisição, perda e reaquisição. Proteção a brasileiros no exterior. Direitos e deveres de nacionais no exterior. Dupla e/ou múltipla nacionalidade. Situação jurídica do estrangeiro. Extradição. Apatridia e polipatria. Asilo",
+       "aulas": [
+        358
+       ]
+      },
+      {
+       "id": "DIR-21",
+       "n": "21",
+       "t": "Jurisdição. Relações diplomáticas e consulares. Imunidades. Responsabilidade internacional do Estado. Proteção diplomática",
+       "aulas": [
+        362,
+        363,
+        364
+       ]
+      },
+      {
+       "id": "DIR-22",
+       "n": "22",
+       "t": "Sujeitos especiais do Direito Internacional",
+       "aulas": [
+        360
+       ]
+      },
+      {
+       "id": "DIR-23",
+       "n": "23",
+       "t": "Fontes do DIP. Tratados internacionais. Costume Internacional. Princípios Gerais. Jurisprudência e Doutrina. Atos Unilaterais. Atos de Organizações Internacionais. Analogia e Equidade. Normas imperativas (jus cogens). Obrigações erga omnes. Soft Law. Acordos executivos. Conflito entre fontes. Incorporação de fontes extraconvencionais ao Direito brasileiro",
+       "aulas": [
+        353,
+        354,
+        355
+       ],
+       "apoio": [
+        352,
+        356
+       ]
+      },
+      {
+       "id": "DIR-24",
+       "n": "24",
+       "t": "Solução pacífica de controvérsias. Prática diplomática brasileira. Bons ofícios. Mediação. Investigação ou inquérito. Conciliação. Meios jurisdicionais. Arbitragem. Meios judiciais. Corte Internacional de Justiça. Outros tribunais internacionais",
+       "aulas": [
+        365,
+        366
+       ]
+      },
+      {
+       "id": "DIR-25",
+       "n": "25",
+       "t": "Organizações internacionais. Incorporação ao direito brasileiro dos atos de organizações internacionais. Organização das Nações Unidas. Agências da Organização das Nações Unidas. Organização dos Estados Americanos. Carta Democrática Interamericana. Outras organizações internacionais regionais. Direito comparado",
+       "aulas": [
+        360
+       ],
+       "apoio": [
+        376,
+        407
+       ]
+      },
+      {
+       "id": "DIR-26",
+       "n": "26",
+       "t": "Direito da Integração Regional. MERCOSUL. Relação com o Direito brasileiro. Órgão de Solução de Controvérsias. Jurisprudência",
+       "aulas": [
+        374,
+        399
+       ]
+      },
+      {
+       "id": "DIR-27",
+       "n": "27",
+       "t": "Uso da força. Prática diplomática brasileira. Segurança coletiva. Uso da força e direitos humanos. Operações de manutenção da paz. Desarmamento e Não Proliferação. Controle de armas. Terrorismo",
+       "aulas": [
+        368,
+        369
+       ],
+       "apoio": [
+        377,
+        379,
+        381
+       ]
+      },
+      {
+       "id": "DIR-28",
+       "n": "28",
+       "t": "Direito internacional dos direitos humanos. Exigibilidade. Tratados de direitos humanos ratificados pelo Brasil. Incorporação no direito brasileiro. Sistemas convencionais de petições. Conselho de Direitos Humanos. Órgãos de tratados. Sistema Interamericano de Direitos Humanos",
+       "aulas": [
+        361
+       ],
+       "apoio": [
+        383
+       ]
+      },
+      {
+       "id": "DIR-29",
+       "n": "29",
+       "t": "Conflitos armados e o direito internacional. Direito Internacional Humanitário. Direito Internacional dos Refugiados. O instituto do refúgio no direito brasileiro",
+       "aulas": [
+        370,
+        371
+       ]
+      },
+      {
+       "id": "DIR-30",
+       "n": "30",
+       "t": "Direito penal internacional. Tribunais internacionais penais. Tribunal Penal Internacional",
+       "aulas": [
+        370,
+        371
+       ]
+      },
+      {
+       "id": "DIR-31",
+       "n": "31",
+       "t": "Direito do comércio internacional. Organização Mundial do Comércio. Acordos. Órgão de Solução de Controvérsias. Jurisprudência",
+       "aulas": [
+        373
+       ]
+      },
+      {
+       "id": "DIR-32",
+       "n": "32",
+       "t": "Direito Internacional do Meio Ambiente. Direito Internacional do Mar. Tribunal Internacional do Direito do Mar",
+       "aulas": [
+        357,
+        361
+       ]
+      },
+      {
+       "id": "DIR-33",
+       "n": "33",
+       "t": "Direito internacional do trabalho. OIT. Convenções, recomendações e supervisão normativa",
+       "aulas": [
+        374
+       ]
+      },
+      {
+       "id": "DIR-34",
+       "n": "34",
+       "t": "Áreas além dos limites da jurisdição exclusiva dos Estados",
+       "aulas": [
+        357
+       ],
+       "parcial": "A aula trata do alto-mar e dos fundos marinhos; o espaço e a Antártida ficam de fora."
+      },
+      {
+       "id": "DIR-35",
+       "n": "35",
+       "t": "Cooperação Jurídica internacional. Matéria penal e cível. Regimes vigentes no direito brasileiro"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cod": "ES",
+   "nome": "Espanhol",
+   "fases": "2ª fase",
+   "materiasBarao": [
+    "Espanhol"
+   ],
+   "itens": [
+    {
+     "id": "ES-1",
+     "n": "1",
+     "t": "Elaboração de resumo, em espanhol, a partir de texto escrito em língua espanhola: capacidade de síntese e de reelaboração em um registro culto",
+     "aulas": [
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275
+     ],
+     "parcial": "As aulas dão a gramática; o resumo vem do treino na tela de Línguas."
+    },
+    {
+     "id": "ES-2",
+     "n": "2",
+     "t": "Versão de um texto em língua portuguesa para a língua espanhola: fidelidade ao texto-fonte, respeito à qualidade e ao registro do texto-fonte e correção morfossintática e lexical",
+     "aulas": [
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275
+     ],
+     "parcial": "As aulas dão a gramática; a versão vem do treino na tela de Línguas."
+    }
+   ]
+  },
+  {
+   "cod": "FR",
+   "nome": "Francês",
+   "fases": "2ª fase",
+   "materiasBarao": [
+    "Francês"
+   ],
+   "foraDaConta": true,
+   "itens": [
+    {
+     "id": "FR-1",
+     "n": "1",
+     "t": "Elaboração de resumo, em francês, a partir de texto escrito em língua francesa: capacidade de síntese e de reelaboração em um registro culto",
+     "aulas": [
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251
+     ],
+     "parcial": "As aulas dão a gramática; o resumo vem do treino na tela de Línguas."
+    },
+    {
+     "id": "FR-2",
+     "n": "2",
+     "t": "Versão de um texto em língua portuguesa para a língua francesa: fidelidade ao texto-fonte, respeito à qualidade e ao registro do texto-fonte e correção morfossintática e lexical",
+     "aulas": [
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251
+     ],
+     "parcial": "As aulas dão a gramática; a versão vem do treino na tela de Línguas."
+    }
+   ]
+  }
+ ]
+}

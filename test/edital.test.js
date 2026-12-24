@@ -1,0 +1,150 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const programa = require('../public/data/edital-2026.json');
+const retrato = require('../public/preview/edital.json');
+const ed = require('../public/js/edital');
+
+const dados = (vistas, checks) => ({ aulas: Object.fromEntries([1, 2, 3].map(id => [id, { vista: vistas.includes(id) }])), checks: checks || {} });
+const t = { id: 'HB-1.1', t: 'x', aulas: [1, 2] };
+
+test('tópico se marca sozinho só quando todas as aulas ligadas foram vistas', () => {
+  assert.equal(ed.edEstado(t, dados([])).feito, false);
+  const meio = ed.edEstado(t, dados([1]));
+  assert.deepEqual([meio.feito, meio.andamento, meio.vistas, meio.total], [false, true, 1, 2]);
+  assert.equal(ed.edEstado(t, dados([1, 2])).feito, true);
+});
+
+test('o check à mão vale mais que o automático, nos dois sentidos', () => {
+  assert.equal(ed.edEstado(t, dados([], { 'HB-1.1': true })).feito, true);
+  assert.equal(ed.edEstado(t, dados([1, 2], { 'HB-1.1': false })).feito, false);
+  assert.equal(ed.edNovoManual(ed.edEstado(t, dados([]))), true);
+  assert.equal(ed.edNovoManual(ed.edEstado(t, dados([1, 2]))), false);
+  // clicar de novo volta ao automático, sem deixar linha guardada
+  assert.equal(ed.edNovoManual(ed.edEstado(t, dados([1, 2], { 'HB-1.1': false }))), null);
+  assert.equal(ed.edNovoManual(ed.edEstado(t, dados([], { 'HB-1.1': true }))), null);
+});
+
+test('tópico sem aula ou coberto em parte espera o check à mão', () => {
+  const sem = ed.edEstado({ id: 'HM-8', t: 'x' }, dados([]));
+  assert.deepEqual([sem.semAula, sem.feito], [true, false]);
+  const parcial = { id: 'PI-13.5', t: 'x', aulas: [1], parcial: 'só o mar' };
+  assert.deepEqual([ed.edEstado(parcial, dados([1])).feito, ed.edEstado(parcial, dados([1])).andamento], [false, true]);
+  assert.equal(ed.edEstado(parcial, dados([1], { 'PI-13.5': true })).feito, true);
+});
+
+test('resumo geral soma os tópicos e deixa a língua não escolhida fora', () => {
+  const p = { materias: [{ itens: [{ id: 'A', itens: [t, { id: 'HM-8' }] }] }, { foraDaConta: true, itens: [{ id: 'FR-1', aulas: [3] }] }] };
+  const r = ed.edResumoGeral(p, dados([1, 2, 3]));
+  assert.deepEqual([r.total, r.feitos, r.semAula, r.pct], [2, 1, 1, 50]);
+});
+
+test('programa de 2026: dez matérias, ids únicos e aceitos pelo servidor e pela tabela', () => {
+  assert.deepEqual(programa.materias.map(m => m.cod), ['PT', 'EN', 'HB', 'HM', 'PI', 'GEO', 'ECO', 'DIR', 'ES', 'FR']);
+  assert.deepEqual(programa.materias.filter(m => m.foraDaConta).map(m => m.cod), ['FR']);
+  const ids = programa.materias.flatMap(m => ed.edFolhas(m.itens).map(x => x.id));
+  assert.equal(new Set(ids).size, ids.length);
+  ids.forEach(id => assert.match(id, /^[A-Z]{2,3}-[A-Z0-9.]{1,16}$/));
+  assert.match(fs.readFileSync('sql/edital_checks.sql', 'utf8'), /\^\[A-Z\]\{2,3\}-\[A-Z0-9\.\]\{1,16\}\$/);
+});
+
+test('toda aula ligada a um tópico existe no Barão', () => {
+  programa.materias.forEach(m => ed.edFolhas(m.itens).forEach(x => (x.aulas || []).concat(x.apoio || []).forEach(id =>
+    assert.ok(retrato.aulas[id], x.id + ' aponta para a aula ' + id))));
+});
+
+test('os temas de Treinar existem no Treino por tema', () => {
+  const temas = new Set(require('../public/preview/treino-tema.json').summary.subjects.flatMap(s => s.temas.map(x => s.subject + '|' + x.topic)));
+  const visitar = itens => itens.forEach(it => { if (it.treino) it.treino.temas.forEach(x => assert.ok(temas.has(it.treino.materia + '|' + x), x)); visitar(it.itens || []); });
+  programa.materias.forEach(m => visitar(m.itens));
+});
+
+test('aulas vistas: progresso, Plano Mestre, cópias e aula dividida', () => {
+  const { montarAulas } = require('../lib/edital');
+  const lessons = [{ id: 1, title: 'A', subject_id: 9 }, { id: 2, title: 'B', subject_id: 9 }, { id: 3, title: 'C', subject_id: 9 }, { id: 4, title: 'cópia de A', subject_id: 9, duplicate_of_id: 1 }];
+  const plan = { semanas: [{ materias: [
+    { tipo: 'estudo', lesson_id: '2', done: true },
+    { tipo: 'estudo', lesson_id: 3, done: true, parte: 1, partes: 2 },
+    { tipo: 'revisao', lesson_id: 3, done: true }] }] };
+  const aulas = montarAulas(lessons, [{ id: 9, name: 'Economia' }], [{ lesson_id: 4, completed: true }], plan);
+  assert.deepEqual(Object.keys(aulas), ['1', '2', '3']);
+  assert.deepEqual([aulas[1].vista, aulas[2].vista, aulas[3].vista, aulas[1].materia], [true, true, false, 'Economia']);
+});
+
+test('rota, menu e ordem dos scripts; nomes sem repetição', () => {
+  const app = fs.readFileSync('public/js/app.js', 'utf8');
+  assert.match(fs.readFileSync('api/activity/index.js', 'utf8'), /resource === 'edital'/);
+  assert.match(app, /view:'student-edital'/);
+  assert.match(app, /case 'student-edital':\s+renderStudentEdital\(\)/);
+  const html = fs.readFileSync('public/index.html', 'utf8');
+  assert.ok(html.indexOf('js/edital.js') > html.indexOf('js/app.js'));
+  const names = f => [...fs.readFileSync('public/js/' + f, 'utf8').matchAll(/^function (\w+)\(/gm)].map(m => m[1]);
+  const outros = new Set(['app.js', 'treino-tema.js', 'leitor.js', 'tempo-liquido.js', 'paisagem.js'].flatMap(names));
+  names('edital.js').forEach(n => assert.ok(!outros.has(n), n));
+});
+
+test('aula vista até o fim se conclui sozinha sem redesenhar a tela no meio do vídeo', () => {
+  const app = fs.readFileSync('public/js/app.js', 'utf8');
+  assert.match(app, /addEventListener\('ended', function\(\) \{ save\(false\); concluirSozinha\(\); \}\)/);
+  assert.match(app, /if \(!sozinha\) render\(\);/);
+});
+
+// Handler com banco e sessão de mentira, para não depender das bibliotecas instaladas.
+function comBanco(tabelas, gravados) {
+  const Module = require('node:module');
+  const semErro = { data: [], error: null };
+  const from = nome => {
+    const op = { filtros: {} };
+    const q = {
+      select: () => q, order: () => q, limit: () => q,
+      eq: (c, v) => { op.filtros[c] = v; return q; },
+      maybeSingle: () => q,
+      upsert: linha => { op.tipo = 'upsert'; op.linha = linha; return q; },
+      delete: () => { op.tipo = 'delete'; return q; },
+      then: (ok, ruim) => {
+        if (op.tipo) gravados.push(Object.assign({ nome }, op));
+        return Promise.resolve(tabelas[nome] || semErro).then(ok, ruim);
+      }
+    };
+    return q;
+  };
+  const load = Module._load;
+  Module._load = function(req, parent, isMain) {
+    if (req === '../supabase') return { getSupabase: () => ({ from }) };
+    if (req === '../middleware') return { cors: () => false, requireAuth: () => ({ id: 6 }) };
+    return load.call(this, req, parent, isMain);
+  };
+  const path = require.resolve('../lib/endpoints/edital');
+  delete require.cache[path];
+  try { return require(path); } finally { Module._load = load; delete require.cache[path]; }
+}
+async function chamar(handler, method, body) {
+  const res = { status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
+  await handler({ method, query: {}, body }, res);
+  return res;
+}
+
+test('endpoint: devolve aulas e checks, guarda, volta ao automático e recusa tópico estranho', async () => {
+  const gravados = [];
+  const h = comBanco({
+    lessons: { data: [{ id: 1, title: 'A', subject_id: 2 }], error: null }, subjects: { data: [{ id: 2, name: 'Economia' }], error: null },
+    progress: { data: [{ lesson_id: 1, completed: true }], error: null }, macro_plans: { data: null, error: null },
+    edital_checks: { data: [{ topico: 'ECO-5', marcado: true }], error: null }
+  }, gravados);
+  const get = await chamar(h, 'GET');
+  assert.deepEqual(get.body, { aulas: { 1: { titulo: 'A', materia: 'Economia', vista: true } }, checks: { 'ECO-5': true }, guardaChecks: true });
+  assert.equal((await chamar(h, 'POST', { topico: 'ECO-5', marcado: false })).code, 200);
+  assert.deepEqual([gravados[0].tipo, gravados[0].linha.user_id, gravados[0].linha.topico, gravados[0].linha.marcado], ['upsert', 6, 'ECO-5', false]);
+  assert.equal((await chamar(h, 'POST', { topico: 'ECO-5', marcado: null })).code, 200);
+  assert.deepEqual([gravados[1].tipo, gravados[1].filtros], ['delete', { user_id: 6, topico: 'ECO-5' }]);
+  assert.equal((await chamar(h, 'POST', { topico: 'x; drop', marcado: true })).code, 400);
+  assert.equal((await chamar(h, 'POST', { topico: 'ECO-5' })).code, 400);
+  assert.equal(gravados.length, 2);
+});
+
+test('endpoint: sem a tabela no banco, a tela ainda abre com as aulas', async () => {
+  const h = comBanco({ edital_checks: { data: null, error: { code: 'PGRST205', message: 'x' } } }, []);
+  const get = await chamar(h, 'GET');
+  assert.deepEqual([get.code, get.body.guardaChecks, get.body.checks], [200, false, {}]);
+  assert.equal((await chamar(h, 'POST', { topico: 'ECO-5', marcado: true })).code, 503);
+});
