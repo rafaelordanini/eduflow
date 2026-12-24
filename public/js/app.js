@@ -1999,6 +1999,8 @@ function renderEssayResult() {
         '<div class="essay-score ' + tone + '"><span class="essay-score-n">' + essayFmt(g.total) + '</span><span class="essay-score-of">de ' + essayFmt(g.valor) + ' pontos</span></div>' +
         (g.comentario ? '<p class="essay-summary">' + escapeHtml(g.comentario) + '</p>' : '') + limite +
         (lg ? '<p class="essay-muted">Conteúdo: ' + essayFmt(lg.conteudo) + ' de ' + essayFmt(lg.conteudoMax) + ' pontos.</p>' : '') +
+        (lg && lg.zerado ? '<p class="essay-warn">' + (lg.fuga ? 'O texto fugiu ao tema' : 'O conteúdo ficou zerado') + ', e por isso a nota inteira é zero, sem os pontos de língua, como no edital.</p>' : '') +
+        (lg && lg.ne > (lg.erros || []).length ? '<p class="essay-muted">Foram ' + lg.ne + ' erros de língua; a lista mostra os ' + lg.erros.length + ' primeiros.</p>' : '') +
         '<div class="essay-qs">' + rows + '</div>' + linguaHtml + erros +
         list('O que funcionou', 'fa-thumbs-up', g.pontosFortes) + list('Para a próxima', 'fa-arrow-trend-up', g.melhorar) + list(ESSAY_REFS_LABEL[_essay.code] || 'Referências que caberiam', 'fa-book-open', g.historiografia) +
         '</div>' + padrao + melhor;
