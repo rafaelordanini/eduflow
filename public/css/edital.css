@@ -70,8 +70,17 @@
 @media(min-width:769px){.navbar-links{scrollbar-width:none}}
 @media(min-width:769px) and (max-width:1559px){.navbar-links button i{display:none}}
 @media(min-width:769px) and (max-width:1099px){.navbar-brand>span{display:none}.navbar-links{gap:0}.navbar-links button{padding-left:5px;padding-right:5px;font-size:.8rem}}
-/* Foguinho: temas mais cobrados */
-.ed-fogo{color:var(--seal);font-size:.86em}
-.ed-quente{color:var(--seal);font-size:.8rem;white-space:nowrap}
+/* Foguinhos: vermelho para a 1ª fase, azul para a 2ª */
+.ed-fogo{font-size:.86em}
+.ed-fogo.f1,.ed-quente.f1{color:var(--seal)}
+.ed-fogo.f2,.ed-quente.f2{color:#2F6690}
+.ed-quente{font-size:.8rem;white-space:nowrap}
 .ed-topico-t .ed-quente{margin-left:6px}
-.ed-na-aula li i.ed-fogo{color:var(--seal);margin-top:0}
+.ed-legenda{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px;font-size:.82rem;color:var(--text-secondary)}
+.ed-legenda .ed-fogo{margin-right:2px}
+.lesson-meta .ed-fases{display:inline-flex;flex-wrap:wrap;gap:0 12px;margin-left:10px}
+.lesson-title .ed-fogo{margin-right:1px}
+.tt-tab.active .ed-fogo{color:inherit}
+.ed-na-aula li i.ed-fogo{margin-top:0}
+.ed-na-aula li i.ed-fogo.f1{color:var(--seal)}
+.ed-na-aula li i.ed-fogo.f2{color:#2F6690}

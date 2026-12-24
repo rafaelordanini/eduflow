@@ -92,8 +92,8 @@
        "id": "PT-2.1",
        "n": "2.1",
        "t": "Compreensão, interpretação e análise crítica de textos escritos em língua portuguesa",
-       "provas": 10,
-       "fogo": true
+       "fase1": 10,
+       "quente1": true
       },
       {
        "id": "PT-2.2",
@@ -111,7 +111,9 @@
       {
        "id": "PT-2.3",
        "n": "2.3",
-       "t": "Redação de textos dissertativos dotados de fundamentação conceitual e factual, consistência argumentativa, progressão temática e referencial, coerência, objetividade, precisão, clareza, concisão, coesão textual e correção gramatical"
+       "t": "Redação de textos dissertativos dotados de fundamentação conceitual e factual, consistência argumentativa, progressão temática e referencial, coerência, objetividade, precisão, clareza, concisão, coesão textual e correção gramatical",
+       "fase2": 20,
+       "quente2": true
       },
       {
        "id": "PT-2.3.1",
@@ -244,7 +246,8 @@
         35,
         38
        ],
-       "provas": 4
+       "fase1": 3,
+       "fase2": 3
       },
       {
        "id": "HB-1.2",
@@ -254,7 +257,9 @@
         34,
         37
        ],
-       "provas": 5
+       "fase1": 5,
+       "fase2": 0,
+       "quente1": true
       }
      ]
     },
@@ -277,7 +282,8 @@
         40,
         41
        ],
-       "provas": 4
+       "fase1": 4,
+       "fase2": 0
       },
       {
        "id": "HB-2.2",
@@ -286,7 +292,8 @@
        "aulas": [
         41
        ],
-       "provas": 4
+       "fase1": 4,
+       "fase2": 0
       },
       {
        "id": "HB-2.3",
@@ -295,8 +302,9 @@
        "aulas": [
         41
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "fase2": 3,
+       "quente1": true
       },
       {
        "id": "HB-2.4",
@@ -308,8 +316,9 @@
        "apoio": [
         44
        ],
-       "provas": 8,
-       "fogo": true
+       "fase1": 8,
+       "fase2": 3,
+       "quente1": true
       },
       {
        "id": "HB-2.5",
@@ -319,7 +328,8 @@
         40,
         43
        ],
-       "provas": 1
+       "fase1": 1,
+       "fase2": 0
       }
      ]
     },
@@ -341,8 +351,9 @@
        "aulas": [
         46
        ],
-       "provas": 8,
-       "fogo": true
+       "fase1": 6,
+       "fase2": 2,
+       "quente1": true
       },
       {
        "id": "HB-3.2",
@@ -351,8 +362,8 @@
        "aulas": [
         46
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 4,
+       "fase2": 3
       },
       {
        "id": "HB-3.3",
@@ -361,8 +372,10 @@
        "aulas": [
         50
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "fase2": 4,
+       "quente1": true,
+       "quente2": true
       }
      ]
     },
@@ -384,7 +397,8 @@
        "aulas": [
         47
        ],
-       "provas": 5
+       "fase1": 4,
+       "fase2": 3
       },
       {
        "id": "HB-4.2",
@@ -393,8 +407,9 @@
        "aulas": [
         47
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 5,
+       "fase2": 2,
+       "quente1": true
       },
       {
        "id": "HB-4.3",
@@ -403,7 +418,8 @@
        "aulas": [
         50
        ],
-       "provas": 1
+       "fase1": 1,
+       "fase2": 0
       }
      ]
     },
@@ -426,7 +442,8 @@
         49,
         52
        ],
-       "provas": 5
+       "fase1": 4,
+       "fase2": 3
       },
       {
        "id": "HB-5.2",
@@ -437,8 +454,9 @@
         56,
         61
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 4,
+       "fase2": 7,
+       "quente2": true
       },
       {
        "id": "HB-5.3",
@@ -447,8 +465,10 @@
        "aulas": [
         59
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 5,
+       "fase2": 4,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "HB-5.4",
@@ -458,7 +478,8 @@
         58,
         62
        ],
-       "provas": 1
+       "fase1": 0,
+       "fase2": 1
       },
       {
        "id": "HB-5.5",
@@ -467,7 +488,8 @@
        "aulas": [
         55
        ],
-       "provas": 3
+       "fase1": 1,
+       "fase2": 2
       },
       {
        "id": "HB-5.6",
@@ -476,7 +498,8 @@
        "aulas": [
         53
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 1
       }
      ]
     },
@@ -499,7 +522,8 @@
         62,
         64
        ],
-       "provas": 5
+       "fase1": 4,
+       "fase2": 1
       },
       {
        "id": "HB-6.2",
@@ -508,7 +532,8 @@
        "aulas": [
         64
        ],
-       "provas": 2
+       "fase1": 1,
+       "fase2": 2
       },
       {
        "id": "HB-6.3",
@@ -517,8 +542,9 @@
        "aulas": [
         65
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 5,
+       "fase2": 3,
+       "quente1": true
       },
       {
        "id": "HB-6.4",
@@ -531,7 +557,8 @@
         65,
         296
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 3
       },
       {
        "id": "HB-6.5",
@@ -541,8 +568,10 @@
         67,
         71
        ],
-       "provas": 9,
-       "fogo": true
+       "fase1": 8,
+       "fase2": 7,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "HB-6.6",
@@ -555,7 +584,9 @@
        "apoio": [
         33
        ],
-       "provas": 3
+       "fase1": 2,
+       "fase2": 4,
+       "quente2": true
       },
       {
        "id": "HB-6.7",
@@ -564,7 +595,9 @@
        "aulas": [
         70
        ],
-       "provas": 5
+       "fase1": 5,
+       "fase2": 2,
+       "quente1": true
       },
       {
        "id": "HB-6.8",
@@ -573,7 +606,8 @@
        "aulas": [
         73
        ],
-       "provas": 4
+       "fase1": 4,
+       "fase2": 0
       }
      ]
     },
@@ -600,8 +634,10 @@
        "apoio": [
         298
        ],
-       "provas": 8,
-       "fogo": true
+       "fase1": 7,
+       "fase2": 5,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "HB-7.2",
@@ -610,7 +646,8 @@
        "aulas": [
         74
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 1
       },
       {
        "id": "HB-7.3",
@@ -619,8 +656,9 @@
        "aulas": [
         76
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 6,
+       "fase2": 2,
+       "quente1": true
       },
       {
        "id": "HB-7.4",
@@ -629,8 +667,9 @@
        "aulas": [
         77
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 5,
+       "fase2": 3,
+       "quente1": true
       },
       {
        "id": "HB-7.5",
@@ -642,7 +681,9 @@
        "apoio": [
         298
        ],
-       "provas": 5
+       "fase1": 5,
+       "fase2": 1,
+       "quente1": true
       },
       {
        "id": "HB-7.6",
@@ -651,7 +692,8 @@
        "aulas": [
         77
        ],
-       "provas": 5
+       "fase1": 4,
+       "fase2": 2
       }
      ]
     },
@@ -674,8 +716,10 @@
         81,
         83
        ],
-       "provas": 8,
-       "fogo": true
+       "fase1": 8,
+       "fase2": 5,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "HB-8.2",
@@ -687,7 +731,8 @@
        "apoio": [
         299
        ],
-       "provas": 5
+       "fase1": 4,
+       "fase2": 3
       },
       {
        "id": "HB-8.3",
@@ -702,8 +747,10 @@
         387,
         388
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 5,
+       "fase2": 9,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "HB-8.4",
@@ -712,7 +759,8 @@
        "aulas": [
         83
        ],
-       "provas": 1
+       "fase1": 1,
+       "fase2": 2
       }
      ]
     },
@@ -735,7 +783,8 @@
         86,
         87
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 0
       },
       {
        "id": "HB-9.2",
@@ -749,7 +798,8 @@
         301,
         302
        ],
-       "provas": 1
+       "fase1": 1,
+       "fase2": 2
       },
       {
        "id": "HB-9.3",
@@ -762,7 +812,9 @@
        "apoio": [
         389
        ],
-       "provas": 1
+       "fase1": 1,
+       "fase2": 7,
+       "quente2": true
       },
       {
        "id": "HB-9.4",
@@ -772,7 +824,8 @@
         87,
         92
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 1
       },
       {
        "id": "HB-9.5",
@@ -782,7 +835,9 @@
         89,
         90
        ],
-       "provas": 5
+       "fase1": 4,
+       "fase2": 4,
+       "quente2": true
       }
      ]
     },
@@ -804,14 +859,16 @@
        "apoio": [
         310
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "fase2": 1,
+       "quente1": true
       },
       {
        "id": "HB-10.2",
        "n": "10.2",
        "t": "Partidos políticos e eleições",
-       "provas": 2
+       "fase1": 2,
+       "fase2": 0
       },
       {
        "id": "HB-10.3",
@@ -822,7 +879,8 @@
         304,
         305
        ],
-       "provas": 0
+       "fase1": 0,
+       "fase2": 0
       },
       {
        "id": "HB-10.4",
@@ -831,19 +889,22 @@
        "apoio": [
         333
        ],
-       "provas": 0
+       "fase1": 0,
+       "fase2": 1
       },
       {
        "id": "HB-10.5",
        "n": "10.5",
        "t": "Mudanças sociais",
-       "provas": 1
+       "fase1": 1,
+       "fase2": 0
       },
       {
        "id": "HB-10.6",
        "n": "10.6",
        "t": "Manifestações culturais",
-       "provas": 1
+       "fase1": 1,
+       "fase2": 0
       },
       {
        "id": "HB-10.7",
@@ -853,7 +914,8 @@
         390,
         391
        ],
-       "provas": 1
+       "fase1": 0,
+       "fase2": 3
       },
       {
        "id": "HB-10.8",
@@ -863,7 +925,8 @@
         399,
         400
        ],
-       "provas": 1
+       "fase1": 0,
+       "fase2": 2
       },
       {
        "id": "HB-10.9",
@@ -873,7 +936,8 @@
         376,
         378
        ],
-       "provas": 0
+       "fase1": 0,
+       "fase2": 0
       }
      ]
     },
@@ -881,7 +945,8 @@
      "id": "HB-11",
      "n": "11",
      "t": "Os impactos tecnológicos e digitais nas transformações políticas e sociais do Brasil no século XXI",
-     "provas": 2
+     "fase1": 2,
+     "fase2": 0
     }
    ]
   },
@@ -912,7 +977,8 @@
         95,
         100
        ],
-       "provas": 5
+       "fase1": 5,
+       "quente1": true
       },
       {
        "id": "HM-1.2",
@@ -923,7 +989,7 @@
         100
        ],
        "parcial": "As aulas tratam da primeira e da segunda Revolução Industrial; as fases seguintes do capitalismo ficam de fora.",
-       "provas": 4
+       "fase1": 4
       },
       {
        "id": "HM-1.3",
@@ -932,7 +998,7 @@
        "aulas": [
         95
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-1.4",
@@ -945,7 +1011,7 @@
        "apoio": [
         409
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-1.5",
@@ -954,20 +1020,20 @@
        "aulas": [
         107
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-1.6",
        "n": "1.6",
        "t": "A prosperidade no segundo pós-guerra",
-       "provas": 3
+       "fase1": 3
       },
       {
        "id": "HM-1.7",
        "n": "1.7",
        "t": "Estado de bem-estar social (Welfare State) e sua crise",
-       "provas": 0
+       "fase1": 0
       },
       {
        "id": "HM-1.8",
@@ -977,7 +1043,7 @@
         332,
         335
        ],
-       "provas": 0
+       "fase1": 0
       }
      ]
     },
@@ -1003,8 +1069,8 @@
         96,
         98
        ],
-       "provas": 9,
-       "fogo": true
+       "fase1": 9,
+       "quente1": true
       },
       {
        "id": "HM-2.2",
@@ -1014,14 +1080,14 @@
         101,
         103
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-2.3",
        "n": "2.3",
        "t": "Conceitos e características gerais das revoluções contemporâneas",
-       "provas": 0
+       "fase1": 0
       },
       {
        "id": "HM-2.4",
@@ -1030,7 +1096,7 @@
        "aulas": [
         100
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-2.5",
@@ -1040,7 +1106,7 @@
         98,
         100
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-2.6",
@@ -1054,8 +1120,8 @@
         394
        ],
        "parcial": "A aula trata da Rússia; a Revolução Chinesa aparece só de passagem.",
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-2.7",
@@ -1065,7 +1131,7 @@
         114,
         115
        ],
-       "provas": 2
+       "fase1": 2
       }
      ]
     },
@@ -1089,7 +1155,7 @@
        "aulas": [
         113
        ],
-       "provas": 0
+       "fase1": 0
       },
       {
        "id": "HM-3.2",
@@ -1101,8 +1167,8 @@
         104,
         113
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-3.3",
@@ -1112,7 +1178,7 @@
         100,
         104
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-3.4",
@@ -1122,7 +1188,7 @@
         104,
         105
        ],
-       "provas": 2
+       "fase1": 2
       },
       {
        "id": "HM-3.5",
@@ -1131,7 +1197,7 @@
        "aulas": [
         105
        ],
-       "provas": 2
+       "fase1": 2
       },
       {
        "id": "HM-3.6",
@@ -1141,7 +1207,7 @@
         105,
         106
        ],
-       "provas": 3
+       "fase1": 3
       },
       {
        "id": "HM-3.7",
@@ -1153,7 +1219,7 @@
        "apoio": [
         107
        ],
-       "provas": 2
+       "fase1": 2
       },
       {
        "id": "HM-3.8",
@@ -1163,8 +1229,8 @@
         106,
         107
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-3.9",
@@ -1174,7 +1240,7 @@
         108,
         109
        ],
-       "provas": 2
+       "fase1": 2
       },
       {
        "id": "HM-3.10",
@@ -1187,7 +1253,7 @@
         372,
         386
        ],
-       "provas": 2
+       "fase1": 2
       },
       {
        "id": "HM-3.11",
@@ -1196,7 +1262,7 @@
        "aulas": [
         109
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-3.12",
@@ -1205,7 +1271,7 @@
        "aulas": [
         376
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-3.13",
@@ -1215,8 +1281,8 @@
         109,
         110
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-3.14",
@@ -1226,7 +1292,7 @@
         110,
         111
        ],
-       "provas": 2
+       "fase1": 2
       },
       {
        "id": "HM-3.15",
@@ -1235,7 +1301,7 @@
        "aulas": [
         110
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-3.16",
@@ -1245,7 +1311,7 @@
         110,
         112
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-3.17",
@@ -1254,7 +1320,7 @@
        "aulas": [
         112
        ],
-       "provas": 2
+       "fase1": 2
       }
      ]
     },
@@ -1277,7 +1343,7 @@
         101,
         103
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-4.2",
@@ -1286,8 +1352,8 @@
        "aulas": [
         100
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-4.3",
@@ -1296,7 +1362,7 @@
        "aulas": [
         100
        ],
-       "provas": 0
+       "fase1": 0
       },
       {
        "id": "HM-4.4",
@@ -1308,8 +1374,8 @@
        "apoio": [
         119
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-4.5",
@@ -1319,7 +1385,7 @@
         100,
         102
        ],
-       "provas": 3
+       "fase1": 3
       },
       {
        "id": "HM-4.6",
@@ -1331,8 +1397,8 @@
        "apoio": [
         119
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-4.7",
@@ -1342,7 +1408,8 @@
         109,
         110
        ],
-       "provas": 5
+       "fase1": 5,
+       "quente1": true
       },
       {
        "id": "HM-4.8",
@@ -1354,7 +1421,7 @@
        "apoio": [
         111
        ],
-       "provas": 2
+       "fase1": 2
       },
       {
        "id": "HM-4.9",
@@ -1364,7 +1431,7 @@
         109,
         111
        ],
-       "provas": 0
+       "fase1": 0
       }
      ]
     },
@@ -1386,7 +1453,7 @@
        "aulas": [
         101
        ],
-       "provas": 4
+       "fase1": 4
       },
       {
        "id": "HM-5.2",
@@ -1395,7 +1462,8 @@
        "aulas": [
         102
        ],
-       "provas": 5
+       "fase1": 5,
+       "quente1": true
       },
       {
        "id": "HM-5.3",
@@ -1404,7 +1472,7 @@
        "aulas": [
         103
        ],
-       "provas": 4
+       "fase1": 4
       },
       {
        "id": "HM-5.4",
@@ -1414,7 +1482,7 @@
         102,
         114
        ],
-       "provas": 3
+       "fase1": 3
       },
       {
        "id": "HM-5.5",
@@ -1423,7 +1491,7 @@
        "aulas": [
         114
        ],
-       "provas": 1
+       "fase1": 1
       },
       {
        "id": "HM-5.6",
@@ -1435,7 +1503,7 @@
        "apoio": [
         115
        ],
-       "provas": 0
+       "fase1": 0
       },
       {
        "id": "HM-5.7",
@@ -1444,7 +1512,7 @@
        "aulas": [
         401
        ],
-       "provas": 0
+       "fase1": 0
       }
      ]
     },
@@ -1467,8 +1535,8 @@
         97,
         98
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 6,
+       "quente1": true
       },
       {
        "id": "HM-6.2",
@@ -1478,8 +1546,8 @@
         98,
         99
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 7,
+       "quente1": true
       },
       {
        "id": "HM-6.3",
@@ -1489,7 +1557,7 @@
         106,
         107
        ],
-       "provas": 2
+       "fase1": 2
       },
       {
        "id": "HM-6.4",
@@ -1499,7 +1567,8 @@
         106,
         107
        ],
-       "provas": 5
+       "fase1": 5,
+       "quente1": true
       },
       {
        "id": "HM-6.5",
@@ -1508,7 +1577,7 @@
        "apoio": [
         406
        ],
-       "provas": 0
+       "fase1": 0
       },
       {
        "id": "HM-6.6",
@@ -1517,7 +1586,7 @@
        "apoio": [
         115
        ],
-       "provas": 0
+       "fase1": 0
       }
      ]
     },
@@ -1542,7 +1611,7 @@
        "apoio": [
         98
        ],
-       "provas": 4
+       "fase1": 4
       },
       {
        "id": "HM-7.2",
@@ -1551,7 +1620,7 @@
        "aulas": [
         116
        ],
-       "provas": 0
+       "fase1": 0
       },
       {
        "id": "HM-7.3",
@@ -1560,7 +1629,7 @@
        "aulas": [
         117
        ],
-       "provas": 4
+       "fase1": 4
       },
       {
        "id": "HM-7.4",
@@ -1570,13 +1639,13 @@
         117,
         118
        ],
-       "provas": 3
+       "fase1": 3
       },
       {
        "id": "HM-7.5",
        "n": "7.5",
        "t": "A pós-modernidade",
-       "provas": 3
+       "fase1": 3
       }
      ]
     },
@@ -1584,7 +1653,7 @@
      "id": "HM-8",
      "n": "8",
      "t": "As relações internacionais no século XXI frente aos novos paradigmas digitais, as redes sociais e as modernas ferramentas tecnológicas de comunicação",
-     "provas": 1
+     "fase1": 1
     }
    ]
   },
@@ -1610,8 +1679,10 @@
        "Teoria das Relações Internacionais"
       ]
      },
-     "provas": 10,
-     "fogo": true
+     "fase1": 8,
+     "fase2": 6,
+     "quente1": true,
+     "quente2": true
     },
     {
      "id": "PI-2",
@@ -1630,8 +1701,9 @@
        "Política Externa Brasileira"
       ]
      },
-     "provas": 7,
-     "fogo": true
+     "fase1": 4,
+     "fase2": 7,
+     "quente2": true
     },
     {
      "id": "PI-3",
@@ -1651,7 +1723,8 @@
        "aulas": [
         401
        ],
-       "provas": 5
+       "fase1": 5,
+       "fase2": 3
       },
       {
        "id": "PI-3.2",
@@ -1660,7 +1733,8 @@
        "aulas": [
         399
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 1
       },
       {
        "id": "PI-3.3",
@@ -1669,8 +1743,9 @@
        "aulas": [
         400
        ],
-       "provas": 9,
-       "fogo": true
+       "fase1": 8,
+       "fase2": 4,
+       "quente1": true
       },
       {
        "id": "PI-3.4",
@@ -1681,7 +1756,8 @@
         401
        ],
        "parcial": "As aulas citam a UNASUL e a IIRSA, mas não aprofundam energia nem defesa.",
-       "provas": 4
+       "fase1": 4,
+       "fase2": 2
       }
      ]
     },
@@ -1695,7 +1771,8 @@
      "apoio": [
       93
      ],
-     "provas": 5
+     "fase1": 5,
+     "fase2": 4
     },
     {
      "id": "PI-5",
@@ -1704,7 +1781,8 @@
      "aulas": [
       396
      ],
-     "provas": 3
+     "fase1": 3,
+     "fase2": 0
     },
     {
      "id": "PI-6",
@@ -1713,8 +1791,10 @@
      "aulas": [
       393
      ],
-     "provas": 8,
-     "fogo": true
+     "fase1": 7,
+     "fase2": 5,
+     "quente1": true,
+     "quente2": true
     },
     {
      "id": "PI-7",
@@ -1724,8 +1804,9 @@
       402,
       403
      ],
-     "provas": 9,
-     "fogo": true
+     "fase1": 8,
+     "fase2": 3,
+     "quente1": true
     },
     {
      "id": "PI-8",
@@ -1734,7 +1815,8 @@
      "aulas": [
       397
      ],
-     "provas": 3
+     "fase1": 3,
+     "fase2": 0
     },
     {
      "id": "PI-9",
@@ -1743,7 +1825,8 @@
      "aulas": [
       398
      ],
-     "provas": 5
+     "fase1": 3,
+     "fase2": 4
     },
     {
      "id": "PI-10",
@@ -1759,7 +1842,10 @@
         395,
         397
        ],
-       "provas": 6
+       "fase1": 6,
+       "fase2": 6,
+       "quente1": true,
+       "quente2": true
       }
      ]
     },
@@ -1776,7 +1862,8 @@
         404,
         405
        ],
-       "provas": 5
+       "fase1": 5,
+       "fase2": 0
       },
       {
        "id": "PI-11.2",
@@ -1785,7 +1872,8 @@
        "aulas": [
         406
        ],
-       "provas": 4
+       "fase1": 2,
+       "fase2": 4
       }
      ]
     },
@@ -1796,7 +1884,8 @@
      "aulas": [
       407
      ],
-     "provas": 2
+     "fase1": 2,
+     "fase2": 1
     },
     {
      "id": "PI-13",
@@ -1817,8 +1906,10 @@
        "aulas": [
         376
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 6,
+       "fase2": 7,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "PI-13.2",
@@ -1827,13 +1918,15 @@
        "aulas": [
         382
        ],
-       "provas": 2
+       "fase1": 0,
+       "fase2": 3
       },
       {
        "id": "PI-13.3",
        "n": "13.3",
        "t": "Pobreza, insegurança alimentar e fome. Ações de combate à fome",
-       "provas": 1
+       "fase1": 1,
+       "fase2": 1
       },
       {
        "id": "PI-13.4",
@@ -1842,8 +1935,9 @@
        "aulas": [
         382
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 7,
+       "fase2": 4,
+       "quente1": true
       },
       {
        "id": "PI-13.5",
@@ -1853,7 +1947,8 @@
         357
        ],
        "parcial": "A aula trata do mar; o espaço e a Antártida ficam de fora.",
-       "provas": 3
+       "fase1": 2,
+       "fase2": 3
       },
       {
        "id": "PI-13.6",
@@ -1863,7 +1958,8 @@
         383
        ],
        "parcial": "A aula trata de direitos humanos; gênero, raça e religião aparecem só de passagem.",
-       "provas": 4
+       "fase1": 4,
+       "fase2": 1
       },
       {
        "id": "PI-13.7",
@@ -1876,7 +1972,8 @@
         330,
         331
        ],
-       "provas": 1
+       "fase1": 1,
+       "fase2": 0
       },
       {
        "id": "PI-13.8",
@@ -1886,7 +1983,10 @@
         384,
         385
        ],
-       "provas": 6
+       "fase1": 6,
+       "fase2": 5,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "PI-13.9",
@@ -1895,7 +1995,8 @@
        "aulas": [
         386
        ],
-       "provas": 3
+       "fase1": 3,
+       "fase2": 2
       },
       {
        "id": "PI-13.10",
@@ -1904,7 +2005,8 @@
        "aulas": [
         381
        ],
-       "provas": 5
+       "fase1": 3,
+       "fase2": 4
       },
       {
        "id": "PI-13.11",
@@ -1914,7 +2016,8 @@
         370,
         371
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 0
       },
       {
        "id": "PI-13.12",
@@ -1923,7 +2026,8 @@
        "aulas": [
         379
        ],
-       "provas": 3
+       "fase1": 3,
+       "fase2": 0
       },
       {
        "id": "PI-13.13",
@@ -1932,7 +2036,8 @@
        "aulas": [
         380
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 2
       },
       {
        "id": "PI-13.14",
@@ -1941,7 +2046,8 @@
        "aulas": [
         378
        ],
-       "provas": 4
+       "fase1": 3,
+       "fase2": 3
       },
       {
        "id": "PI-13.15",
@@ -1951,7 +2057,8 @@
         377,
         378
        ],
-       "provas": 6
+       "fase1": 4,
+       "fase2": 4
       }
      ]
     },
@@ -1967,7 +2074,8 @@
        "aulas": [
         407
        ],
-       "provas": 3
+       "fase1": 3,
+       "fase2": 0
       }
      ]
     },
@@ -1980,15 +2088,17 @@
       400
      ],
      "parcial": "As aulas tratam de blocos e acordos; a promoção comercial fica de fora.",
-     "provas": 8,
-     "fogo": true
+     "fase1": 8,
+     "fase2": 3,
+     "quente1": true
     },
     {
      "id": "PI-16",
      "n": "16",
      "t": "A dimensão da segurança na política exterior do Brasil",
-     "provas": 7,
-     "fogo": true
+     "fase1": 6,
+     "fase2": 3,
+     "quente1": true
     },
     {
      "id": "PI-17",
@@ -1999,7 +2109,10 @@
       390,
       395
      ],
-     "provas": 6
+     "fase1": 6,
+     "fase2": 7,
+     "quente1": true,
+     "quente2": true
     },
     {
      "id": "PI-18",
@@ -2012,13 +2125,15 @@
       397
      ],
      "parcial": "A aula trata do Fundo IBAS; o restante da cooperação Sul-Sul fica de fora.",
-     "provas": 4
+     "fase1": 4,
+     "fase2": 3
     },
     {
      "id": "PI-19",
      "n": "19",
      "t": "Cooperação e a diplomacia da saúde",
-     "provas": 1
+     "fase1": 0,
+     "fase2": 1
     }
    ]
   },
@@ -2042,7 +2157,8 @@
        "aulas": [
         322
        ],
-       "provas": 3
+       "fase1": 3,
+       "fase2": 0
       },
       {
        "id": "GEO-1.2",
@@ -2051,7 +2167,8 @@
        "aulas": [
         322
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 1
       },
       {
        "id": "GEO-1.3",
@@ -2061,8 +2178,9 @@
         322,
         323
        ],
-       "provas": 9,
-       "fogo": true
+       "fase1": 9,
+       "fase2": 4,
+       "quente1": true
       }
      ]
     },
@@ -2085,7 +2203,8 @@
         328,
         329
        ],
-       "provas": 3
+       "fase1": 3,
+       "fase2": 4
       },
       {
        "id": "GEO-2.2",
@@ -2095,8 +2214,10 @@
         330,
         331
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 5,
+       "fase2": 6,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "GEO-2.3",
@@ -2106,7 +2227,8 @@
         328,
         329
        ],
-       "provas": 4
+       "fase1": 4,
+       "fase2": 5
       }
      ]
     },
@@ -2129,7 +2251,10 @@
         332,
         333
        ],
-       "provas": 6
+       "fase1": 5,
+       "fase2": 6,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "GEO-3.2",
@@ -2142,7 +2267,8 @@
         399,
         402
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 2
       },
       {
        "id": "GEO-3.3",
@@ -2154,7 +2280,9 @@
         337,
         338
        ],
-       "provas": 4
+       "fase1": 3,
+       "fase2": 8,
+       "quente2": true
       },
       {
        "id": "GEO-3.4",
@@ -2169,7 +2297,9 @@
         350,
         351
        ],
-       "provas": 3
+       "fase1": 3,
+       "fase2": 6,
+       "quente2": true
       }
      ]
     },
@@ -2191,7 +2321,8 @@
        "aulas": [
         339
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 1
       },
       {
        "id": "GEO-4.2",
@@ -2200,8 +2331,9 @@
        "aulas": [
         340
        ],
-       "provas": 10,
-       "fogo": true
+       "fase1": 10,
+       "fase2": 4,
+       "quente1": true
       },
       {
        "id": "GEO-4.3",
@@ -2210,7 +2342,8 @@
        "aulas": [
         341
        ],
-       "provas": 5
+       "fase1": 4,
+       "fase2": 4
       }
      ]
     },
@@ -2233,7 +2366,8 @@
         324,
         325
        ],
-       "provas": 3
+       "fase1": 2,
+       "fase2": 3
       },
       {
        "id": "GEO-5.2",
@@ -2243,7 +2377,8 @@
         324,
         325
        ],
-       "provas": 4
+       "fase1": 3,
+       "fase2": 2
       },
       {
        "id": "GEO-5.3",
@@ -2252,7 +2387,8 @@
        "aulas": [
         327
        ],
-       "provas": 6
+       "fase1": 3,
+       "fase2": 4
       },
       {
        "id": "GEO-5.4",
@@ -2261,7 +2397,8 @@
        "aulas": [
         326
        ],
-       "provas": 4
+       "fase1": 2,
+       "fase2": 2
       }
      ]
     },
@@ -2284,7 +2421,9 @@
         342,
         343
        ],
-       "provas": 5
+       "fase1": 5,
+       "fase2": 5,
+       "quente1": true
       },
       {
        "id": "GEO-6.2",
@@ -2293,7 +2432,10 @@
        "aulas": [
         344
        ],
-       "provas": 6
+       "fase1": 5,
+       "fase2": 8,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "GEO-6.3",
@@ -2303,7 +2445,8 @@
         342,
         345
        ],
-       "provas": 3
+       "fase1": 2,
+       "fase2": 3
       }
      ]
     },
@@ -2329,7 +2472,8 @@
         347,
         382
        ],
-       "provas": 4
+       "fase1": 3,
+       "fase2": 4
       },
       {
        "id": "GEO-7.2",
@@ -2341,8 +2485,9 @@
        "apoio": [
         350
        ],
-       "provas": 8,
-       "fogo": true
+       "fase1": 3,
+       "fase2": 7,
+       "quente2": true
       },
       {
        "id": "GEO-7.3",
@@ -2351,8 +2496,9 @@
        "aulas": [
         349
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 3,
+       "fase2": 8,
+       "quente2": true
       }
      ]
     }
@@ -2389,7 +2535,8 @@
          "aulas": [
           278
          ],
-         "provas": 3
+         "fase1": 3,
+         "fase2": 1
         },
         {
          "id": "ECO-1.1.2",
@@ -2398,7 +2545,8 @@
          "aulas": [
           278
          ],
-         "provas": 3
+         "fase1": 2,
+         "fase2": 1
         },
         {
          "id": "ECO-1.1.3",
@@ -2407,7 +2555,8 @@
          "aulas": [
           278
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         },
         {
          "id": "ECO-1.1.4",
@@ -2416,8 +2565,9 @@
          "aulas": [
           277
          ],
-         "provas": 5,
-         "fogo": true
+         "fase1": 4,
+         "fase2": 3,
+         "quente1": true
         }
        ]
       },
@@ -2433,7 +2583,8 @@
          "aulas": [
           279
          ],
-         "provas": 2
+         "fase1": 0,
+         "fase2": 2
         },
         {
          "id": "ECO-1.2.2",
@@ -2443,7 +2594,9 @@
           279,
           280
          ],
-         "provas": 3
+         "fase1": 0,
+         "fase2": 4,
+         "quente2": true
         },
         {
          "id": "ECO-1.2.3",
@@ -2452,7 +2605,8 @@
          "aulas": [
           277
          ],
-         "provas": 3
+         "fase1": 3,
+         "fase2": 3
         }
        ]
       },
@@ -2470,8 +2624,10 @@
           282,
           283
          ],
-         "provas": 6,
-         "fogo": true
+         "fase1": 4,
+         "fase2": 8,
+         "quente1": true,
+         "quente2": true
         },
         {
          "id": "ECO-1.3.2",
@@ -2482,7 +2638,9 @@
           282,
           283
          ],
-         "provas": 2
+         "fase1": 1,
+         "fase2": 4,
+         "quente2": true
         },
         {
          "id": "ECO-1.3.3",
@@ -2492,7 +2650,8 @@
           276,
           278
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-1.3.4",
@@ -2501,7 +2660,8 @@
          "aulas": [
           276
          ],
-         "provas": 2
+         "fase1": 1,
+         "fase2": 1
         },
         {
          "id": "ECO-1.3.5",
@@ -2510,7 +2670,8 @@
          "aulas": [
           276
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-1.3.6",
@@ -2519,7 +2680,8 @@
          "aulas": [
           276
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-1.3.7",
@@ -2528,7 +2690,8 @@
          "aulas": [
           276
          ],
-         "provas": 2
+         "fase1": 2,
+         "fase2": 0
         }
        ]
       }
@@ -2558,7 +2721,8 @@
          "aulas": [
           284
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         },
         {
          "id": "ECO-2.1.2",
@@ -2567,7 +2731,8 @@
          "aulas": [
           287
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 2
         },
         {
          "id": "ECO-2.1.3",
@@ -2576,7 +2741,8 @@
          "aulas": [
           287
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 1
         },
         {
          "id": "ECO-2.1.4",
@@ -2585,7 +2751,8 @@
          "aulas": [
           284
          ],
-         "provas": 2
+         "fase1": 2,
+         "fase2": 3
         }
        ]
       },
@@ -2601,7 +2768,8 @@
          "aulas": [
           292
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-2.2.2",
@@ -2610,8 +2778,9 @@
          "aulas": [
           292
          ],
-         "provas": 6,
-         "fogo": true
+         "fase1": 3,
+         "fase2": 7,
+         "quente2": true
         },
         {
          "id": "ECO-2.2.3",
@@ -2621,13 +2790,15 @@
           292
          ],
          "parcial": "A aula trata das reservas internacionais; os outros indicadores ficam de fora.",
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         },
         {
          "id": "ECO-2.2.4",
          "n": "2.2.4",
          "t": "Indicadores de Solvência Externa",
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         }
        ]
       },
@@ -2643,7 +2814,8 @@
          "aulas": [
           290
          ],
-         "provas": 1
+         "fase1": 0,
+         "fase2": 1
         },
         {
          "id": "ECO-2.3.2",
@@ -2655,7 +2827,8 @@
          "apoio": [
           320
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-2.3.3",
@@ -2664,7 +2837,8 @@
          "aulas": [
           290
          ],
-         "provas": 2
+         "fase1": 1,
+         "fase2": 1
         },
         {
          "id": "ECO-2.3.4",
@@ -2673,7 +2847,8 @@
          "aulas": [
           291
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-2.3.5",
@@ -2685,7 +2860,8 @@
          "apoio": [
           320
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-2.3.6",
@@ -2695,7 +2871,8 @@
           287,
           290
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         },
         {
          "id": "ECO-2.3.7",
@@ -2704,7 +2881,8 @@
          "aulas": [
           290
          ],
-         "provas": 3
+         "fase1": 2,
+         "fase2": 3
         },
         {
          "id": "ECO-2.3.8",
@@ -2717,7 +2895,8 @@
           294
          ],
          "parcial": "A aula cita a emissão de moeda para pagar a dívida, sem aprofundar.",
-         "provas": 0
+         "fase1": 0,
+         "fase2": 1
         },
         {
          "id": "ECO-2.3.9",
@@ -2727,7 +2906,8 @@
           284,
           287
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 1
         }
        ]
       },
@@ -2738,8 +2918,9 @@
        "aulas": [
         294
        ],
-       "provas": 4,
-       "fogo": true
+       "fase1": 4,
+       "fase2": 1,
+       "quente1": true
       },
       {
        "id": "ECO-2.5",
@@ -2753,7 +2934,8 @@
          "aulas": [
           288
          ],
-         "provas": 2
+         "fase1": 2,
+         "fase2": 2
         },
         {
          "id": "ECO-2.5.2",
@@ -2762,7 +2944,8 @@
          "aulas": [
           288
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 2
         },
         {
          "id": "ECO-2.5.3",
@@ -2772,7 +2955,8 @@
           288,
           289
          ],
-         "provas": 3
+         "fase1": 3,
+         "fase2": 1
         },
         {
          "id": "ECO-2.5.4",
@@ -2781,7 +2965,8 @@
          "aulas": [
           289
          ],
-         "provas": 2
+         "fase1": 2,
+         "fase2": 0
         },
         {
          "id": "ECO-2.5.5",
@@ -2790,7 +2975,8 @@
          "aulas": [
           289
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 1
         },
         {
          "id": "ECO-2.5.6",
@@ -2799,7 +2985,8 @@
          "aulas": [
           289
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-2.5.7",
@@ -2808,7 +2995,8 @@
          "aulas": [
           289
          ],
-         "provas": 2
+         "fase1": 1,
+         "fase2": 1
         }
        ]
       },
@@ -2825,8 +3013,9 @@
           288,
           289
          ],
-         "provas": 4,
-         "fogo": true
+         "fase1": 4,
+         "fase2": 0,
+         "quente1": true
         },
         {
          "id": "ECO-2.6.2",
@@ -2835,8 +3024,9 @@
          "aulas": [
           289
          ],
-         "provas": 4,
-         "fogo": true
+         "fase1": 3,
+         "fase2": 4,
+         "quente2": true
         },
         {
          "id": "ECO-2.6.3",
@@ -2845,8 +3035,8 @@
          "aulas": [
           289
          ],
-         "provas": 4,
-         "fogo": true
+         "fase1": 3,
+         "fase2": 2
         },
         {
          "id": "ECO-2.6.4",
@@ -2855,14 +3045,16 @@
          "aulas": [
           289
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 1
         },
         {
          "id": "ECO-2.6.5",
          "n": "2.6.5",
          "t": "Conceitos Básicos da Regulação e Supervisão do Sistema bancário, financeiro e do Mercado de Capitais",
-         "provas": 4,
-         "fogo": true
+         "fase1": 4,
+         "fase2": 2,
+         "quente1": true
         }
        ]
       },
@@ -2878,7 +3070,8 @@
          "aulas": [
           291
          ],
-         "provas": 3
+         "fase1": 3,
+         "fase2": 2
         },
         {
          "id": "ECO-2.7.2",
@@ -2887,7 +3080,8 @@
          "aulas": [
           291
          ],
-         "provas": 3
+         "fase1": 3,
+         "fase2": 0
         }
        ]
       },
@@ -2903,7 +3097,8 @@
          "aulas": [
           291
          ],
-         "provas": 2
+         "fase1": 2,
+         "fase2": 0
         },
         {
          "id": "ECO-2.8.2",
@@ -2912,7 +3107,8 @@
          "aulas": [
           291
          ],
-         "provas": 2
+         "fase1": 2,
+         "fase2": 0
         },
         {
          "id": "ECO-2.8.3",
@@ -2922,7 +3118,8 @@
           287,
           291
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 1
         },
         {
          "id": "ECO-2.8.4",
@@ -2931,7 +3128,8 @@
          "aulas": [
           291
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         },
         {
          "id": "ECO-2.8.5",
@@ -2940,7 +3138,8 @@
          "aulas": [
           291
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         }
        ]
       }
@@ -2970,20 +3169,25 @@
           286
          ],
          "parcial": "A aula trata das teorias clássicas; as neoclássicas e as contemporâneas ficam de fora.",
-         "provas": 6,
-         "fogo": true
+         "fase1": 5,
+         "fase2": 5,
+         "quente1": true,
+         "quente2": true
         },
         {
          "id": "ECO-3.1.2",
          "n": "3.1.2",
          "t": "O comércio intrafirma e intra-setorial",
-         "provas": 3
+         "fase1": 0,
+         "fase2": 4,
+         "quente2": true
         },
         {
          "id": "ECO-3.1.3",
          "n": "3.1.3",
          "t": "O papel das economias de escala e da concorrência imperfeita para o comércio internacional",
-         "provas": 2
+         "fase1": 0,
+         "fase2": 2
         },
         {
          "id": "ECO-3.1.4",
@@ -2992,7 +3196,8 @@
          "aulas": [
           286
          ],
-         "provas": 3
+         "fase1": 3,
+         "fase2": 3
         },
         {
          "id": "ECO-3.1.5",
@@ -3001,7 +3206,8 @@
          "aulas": [
           286
          ],
-         "provas": 2
+         "fase1": 2,
+         "fase2": 2
         }
        ]
       },
@@ -3017,8 +3223,8 @@
          "aulas": [
           295
          ],
-         "provas": 4,
-         "fogo": true
+         "fase1": 2,
+         "fase2": 3
         },
         {
          "id": "ECO-3.2.2",
@@ -3027,8 +3233,10 @@
          "aulas": [
           293
          ],
-         "provas": 5,
-         "fogo": true
+         "fase1": 5,
+         "fase2": 4,
+         "quente1": true,
+         "quente2": true
         },
         {
          "id": "ECO-3.2.3",
@@ -3038,7 +3246,8 @@
           293
          ],
          "parcial": "A aula cita o câmbio real só de passagem.",
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         },
         {
          "id": "ECO-3.2.4",
@@ -3047,7 +3256,8 @@
          "aulas": [
           293
          ],
-         "provas": 2
+         "fase1": 2,
+         "fase2": 3
         },
         {
          "id": "ECO-3.2.5",
@@ -3057,7 +3267,8 @@
           292,
           295
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-3.2.6",
@@ -3067,7 +3278,8 @@
           293,
           294
          ],
-         "provas": 3
+         "fase1": 2,
+         "fase2": 2
         }
        ]
       },
@@ -3078,8 +3290,10 @@
        "aulas": [
         285
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 4,
+       "fase2": 6,
+       "quente1": true,
+       "quente2": true
       }
      ]
     },
@@ -3106,7 +3320,8 @@
          "aulas": [
           296
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         }
        ]
       },
@@ -3122,7 +3337,8 @@
          "aulas": [
           297
          ],
-         "provas": 3
+         "fase1": 3,
+         "fase2": 2
         },
         {
          "id": "ECO-4.2.2",
@@ -3131,7 +3347,8 @@
          "aulas": [
           297
          ],
-         "provas": 3
+         "fase1": 3,
+         "fase2": 2
         },
         {
          "id": "ECO-4.2.3",
@@ -3141,7 +3358,8 @@
           296,
           297
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 1
         }
        ]
       },
@@ -3157,7 +3375,8 @@
          "aulas": [
           298
          ],
-         "provas": 3
+         "fase1": 3,
+         "fase2": 2
         },
         {
          "id": "ECO-4.3.2",
@@ -3167,7 +3386,8 @@
           298,
           299
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         }
        ]
       },
@@ -3183,7 +3403,8 @@
          "aulas": [
           299
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         },
         {
          "id": "ECO-4.4.2",
@@ -3192,8 +3413,9 @@
          "aulas": [
           299
          ],
-         "provas": 5,
-         "fogo": true
+         "fase1": 5,
+         "fase2": 0,
+         "quente1": true
         },
         {
          "id": "ECO-4.4.3",
@@ -3202,7 +3424,9 @@
          "aulas": [
           299
          ],
-         "provas": 1
+         "fase1": 0,
+         "fase2": 4,
+         "quente2": true
         }
        ]
       },
@@ -3218,7 +3442,8 @@
          "aulas": [
           300
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         },
         {
          "id": "ECO-4.5.2",
@@ -3227,7 +3452,8 @@
          "aulas": [
           300
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         },
         {
          "id": "ECO-4.5.3",
@@ -3236,8 +3462,9 @@
          "aulas": [
           300
          ],
-         "provas": 5,
-         "fogo": true
+         "fase1": 1,
+         "fase2": 5,
+         "quente2": true
         },
         {
          "id": "ECO-4.5.4",
@@ -3247,7 +3474,8 @@
           300,
           301
          ],
-         "provas": 1
+         "fase1": 0,
+         "fase2": 1
         }
        ]
       },
@@ -3263,8 +3491,8 @@
          "aulas": [
           301
          ],
-         "provas": 4,
-         "fogo": true
+         "fase1": 3,
+         "fase2": 1
         },
         {
          "id": "ECO-4.6.2",
@@ -3276,7 +3504,8 @@
          "apoio": [
           302
          ],
-         "provas": 0
+         "fase1": 0,
+         "fase2": 0
         }
        ]
       },
@@ -3287,7 +3516,8 @@
        "aulas": [
         302
        ],
-       "provas": 3
+       "fase1": 2,
+       "fase2": 2
       },
       {
        "id": "ECO-4.8",
@@ -3302,7 +3532,8 @@
           302,
           303
          ],
-         "provas": 2
+         "fase1": 0,
+         "fase2": 2
         },
         {
          "id": "ECO-4.8.2",
@@ -3311,8 +3542,9 @@
          "aulas": [
           303
          ],
-         "provas": 6,
-         "fogo": true
+         "fase1": 5,
+         "fase2": 1,
+         "quente1": true
         },
         {
          "id": "ECO-4.8.3",
@@ -3321,7 +3553,8 @@
          "aulas": [
           303
          ],
-         "provas": 2
+         "fase1": 2,
+         "fase2": 0
         }
        ]
       },
@@ -3337,7 +3570,8 @@
          "aulas": [
           304
          ],
-         "provas": 1
+         "fase1": 1,
+         "fase2": 0
         },
         {
          "id": "ECO-4.9.2",
@@ -3347,7 +3581,8 @@
           304,
           305
          ],
-         "provas": 3
+         "fase1": 2,
+         "fase2": 2
         }
        ]
       }
@@ -3357,7 +3592,8 @@
      "id": "ECO-5",
      "n": "5",
      "t": "Bancos digitais, meios de pagamento e os desafios da transição do “dinheiro de plástico” para o “dinheiro digital” na economia do século XXI",
-     "provas": 2
+     "fase1": 2,
+     "fase2": 0
     }
    ]
   },
@@ -3392,7 +3628,8 @@
        "aulas": [
         306
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 2
       },
       {
        "id": "DIR-2",
@@ -3401,7 +3638,8 @@
        "aulas": [
         307
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 0
       },
       {
        "id": "DIR-3",
@@ -3411,7 +3649,9 @@
         308,
         309
        ],
-       "provas": 5
+       "fase1": 5,
+       "fase2": 1,
+       "quente1": true
       },
       {
        "id": "DIR-4",
@@ -3420,7 +3660,8 @@
        "aulas": [
         310
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 1
       },
       {
        "id": "DIR-5",
@@ -3429,7 +3670,8 @@
        "aulas": [
         311
        ],
-       "provas": 0
+       "fase1": 0,
+       "fase2": 0
       },
       {
        "id": "DIR-6",
@@ -3438,7 +3680,8 @@
        "aulas": [
         312
        ],
-       "provas": 4
+       "fase1": 4,
+       "fase2": 1
       },
       {
        "id": "DIR-7",
@@ -3448,7 +3691,8 @@
         313
        ],
        "parcial": "A aula de direitos fundamentais resume as fases do processo legislativo; falta estudar cada espécie normativa.",
-       "provas": 3
+       "fase1": 3,
+       "fase2": 0
       },
       {
        "id": "DIR-8",
@@ -3457,8 +3701,8 @@
        "aulas": [
         313
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 4,
+       "fase2": 4
       },
       {
        "id": "DIR-9",
@@ -3468,7 +3712,8 @@
         314,
         315
        ],
-       "provas": 3
+       "fase1": 2,
+       "fase2": 1
       },
       {
        "id": "DIR-10",
@@ -3477,7 +3722,8 @@
        "aulas": [
         316
        ],
-       "provas": 1
+       "fase1": 1,
+       "fase2": 0
       },
       {
        "id": "DIR-11",
@@ -3486,7 +3732,8 @@
        "aulas": [
         317
        ],
-       "provas": 4
+       "fase1": 4,
+       "fase2": 1
       },
       {
        "id": "DIR-12",
@@ -3496,7 +3743,8 @@
         318
        ],
        "parcial": "A improbidade administrativa é só citada na aula.",
-       "provas": 3
+       "fase1": 3,
+       "fase2": 0
       },
       {
        "id": "DIR-13",
@@ -3505,7 +3753,8 @@
        "aulas": [
         319
        ],
-       "provas": 4
+       "fase1": 4,
+       "fase2": 0
       },
       {
        "id": "DIR-14",
@@ -3514,7 +3763,8 @@
        "aulas": [
         320
        ],
-       "provas": 1
+       "fase1": 1,
+       "fase2": 0
       }
      ]
     },
@@ -3541,14 +3791,17 @@
        "aulas": [
         352
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 5,
+       "fase2": 11,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "DIR-16",
        "n": "16",
        "t": "Princípios que regem o Brasil nas relações internacionais (art. 4º CF/1988)",
-       "provas": 5
+       "fase1": 4,
+       "fase2": 3
       },
       {
        "id": "DIR-17",
@@ -3557,7 +3810,8 @@
        "aulas": [
         321
        ],
-       "provas": 1
+       "fase1": 1,
+       "fase2": 2
       },
       {
        "id": "DIR-18",
@@ -3567,7 +3821,8 @@
         356,
         357
        ],
-       "provas": 3
+       "fase1": 3,
+       "fase2": 4
       },
       {
        "id": "DIR-19",
@@ -3582,7 +3837,8 @@
         67
        ],
        "parcial": "A aula trata do território no Direito; a formação do território brasileiro está nas aulas de História do Brasil.",
-       "provas": 2
+       "fase1": 1,
+       "fase2": 1
       },
       {
        "id": "DIR-20",
@@ -3591,7 +3847,9 @@
        "aulas": [
         358
        ],
-       "provas": 4
+       "fase1": 2,
+       "fase2": 6,
+       "quente2": true
       },
       {
        "id": "DIR-21",
@@ -3602,8 +3860,10 @@
         363,
         364
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 5,
+       "fase2": 5,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "DIR-22",
@@ -3612,7 +3872,8 @@
        "aulas": [
         360
        ],
-       "provas": 2
+       "fase1": 0,
+       "fase2": 2
       },
       {
        "id": "DIR-23",
@@ -3627,8 +3888,10 @@
         352,
         356
        ],
-       "provas": 10,
-       "fogo": true
+       "fase1": 8,
+       "fase2": 9,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "DIR-24",
@@ -3638,8 +3901,10 @@
         365,
         366
        ],
-       "provas": 9,
-       "fogo": true
+       "fase1": 8,
+       "fase2": 10,
+       "quente1": true,
+       "quente2": true
       },
       {
        "id": "DIR-25",
@@ -3652,7 +3917,9 @@
         376,
         407
        ],
-       "provas": 3
+       "fase1": 3,
+       "fase2": 5,
+       "quente2": true
       },
       {
        "id": "DIR-26",
@@ -3662,7 +3929,9 @@
         374,
         399
        ],
-       "provas": 4
+       "fase1": 3,
+       "fase2": 6,
+       "quente2": true
       },
       {
        "id": "DIR-27",
@@ -3677,7 +3946,9 @@
         379,
         381
        ],
-       "provas": 3
+       "fase1": 1,
+       "fase2": 5,
+       "quente2": true
       },
       {
        "id": "DIR-28",
@@ -3689,8 +3960,9 @@
        "apoio": [
         383
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 6,
+       "fase2": 4,
+       "quente1": true
       },
       {
        "id": "DIR-29",
@@ -3700,7 +3972,9 @@
         370,
         371
        ],
-       "provas": 4
+       "fase1": 2,
+       "fase2": 6,
+       "quente2": true
       },
       {
        "id": "DIR-30",
@@ -3710,8 +3984,8 @@
         370,
         371
        ],
-       "provas": 6,
-       "fogo": true
+       "fase1": 4,
+       "fase2": 4
       },
       {
        "id": "DIR-31",
@@ -3720,7 +3994,9 @@
        "aulas": [
         373
        ],
-       "provas": 3
+       "fase1": 3,
+       "fase2": 5,
+       "quente2": true
       },
       {
        "id": "DIR-32",
@@ -3730,8 +4006,9 @@
         357,
         361
        ],
-       "provas": 7,
-       "fogo": true
+       "fase1": 7,
+       "fase2": 2,
+       "quente1": true
       },
       {
        "id": "DIR-33",
@@ -3740,7 +4017,8 @@
        "aulas": [
         374
        ],
-       "provas": 2
+       "fase1": 2,
+       "fase2": 0
       },
       {
        "id": "DIR-34",
@@ -3750,13 +4028,15 @@
         357
        ],
        "parcial": "A aula trata do alto-mar e dos fundos marinhos; o espaço e a Antártida ficam de fora.",
-       "provas": 2
+       "fase1": 2,
+       "fase2": 1
       },
       {
        "id": "DIR-35",
        "n": "35",
        "t": "Cooperação Jurídica internacional. Matéria penal e cível. Regimes vigentes no direito brasileiro",
-       "provas": 1
+       "fase1": 1,
+       "fase2": 3
       }
      ]
     }
@@ -3913,25 +4193,63 @@
   }
  ],
  "incidencia": {
-  "provas": [
-   2016,
-   2017,
-   2018,
-   2019,
-   2020,
-   2022,
-   2023,
-   2024,
-   2025,
-   2026
-  ],
-  "cortes": {
-   "HB": 6,
-   "HM": 6,
-   "PI": 7,
-   "GEO": 7,
-   "ECO": 4,
-   "DIR": 6
+  "fase1": {
+   "provas": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cortes": {
+    "HB": 5,
+    "HM": 5,
+    "PI": 6,
+    "GEO": 5,
+    "ECO": 4,
+    "DIR": 5
+   }
+  },
+  "fase2": {
+   "provas": [
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cortes": {
+    "HB": 4,
+    "PI": 5,
+    "GEO": 6,
+    "ECO": 4,
+    "DIR": 5
+   },
+   "semProva": {
+    "ECO": [
+     2012
+    ]
+   }
   }
  }
 }

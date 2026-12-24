@@ -4,14 +4,15 @@
    o cobrem). Regra do check: o tópico se marca sozinho quando todas as aulas
    ligadas a ele foram vistas; o check ou o desmarcar feito à mão sempre vale
    mais. Tópico "parcial" (a aula cobre só um pedaço) espera o check à mão.
-   Foguinho: "provas" diz em quantas das 10 últimas provas (1ª ou 2ª fase) o
-   tópico caiu e "fogo" marca os que passaram do corte da matéria; a contagem,
+   Foguinhos: "fase1" e "fase2" dizem em quantas provas de cada fase o tópico
+   caiu (10 últimas na 1ª fase, 20 últimas na 2ª); "quente1" (vermelho) e
+   "quente2" (azul) marcam os que passaram do corte da matéria. A contagem,
    questão por questão, está em data/edital-incidencia.json. Uma aula leva o
-   foguinho quando cobre ao menos um desses tópicos.
+   foguinho de cada cor quando cobre ao menos um tópico daquela cor.
    Carregado depois de app.js.
    ============================================================ */
 var ED_ABERTAS_KEY = 'eduflow.edital.abertas.v1';
-var ED_FILTROS = [['todos', 'Todos'], ['quentes', 'Mais cobrados'], ['falta', 'Falta estudar'], ['andamento', 'Em andamento'], ['semaula', 'Sem aula no Barão'], ['feitos', 'Estudados']];
+var ED_FILTROS = [['todos', 'Todos'], ['quente1', 'Mais cobrados na 1ª fase'], ['quente2', 'Mais cobrados na 2ª fase'], ['quentes', 'Nas duas fases'], ['falta', 'Falta estudar'], ['andamento', 'Em andamento'], ['semaula', 'Sem aula no Barão'], ['feitos', 'Estudados']];
 var _ed = { programa: null, dados: null, filtro: 'todos', abertas: null, scroll: 0 };
 
 /* ---------- contas (sem tela) ---------- */
@@ -29,14 +30,14 @@ function edEstado(topico, dados) {
 }
 
 function edResumo(itens, dados) {
-    var r = { total: 0, feitos: 0, andamento: 0, semAula: 0, quentes: 0, quentesFeitos: 0 };
+    var r = { total: 0, feitos: 0, andamento: 0, semAula: 0, quente1: 0, quente1Feitos: 0, quente2: 0, quente2Feitos: 0 };
     edFolhas(itens).forEach(function(t) {
         var e = edEstado(t, dados);
         r.total++;
         if (e.feito) r.feitos++;
         if (e.andamento) r.andamento++;
         if (e.semAula) r.semAula++;
-        if (t.fogo) { r.quentes++; if (e.feito) r.quentesFeitos++; }
+        ['quente1', 'quente2'].forEach(function(q) { if (t[q]) { r[q]++; if (e.feito) r[q + 'Feitos']++; } });
     });
     r.pct = r.total ? Math.round(r.feitos / r.total * 100) : 0;
     return r;
@@ -54,7 +55,8 @@ function edNovoManual(estado) {
 }
 
 function edPassaFiltro(estado, filtro, topico) {
-    if (filtro === 'quentes') return !!topico.fogo;
+    if (filtro === 'quente1' || filtro === 'quente2') return !!topico[filtro];
+    if (filtro === 'quentes') return !!(topico.quente1 && topico.quente2);
     if (filtro === 'falta') return !estado.feito;
     if (filtro === 'andamento') return estado.andamento;
     if (filtro === 'semaula') return estado.semAula;
@@ -71,15 +73,22 @@ function edTopicosDaAula(programa, aulaId) {
     return out;
 }
 
-// Aulas com foguinho: { id da aula: tópicos mais cobrados que ela cobre, do mais ao menos cobrado }.
+// Aulas com foguinho: { id da aula: { quente1: [tópicos], quente2: [tópicos] } }, do mais ao menos cobrado.
 function edAulasQuentes(programa) {
     var out = {};
     programa.materias.forEach(function(m) {
         edFolhas(m.itens).forEach(function(t) {
-            if (t.fogo) (t.aulas || []).forEach(function(id) { (out[id] = out[id] || []).push(t); });
+            if (t.quente1 || t.quente2) (t.aulas || []).forEach(function(id) {
+                var a = out[id] = out[id] || { quente1: [], quente2: [] };
+                if (t.quente1) a.quente1.push(t);
+                if (t.quente2) a.quente2.push(t);
+            });
         });
     });
-    Object.keys(out).forEach(function(id) { out[id].sort(function(a, b) { return b.provas - a.provas; }); });
+    Object.keys(out).forEach(function(id) {
+        out[id].quente1.sort(function(a, b) { return b.fase1 - a.fase1; });
+        out[id].quente2.sort(function(a, b) { return b.fase2 - a.fase2; });
+    });
     return out;
 }
 
@@ -131,24 +140,40 @@ function edDesenhar() {
     if (!area) return;
     area.innerHTML = '<div id="ed-geral">' + edGeralHtml() + '</div>' +
         '<div class="ed-filtros" role="group" aria-label="Mostrar">' + ED_FILTROS.map(function(f) {
-            return '<button type="button" class="tt-tab' + (_ed.filtro === f[0] ? ' active' : '') + '" aria-pressed="' + (_ed.filtro === f[0]) + '" onclick="edFiltrar(\'' + f[0] + '\')">' + f[1] + '</button>';
-        }).join('') + '</div>' +
+            return '<button type="button" class="tt-tab' + (_ed.filtro === f[0] ? ' active' : '') + '" aria-pressed="' + (_ed.filtro === f[0]) + '" onclick="edFiltrar(\'' + f[0] + '\')">' + (f[0] === 'quente1' || f[0] === 'quentes' ? edFogoIcone(1) + ' ' : '') + (f[0] === 'quente2' || f[0] === 'quentes' ? edFogoIcone(2) + ' ' : '') + f[1] + '</button>';
+        }).join('') + '</div>' + edLegendaHtml() +
         (_ed.dados.guardaChecks === false ? '<p class="ed-aviso"><i class="fas fa-circle-info"></i> Os checks à mão ainda não são guardados aqui; os das aulas já contam.</p>' : '') +
         '<div id="ed-materias">' + _ed.programa.materias.map(edMateriaHtml).join('') + '</div>' +
         '<p class="ed-fonte">' + escapeHtml(_ed.programa.fonte) + ' Monitorias e aulas de revisão são reforço e não contam para o check.</p>' +
-        '<p class="ed-fonte">' + edFogoIcone() + ' ' + escapeHtml(edRegraFogo(_ed.programa.incidencia)) + '</p>';
+        '<p class="ed-fonte">' + edRegraFogoHtml(_ed.programa.incidencia) + '</p>';
 }
 
-function edFogoIcone() { return '<i class="fas fa-fire ed-fogo" aria-hidden="true"></i>'; }
+function edFogoIcone(fase) { return '<i class="fas fa-fire ed-fogo f' + fase + '" aria-hidden="true"></i>'; }
+
+function edFaseHtml(fase, n, total) {
+    return '<span class="ed-quente f' + fase + '">' + edFogoIcone(fase) + ' ' + fase + 'ª fase: ' + n + ' de ' + total + '</span>';
+}
+
+// Economia tem uma prova da 2ª fase a menos na conta (o caderno de 2012 não pôde ser lido).
+function edTotalFase2(id) {
+    var f = _ed.programa.incidencia.fase2;
+    return f.provas.length - (f.semProva[id.split('-')[0]] || []).length;
+}
 
 function edFogoHtml(t) {
-    return t.fogo ? ' <span class="ed-quente" title="Um dos temas mais cobrados da matéria">' + edFogoIcone() + ' ' + t.provas + ' de 10 provas</span>' : '';
+    return (t.quente1 ? ' ' + edFaseHtml(1, t.fase1, _ed.programa.incidencia.fase1.provas.length) : '') +
+        (t.quente2 ? ' ' + edFaseHtml(2, t.fase2, edTotalFase2(t.id)) : '');
 }
 
-function edRegraFogo(inc) {
-    var c = inc.cortes;
-    return 'Foguinho: tópico cobrado, na 1ª ou na 2ª fase, em pelo menos ' + c.HB + ' das 10 últimas provas (2016 a 2026). Em Política Internacional e Geografia o corte é ' + c.PI +
-        '; em Economia, que tem tópicos bem menores, ' + c.ECO + '. Em Português, marca o tema com quase metade dos itens. Línguas estrangeiras não têm, porque o edital só lista as partes da prova. A 2ª fase de 2026 ainda não entrou.';
+function edLegendaHtml() {
+    return '<p class="ed-legenda"><span>' + edFogoIcone(1) + ' cai muito na 1ª fase</span><span>' + edFogoIcone(2) + ' cai muito na 2ª fase</span><span>' + edFogoIcone(1) + edFogoIcone(2) + ' nas duas</span></p>';
+}
+
+function edRegraFogoHtml(inc) {
+    var a = inc.fase1.cortes, b = inc.fase2.cortes;
+    return edFogoIcone(1) + ' caiu em pelo menos ' + a.HB + ' das 10 últimas provas da 1ª fase, de 2016 a 2026 (' + a.PI + ' em Política Internacional e ' + a.ECO + ' em Economia). ' +
+        edFogoIcone(2) + ' caiu em pelo menos ' + b.PI + ' das 20 últimas provas da 2ª fase, de 2006 a 2026 (' + b.GEO + ' em Geografia, ' + b.HB + ' em História do Brasil e Economia; falta a prova de Economia de 2012). ' +
+        'História Mundial não tem 2ª fase. Em Português, valem a interpretação de texto na 1ª fase e a redação na 2ª. Línguas estrangeiras não têm foguinho, porque o edital só lista as partes da prova.';
 }
 
 function edGeralHtml() {
@@ -159,7 +184,7 @@ function edGeralHtml() {
             '<span class="ed-barra"><span style="width:' + r.pct + '%"></span></span><span class="ed-mini-pct">' + (m.foraDaConta ? 'fora da conta' : r.pct + '%') + '</span></button>';
     }).join('');
     return '<div class="card ed-geral"><div class="ed-geral-num"><div class="ed-pct">' + g.pct + '%</div><div class="ed-pct-leg">do edital estudado</div>' +
-        '<p><strong>' + g.feitos + '</strong> de ' + g.total + ' tópicos</p><p>' + g.andamento + ' em andamento</p><p>' + g.semAula + ' sem aula no Barão</p><p>' + edFogoIcone() + ' ' + g.quentesFeitos + ' de ' + g.quentes + ' mais cobrados</p></div>' +
+        '<p><strong>' + g.feitos + '</strong> de ' + g.total + ' tópicos</p><p>' + g.andamento + ' em andamento</p><p>' + g.semAula + ' sem aula no Barão</p><p>' + edFogoIcone(1) + ' ' + g.quente1Feitos + ' de ' + g.quente1 + ' da 1ª fase</p><p>' + edFogoIcone(2) + ' ' + g.quente2Feitos + ' de ' + g.quente2 + ' da 2ª fase</p></div>' +
         '<div class="ed-geral-mats">' + linhas + '</div></div>';
 }
 
@@ -308,14 +333,18 @@ function edMountAulas() {
     var linhas = document.querySelectorAll('.lesson-item[data-aula]');
     if (!linhas.length) return;
     edPrograma().then(function(programa) {
-        var quentes = edAulasQuentes(programa);
+        var quentes = edAulasQuentes(programa), algum = false;
         Array.prototype.forEach.call(linhas, function(el) {
-            var ts = quentes[el.getAttribute('data-aula')];
-            if (!ts || el.querySelector('.ed-fogo')) return;
-            el.querySelector('.lesson-title').insertAdjacentHTML('afterbegin', edFogoIcone() + ' ');
-            el.querySelector('.lesson-meta').insertAdjacentHTML('beforeend', ' &middot; <span class="ed-quente">tema de ' + ts[0].provas + ' das 10 últimas provas</span>');
-            el.title = 'Mais cobrado no edital: ' + ts.map(function(t) { return t.n + ' ' + t.t; }).join('; ');
+            var q = quentes[el.getAttribute('data-aula')];
+            if (!q || el.querySelector('.ed-fogo')) return;
+            algum = true;
+            el.querySelector('.lesson-title').insertAdjacentHTML('afterbegin', (q.quente1.length ? edFogoIcone(1) + ' ' : '') + (q.quente2.length ? edFogoIcone(2) + ' ' : ''));
+            el.querySelector('.lesson-meta').insertAdjacentHTML('beforeend', '<span class="ed-fases">' +
+                (q.quente1.length ? '<span class="ed-quente f1">1ª fase: ' + q.quente1[0].fase1 + ' de ' + programa.incidencia.fase1.provas.length + ' provas</span>' : '') +
+                (q.quente2.length ? '<span class="ed-quente f2">2ª fase: ' + q.quente2[0].fase2 + ' de ' + edTotalFase2(q.quente2[0].id) + ' provas</span>' : '') + '</span>');
+            el.title = 'Mais cobrado no edital: ' + q.quente1.concat(q.quente2).filter(function(t, i, l) { return l.indexOf(t) === i; }).map(function(t) { return t.n + ' ' + t.t; }).join('; ');
         });
+        if (algum) document.querySelector('.lesson-list').insertAdjacentHTML('beforebegin', edLegendaHtml());
     }).catch(function() {});
 }
 

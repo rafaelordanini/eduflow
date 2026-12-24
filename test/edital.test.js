@@ -198,39 +198,41 @@ test('endpoint: sem a tabela no banco, a tela ainda abre com as aulas', async ()
   assert.equal((await chamar(h, 'POST', { topico: 'ECO-5', marcado: true })).code, 503);
 });
 
-test('foguinho: a contagem bate com as provas classificadas e fica em minoria', () => {
+test('foguinhos: cada fase bate com as provas classificadas e fica em minoria', () => {
   const inc = require('../data/edital-incidencia.json');
-  const caiu = {};
-  [inc.tps, inc.discursivas].forEach(d => Object.entries(d).forEach(([q, ids]) => ids.forEach(id => (caiu[id] = caiu[id] || new Set()).add(q.slice(0, 4)))));
-  const { cortes, provas } = programa.incidencia;
-  assert.equal(provas.length, 10);
-  const ids = new Set();
-  programa.materias.forEach(m => {
-    const folhas = ed.edFolhas(m.itens);
-    folhas.forEach(x => {
-      ids.add(x.id);
-      if (!cortes[m.cod]) return;
-      const n = (caiu[x.id] || new Set()).size;
-      assert.equal(x.provas, n, x.id);
-      assert.equal(!!x.fogo, n >= cortes[m.cod], x.id);
+  const ids = new Set(programa.materias.flatMap(m => ed.edFolhas(m.itens).map(x => x.id)));
+  [['tps', 1, 10], ['discursivas', 2, 20]].forEach(([fonte, fase, total]) => {
+    const { cortes, provas } = programa.incidencia['fase' + fase];
+    assert.equal(provas.length, total);
+    const caiu = {};
+    Object.entries(inc[fonte]).forEach(([q, lista]) => lista.forEach(id => {
+      assert.ok(ids.has(id), id);
+      assert.ok(provas.includes(Number(q.slice(0, 4))), q);
+      (caiu[id] = caiu[id] || new Set()).add(q.slice(0, 4));
+    }));
+    programa.materias.forEach(m => {
+      const folhas = ed.edFolhas(m.itens);
+      if (cortes[m.cod]) folhas.forEach(x => {
+        const n = (caiu[x.id] || new Set()).size;
+        assert.equal(x['fase' + fase], n, x.id);
+        assert.equal(!!x['quente' + fase], n >= cortes[m.cod], x.id);
+      });
+      const quentes = folhas.filter(x => x['quente' + fase]).length;
+      assert.ok(quentes <= folhas.length / 3, m.cod);
+      assert.equal(quentes > 0, !!cortes[m.cod] || m.cod === 'PT', m.cod);
     });
-    const quentes = folhas.filter(x => x.fogo).length;
-    assert.ok(quentes <= folhas.length / 3, m.cod);
-    assert.equal(quentes > 0, !['EN', 'ES', 'FR'].includes(m.cod), m.cod);
   });
-  Object.entries(caiu).forEach(([id, anos]) => {
-    assert.ok(ids.has(id), id);
-    anos.forEach(a => assert.ok(provas.includes(Number(a)), a));
-  });
+  assert.equal(programa.incidencia.fase2.cortes.HM, undefined, 'História Mundial não tem 2ª fase');
 });
 
-test('foguinho nas aulas e no filtro de mais cobrados', () => {
-  const p = { materias: [{ itens: [{ id: 'A', provas: 6, fogo: true, aulas: [1], apoio: [3] }, { id: 'B', provas: 9, fogo: true, aulas: [1] }, { id: 'C', provas: 2, aulas: [2] }] }] };
+test('foguinhos nas aulas, nos filtros e no resumo', () => {
+  const p = { materias: [{ itens: [{ id: 'A', fase1: 6, quente1: true, aulas: [1], apoio: [3] }, { id: 'B', fase1: 9, fase2: 7, quente1: true, quente2: true, aulas: [1] }, { id: 'C', fase1: 2, fase2: 8, quente2: true, aulas: [2] }, { id: 'D' }] }] };
   const q = ed.edAulasQuentes(p);
-  assert.deepEqual(Object.keys(q), ['1']);
-  assert.deepEqual(q[1].map(x => x.id), ['B', 'A']);
+  assert.deepEqual(Object.keys(q), ['1', '2']);
+  assert.deepEqual([q[1].quente1.map(x => x.id), q[1].quente2.map(x => x.id), q[2].quente1.length], [['B', 'A'], ['B'], 0]);
   const d = dados([1]);
-  assert.deepEqual(p.materias[0].itens.map(x => ed.edPassaFiltro(ed.edEstado(x, d), 'quentes', x)), [true, true, false]);
+  const passa = f => p.materias[0].itens.filter(x => ed.edPassaFiltro(ed.edEstado(x, d), f, x)).map(x => x.id).join('');
+  assert.deepEqual([passa('quente1'), passa('quente2'), passa('quentes')], ['AB', 'BC', 'B']);
   const r = ed.edResumoGeral(p, d);
-  assert.deepEqual([r.quentes, r.quentesFeitos], [2, 2]);
+  assert.deepEqual([r.quente1, r.quente1Feitos, r.quente2, r.quente2Feitos], [2, 2, 2, 1]);
 });
