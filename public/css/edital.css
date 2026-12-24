@@ -65,12 +65,15 @@
   .ed-topicos{padding:0 16px 16px}
   .ed-mini{grid-template-columns:minmax(0,1.4fr) 1fr 84px}
 }
-/* Nove itens no menu: uma linha só com texto até 1559 px; de 769 a 1320 px o menu já tem a segunda linha (styles.css) */
+/* Nove itens no menu: acima de 1320 px, uma linha só com texto, porque a barra tem largura fixa; de 769 a 1320 px o menu tem a segunda linha (styles.css) */
 @media(min-width:769px){.navbar-links{scrollbar-width:none}.navbar-links button{padding-left:7px;padding-right:7px}}
-@media(min-width:1321px) and (max-width:1559px){.navbar-links button i{display:none}}
+@media(min-width:1321px){.navbar-links button i{display:none}}
 @media(min-width:769px) and (max-width:980px){.navbar-links button i{display:none}.navbar-links button{padding-left:4px;padding-right:4px}}
 /* Celular: cinco botões em cima e quatro embaixo, para o nome caber inteiro */
 @media(max-width:600px){.navbar-links{flex-wrap:wrap;justify-content:center}.navbar-links button{flex:0 0 20%;padding:6px 1px 8px}}
+/* A barra fica mais alta com duas linhas: a matéria aberta pelo resumo não pode parar embaixo dela */
+@media(max-width:1320px){.ed-materia{scroll-margin-top:125px}}
+@media(max-width:600px){.ed-materia{scroll-margin-top:180px}}
 /* Foguinhos: vermelho para a 1ª fase, azul para a 2ª */
 .ed-fogo{font-size:.86em}
 .ed-fogo.f1,.ed-quente.f1{color:var(--seal)}
