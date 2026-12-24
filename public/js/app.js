@@ -4864,7 +4864,7 @@ function render() {
     stopLessonVideo();
     if (state.view !== 'student-reader') document.body.classList.remove('leitor-noite-body');
     var floatBtn = document.getElementById('baron-float');
-    if (floatBtn) floatBtn.style.display = (state.user && state.view !== 'login' && state.view !== 'reset' && state.view !== 'student-guia') ? 'block' : 'none';
+    if (floatBtn) floatBtn.style.display = (state.user && state.view !== 'login' && state.view !== 'reset' && state.view !== 'student-guia' && state.view !== 'student-reader') ? 'block' : 'none';
     if (['student-dashboard', 'student-subject', 'student-lesson', 'student-essay'].indexOf(state.view) === -1) applyTrackTheme(false);
     switch (state.view) {
         case 'login':             renderLoginView(); break;

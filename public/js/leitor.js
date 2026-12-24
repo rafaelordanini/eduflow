@@ -126,10 +126,16 @@ function leitorAjustesHtml(p) {
         '<div class="leitor-aj-row"><span>Fundo</span>' + Object.keys(LEITOR_FUNDOS).map(function(k) { return opt('fundo', k, '<i class="leitor-swatch leitor-sw-' + k + '"></i>' + LEITOR_FUNDOS[k]); }).join('') + '</div>' +
         '<div class="leitor-aj-row"><button type="button" class="leitor-link" onclick="leitorSalvarPrefs({});leitorAplicarPrefs()">Voltar ao padrão</button></div>';
 }
-function toggleLeitorAjustes() {
+function toggleLeitorAjustes(ev) {
     var el = document.getElementById('leitor-ajustes');
-    if (el) el.classList.toggle('open');
+    if (!el) return;
+    el.classList.toggle('open');
+    if (ev) ev.stopPropagation();
 }
+document.addEventListener('click', function(e) {
+    var el = document.getElementById('leitor-ajustes');
+    if (el && el.classList.contains('open') && !el.contains(e.target) && !(e.target.closest && e.target.closest('.leitor-aa'))) el.classList.remove('open');
+});
 
 function renderStudentReader() {
     var app = document.getElementById('app');
@@ -141,7 +147,7 @@ function renderStudentReader() {
         '<button type="button" class="leitor-icon" onclick="navigate(\'student-readings\')" title="Voltar às Leituras"><i class="fas fa-arrow-left"></i></button>' +
         '<span class="leitor-progress"><span id="leitor-progress-fill"></span></span>' +
         '<button type="button" class="leitor-icon" onclick="toggleLeitorNotas()" title="Destaques e notas"><i class="fas fa-highlighter"></i><span id="leitor-notas-n"></span></button>' +
-        '<button type="button" class="leitor-icon" onclick="toggleLeitorAjustes()" title="Ajustar a leitura">Aa</button>' +
+        '<button type="button" class="leitor-icon leitor-aa" onclick="toggleLeitorAjustes(event)" title="Ajustar a leitura">Aa</button>' +
         '<div id="leitor-ajustes" class="leitor-ajustes"></div></div>' +
         '<article id="leitor-artigo" class="leitor-artigo"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Abrindo o texto…</div></article>' +
         '<aside id="leitor-notas" class="leitor-notas"></aside>' +
@@ -238,12 +244,16 @@ function leitorDestacar(cor, comNota) {
     var bar = document.getElementById('leitor-toolbar');
     if (bar) bar.classList.remove('open');
     if (!s) return;
-    var nota = comNota ? (window.prompt('Sua nota sobre o trecho:', '') || '') : '';
-    API.request('POST', '/api/activity?resource=readings', { action: 'highlight', text_id: _leitor.id, char_start: s.start, char_end: s.end, selected_text: s.texto, color: cor, note: nota }).then(function(h) {
+    API.request('POST', '/api/activity?resource=readings', { action: 'highlight', text_id: _leitor.id, char_start: s.start, char_end: s.end, selected_text: s.texto, color: cor, note: '' }).then(function(h) {
         _leitor.destaques.push(h);
         leitorPintar(h);
         leitorDesenharNotas();
         try { window.getSelection().removeAllRanges(); } catch (e) {}
+        if (comNota) {
+            toggleLeitorNotas(true);
+            var ta = document.querySelector('.leitor-nota[data-id="' + h.id + '"] textarea');
+            if (ta) { ta.scrollIntoView({ block: 'center' }); ta.focus(); }
+        }
     }).catch(function(err) { showToast((err && err.message) || 'Não consegui guardar o destaque.', 'error'); });
     _leitor.selecao = null;
 }
