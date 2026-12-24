@@ -103,7 +103,7 @@ function enableVisualPreview() {
     subjects.forEach(function(s) {
         var total = counts[s.id] || 12;
         lessonsBySubject[s.id] = Array.from({length: total}, function(_, i) {
-            return { id: s.id * 1000 + i + 1, subject_id: s.id, title: i === 0 ? (s.id === 7 ? 'Teoria da firma p2' : 'Ciclo do Ouro e Reformas Pombalinas') : 'Aula ' + (i + 1), duration_minutes: 45, order_index: i + 1, embed_url: 'https://drive.google.com/file/d/preview-sample/preview' };
+            return { id: s.id * 1000 + i + 1, subject_id: s.id, title: i === 0 ? 'Ciclo do Ouro e Reformas Pombalinas' : 'Aula ' + (i + 1), duration_minutes: 45, order_index: i + 1, embed_url: 'https://drive.google.com/file/d/preview-sample/preview' };
         });
         for (var i = 0; i < (complete[s.id] || 0); i++) {
             progress.push({ lesson_id: s.id * 1000 + i + 1, current_time_seconds: 1200, completed: true, last_accessed: '2026-06-16' });
@@ -173,7 +173,7 @@ function enableVisualPreview() {
     API.generateMacroPlan = function() { return delayed(macroPlan); };
     // Amostra fixa: o que o botão traz do banco para a aula Teoria da firma p2.
     API.generateQuestions = function(data) {
-        if (!data || data.lessonId !== 7001) return delayed({ questoes: [] });
+        if (!data || Number(data.lessonId) !== 280) return delayed({ questoes: [] });
         return fetch('/data/preview-questoes.json').then(function(r) { return r.json(); }).then(function(all) {
             var seen = (data.excludeQuestions || []).map(function(q) { return q.id; });
             return { questoes: all.filter(function(q) { return seen.indexOf(q.id) < 0; }).slice(0, 4) };
