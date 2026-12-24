@@ -983,7 +983,7 @@ function renderNavbar(links) {
     return '<nav class="navbar"><div class="navbar-inner"><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><div class="navbar-brand" onclick="navigate(\''+home+'\')"><div class="logo" style="background:transparent;padding:0;width:32px;height:32px"><img src="/baron-avatar.png" style="width:32px;height:32px;border-radius:50%;object-fit:cover" onerror="this.style.display=\'none\'"></div><span>Barão</span></div>'+backBtn+'</div><div class="navbar-links">'+lh+'</div><div class="navbar-user">'+timerBtn+'<div class="avatar">'+escapeHtml(initial)+'</div><span>'+escapeHtml(state.user?state.user.name:'')+'</span><button class="logout-btn" onclick="handleLogout()" title="Sair"><i class="fas fa-sign-out-alt"></i></button></div></div></nav>';
 }
 function adminNav() { return [{ view:'admin-dashboard',icon:'fa-th-large',label:'Matérias' },{ view:'admin-users',icon:'fa-users-cog',label:'Usuários' },{ view:'admin-schema',icon:'fa-database',label:'Schema' }]; }
-function studentNav() { return [{view:'student-guia',icon:'fa-user-tie',label:'Seu Guia'},{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-languages',icon:'fa-language',label:'Línguas'},{view:'student-readings',icon:'fa-book-open',label:'Leituras'},{view:'student-materials',icon:'fa-folder-open',label:'Materiais'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'}]; }
+function studentNav() { return [{view:'student-guia',icon:'fa-user-tie',label:'Seu Guia'},{view:'student-dashboard',icon:'fa-table-cells-large',label:'Matérias'},{view:'student-languages',icon:'fa-language',label:'Línguas'},{view:'student-edital',icon:'fa-list-check',label:'Edital'},{view:'student-readings',icon:'fa-book-open',label:'Leituras'},{view:'student-materials',icon:'fa-folder-open',label:'Materiais'},{view:'student-macro-planner',icon:'fa-map',label:'Plano Mestre'},{view:'student-simulado',icon:'fa-pen-to-square',label:'Simulado'},{view:'student-performance',icon:'fa-chart-line',label:'Desempenho'}]; }
 
 /* ============================================================
    VIEW: RESET PASSWORD
@@ -1549,11 +1549,12 @@ function renderStudentSubject(preserveScroll) {
             var sc = p&&p.completed?'complete':(p&&p.current_time_seconds>0?'in-progress':'pending');
             var si = p&&p.completed?'fa-check-circle':(p&&p.current_time_seconds>0?'fa-clock':'fa-circle');
             var sl = p&&p.completed?'Concluída':(p&&p.current_time_seconds>0?formatTime(p.current_time_seconds):'Não iniciada');
-            return '<div class="lesson-item clickable" onclick="navigate(\'student-lesson\',{lessonId:'+l.id+'})" style="cursor:pointer"><div class="order-num">'+l.order_index+'</div><div class="lesson-info"><div class="lesson-title">'+escapeHtml(l.title)+'</div><div class="lesson-meta">'+(l.duration_minutes>0?l.duration_minutes+' min &middot; ':'')+sl+'</div></div><div class="status-icon '+sc+'"><i class="fas '+si+'"></i></div><div class="lesson-actions">'+renderLessonOrderButtons(l,index,lessons.length)+'<button type="button" class="danger" title="Excluir aula permanentemente" aria-label="Excluir aula '+escapeHtml(l.title)+' permanentemente" onclick="event.stopPropagation();handleDeleteLessonApi('+l.id+',\''+escapeHtml(l.title).replace(/'/g,"\\'")+'\')"><i class="fas fa-trash"></i></button></div></div>';
+            return '<div class="lesson-item clickable" data-aula="'+l.id+'" onclick="navigate(\'student-lesson\',{lessonId:'+l.id+'})" style="cursor:pointer"><div class="order-num">'+l.order_index+'</div><div class="lesson-info"><div class="lesson-title">'+escapeHtml(l.title)+'</div><div class="lesson-meta">'+(l.duration_minutes>0?l.duration_minutes+' min &middot; ':'')+sl+'</div></div><div class="status-icon '+sc+'"><i class="fas '+si+'"></i></div><div class="lesson-actions">'+renderLessonOrderButtons(l,index,lessons.length)+'<button type="button" class="danger" title="Excluir aula permanentemente" aria-label="Excluir aula '+escapeHtml(l.title)+' permanentemente" onclick="event.stopPropagation();handleDeleteLessonApi('+l.id+',\''+escapeHtml(l.title).replace(/'/g,"\\'")+'\')"><i class="fas fa-trash"></i></button></div></div>';
         }).join('') + '</div>' : '<div class="empty-state" style="padding:40px"><i class="fas fa-video"></i><h3>Nenhuma aula disponível</h3></div>';
         var subjLang = isLanguageSubject(subject.name);
         applyTrackTheme(subjLang);
         app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="breadcrumb"><a onclick="openSubjectsTrack(\''+(subjLang?'languages':'core')+'\',\''+(practiceLangCode(subject.name)||'')+'\')">'+(subjLang?'Línguas':'Matérias')+'</a><span class="sep"><i class="fas fa-chevron-right"></i></span><span>'+escapeHtml(subject.name)+'</span></div><div class="page-header"><h1>'+escapeHtml(subject.name)+'</h1><p class="page-subtitle">Use as setas para mudar a ordem ou escolha a posição de uma aula.</p></div>'+essayButtonHtml(subject)+lh+'</div></div>';
+        if (typeof edMountAulas === 'function') edMountAulas();
         if (typeof preserveScroll === 'number') window.scrollTo(0, preserveScroll);
     }).catch(function(err) { showToast(err.message,'error'); });
 }
@@ -2454,6 +2455,18 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
         push(sec, viaKeepalive);
     }
 
+    // Aula vista até o fim: marca como concluída sozinha, uma vez por visita à página,
+    // para que um desmarcar à mão valha. O check do edital vem junto (edital.js).
+    var concluiu = false;
+    function concluirSozinha() {
+        var toggle = document.getElementById('complete-toggle');
+        if (concluiu || !alive || !toggle || toggle.checked) return;
+        concluiu = true;
+        toggle.checked = true;
+        toggle.setAttribute('data-sozinha', '1');
+        toggle.dispatchEvent(new Event('change'));
+    }
+
     function recover() {
         // Vídeo parado esperando dados: recomeça a busca do mesmo ponto.
         if (!video || gaveUp) return;
@@ -2573,9 +2586,13 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
             var now = Date.now();
             // A cada 5 segundos no aparelho, a cada 20 no servidor.
             if (now - lastLocal > 5000) { lastLocal = now; lessonPosStore(lid, lastKnown, false); }
-            if (now - lastTick > 20000) { lastTick = now; save(false); }
+            if (now - lastTick > 20000) {
+                lastTick = now;
+                save(false);
+                if (!video.paused && video.duration > 0 && video.currentTime / video.duration >= 0.97) concluirSozinha();
+            }
         });
-        video.addEventListener('ended', function() { save(false); });
+        video.addEventListener('ended', function() { save(false); concluirSozinha(); });
     }).catch(fallback);
 }
 
@@ -2611,10 +2628,12 @@ function findLessonAndRender(subjects, lid, prog, nav) {
             '<h1 style="font-size:1.5rem;margin-bottom:20px">'+escapeHtml(lesson.title)+'</h1>' + rb + vh +
             readingsHtml +
             '<div class="progress-card"><h3><i class="fas fa-bookmark"></i> Seu progresso</h3><p id="lesson-autosave-note" style="font-size:.88rem;color:var(--text-muted);margin-bottom:12px">O site guarda sozinho onde você parou quando você pausa, troca de página ou fecha a aula.</p><details class="manual-progress"><summary>Ajustar o minuto à mão</summary><div class="time-input-group"><div><label>Minutos</label><input type="number" id="progress-min" min="0" max="999" value="'+sm+'"></div><span class="time-sep">:</span><div><label>Segundos</label><input type="number" id="progress-sec" min="0" max="59" value="'+ss+'"></div><button class="btn btn-primary btn-sm" id="save-progress-btn" style="align-self:flex-end"><i class="fas fa-save"></i> Salvar</button></div></details><div class="progress-bar-full"><div class="fill" style="width:'+pp+'%"></div></div><div class="progress-info"><span id="lesson-progress-time">'+formatTime(prog.current_time_seconds)+(ts>0?' / '+formatTime(ts):'')+'</span><span>'+pp+'% concluído</span></div><div class="complete-toggle"><label class="toggle-switch"><input type="checkbox" id="complete-toggle" '+(prog.completed?'checked':'')+'><span class="toggle-slider"></span></label><span>Marcar como concluída</span></div>'+(prog.last_accessed?'<div style="margin-top:12px;font-size:.78rem;color:var(--text-muted)"><i class="fas fa-clock"></i> Último acesso: '+new Date(prog.last_accessed).toLocaleString('pt-BR')+'</div>':'')+'</div>' +
+            '<div id="lesson-edital"></div>' +
             questionsHtml +
             lnav + '</div></div>';
 
         if (lesson.embed_url) setupLessonVideo(lesson, prog, lid, subject.name);
+        if (typeof edMountLesson === 'function') edMountLesson(lid);
         // Bind progress events
         document.getElementById('save-progress-btn').addEventListener('click', function() {
             var mins=parseInt(document.getElementById('progress-min').value,10)||0;
@@ -2628,6 +2647,9 @@ function findLessonAndRender(subjects, lid, prog, nav) {
         });
         document.getElementById('complete-toggle').addEventListener('change', function() {
             var checked = this.checked;
+            // Marcada sozinha no fim do vídeo: não redesenha a tela, para não cortar a aula.
+            var sozinha = this.getAttribute('data-sozinha') === '1';
+            this.removeAttribute('data-sozinha');
             var subjectNameForPlan = subject.name;
             API.saveProgress({ lesson_id:lid, completed:checked }).then(function() {
                 showToast(checked?'Aula marcada como concluída!':'Aula desmarcada');
@@ -2647,7 +2669,8 @@ function findLessonAndRender(subjects, lid, prog, nav) {
                         }
                     }).catch(function() {});
                 }
-                render();
+                if (!sozinha) render();
+                else if (typeof edMountLesson === 'function') edMountLesson(lid);
             }).catch(function(err) { showToast(err.message,'error'); });
         });
     });
@@ -4991,6 +5014,7 @@ function render() {
         case 'student-reader':         renderStudentReader(); break;
         case 'student-treino-tema':    renderStudentTreinoTema(); break;
         case 'student-tempo':          renderStudentTempo(); break;
+        case 'student-edital':         renderStudentEdital(); break;
         default:                       renderLoginView();
     }
 }
