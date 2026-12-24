@@ -81,6 +81,7 @@ function isVisualPreview() {
 
 function enableVisualPreview() {
     window.EDUFLOW_PREVIEW = true;
+    if (new URLSearchParams(window.location.search).get('failsaves') === '1') window.__failSaves = true;
     var previewUser = { id: 1, name: 'Rafael Ordinani', username: 'rafael', role: 'student' };
     var subjects = [
         {id:1,name:'Português',description:'Gramática, literatura, interpretação e redação.'},
@@ -2503,6 +2504,21 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
         if (video.currentTime !== watchLast) { watchLast = video.currentTime; watchSince = Date.now(); return; }
         if (Date.now() - watchSince > 15000) { watchSince = Date.now(); recover(); }
     }, 3000);
+
+    // Na prévia, uma linha de teste mostra quantos links foram pedidos e o que foi guardado.
+    if (isVisualPreview() && new URLSearchParams(window.location.search).get('videotest')) {
+        var dbg = setInterval(function() {
+            if (!alive) return clearInterval(dbg);
+            var el = document.getElementById('lesson-autosave-note'); if (!el) return;
+            var loc = lessonPosLocal(lid), sv = window.__saves || [];
+            el.setAttribute('data-test', 'links ' + (window.__videoUrlCalls || 0) + ' · aparelho ' + (loc ? formatTime(loc.sec) + (loc.synced ? ' enviado' : ' pendente') : '-') +
+                ' · envios ' + sv.filter(function(x) { return !x.fail; }).length + ' ok, ' + sv.filter(function(x) { return x.fail; }).length + ' falharam' + (sv.length ? ' · último ' + formatTime(sv[sv.length - 1].sec || 0) : '') +
+                ' · vídeo ' + (video ? formatTime(Math.floor(video.currentTime)) : '-'));
+            var t = document.getElementById('lesson-test-line');
+            if (!t) { t = document.createElement('p'); t.id = 'lesson-test-line'; t.style.cssText = 'font-size:.8rem;color:#a33;margin:0 0 8px'; el.parentNode.insertBefore(t, el.nextSibling); }
+            t.textContent = '[teste] ' + el.getAttribute('data-test');
+        }, 1000);
+    }
 
     fetchVideoUrl().then(function(r) {
         if (!alive || !r || !r.url) return fallback('sem-url');
