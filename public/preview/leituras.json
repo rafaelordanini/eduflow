@@ -1,8 +1,93 @@
-{"limites":{"es":5,"en":5,"fr":1},"leituras":[
-{"id":1,"idioma":"es","titulo":"Un día de estos","autor":"Gabriel García Márquez","fonte":"Ciudad Seva","link":"https://ciudadseva.com/texto/un-dia-de-estos/","publicado_em":null,"tema":"Violência política","motivo":"Conto curto, com frases simples e muito diálogo; bom para quem está começando.","paywall":false,"lido":false,"lido_em":null},
-{"id":2,"idioma":"en","titulo":"UN Peacekeeping in Crisis","autor":"Adekeye Adebajo","fonte":"Project Syndicate","link":"https://www.project-syndicate.org/commentary/un-peacekeeping-crisis-africa-cannot-counter-trump-administration-by-adekeye-adebajo-2026-09","publicado_em":"2026-09-24","tema":"Operações de paz","motivo":"O corte de verbas das missões de paz da ONU.","paywall":true,"lido":false,"lido_em":null},
-{"id":3,"idioma":"en","titulo":"Have the Terrorists Won?","autor":"Timothy Snyder","fonte":"Project Syndicate","link":"https://www.project-syndicate.org/commentary/quarter-century-of-aggressive-war-and-official-lying-since-911-attacks-by-timothy-snyder-2026-09","publicado_em":"2026-09-10","tema":"Terrorismo","motivo":"O terrorismo como provocação, 25 anos depois do 11 de setembro.","paywall":true,"lido":false,"lido_em":null},
-{"id":4,"idioma":"en","titulo":"Latin America's Crime Tax","autor":"Guillermo Ortiz","fonte":"Project Syndicate","link":"https://www.project-syndicate.org/commentary/economic-costs-of-organized-crime-in-brazil-colombia-and-mexico-by-guillermo-ortiz-2026-08","publicado_em":"2026-08-31","tema":"Narcotráfico","motivo":"Quanto o crime organizado custa ao Brasil, à Colômbia e ao México.","paywall":true,"lido":false,"lido_em":null},
-{"id":5,"idioma":"en","titulo":"Moral Dilemmas and Political Tradeoffs in Peacekeeping Operations","autor":"Jean-Marie Guéhenno e Jennifer Welsh","fonte":"Carnegie Council","link":"https://carnegiecouncil.org/media/video/moral-dilemmas-political-tradeoffs-un-peacekeeping","publicado_em":"2025-03-13","tema":"Operações de paz","motivo":"Debate com o ex-chefe das missões de paz da ONU, com transcrição completa.","paywall":false,"lido":false,"lido_em":null},
-{"id":6,"idioma":"fr","titulo":"Dans les ruines du sud du Liban, le début d'une zone grise pour les Casques bleus","autor":"AFP","fonte":"La Libre Belgique","link":"https://www.lalibre.be/dernieres-depeches/2026/12/21/dans-les-ruines-du-sud-du-liban-le-debut-dune-zone-grise-pour-les-casques-bleus-FX3RKCSK5RF3NPBKWXLMSTR4VI/","publicado_em":"2026-12-21","tema":"Operações de paz","motivo":"Reportagem curta sobre a saída das tropas da ONU do sul do Líbano.","paywall":false,"lido":false,"lido_em":null}
-]}
+{
+"limites": {
+"es": 5,
+"en": 5,
+"fr": 1
+},
+"leituras": [
+{
+"id": 1,
+"idioma": "es",
+"titulo": "Un día de estos",
+"autor": "Gabriel García Márquez",
+"fonte": "Ciudad Seva",
+"link": "https://ciudadseva.com/texto/un-dia-de-estos/",
+"publicado_em": null,
+"tema": "Violência política",
+"motivo": "Conto curto, com frases simples e muito diálogo; bom para quem está começando.",
+"paywall": false,
+"lido": false,
+"lido_em": null
+},
+{
+"id": 7,
+"idioma": "en",
+"titulo": "Coal, steel and the engineering of peace",
+"autor": "Diplo Team",
+"fonte": "DiploFoundation",
+"link": "https://www.diplomacy.edu/blog/shared-resources-build-peace/",
+"publicado_em": "2026-12-17",
+"tema": "Operações de paz",
+"motivo": "Como interesses comuns (CECA, Tratado da Antártida, Tratado do Indo) constroem a paz antes da guerra.",
+"paywall": false,
+"lido": false,
+"lido_em": null
+},
+{
+"id": 8,
+"idioma": "en",
+"titulo": "Space weapon testing and the new rules of orbit",
+"autor": "Diplo Team",
+"fonte": "DiploFoundation",
+"link": "https://www.diplomacy.edu/blog/space-weapon-testing-rules-of-orbit/",
+"publicado_em": "2026-12-10",
+"tema": "Direito dos tratados",
+"motivo": "Os limites do Tratado do Espaço de 1967 e a disputa entre tratado novo e normas na ONU.",
+"paywall": false,
+"lido": false,
+"lido_em": null
+},
+{
+"id": 9,
+"idioma": "en",
+"titulo": "Power Is What We Make of It",
+"autor": "Joel H. Rosenthal",
+"fonte": "Carnegie Council",
+"link": "https://www.carnegiecouncil.org/media/series/presidents-desk/power-is-what-we-make-of-it",
+"publicado_em": "2026-12-15",
+"tema": "Teoria das relações internacionais",
+"motivo": "Texto curto sobre poder e ética, com Niebuhr e Morgenthau.",
+"paywall": false,
+"lido": false,
+"lido_em": null
+},
+{
+"id": 5,
+"idioma": "en",
+"titulo": "Moral Dilemmas and Political Tradeoffs in Peacekeeping Operations",
+"autor": "Jean-Marie Guéhenno e Jennifer Welsh",
+"fonte": "Carnegie Council",
+"link": "https://carnegiecouncil.org/media/video/moral-dilemmas-political-tradeoffs-un-peacekeeping",
+"publicado_em": "2025-03-13",
+"tema": "Operações de paz",
+"motivo": "Debate com o ex-chefe das missões de paz da ONU, com transcrição completa.",
+"paywall": false,
+"lido": false,
+"lido_em": null
+},
+{
+"id": 6,
+"idioma": "fr",
+"titulo": "Dans les ruines du sud du Liban, le début d'une zone grise pour les Casques bleus",
+"autor": "AFP",
+"fonte": "La Libre Belgique",
+"link": "https://www.lalibre.be/dernieres-depeches/2026/12/21/dans-les-ruines-du-sud-du-liban-le-debut-dune-zone-grise-pour-les-casques-bleus-FX3RKCSK5RF3NPBKWXLMSTR4VI/",
+"publicado_em": "2026-12-21",
+"tema": "Operações de paz",
+"motivo": "Reportagem curta sobre a saída das tropas da ONU do sul do Líbano.",
+"paywall": false,
+"lido": false,
+"lido_em": null
+}
+]
+}

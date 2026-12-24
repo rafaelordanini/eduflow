@@ -33,6 +33,8 @@ DECLARE
 BEGIN
   IF NEW.lido THEN RETURN NEW; END IF;
   IF TG_OP = 'UPDATE' AND NOT OLD.lido AND OLD.idioma = NEW.idioma THEN RETURN NEW; END IF;
+  -- Uma gravação por vez em cada usuário e idioma, para duas ao mesmo tempo não passarem do limite.
+  PERFORM pg_advisory_xact_lock(hashtext('leituras:' || NEW.user_id::text || ':' || NEW.idioma));
   SELECT count(*) INTO abertos FROM leituras
    WHERE user_id = NEW.user_id AND idioma = NEW.idioma AND NOT lido AND id IS DISTINCT FROM NEW.id;
   IF abertos >= leituras_limite(NEW.idioma) THEN
