@@ -142,6 +142,7 @@ function renderStudentReader() {
     applyTrackTheme(true);
     var id = state.readerTextId;
     if (!id) { navigate('student-readings'); return; }
+    clearTimeout(_leitor.salvarProgresso);
     _leitor = { id: id, texto: null, destaques: [], leitura: null, selecao: null, salvarProgresso: null };
     app.innerHTML = renderNavbar(studentNav()) + '<div id="leitor-page" class="leitor-page"><div class="leitor-bar">' +
         '<button type="button" class="leitor-icon" onclick="navigate(\'student-readings\')" title="Voltar às Leituras"><i class="fas fa-arrow-left"></i></button>' +
@@ -204,11 +205,13 @@ function leitorAoRolar() {
     var fill = document.getElementById('leitor-progress-fill');
     if (fill) fill.style.width = Math.round(p * 100) + '%';
     if (!_leitor.texto) return;
+    var textoId = _leitor.id, texto = _leitor.texto;
     clearTimeout(_leitor.salvarProgresso);
     _leitor.salvarProgresso = setTimeout(function() {
-        if (Math.abs(p - Number(_leitor.texto.reading_progress || 0)) < 0.02) return;
-        _leitor.texto.reading_progress = p;
-        API.request('POST', '/api/activity?resource=readings', { action: 'progress', text_id: _leitor.id, progress: p }).catch(function() {});
+        if (_leitor.id !== textoId || _leitor.texto !== texto) return;
+        if (Math.abs(p - Number(texto.reading_progress || 0)) < 0.02) return;
+        texto.reading_progress = p;
+        API.request('POST', '/api/activity?resource=readings', { action: 'progress', text_id: textoId, progress: p }).catch(function() {});
     }, 1500);
 }
 

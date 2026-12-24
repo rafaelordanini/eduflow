@@ -69,3 +69,25 @@ test('a importação recusa endereços internos', async () => {
   await assert.rejects(imp.assertPublicUrl('http://10.0.0.1/x'));
   await assert.rejects(imp.assertPublicUrl('file:///etc/passwd'));
 });
+
+test('a conexão do importador recusa um DNS que aponta para endereço interno', async () => {
+  const dns = require('node:dns').promises;
+  const original = dns.lookup;
+  const { safeLookup } = require('../lib/article-import');
+  try {
+    dns.lookup = async () => [{ address: '10.0.0.5', family: 4 }];
+    const err = await new Promise(resolve => safeLookup('exemplo.com', {}, e => resolve(e)));
+    assert.equal(err && err.code, 'BLOCKED_URL');
+    dns.lookup = async () => [{ address: '93.184.216.34', family: 4 }];
+    const ok = await new Promise(resolve => safeLookup('exemplo.com', {}, (e, addr) => resolve(e || addr)));
+    assert.equal(ok, '93.184.216.34');
+  } finally {
+    dns.lookup = original;
+  }
+});
+
+test('o progresso agendado de um texto não grava em outro', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../public/js/leitor.js'), 'utf8');
+  assert.match(src, /_leitor\.id !== textoId/);
+  assert.match(src, /clearTimeout\(_leitor\.salvarProgresso\);\n    _leitor = \{/);
+});
