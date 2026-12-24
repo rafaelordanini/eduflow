@@ -44,6 +44,7 @@ test('programa de 2026: dez matérias, ids únicos e aceitos pelo servidor e pel
   assert.deepEqual(programa.materias.filter(m => m.foraDaConta).map(m => m.cod), ['FR']);
   const ids = programa.materias.flatMap(m => ed.edFolhas(m.itens).map(x => x.id));
   assert.equal(new Set(ids).size, ids.length);
+  programa.materias.forEach(m => ed.edFolhas(m.itens).forEach(x => assert.ok(!/["<>]/.test(x.t), x.id + ' tem aspas retas ou sinal que quebra a tela')));
   ids.forEach(id => assert.match(id, /^[A-Z]{2,3}-[A-Z0-9.]{1,16}$/));
   assert.match(fs.readFileSync('sql/edital_checks.sql', 'utf8'), /\^\[A-Z\]\{2,3\}-\[A-Z0-9\.\]\{1,16\}\$/);
 });
