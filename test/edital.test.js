@@ -197,3 +197,40 @@ test('endpoint: sem a tabela no banco, a tela ainda abre com as aulas', async ()
   assert.deepEqual([get.code, get.body.guardaChecks, get.body.checks], [200, false, {}]);
   assert.equal((await chamar(h, 'POST', { topico: 'ECO-5', marcado: true })).code, 503);
 });
+
+test('foguinho: a contagem bate com as provas classificadas e fica em minoria', () => {
+  const inc = require('../data/edital-incidencia.json');
+  const caiu = {};
+  [inc.tps, inc.discursivas].forEach(d => Object.entries(d).forEach(([q, ids]) => ids.forEach(id => (caiu[id] = caiu[id] || new Set()).add(q.slice(0, 4)))));
+  const { cortes, provas } = programa.incidencia;
+  assert.equal(provas.length, 10);
+  const ids = new Set();
+  programa.materias.forEach(m => {
+    const folhas = ed.edFolhas(m.itens);
+    folhas.forEach(x => {
+      ids.add(x.id);
+      if (!cortes[m.cod]) return;
+      const n = (caiu[x.id] || new Set()).size;
+      assert.equal(x.provas, n, x.id);
+      assert.equal(!!x.fogo, n >= cortes[m.cod], x.id);
+    });
+    const quentes = folhas.filter(x => x.fogo).length;
+    assert.ok(quentes <= folhas.length / 3, m.cod);
+    assert.equal(quentes > 0, !['EN', 'ES', 'FR'].includes(m.cod), m.cod);
+  });
+  Object.entries(caiu).forEach(([id, anos]) => {
+    assert.ok(ids.has(id), id);
+    anos.forEach(a => assert.ok(provas.includes(Number(a)), a));
+  });
+});
+
+test('foguinho nas aulas e no filtro de mais cobrados', () => {
+  const p = { materias: [{ itens: [{ id: 'A', provas: 6, fogo: true, aulas: [1], apoio: [3] }, { id: 'B', provas: 9, fogo: true, aulas: [1] }, { id: 'C', provas: 2, aulas: [2] }] }] };
+  const q = ed.edAulasQuentes(p);
+  assert.deepEqual(Object.keys(q), ['1']);
+  assert.deepEqual(q[1].map(x => x.id), ['B', 'A']);
+  const d = dados([1]);
+  assert.deepEqual(p.materias[0].itens.map(x => ed.edPassaFiltro(ed.edEstado(x, d), 'quentes', x)), [true, true, false]);
+  const r = ed.edResumoGeral(p, d);
+  assert.deepEqual([r.quentes, r.quentesFeitos], [2, 2]);
+});

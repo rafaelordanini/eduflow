@@ -69,3 +69,8 @@
 @media(min-width:769px){.navbar-links button{padding-left:7px;padding-right:7px}}
 @media(min-width:769px) and (max-width:1399px){.navbar-links button i{display:none}}
 @media(min-width:769px) and (max-width:1099px){.navbar-brand>span{display:none}.navbar-links{gap:0}.navbar-links button{padding-left:5px;padding-right:5px;font-size:.8rem}}
+/* Foguinho: temas mais cobrados */
+.ed-fogo{color:var(--seal);font-size:.86em}
+.ed-quente{color:var(--seal);font-size:.8rem;white-space:nowrap}
+.ed-topico-t .ed-quente{margin-left:6px}
+.ed-na-aula li i.ed-fogo{color:var(--seal);margin-top:0}
