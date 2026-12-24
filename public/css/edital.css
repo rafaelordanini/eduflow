@@ -67,7 +67,8 @@
 }
 /* Nove itens no menu: menos respiro e, em telas menores, só o texto */
 @media(min-width:769px){.navbar-links button{padding-left:7px;padding-right:7px}}
-@media(min-width:769px) and (max-width:1399px){.navbar-links button i{display:none}}
+@media(min-width:769px){.navbar-links{scrollbar-width:none}}
+@media(min-width:769px) and (max-width:1559px){.navbar-links button i{display:none}}
 @media(min-width:769px) and (max-width:1099px){.navbar-brand>span{display:none}.navbar-links{gap:0}.navbar-links button{padding-left:5px;padding-right:5px;font-size:.8rem}}
 /* Foguinho: temas mais cobrados */
 .ed-fogo{color:var(--seal);font-size:.86em}
