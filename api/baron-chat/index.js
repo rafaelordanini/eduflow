@@ -145,6 +145,14 @@ module.exports = async function handler(req, res) {
         // folha e a correção sem conta do EduFlow. Não grava nada. Não existe em produção.
         const essayTest = process.env.VERCEL_ENV === 'preview' && req.method === 'POST' && req.headers['x-essay-test'] === '1' &&
             req.body && ['essay_ocr', 'essay_correct'].includes(req.body.action);
+        // Só nas prévias: um endereço de vídeo que vence em poucos segundos, para testar
+        // se o player renova o link sozinho e segue do mesmo ponto. Não existe em produção.
+        if (process.env.VERCEL_ENV === 'preview' && req.method === 'GET' && req.query && req.query.videoUrl && req.headers['x-video-test'] === '1') {
+            const id = Number(req.query.videoUrl);
+            const ttl = Math.min(600, Math.max(10, Number(req.query.ttl) || 60));
+            if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'Aula inválida.' });
+            return res.status(200).json({ url: lessonVideo.makeVideoUrl(id, 0, ttl) });
+        }
         const user = essayTest ? { id: null, test: true } : requireAuth(req, res);
         if (!user) return;
 

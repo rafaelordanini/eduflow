@@ -191,7 +191,18 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise' && body.language === 'EN') return delayed({ language:'EN', kind:'versao', size:'', level:1, origem:'aula', fonte:'Exemplo do modo preview', titulo:'Política externa', instrucao:'Translate the text into English.', texto:'O Brasil sempre defendeu o multilateralismo e a solução pacífica das controvérsias, princípio que está presente na Constituição desde 1988.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
-        if (url.indexOf('/api/baron-chat?videoUrl=') === 0) return delayed({ url: null });
+        // ?videotest=280&ttl=40: toca a aula 280 de verdade com um link que vence em 40 s (só na prévia da Vercel).
+        if (url.indexOf('/api/baron-chat?videoUrl=') === 0) {
+            var vq = new URLSearchParams(window.location.search);
+            if (!vq.get('videotest')) return delayed({ url: null });
+            return fetch('/api/baron-chat?videoUrl=' + encodeURIComponent(vq.get('videotest')) + '&ttl=' + encodeURIComponent(vq.get('ttl') || '40'), { headers: { 'x-video-test': '1' } }).then(function(r) { return r.json(); })
+                .then(function(j) { window.__videoUrlCalls = (window.__videoUrlCalls || 0) + 1; return j; });
+        }
+        if (url.indexOf('/api/activity?resource=progress') === 0 && method === 'POST') {
+            window.__saves = window.__saves || [];
+            window.__saves.push({ at: Date.now(), sec: body && body.current_time_seconds, fail: !!window.__failSaves });
+            return window.__failSaves ? Promise.reject(new Error('sem internet (teste)')) : delayed({ ok: true });
+        }
         if (url.indexOf('/api/baron-chat?materials=1') === 0) return fetch('/preview/materiais.json').then(function(r) { return r.json(); });
         if (url.indexOf('/api/activity?resource=readings') === 0) return previewReadings(method, body, url);
         // Na prévia, as questões vêm de uma cópia sem padrão de resposta nem resposta modelo
@@ -293,6 +304,13 @@ function setSubjectTrack(track) {
 }
 function applyTrackTheme(isLanguages) {
     document.body.classList.toggle('track-languages', !!isLanguages);
+    // Numa matéria de língua, o botão aceso no menu é Línguas.
+    if (NAV_PARENT[state.view] === 'student-dashboard') setTimeout(function() {
+        document.querySelectorAll('.navbar-links button[data-nav]').forEach(function(b) {
+            var v = b.getAttribute('data-nav');
+            b.classList.toggle('active', isLanguages ? v === 'student-languages' : v === 'student-dashboard');
+        });
+    }, 0);
 }
 // As línguas têm página própria (botão Línguas, ao lado de Matérias).
 function switchSubjectTrack(track) {
@@ -951,10 +969,13 @@ window.addEventListener('popstate', function(e) {
 /* ============================================================
    NAVBAR
    ============================================================ */
+var NAV_PARENT = { 'student-subject': 'student-dashboard', 'student-lesson': 'student-dashboard', 'student-essay': 'student-dashboard', 'student-reader': 'student-readings', 'student-treino-tema': 'student-dashboard' };
 function renderNavbar(links) {
     var initial = state.user ? state.user.name.charAt(0).toUpperCase() : '?';
     var home = state.user && state.user.role === 'admin' ? 'admin-dashboard' : 'student-guia';
-    var lh = links.map(function(l) { return '<button class="'+(state.view===l.view?'active':'')+'" onclick="navigate(\''+l.view+'\')"><i class="fas '+l.icon+'"></i> <span>'+escapeHtml(l.label)+'</span></button>'; }).join('');
+    // Matéria, aula e dissertativa ficam dentro de Matérias (ou de Línguas, ver applyTrackTheme); o texto aberto, dentro de Leituras.
+    var activeView = NAV_PARENT[state.view] || state.view;
+    var lh = links.map(function(l) { return '<button data-nav="'+l.view+'" class="'+(activeView===l.view?'active':'')+'" onclick="navigate(\''+l.view+'\')"><i class="fas '+l.icon+'"></i> <span>'+escapeHtml(l.label)+'</span></button>'; }).join('');
     var timerBtn = (state.user && state.user.role !== 'admin') ? '<span id="navbar-study-timer"></span>' : '';
     setTimeout(updateStudyTimerUI, 0);
     var backBtn = _navHistory.length > 0 ? '<button onclick="goBack()" title="Voltar" style="background:none;border:none;color:var(--text-muted);cursor:pointer;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all var(--transition);flex-shrink:0" onmouseover="this.style.background=\'var(--surface-hover)\';this.style.color=\'var(--primary)\'" onmouseout="this.style.background=\'none\';this.style.color=\'var(--text-muted)\'"><i class="fas fa-arrow-left"></i></button>' : '';
@@ -1514,7 +1535,7 @@ function renderStudentDashboard() {
 function renderStudentSubject(preserveScroll) {
     var sid = state.selectedSubjectId;
     var app = document.getElementById('app');
-    var nav = renderNavbar([{view:'student-dashboard',icon:'fa-th-large',label:'Matérias'}]);
+    var nav = renderNavbar(studentNav());
     app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="loading-spinner"><i class="fas fa-spinner"></i> Carregando...</div></div></div>';
     Promise.all([API.getSubjects(), API.getLessons(sid), API.getProgress()]).then(function(res) {
         var subjects=res[0], lessons=res[1], progressList=res[2];
@@ -1596,7 +1617,7 @@ function updateEssayProgress() {
 function renderStudentEssay() {
     var sid = state.selectedSubjectId;
     var app = document.getElementById('app');
-    var nav = renderNavbar([{view:'student-dashboard',icon:'fa-th-large',label:'Matérias'}]);
+    var nav = renderNavbar(studentNav());
     app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></div>';
     API.getSubjects().then(function(subjects) {
         var subject = subjects.find(function(s) { return s.id === sid; });
@@ -2012,7 +2033,7 @@ function renderEssayResult() {
 function renderStudentLesson() {
     var lid = state.selectedLessonId;
     var app = document.getElementById('app');
-    var nav = renderNavbar([{view:'student-dashboard',icon:'fa-th-large',label:'Matérias'}]);
+    var nav = renderNavbar(studentNav());
     app.innerHTML = nav + '<div class="container"><div class="page-content"><div class="loading-spinner"><i class="fas fa-spinner"></i> Carregando...</div></div></div>';
 
     Promise.all([API.getSubjects(), API.getProgress(lid)]).then(function(res) {
@@ -2341,21 +2362,61 @@ function stopLessonVideo() {
 
 function saveLessonPositionKeepalive(lid, seconds) {
     try {
-        fetch('/api/activity?resource=progress', {
+        return fetch('/api/activity?resource=progress', {
             method: 'POST', keepalive: true,
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API.getToken() },
             body: JSON.stringify({ lesson_id: lid, current_time_seconds: seconds })
-        }).catch(function() {});
-    } catch (e) {}
+        }).then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r; });
+    } catch (e) { return Promise.reject(e); }
+}
+
+// Onde você parou também fica guardado neste aparelho, com a hora. Se a internet cair e o
+// envio ao servidor falhar, a aula volta deste ponto e o servidor é atualizado depois.
+function lessonPosKey(lid) { return 'eduflow.lessonPos.' + lid; }
+function lessonPosLocal(lid) {
+    try { var v = JSON.parse(localStorage.getItem(lessonPosKey(lid)) || 'null'); return v && typeof v.sec === 'number' && typeof v.at === 'number' ? v : null; } catch (e) { return null; }
+}
+function lessonPosStore(lid, sec, synced) {
+    try { localStorage.setItem(lessonPosKey(lid), JSON.stringify({ sec: sec, at: Date.now(), synced: !!synced })); } catch (e) {}
+}
+function lessonPosMarkSynced(lid, sec) {
+    var v = lessonPosLocal(lid);
+    if (v && v.sec === sec && !v.synced) { v.synced = true; try { localStorage.setItem(lessonPosKey(lid), JSON.stringify(v)); } catch (e) {} }
+}
+// Escolhe entre o servidor e o aparelho: vale o mais recente.
+function lessonResumePoint(lid, prog) {
+    var server = prog.current_time_seconds || 0;
+    var serverAt = prog.last_accessed ? Date.parse(prog.last_accessed) || 0 : 0;
+    var local = lessonPosLocal(lid);
+    if (local && !local.synced && local.at > serverAt) return { sec: local.sec, fromDevice: local.sec !== server };
+    return { sec: server, fromDevice: false };
 }
 
 function setupLessonVideo(lesson, prog, lid, subjectName) {
     stopLessonVideo();
     var box = document.getElementById('lesson-video-box');
     if (!box) return;
-    var resumeAt = (!prog.completed && prog.current_time_seconds > 5) ? prog.current_time_seconds : 0;
+    var point = lessonResumePoint(lid, prog);
+    var resumeAt = (!prog.completed && point.sec > 5) ? point.sec : 0;
     var lastSaved = prog.current_time_seconds || 0;
     var video = null, gaveUp = false, metaTimer = null, stallTimer = null, retries = 0, alive = true, stopNetTime = null;
+    // Último minuto em que o vídeo esteve de fato, mesmo enquanto ele recarrega sem internet.
+    var lastKnown = resumeAt;
+    // Um envio por vez, para um envio antigo e lento não chegar depois de um novo e apagar o minuto.
+    var sending = false, pendingSec = null;
+    function push(sec, viaKeepalive) {
+        if (sending && !viaKeepalive) { pendingSec = sec; return; }
+        sending = true;
+        var req = viaKeepalive ? saveLessonPositionKeepalive(lid, sec) : API.saveProgress({ lesson_id: lid, current_time_seconds: sec });
+        req.then(function() { lessonPosMarkSynced(lid, sec); }, function() { lastSaved = -1; })
+           .then(function() {
+               sending = false;
+               if (pendingSec !== null) { var n = pendingSec; pendingSec = null; push(n, false); }
+           });
+    }
+    // Se o aparelho tinha um minuto mais novo que o servidor, manda para o servidor agora.
+    if (point.fromDevice && resumeAt) push(resumeAt, false);
+    function onOnline() { var v = lessonPosLocal(lid); if (v && !v.synced) push(v.sec, false); }
     // Só grava a posição depois que o vídeo está no ponto certo; antes disso o tempo do vídeo é 0
     // e gravar apagaria onde você parou.
     var positioned = false;
@@ -2364,7 +2425,7 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
         if (gaveUp || !alive) return;
         box.setAttribute('data-fallback', typeof reason === 'string' ? reason : (reason && reason.type) || (reason && reason.message) || 'erro');
         gaveUp = true;
-        clearTimeout(metaTimer); clearTimeout(stallTimer);
+        clearTimeout(metaTimer); clearTimeout(stallTimer); clearInterval(watchTimer);
         if (video) { try { video.pause(); video.removeAttribute('src'); video.load(); } catch (e) {} }
         box.innerHTML = '<iframe src="' + escapeHtml(lesson.embed_url) + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
         var note = document.getElementById('lesson-autosave-note');
@@ -2381,13 +2442,15 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
     }
 
     function save(viaKeepalive) {
-        if (!video || gaveUp || !positioned || !(video.currentTime >= 0)) return;
-        var sec = Math.floor(video.currentTime);
-        if (Math.abs(sec - lastSaved) < 5) return;
+        if (!video || gaveUp) return;
+        // Enquanto o vídeo recarrega, o tempo dele não vale: usa o último minuto conhecido.
+        var sec = positioned && video.currentTime >= 0 ? Math.floor(video.currentTime) : lastKnown;
+        if (!(sec >= 0)) return;
+        lessonPosStore(lid, sec, false);
+        if (Math.abs(sec - lastSaved) < 5 && !viaKeepalive) return;
         lastSaved = sec;
         showTime(sec);
-        if (viaKeepalive) saveLessonPositionKeepalive(lid, sec);
-        else API.saveProgress({ lesson_id: lid, current_time_seconds: sec }).catch(function() {});
+        push(sec, viaKeepalive);
     }
 
     function recover() {
@@ -2396,16 +2459,22 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
         // Depois de 3 tentativas, grava onde estava e abre o player do Drive.
         if (retries >= 3) { save(true); return fallback('falhou-3x'); }
         retries++;
-        var t = video.currentTime, wasPlaying = !video.paused;
+        var t = positioned ? video.currentTime : lastKnown, wasPlaying = !video.paused;
+        if (positioned) lastKnown = Math.floor(t);
         if (positioned) save(true);
         positioned = false;
-        var src = video.currentSrc || video.src;
-        video.src = src;
-        video.addEventListener('loadedmetadata', function once() {
-            video.removeEventListener('loadedmetadata', once);
-            try { video.currentTime = t; } catch (e) {}
-            positioned = true;
-            if (wasPlaying) video.play().catch(function() {});
+        var oldSrc = video.currentSrc || video.src;
+        // Pede um endereço novo ao servidor, como acontece ao sair e entrar na aula:
+        // assim nada que tenha vencido no caminho (link, sessão, conexão) segura o vídeo.
+        fetchVideoUrl().then(function(r) { return r && r.url ? r.url : oldSrc; }, function() { return oldSrc; }).then(function(src) {
+            if (!alive || gaveUp || !video) return;
+            video.src = src;
+            video.addEventListener('loadedmetadata', function once() {
+                video.removeEventListener('loadedmetadata', once);
+                try { video.currentTime = t; } catch (e) {}
+                positioned = true;
+                if (wasPlaying) video.play().catch(function() {});
+            });
         });
     }
 
@@ -2414,16 +2483,28 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
 
     _lessonVideoTeardown = function() {
         alive = false;
-        clearTimeout(metaTimer); clearTimeout(stallTimer);
+        clearTimeout(metaTimer); clearTimeout(stallTimer); clearInterval(watchTimer);
         document.removeEventListener('visibilitychange', onHidden);
         window.removeEventListener('pagehide', onPageHide);
+        window.removeEventListener('online', onOnline);
         if (video && !gaveUp) { save(true); try { video.pause(); } catch (e) {} }
         if (stopNetTime) { stopNetTime(); stopNetTime = null; }
     };
     document.addEventListener('visibilitychange', onHidden);
     window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('online', onOnline);
 
-    API.request('GET', '/api/baron-chat?videoUrl=' + encodeURIComponent(lid)).then(function(r) {
+    function fetchVideoUrl() { return API.request('GET', '/api/baron-chat?videoUrl=' + encodeURIComponent(lid)); }
+    // Vigia: se o vídeo deveria estar tocando mas o minuto não anda há 15 segundos, recarrega
+    // do mesmo ponto, mesmo que o navegador não avise que travou.
+    var watchLast = -1, watchSince = Date.now(), watchTimer = setInterval(function() {
+        if (!video || gaveUp || !alive) return;
+        if (video.paused || video.ended || !positioned) { watchLast = -1; watchSince = Date.now(); return; }
+        if (video.currentTime !== watchLast) { watchLast = video.currentTime; watchSince = Date.now(); return; }
+        if (Date.now() - watchSince > 15000) { watchSince = Date.now(); recover(); }
+    }, 3000);
+
+    fetchVideoUrl().then(function(r) {
         if (!alive || !r || !r.url) return fallback('sem-url');
         video = document.createElement('video');
         video.controls = true;
@@ -2452,7 +2533,7 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
                 if (rb) {
                     rb.style.display = '';
                     rb.innerHTML = '<i class="fas fa-play-circle"></i><span>Retomando de <strong>' + formatTime(resumeAt) + '</strong>.</span> <button class="btn btn-secondary btn-sm" id="lesson-restart">Começar do início</button>';
-                    document.getElementById('lesson-restart').onclick = function() { positioned = true; video.currentTime = 0; rb.style.display = 'none'; };
+                    document.getElementById('lesson-restart').onclick = function() { positioned = true; video.currentTime = 0; lastKnown = 0; rb.style.display = 'none'; save(false); };
                 }
             }
         });
@@ -2469,8 +2550,13 @@ function setupLessonVideo(lesson, prog, lid, subjectName) {
         });
         video.addEventListener('pause', function() { save(false); });
         var lastTick = 0;
+        var lastLocal = 0;
         video.addEventListener('timeupdate', function() {
+            if (!positioned) return;
+            lastKnown = Math.floor(video.currentTime);
             var now = Date.now();
+            // A cada 5 segundos no aparelho, a cada 20 no servidor.
+            if (now - lastLocal > 5000) { lastLocal = now; lessonPosStore(lid, lastKnown, false); }
             if (now - lastTick > 20000) { lastTick = now; save(false); }
         });
         video.addEventListener('ended', function() { save(false); });
