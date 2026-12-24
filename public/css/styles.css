@@ -818,3 +818,5 @@ body.leitor-noite-body{background:#1D1F1C}
 .leitor-nota-acoes{display:flex;justify-content:space-between;margin-top:6px}
 .leitor-vazio{color:var(--leitor-suave);font-size:.9rem}
 @media(max-width:600px){.leitor-artigo{padding:28px 18px 0}.leitor-bar{padding:8px 12px}}
+/* Telas médias (tablet, notebook pequeno): o menu vai para uma segunda linha inteira, para todos os botões caberem sem rolar. */
+@media(min-width:769px) and (max-width:1180px){.navbar-inner{flex-wrap:wrap;height:auto;padding:8px 0 0}.navbar-links{order:3;width:100%;justify-content:space-between;overflow:visible;padding-bottom:2px}.navbar-links button{padding:12px 6px 14px;font-size:.86rem}.navbar-links button i{display:inline;margin-right:5px}}
