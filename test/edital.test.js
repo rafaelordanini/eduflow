@@ -84,10 +84,58 @@ test('rota, menu e ordem dos scripts; nomes sem repetição', () => {
   names('edital.js').forEach(n => assert.ok(!outros.has(n), n));
 });
 
-test('aula vista até o fim se conclui sozinha sem redesenhar a tela no meio do vídeo', () => {
+// Player da aula com vídeo, tela e servidor de mentira.
+async function abrirVideo(concluida) {
+  const vm = require('node:vm');
   const app = fs.readFileSync('public/js/app.js', 'utf8');
-  assert.match(app, /addEventListener\('ended', function\(\) \{ save\(false\); concluirSozinha\(\); \}\)/);
-  assert.match(app, /if \(!sozinha\) render\(\);/);
+  const corpo = app.slice(app.indexOf('var _lessonVideoTeardown = null;'), app.indexOf('function findLessonAndRender('));
+  const alvo = () => { const l = {}; return { l, addEventListener: (e, f) => (l[e] = l[e] || []).push(f), removeEventListener: (e, f) => { l[e] = (l[e] || []).filter(x => x !== f); }, emitir: e => (l[e] || []).slice().forEach(f => f({ type: e })) }; };
+  const video = Object.assign(alvo(), { currentTime: 0, duration: 6000, paused: false, setAttribute() {}, pause() {} });
+  const eventos = [];
+  const toggle = { checked: concluida, atributos: {}, setAttribute(k, v) { this.atributos[k] = v; }, dispatchEvent(e) { eventos.push([e.type, this.checked, this.atributos['data-sozinha']]); } };
+  const caixa = { innerHTML: '', appendChild() {}, setAttribute() {} };
+  const relogio = { agora: 1e12 };
+  const ctx = {
+    console, clearTimeout() {}, setTimeout() { return 1; }, encodeURIComponent, Math,
+    Date: { now: () => relogio.agora }, Event: function(type) { this.type = type; },
+    document: Object.assign(alvo(), { visibilityState: 'visible', createElement: () => video, getElementById: id => id === 'complete-toggle' ? toggle : id === 'lesson-video-box' ? caixa : null }),
+    window: alvo(), formatTime: String, escapeHtml: String, isVisualPreview: () => false,
+    API: { request: () => Promise.resolve({ url: 'https://x/v.mp4' }), saveProgress: () => Promise.resolve({}) }
+  };
+  vm.createContext(ctx);
+  vm.runInContext(corpo, ctx);
+  ctx.setupLessonVideo({ embed_url: 'x' }, { completed: concluida, current_time_seconds: 0 }, 34, 'História do Brasil');
+  await new Promise(r => setImmediate(r));
+  video.emitir('loadedmetadata');
+  return { video, toggle, eventos, tocar(seg) { video.currentTime = seg; relogio.agora += 21000; video.emitir('timeupdate'); } };
+}
+
+test('vídeo visto até o fim conclui a aula sozinho, uma vez só', async () => {
+  const p = await abrirVideo(false);
+  p.tocar(3000);
+  assert.deepEqual(p.eventos, []);
+  p.tocar(5900);
+  assert.deepEqual(p.eventos, [['change', true, '1']]);
+  p.toggle.checked = false; // ele desmarca à mão: o fim do vídeo não marca de novo
+  p.video.emitir('ended');
+  assert.equal(p.eventos.length, 1);
+  assert.equal(p.toggle.checked, false);
+});
+
+test('pausada no fim não conta; o evento de fim conta; aula já concluída fica como está', async () => {
+  const pausada = await abrirVideo(false);
+  pausada.video.paused = true;
+  pausada.tocar(5900);
+  assert.deepEqual(pausada.eventos, []);
+  pausada.video.emitir('ended');
+  assert.equal(pausada.eventos.length, 1);
+  const feita = await abrirVideo(true);
+  feita.video.emitir('ended');
+  assert.deepEqual(feita.eventos, []);
+});
+
+test('concluir no meio do vídeo não redesenha a tela', () => {
+  assert.match(fs.readFileSync('public/js/app.js', 'utf8'), /if \(!sozinha\) render\(\);/);
 });
 
 // Handler com banco e sessão de mentira, para não depender das bibliotecas instaladas.
