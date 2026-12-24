@@ -30,3 +30,11 @@ test('a prévia tem os textos da semana com link https', () => {
   assert.ok(data.leituras.length >= 1);
   data.leituras.forEach(l => assert.match(l.link, /^https:\/\//));
 });
+
+test('as funções da área de Leituras não repetem nome de outra função do app', () => {
+  const app = fs.readFileSync('public/js/app.js', 'utf8');
+  const names = [...app.matchAll(/^function (\w+)\(/gm)].map(m => m[1]);
+  const dup = names.filter((n, i) => names.indexOf(n) !== i);
+  ['toggleWeeklyReading', 'renderStudentReadings', 'drawStudentReadings', 'readingItemHtml', 'readingsSectionHtml', 'readingDate', 'previewReadings']
+    .forEach(n => assert.ok(!dup.includes(n), n + ' aparece duas vezes'));
+});

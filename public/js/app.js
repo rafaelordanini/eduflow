@@ -1795,7 +1795,7 @@ function readingItemHtml(it) {
     var badges = (it.tema ? '<span class="rd-tag">' + escapeHtml(it.tema) + '</span>' : '') +
         (it.paywall ? '<span class="rd-tag rd-pay" title="O site mostra só o começo do texto sem assinatura"><i class="fas fa-lock"></i> paywall</span>' : '');
     return '<div class="rd-item' + (it.lido ? ' rd-done' : '') + '">' +
-        '<label class="rd-check" title="Marcar como lido"><input type="checkbox"' + (it.lido ? ' checked' : '') + ' onchange="toggleReading(' + it.id + ', this)"><span>Lido</span></label>' +
+        '<label class="rd-check" title="Marcar como lido"><input type="checkbox"' + (it.lido ? ' checked' : '') + ' onchange="toggleWeeklyReading(' + it.id + ', this)"><span>Lido</span></label>' +
         '<div class="rd-body"><a class="rd-title" href="' + escapeHtml(it.link) + '" target="_blank" rel="noopener">' + escapeHtml(it.titulo) + ' <i class="fas fa-arrow-up-right-from-square"></i></a>' +
         '<div class="rd-meta">' + meta.join(' · ') + '</div>' +
         (it.motivo ? '<div class="rd-why">' + escapeHtml(it.motivo) + '</div>' : '') +
@@ -1830,7 +1830,7 @@ function renderStudentReadings() {
         if (box) box.innerHTML = '<div class="card">Não consegui carregar as leituras agora. ' + escapeHtml((err && err.message) || '') + '</div>';
     });
 }
-function toggleReading(id, input) {
+function toggleWeeklyReading(id, input) {
     var lido = !!input.checked;
     input.disabled = true;
     API.request('POST', '/api/activity?resource=readings', { id: id, lido: lido }).then(function(row) {
