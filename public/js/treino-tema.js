@@ -160,7 +160,7 @@ function ttRenderTraining(app, head) {
     var feitos = _tt.items.filter(function(q) { return done[q.id] != null; }).length;
     var controls = '<div class="tt-controls card">' +
         '<div class="tt-stats"><span><strong>' + _tt.groups.length + '</strong> questões · ' + _tt.items.length + ' itens</span><span>Você já fez <strong>' + feitos + '</strong> destes itens</span></div>' +
-        '<div class="tt-score" aria-live="polite">Nesta rodada: <strong>' + certos + '</strong> acertos · <strong>' + errados + '</strong> erros · saldo <strong>' + (certos - errados) + '</strong></div>' +
+        '<div class="tt-score" aria-live="polite">Nesta rodada: <strong>' + certos + '</strong> ' + (certos === 1 ? 'acerto' : 'acertos') + ' · <strong>' + errados + '</strong> ' + (errados === 1 ? 'erro' : 'erros') + ' · saldo <strong>' + (certos - errados) + '</strong></div>' +
         '<div class="tt-opts"><label>Ordem <select onchange="ttSetOrder(this.value)">' +
             '<option value="recentes"' + (_tt.order === 'recentes' ? ' selected' : '') + '>Provas mais recentes primeiro</option>' +
             '<option value="antigas"' + (_tt.order === 'antigas' ? ' selected' : '') + '>Provas mais antigas primeiro</option>' +
