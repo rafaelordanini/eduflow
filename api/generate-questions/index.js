@@ -182,12 +182,13 @@ function userAttempts(supabase, userId) {
 function alternateThemes(questions, codes) {
   const queues = new Map();
   for (const question of questions) {
-    const key = codes.find(code => question.categorias[0] === code || categorias.ancestors(question.categorias[0]).includes(code)) || 'outros';
+    const main = question.categorias[0];
+    const key = codes.find(code => main === code || categorias.ancestors(main).includes(code)) || 'outros';
     if (!queues.has(key)) queues.set(key, []);
     queues.get(key).push(question);
   }
   // Quem tem o tema da aula como principal vem antes de quem só o cobra de passagem.
-  const order = [...queues.keys()].filter(key => key !== 'outros');
+  const order = codes.filter(code => queues.has(code));
   const out = [];
   while (order.some(key => queues.get(key).length)) {
     for (const key of order) if (queues.get(key).length) out.push(queues.get(key).shift());
@@ -274,13 +275,15 @@ async function classifyLesson(supabase, lesson, subjectName, summary) {
   }
 }
 
-function describe(question) {
-  const main = (question.categorias || [])[0];
-  return {
-    ...formatQuestion(question),
-    tema: main ? categorias.path(main) : '',
+function describer(codes) {
+  const levels = categorias.searchLevels(codes);
+  return question => {
     // 0 = tema da aula; 1 ou mais = questão trazida da área acima.
-    nivel_busca: question.nivel_busca || 0
+    const nivel = question.nivel_busca || 0;
+    const own = question.categorias || [];
+    // Mostra o tema que ligou a questão à aula, não um tema secundário qualquer.
+    const match = own.find(code => levels[nivel] && levels[nivel].all.has(code)) || own[0];
+    return { ...formatQuestion(question), tema: match ? categorias.path(match) : '', nivel_busca: nivel };
   };
 }
 
@@ -310,6 +313,7 @@ async function handler(req, res) {
     const attempts = await userAttempts(supabase, user.id);
     const official = await findOfficialQuestions(supabase, codes, attempts, excluded, TARGET_COUNT);
     const temaAula = codes.map(categorias.path);
+    const describe = describer(codes);
     if (official.length === TARGET_COUNT) {
       return res.status(200).json({ questoes: official.map(describe), cached: true, source: 'bank', tema_aula: temaAula });
     }

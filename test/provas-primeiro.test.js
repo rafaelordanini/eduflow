@@ -26,7 +26,7 @@ test('a árvore tem até 4 níveis e todo pai existe', () => {
 });
 
 test('Teoria da firma parte 2 busca o próprio tema, depois a oferta do produtor e a microeconomia', () => {
-  assert.deepEqual(FIRMA, ['ECO-1.2.2', 'ECO-1.2.a', 'ECO-1.2.b', 'ECO-1.2.c']);
+  assert.deepEqual(FIRMA, ['ECO-1.2.a', 'ECO-1.2.b', 'ECO-1.2.c', 'ECO-1.2.2']);
   assert.deepEqual(categorias.searchLevels(FIRMA).map(level => level.codes), [FIRMA, ['ECO-1.2'], ['ECO-1']]);
 });
 
@@ -55,4 +55,10 @@ test('aceita item curto de prova e o comando "julgue os itens" no contexto', () 
   const opcoes = { a: 'Certo', b: 'Errado' };
   assert.equal(isUsableExamItem({ opcoes, enunciado: 'Q54 Item 5 TPS 2009: Julgue os itens a seguir. | R$ 100.' }), true);
   assert.equal(isUsableExamItem({ opcoes, enunciado: 'Q54 Item 5 TPS 2009: Julgue os itens a seguir. | ' }), false);
+});
+
+test('tema de outra matéria vale só no primeiro nível', () => {
+  const levels = categorias.searchLevels(categorias.lessonCodes({ id: 389 }));
+  assert.ok(levels[0].all.has('HB-9.3'));
+  assert.deepEqual(levels.slice(1).map(level => level.codes), [['PI-2']]);
 });

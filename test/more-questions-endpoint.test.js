@@ -83,7 +83,7 @@ test('fills only the missing slots with new generated questions and saves them',
   assert.equal(res.code,200); assert.equal(res.body.source,'mixed'); assert.equal(calls,1);
   assert.deepEqual(res.body.questoes.map(q=>q.id),[5,6,100,101]);
   assert.equal(db.inserted.length,2); assert.equal(db.bank.length,8);
-  assert.deepEqual(db.inserted[0].categorias,['ECO-1.2.2','ECO-1.2.a','ECO-1.2.b','ECO-1.2.c']);
+  assert.deepEqual(db.inserted[0].categorias,['ECO-1.2.a','ECO-1.2.b','ECO-1.2.c','ECO-1.2.2']);
   assert.equal(db.inserted[0].source,'ai'); assert.equal(res.body.questoes[2].exam,'INÉDITA');
 });
 
@@ -94,7 +94,7 @@ test('past exam items on the lesson theme come before saved AI questions',async 
     exam(20,['ECO-2.2.2']),exam(21,['ECO-1.1.4']),exam(22,['ECO-1.2.c']),exam(23,['ECO-1.2.b'])]);
   global.fetch=()=>{throw Error('AI must not be used');};
   const res=await request();
-  assert.deepEqual(res.body.questoes.map(q=>[q.id,q.nivel_busca]),[[22,0],[23,0],[21,2],[1,0]]);
+  assert.deepEqual(res.body.questoes.map(q=>[q.id,q.nivel_busca]),[[23,0],[22,0],[21,2],[1,0]]);
   assert.match(res.body.questoes[0].tema,/^Economia › Microeconomia › /);
 });
 

@@ -1,0 +1,306 @@
+[
+ {
+  "id": 13187,
+  "question_id": 13187,
+  "source": "exam",
+  "year": 2009,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q54 Item 5 TPS 2009: Para produzir Q unidades de certo bem, uma firma arca sempre com um custo fixo (CF) de R$ 100, além de um custo variável (CV) que depende da quantidade produzida, sendo marginalmente crescente e assim definido: CV = 2 Q 2. Nessa situação hipotética, o custo médio total (CMT) da firma na produção de 10 unidades é igual a | R$ 100.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "b",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2009 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Custos de produção e custo de oportunidade",
+  "nivel_busca": 0
+ },
+ {
+  "id": 14587,
+  "question_id": 14587,
+  "source": "exam",
+  "year": 2014,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q68 Item 1 TPS 2014: Com relação a características dos mercados e comportamento de produtores e consumidores, julgue ( C ou E ) os itens subsequentes. | Em um mercado em que há muitos produtores e muitos consumidores de tal modo que um produtor isoladamente não pode fixar o preço de seu produto, é a igualdade entre receita e custo marginais que determinará a quantidade que o produtor deverá produzir para maximizar o lucro.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "a",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2014 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Maximização de lucro e decisão de produzir ou encerrar",
+  "nivel_busca": 0
+ },
+ {
+  "id": 14029,
+  "question_id": 14029,
+  "source": "exam",
+  "year": 2012,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q61 Item 2 TPS 2012: Com base na teoria microeconômica, julgue ( C ou E ) os itens que se seguem. | Sabendo-se que a função de serviços administrativos de determinado órgão público exije um computador para cada funcionário, conclui-se que as isoquantas entre esses dois insumos são formadas por linhas retas paralelas, cuja inclinação é igual a ! 1.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "b",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2012 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Isoquantas, isocustos e rendimentos de escala",
+  "nivel_busca": 0
+ },
+ {
+  "id": 14034,
+  "question_id": 14034,
+  "source": "exam",
+  "year": 2012,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q62 Item 3 TPS 2012: Com base na análise das estruturas de mercado, crucial para o entendimento da formação dos preços nos diferentes setores da economia, julgue ( C ou E ) os itens subsequentes. | Nos mercados competitivos, a maximização dos lucros no curto prazo, que exige que o preço seja superior ao custo médio de produção, impede uma firma de operar com perdas.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "b",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2012 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Maximização de lucro e decisão de produzir ou encerrar",
+  "nivel_busca": 0
+ },
+ {
+  "id": 13193,
+  "question_id": 13193,
+  "source": "exam",
+  "year": 2009,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q57 Item 2 TPS 2009: Considere as condições de equilíbrio de mercados em concorrência perfeita, de um lado, e, de outro, de mercados sujeitos ao monopólio. Considere, também, que, em ambas as condições, os produtores visem ao lucro (L), que resulta da maximização do excedente da receita total (RT) em relação ao custo total da produção (CT). Considere, ainda, que, ao maximizar o lucro, os produtores levem em consideração, entre outras variáveis, o preço (P), a quantidade produzida (Q), a receita marginal (RMg) e o custo marginal (CMg). Com base nessas considerações, julgue (C ou E) os itens que se seguem. | Na condição de mercados sujeitos ao monopólio, a receita marginal (RMg) equivale ao custo marginal (CMg), ou seja, RMg = CMg.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "a",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2009 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Maximização de lucro e decisão de produzir ou encerrar",
+  "nivel_busca": 0
+ },
+ {
+  "id": 14033,
+  "question_id": 14033,
+  "source": "exam",
+  "year": 2012,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q62 Item 2 TPS 2012: Com base na análise das estruturas de mercado, crucial para o entendimento da formação dos preços nos diferentes setores da economia, julgue ( C ou E ) os itens subsequentes. | Alegar que as escolas públicas brasileiras, por serem muito pequenas, apresentam custos médios elevados é um raciocínio consistente com a existência de economias de escala na produção do ensino público.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "a",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2012 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Isoquantas, isocustos e rendimentos de escala",
+  "nivel_busca": 0
+ },
+ {
+  "id": 13519,
+  "question_id": 13519,
+  "source": "exam",
+  "year": 2010,
+  "subject": "Economia",
+  "topic": "Economia brasileira",
+  "enunciado": "Q55 Item 1 TPS 2010: Considerando a teoria da produção e dos custos, que fornece importantes elementos para a análise da formação de preços em distintos ambientes de mercado, julgue C ou E. | Se, para determinada empresa, trabalhadores sem qualificação específica e máquinas executam exatamente o mesmo tipo de tarefa, então, para essa empresa, as isoquantas entre esses dois insumos podem ser representadas como linhas retas paralelas.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "a",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2010 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Isoquantas, isocustos e rendimentos de escala",
+  "nivel_busca": 0
+ },
+ {
+  "id": 13520,
+  "question_id": 13520,
+  "source": "exam",
+  "year": 2010,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q55 Item 2 TPS 2010: Considerando a teoria da produção e dos custos, que fornece importantes elementos para a análise da formação de preços em distintos ambientes de mercado, julgue C ou E. | A presença de substanciais economias externas de escala em determinada indústria é compatível com a existência de uma curva de oferta de longo prazo positivamente inclinada.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "b",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2010 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Isoquantas, isocustos e rendimentos de escala",
+  "nivel_busca": 0
+ },
+ {
+  "id": 16542,
+  "question_id": 16542,
+  "source": "exam",
+  "year": 2024,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q62 Item 3 TPS 2024: Um comentarista de rádio proferiu a seguinte frase a respeito do baterista de uma banda de rock \"O João não é o melhor baterista do mundo... selamos sinceros, ele nao e nem o melhor baterista da sua banda!\". A partir da situação hipotética precedente, considerando que a habilidade musica de um membro daquela banda possa ser medida pela sua contribuição ao ganho monetario em um show e que Carlos, guitarrista da mesma banda, poderia ser o baterista da banda, julgue (C ou E) os itens seguintes, tendo como referência a teoria das vantagens comparativas | O custo de oportunidade relativo de João ser baterista é menor que o custo de oportunidade relativo de Carlos ser baterista.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "a",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2024 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Custos de produção e custo de oportunidade",
+  "nivel_busca": 0
+ },
+ {
+  "id": 13192,
+  "question_id": 13192,
+  "source": "exam",
+  "year": 2009,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q57 Item 1 TPS 2009: Considere as condições de equilíbrio de mercados em concorrência perfeita, de um lado, e, de outro, de mercados sujeitos ao monopólio. Considere, também, que, em ambas as condições, os produtores visem ao lucro (L), que resulta da maximização do excedente da receita total (RT) em relação ao custo total da produção (CT). Considere, ainda, que, ao maximizar o lucro, os produtores levem em consideração, entre outras variáveis, o preço (P), a quantidade produzida (Q), a receita marginal (RMg) e o custo marginal (CMg). Com base nessas considerações, julgue (C ou E) os itens que se seguem. | Em ambas as condições citadas, os preços equivalem ao custo marginal.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "b",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2009 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Maximização de lucro e decisão de produzir ou encerrar",
+  "nivel_busca": 0
+ },
+ {
+  "id": 13194,
+  "question_id": 13194,
+  "source": "exam",
+  "year": 2009,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q57 Item 4 TPS 2009: Considere as condições de equilíbrio de mercados em concorrência perfeita, de um lado, e, de outro, de mercados sujeitos ao monopólio. Considere, também, que, em ambas as condições, os produtores visem ao lucro (L), que resulta da maximização do excedente da receita total (RT) em relação ao custo total da produção (CT). Considere, ainda, que, ao maximizar o lucro, os produtores levem em consideração, entre outras variáveis, o preço (P), a quantidade produzida (Q), a receita marginal (RMg) e o custo marginal (CMg). Com base nessas considerações, julgue (C ou E) os itens que se seguem. | Em concorrência perfeita, o preço é igual à receita marginal, mas inferior ao custo marginal, ou seja, P = RMg < CMg.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "b",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2009 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Maximização de lucro e decisão de produzir ou encerrar",
+  "nivel_busca": 0
+ },
+ {
+  "id": 6490,
+  "question_id": 6490,
+  "source": "exam",
+  "year": 2004,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q126 Item 1 TPS 2004: A microeconomia estuda o comportamento individual dos agentes econômicos e, por essa razão, constitui sólido fundamento à análise dos agregados econômicos. A esse respeito, julgue os itens subseqüentes. | A comercialização dos bilhetes das companhias aéreas realizada por via eletrônica, ao reduz ir os custos dessas empresas, desloca, para baixo e para a direita, a curva de oferta de passagens aéreas.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "a",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2004 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Custos de produção e custo de oportunidade",
+  "nivel_busca": 0
+ },
+ {
+  "id": 16013,
+  "question_id": 16013,
+  "source": "exam",
+  "year": 2022,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q69 Item 2 TPS 2022: O conceito de elasticidade, emprestado da física, tem grande importância na economia. Da mesma forma que a elasticidade de um material remete à medida da reação a uma força exercida sobre esse material, também nas ciências econômicas o termo se refere a certa medida da “força” com que uma variável muda diante da mudança de outra variável. Considerando o conceito apresentado e a teoria microeconômica, julgue (C ou E) os itens a seguir. | Por ser um serviço vital aos seus usuários, a hemodiálise pode ser considerada um serviço de oferta preço-inelástica.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "b",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2022 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Elasticidade-preço da oferta",
+  "nivel_busca": 1
+ },
+ {
+  "id": 6485,
+  "question_id": 6485,
+  "source": "exam",
+  "year": 2004,
+  "subject": "Economia",
+  "topic": "Macroeconomia",
+  "enunciado": "Q121 Item 1 TPS 2004: A escolha em situação de escassez, as interações entre o governo e os mercados privados e a evolução da análise econômica são tópicos relevantes para o exame dos fenômenos econômicos. A esse respeito, julgue os itens a seguir. | A redução do imposto sobre operações financeiras (IOF), ao incentivar a poupança, contribui para deslocar, para cima e para a direita, a fronteira de possibilidades de produção da economia.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "a",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2004 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Escassez, escolha e fronteira de possibilidades de produção",
+  "nivel_busca": 1
+ },
+ {
+  "id": 14031,
+  "question_id": 14031,
+  "source": "exam",
+  "year": 2012,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q61 Item 4 TPS 2012: Com base na teoria microeconômica, julgue ( C ou E ) os itens que se seguem. | Mudanças legislativas que facilitem a entrada de mão de obra estrangeira especializada na área de eletrônica contribuem para deslocar — para baixo e para a direita — a curva de oferta de longo prazo da indústria eletrônica.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "a",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2012 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Fatores de produção",
+  "nivel_busca": 1
+ },
+ {
+  "id": 13515,
+  "question_id": 13515,
+  "source": "exam",
+  "year": 2010,
+  "subject": "Economia",
+  "topic": "Microeconomia",
+  "enunciado": "Q54 Item 1 TPS 2010: A análise das demandas individual e de mercado constitui um dos pilares da teoria microeconômica. Acerca desse assunto, julgue C ou E. | A fixação de um preço mínimo para determinado produto agrícola resulta em excedentes agrícolas, que serão tanto mais elevados quanto mais inelástica for a curva de oferta de mercado do produto beneficiado por esse tipo de política.",
+  "opcoes": {
+   "a": "Certo",
+   "b": "Errado"
+  },
+  "gabarito": "b",
+  "explicacao": "",
+  "exam": "TPS",
+  "fonte": "[TPS 2010 - Oficial]",
+  "tema": "Economia › Microeconomia › Oferta do produtor (teoria da firma) › Elasticidade-preço da oferta",
+  "nivel_busca": 1
+ }
+]

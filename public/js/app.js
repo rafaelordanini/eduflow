@@ -103,7 +103,7 @@ function enableVisualPreview() {
     subjects.forEach(function(s) {
         var total = counts[s.id] || 12;
         lessonsBySubject[s.id] = Array.from({length: total}, function(_, i) {
-            return { id: s.id * 1000 + i + 1, subject_id: s.id, title: i === 0 ? 'Ciclo do Ouro e Reformas Pombalinas' : 'Aula ' + (i + 1), duration_minutes: 45, order_index: i + 1, embed_url: 'https://drive.google.com/file/d/preview-sample/preview' };
+            return { id: s.id * 1000 + i + 1, subject_id: s.id, title: i === 0 ? (s.id === 7 ? 'Teoria da firma p2' : 'Ciclo do Ouro e Reformas Pombalinas') : 'Aula ' + (i + 1), duration_minutes: 45, order_index: i + 1, embed_url: 'https://drive.google.com/file/d/preview-sample/preview' };
         });
         for (var i = 0; i < (complete[s.id] || 0); i++) {
             progress.push({ lesson_id: s.id * 1000 + i + 1, current_time_seconds: 1200, completed: true, last_accessed: '2026-06-16' });
@@ -171,7 +171,14 @@ function enableVisualPreview() {
     };
     API.getPlansHistory = function() { return delayed([todayPlan]); };
     API.generateMacroPlan = function() { return delayed(macroPlan); };
-    API.generateQuestions = function() { return delayed({ questoes: [] }); };
+    // Amostra fixa: o que o botão traz do banco para a aula Teoria da firma p2.
+    API.generateQuestions = function(data) {
+        if (!data || data.lessonId !== 7001) return delayed({ questoes: [] });
+        return fetch('/public/data/preview-questoes.json').then(function(r) { return r.json(); }).then(function(all) {
+            var seen = (data.excludeQuestions || []).map(function(q) { return q.id; });
+            return { questoes: all.filter(function(q) { return seen.indexOf(q.id) < 0; }).slice(0, 4) };
+        });
+    };
     API.createSimulado = function() { return delayed({ simuladoId:1, questoes: [] }); };
     API.submitSimulado = function() { return delayed({ score:0,total:1,questoes_with_gabarito:[],subject_stats:{} }); };
     API.saveSimulado = function() { return delayed({ simulado: null }); };
@@ -2275,8 +2282,8 @@ function renderQuestaoCard(q, qi) {
     var procedencia = q.exam === 'INÉDITA'
         ? '[Inédita - Fixação]'
         : '[TPS ' + (q.year || '—') + ' - Oficial]';
-    // Caminho do tema sem a matéria, que o aluno já sabe; avisa quando a busca subiu para a área acima.
-    var tema = q.tema ? q.tema.split(' › ').slice(1).join(' › ') || q.tema : '';
+    // Os dois últimos níveis do tema bastam na tela; avisa quando a busca subiu para a área acima.
+    var tema = q.tema ? q.tema.split(' › ').slice(-2).map(function(t) { return t.length > 70 ? t.slice(0, 68).replace(/[\s,;:]+\S*$/, '') + '…' : t; }).join(' › ') : '';
     var temaHtml = tema ? '<div class="questao-tema"><i class="fas fa-sitemap"></i> ' + escapeHtml(tema) +
         (q.nivel_busca > 0 ? ' <span>· da área acima do tema da aula</span>' : '') + '</div>' : '';
     var fonte = '<div style="font-size:.78rem;color:var(--text-muted);margin-bottom:10px"><i class="fas fa-graduation-cap"></i> ' + escapeHtml(procedencia) + '</div>' + temaHtml;
