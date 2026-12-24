@@ -192,7 +192,7 @@ function enableVisualPreview() {
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
         if (url.indexOf('/api/baron-chat?videoUrl=') === 0) return delayed({ url: null });
         if (url.indexOf('/api/baron-chat?materials=1') === 0) return fetch('/preview/materiais.json').then(function(r) { return r.json(); });
-        if (url.indexOf('/api/activity?resource=readings') === 0) return previewReadings(method, body);
+        if (url.indexOf('/api/activity?resource=readings') === 0) return previewReadings(method, body, url);
         // Na prévia, as questões vêm de uma cópia sem padrão de resposta nem resposta modelo
         if (url.indexOf('/api/baron-chat?essays=') === 0) { var ecode = decodeURIComponent(url.split('essays=')[1]); return fetch('/preview/discursivas-' + ecode.toLowerCase() + '.json').then(function(r) { return r.json(); }).then(function(all) { return { subject: ESSAY_SUBJECTS[ecode], corrigidas: {}, questions: all.map(function(q) { return { id: q.id, ano: q.ano, numero: q.numero, linhas: q.linhas, linhasOriginal: q.linhasOriginal, valor: q.valor, tipo: q.tipo, tema: q.tema, quesitos: q.quesitos.length }; }) }; }); }
         if (url.indexOf('/api/baron-chat?essay=') === 0) { var eid = decodeURIComponent(url.split('essay=')[1]); return fetch('/preview/discursivas-' + eid.split('-')[0].toLowerCase() + '.json').then(function(r) { return r.json(); }).then(function(all) { return all.find(function(x) { return x.id === eid; }); }); }
@@ -1772,9 +1772,25 @@ function printTpsSheet(first, last, turno) {
 var READING_LANGS = [['es', 'Espanhol'], ['en', 'Inglês'], ['fr', 'Francês']];
 var _readings = null;
 var _previewReadings = null;
-function previewReadings(method, body) {
+function previewReadings(method, body, url) {
     var load = _previewReadings ? Promise.resolve(_previewReadings) : fetch('/preview/leituras.json').then(function(r) { return r.json(); }).then(function(d) { _previewReadings = d; return d; });
     return load.then(function(d) {
+        // Leitor na prévia: um texto de exemplo, destaques só na memória.
+        var lib = d.biblioteca || [];
+        if (url && url.indexOf('action=library') > 0) return { textos: lib.map(function(t) { var c = Object.assign({}, t); delete c.content_html; return c; }) };
+        if (url && url.indexOf('action=text') > 0) {
+            var tid = decodeURIComponent(url.split('id=')[1] || '');
+            var tx = lib.find(function(t) { return t.id === tid; }) || lib[0];
+            return { texto: JSON.parse(JSON.stringify(tx)), destaques: (d.destaques || []).filter(function(h) { return h.text_id === tx.id; }), leitura: null };
+        }
+        if (method === 'POST' && body && (body.action === 'open' || body.action === 'import' || body.action === 'paste')) return { texto_id: lib[0] && lib[0].id };
+        if (method === 'POST' && body && body.action === 'highlight') {
+            var h = { id: '00000000-0000-4000-8000-' + String(Date.now()).slice(-12).padStart(12, '0'), text_id: body.text_id, selected_text: body.selected_text, note: body.note || '', color: body.color, char_start: body.char_start, char_end: body.char_end };
+            (d.destaques = d.destaques || []).push(h); return JSON.parse(JSON.stringify(h));
+        }
+        if (method === 'POST' && body && body.action === 'highlight_update') { var hu = (d.destaques || []).find(function(x) { return x.id === body.id; }); if (hu && body.note !== undefined) hu.note = body.note; return JSON.parse(JSON.stringify(hu || {})); }
+        if (method === 'POST' && body && body.action === 'highlight_delete') { d.destaques = (d.destaques || []).filter(function(x) { return x.id !== body.id; }); return { ok: true }; }
+        if (method === 'POST' && body && (body.action === 'progress' || body.action === 'read')) return { ok: true };
         if (method === 'POST') {
             var it = d.leituras.find(function(x) { return x.id === body.id; });
             if (it) { it.lido = !!body.lido; it.lido_em = it.lido ? new Date().toISOString() : null; }
@@ -1799,7 +1815,8 @@ function readingItemHtml(it) {
         '<div class="rd-body"><a class="rd-title" href="' + escapeHtml(it.link) + '" target="_blank" rel="noopener">' + escapeHtml(it.titulo) + ' <i class="fas fa-arrow-up-right-from-square"></i></a>' +
         '<div class="rd-meta">' + meta.join(' · ') + '</div>' +
         (it.motivo ? '<div class="rd-why">' + escapeHtml(it.motivo) + '</div>' : '') +
-        (badges ? '<div class="rd-tags">' + badges + '</div>' : '') + '</div></div>';
+        (badges ? '<div class="rd-tags">' + badges + '</div>' : '') + '</div>' +
+        (it.paywall ? '' : '<button type="button" class="btn btn-secondary btn-sm rd-ler" onclick="openWeeklyReading(' + it.id + ', this)"><i class="fas fa-book-open"></i> Ler aqui</button>') + '</div>';
 }
 function readingsSectionHtml(code, name) {
     var all = (_readings.leituras || []).filter(function(l) { return l.idioma === code; });
@@ -1813,18 +1830,21 @@ function readingsSectionHtml(code, name) {
 function drawStudentReadings() {
     var box = document.getElementById('readings-box');
     if (!box || !_readings) return;
-    box.innerHTML = READING_LANGS.map(function(l) { return readingsSectionHtml(l[0], l[1]); }).join('');
+    box.innerHTML = READING_LANGS.map(function(l) { return readingsSectionHtml(l[0], l[1]); }).join('') + librarySectionHtml();
+    drawLibrary();
 }
 function renderStudentReadings() {
     var app = document.getElementById('app');
     applyTrackTheme(true);
     app.innerHTML = renderNavbar(studentNav()) + '<div class="container"><div class="page-content">' +
         '<div class="subjects-intro"><div><h1 style="font-size:3.25rem;margin-bottom:8px">Leituras</h1>' +
-        '<p class="page-subtitle">Textos ligados aos temas da semana no Plano Mestre. Marque como lido quando terminar: toda semana a lista é completada até 5 textos em espanhol, 5 em inglês e 1 em francês.</p><div class="decor-line"></div></div></div>' +
+        '<p class="page-subtitle">Textos ligados aos temas da semana no Plano Mestre, para ler aqui mesmo, com destaques e notas. Toda semana a lista é completada até 5 textos em espanhol, 5 em inglês e 1 em francês.</p><div class="decor-line"></div></div></div>' +
         '<div id="readings-box"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></div></div>';
+    _biblioteca = null;
     API.request('GET', '/api/activity?resource=readings').then(function(data) {
         _readings = data;
         drawStudentReadings();
+        loadLibrary();
     }).catch(function(err) {
         var box = document.getElementById('readings-box');
         if (box) box.innerHTML = '<div class="card">Não consegui carregar as leituras agora. ' + escapeHtml((err && err.message) || '') + '</div>';
@@ -4842,6 +4862,7 @@ function sendGuiaMessage() {
    ============================================================ */
 function render() {
     stopLessonVideo();
+    if (state.view !== 'student-reader') document.body.classList.remove('leitor-noite-body');
     var floatBtn = document.getElementById('baron-float');
     if (floatBtn) floatBtn.style.display = (state.user && state.view !== 'login' && state.view !== 'reset' && state.view !== 'student-guia') ? 'block' : 'none';
     if (['student-dashboard', 'student-subject', 'student-lesson', 'student-essay'].indexOf(state.view) === -1) applyTrackTheme(false);
@@ -4864,6 +4885,7 @@ function render() {
         case 'student-essay':          renderStudentEssay(); break;
         case 'student-materials':      renderStudentMaterials(); break;
         case 'student-readings':       renderStudentReadings(); break;
+        case 'student-reader':         renderStudentReader(); break;
         case 'student-treino-tema':    renderStudentTreinoTema(); break;
         default:                       renderLoginView();
     }
