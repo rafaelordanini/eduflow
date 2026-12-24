@@ -134,6 +134,7 @@ module.exports = async function handler(req, res) {
         if (req.method === 'GET' && req.query && req.query.video) {
             const ok = lessonVideo.checkSignature(req.query);
             if (!ok) return res.status(403).json({ error: 'Link do vídeo expirado. Abra a aula de novo.' });
+            if (ok.userId === 0 && process.env.VERCEL_ENV === 'preview') return lessonVideo.streamTestFile(req.headers.range, res);
             const { data: lesson } = await getSupabase().from('lessons')
                 .select('id,drive_url,embed_url').eq('id', ok.lessonId).maybeSingle();
             if (!lesson) return res.status(404).json({ error: 'Aula não encontrada.' });
