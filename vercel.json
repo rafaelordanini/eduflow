@@ -13,7 +13,7 @@
     "api/baron-chat/index.js": {
       "memory": 1024,
       "maxDuration": 60,
-      "includeFiles": "{*.md,data/discursivas/**,data/materiais.json}"
+      "includeFiles": "{*.md,data/discursivas/**,data/materiais.json,data/preview/**}"
     },
     "api/generate-questions/index.js": {
       "memory": 256,

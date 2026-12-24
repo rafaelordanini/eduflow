@@ -134,6 +134,7 @@ module.exports = async function handler(req, res) {
         if (req.method === 'GET' && req.query && req.query.video) {
             const ok = lessonVideo.checkSignature(req.query);
             if (!ok) return res.status(403).json({ error: 'Link do vídeo expirado. Abra a aula de novo.' });
+            if (ok.userId === 0 && process.env.VERCEL_ENV === 'preview') return lessonVideo.streamTestFile(req.headers.range, res);
             const { data: lesson } = await getSupabase().from('lessons')
                 .select('id,drive_url,embed_url').eq('id', ok.lessonId).maybeSingle();
             if (!lesson) return res.status(404).json({ error: 'Aula não encontrada.' });
@@ -145,6 +146,14 @@ module.exports = async function handler(req, res) {
         // folha e a correção sem conta do EduFlow. Não grava nada. Não existe em produção.
         const essayTest = process.env.VERCEL_ENV === 'preview' && req.method === 'POST' && req.headers['x-essay-test'] === '1' &&
             req.body && ['essay_ocr', 'essay_correct'].includes(req.body.action);
+        // Só nas prévias: um endereço de vídeo que vence em poucos segundos, para testar
+        // se o player renova o link sozinho e segue do mesmo ponto. Não existe em produção.
+        if (process.env.VERCEL_ENV === 'preview' && req.method === 'GET' && req.query && req.query.videoUrl && req.headers['x-video-test'] === '1') {
+            const id = Number(req.query.videoUrl);
+            const ttl = Math.min(600, Math.max(10, Number(req.query.ttl) || 60));
+            if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'Aula inválida.' });
+            return res.status(200).json({ url: lessonVideo.makeVideoUrl(id, 0, ttl) });
+        }
         const user = essayTest ? { id: null, test: true } : requireAuth(req, res);
         if (!user) return;
 
