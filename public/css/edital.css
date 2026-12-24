@@ -84,3 +84,4 @@
 .ed-na-aula li i.ed-fogo{margin-top:0}
 .ed-na-aula li i.ed-fogo.f1{color:var(--seal)}
 .ed-na-aula li i.ed-fogo.f2{color:#2F6690}
+@media(max-width:768px){.lesson-meta .ed-fases{display:flex;margin-left:0}}
