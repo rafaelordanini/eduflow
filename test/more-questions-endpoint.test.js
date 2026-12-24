@@ -13,32 +13,38 @@ supabase.getSupabase = originalDb;
 drive.fetchDriveLessonSummary = originalSummary;
 
 function question(id) {
-  return {id, source:'ai', enunciado:'A assertiva número ' + id + ' contém uma relação completa.',
+  return {id, source:'ai', subject:'Economia', topic:'Teoria da firma p2', categorias:['ECO-1.2.a'], enunciado:'A assertiva número ' + id + ' contém uma relação completa.',
     opcoes:{a:'Certo',b:'Errado'}, gabarito:'a', explicacao:'Fundamentação no resumo.'};
 }
 function mockDatabase(initial) {
-  let cache = initial.slice();
+  const bank = initial.slice();
   let inserted = [];
   database = {
     from(table) {
+      const filters = []; let ids = null, theme = null, rows = null;
       const query = {
-        select() {return this;}, eq() {return this;}, in() {return this;},
-        order() {return this;}, or() {return this;}, limit() {return this;}, not() {return this;},
-        async maybeSingle() {return {data:{questoes:cache}};},
-        async single() {return {data:{id:10,title:'Cooperação',subjects:{name:'RI'}}};},
-        async upsert(row) {cache=row.questoes; return {};},
-        insert(rows) {inserted=rows.map((q,i)=>({...q,id:100+i})); return this;},
-        then(resolve,reject) {return Promise.resolve({data:table==='question_attempts'?[]:inserted}).then(resolve,reject);}
+        select() {return this;}, order() {return this;}, not() {return this;}, range() {return this;},
+        eq(column,value) {filters.push([column,value]); return this;},
+        in(_column,values) {ids=values; return this;},
+        overlaps(_column,values) {theme=values; return this;},
+        async single() {return {data:{id:280,title:'Teoria da firma p2',subjects:{name:'Economia'}}};},
+        insert(list) {inserted=list.map((q,i)=>({...q,id:100+i})); bank.push(...inserted); rows=inserted; return this;},
+        then(resolve,reject) {
+          const data = table==='question_attempts' ? [] : rows || bank.filter(q =>
+            filters.every(([column,value])=>q[column]===value) && (!ids || ids.includes(q.id)) &&
+            (!theme || q.categorias.some(code=>theme.includes(code))));
+          return Promise.resolve({data}).then(resolve,reject);
+        }
       };
       return query;
     }
   };
-  return {get inserted() {return inserted;},get cache() {return cache;}};
+  return {get inserted() {return inserted;},get bank() {return bank;}};
 }
 async function request(excludeQuestions=[]) {
   const token = jwt.sign({id:42},process.env.JWT_SECRET);
   const res = {setHeader(){},status(code){this.code=code;return this;},json(body){this.body=body;return this;}};
-  await handler({method:'POST',headers:{authorization:'Bearer '+token},body:{lessonId:10,excludeQuestions}},res);
+  await handler({method:'POST',headers:{authorization:'Bearer '+token},body:{lessonId:280,excludeQuestions}},res);
   return res;
 }
 function setup(t) {
@@ -66,17 +72,30 @@ test('successive batches use unseen questions from the lesson bank without AI',a
 
 test('fills only the missing slots with new generated questions and saves them',async t=>{
   setup(t); const db=mockDatabase(Array.from({length:6},(_,i)=>question(i+1)));
-  const seen=db.cache.slice(0,4); let calls=0;
+  const seen=db.bank.slice(0,4), saved=db.bank.slice(); let calls=0;
   global.fetch=async (_url,options)=>{
     calls++; const body=JSON.parse(options.body);
     assert.match(body.messages[1].content,/exatamente 2 assertivas/);
-    for(const q of db.cache) assert.ok(body.messages[1].content.includes(q.enunciado));
+    for(const q of saved) assert.ok(body.messages[1].content.includes(q.enunciado));
     return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify({questoes:[question(100),question(101)]})}}]})};
   };
   const res=await request(seen);
   assert.equal(res.code,200); assert.equal(res.body.source,'mixed'); assert.equal(calls,1);
   assert.deepEqual(res.body.questoes.map(q=>q.id),[5,6,100,101]);
-  assert.equal(db.inserted.length,2); assert.equal(db.cache.length,8);
+  assert.equal(db.inserted.length,2); assert.equal(db.bank.length,8);
+  assert.deepEqual(db.inserted[0].categorias,['ECO-1.2.2','ECO-1.2.a','ECO-1.2.b','ECO-1.2.c']);
+  assert.equal(db.inserted[0].source,'ai'); assert.equal(res.body.questoes[2].exam,'INÉDITA');
+});
+
+test('past exam items on the lesson theme come before saved AI questions',async t=>{
+  setup(t);
+  const exam=(id,codes)=>({...question(id),source:'exam',year:2012,topic:'Microeconomia',categorias:codes});
+  mockDatabase([question(1),question(2),question(3),question(4),
+    exam(20,['ECO-2.2.2']),exam(21,['ECO-1.1.4']),exam(22,['ECO-1.2.c']),exam(23,['ECO-1.2.b'])]);
+  global.fetch=()=>{throw Error('AI must not be used');};
+  const res=await request();
+  assert.deepEqual(res.body.questoes.map(q=>[q.id,q.nivel_busca]),[[22,0],[23,0],[21,2],[1,0]]);
+  assert.match(res.body.questoes[0].tema,/^Economia › Microeconomia › /);
 });
 
 test('excludes legacy items and duplicate texts even when they have different IDs',()=>{

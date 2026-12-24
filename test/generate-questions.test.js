@@ -18,10 +18,10 @@ test('recognizes the existing questions schema provenance', () => {
   assert.equal(isOfficial({ exam: 'INÉDITA', source: 'exam' }), false);
 });
 
-test('uses the existing JSONB lesson cache instead of a missing PostgREST relationship', () => {
+test('selects by theme, never by words of the lesson title', () => {
   const source = fs.readFileSync('api/generate-questions/index.js', 'utf8');
-  assert.match(source, /select\('questoes'\)/);
-  assert.doesNotMatch(source, /questions\(\*\)|question_id, questions/);
+  assert.match(source, /overlaps\('categorias'/);
+  assert.doesNotMatch(source, /ilike|lesson_questions/);
   assert.match(source, /source: 'ai', year: null/);
 });
 

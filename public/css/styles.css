@@ -302,6 +302,9 @@ textarea{resize:vertical;min-height:80px}
 .questao-gabarito.show{display:block}
 .questao-gabarito.correct{background:rgba(39,174,96,.1);border:1px solid var(--success);color:var(--success)}
 .questao-gabarito.wrong{background:rgba(192,57,43,.08);border:1px solid var(--danger);color:var(--danger)}
+.questao-tema{font-size:.78rem;color:var(--text-secondary);margin:-4px 0 10px;line-height:1.5}
+.questao-tema i{color:var(--primary);margin-right:4px}
+.questao-tema span{color:var(--text-muted);font-style:italic}
 .questao-explicacao{margin-top:10px;padding:12px 14px;background:var(--primary-light);border-radius:var(--radius-sm);font-size:.85rem;color:var(--text);line-height:1.6;display:none}
 .questao-explicacao.show{display:block}
 .questoes-score{text-align:center;padding:20px;font-size:1.1rem;font-weight:700;color:var(--primary);display:none}

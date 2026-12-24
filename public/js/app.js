@@ -2275,9 +2275,13 @@ function renderQuestaoCard(q, qi) {
     var procedencia = q.exam === 'INÉDITA'
         ? '[Inédita - Fixação]'
         : '[TPS ' + (q.year || '—') + ' - Oficial]';
-    var fonte = '<div style="font-size:.78rem;color:var(--text-muted);margin-bottom:10px"><i class="fas fa-graduation-cap"></i> ' + escapeHtml(procedencia) + '</div>';
+    // Caminho do tema sem a matéria, que o aluno já sabe; avisa quando a busca subiu para a área acima.
+    var tema = q.tema ? q.tema.split(' › ').slice(1).join(' › ') || q.tema : '';
+    var temaHtml = tema ? '<div class="questao-tema"><i class="fas fa-sitemap"></i> ' + escapeHtml(tema) +
+        (q.nivel_busca > 0 ? ' <span>· da área acima do tema da aula</span>' : '') + '</div>' : '';
+    var fonte = '<div style="font-size:.78rem;color:var(--text-muted);margin-bottom:10px"><i class="fas fa-graduation-cap"></i> ' + escapeHtml(procedencia) + '</div>' + temaHtml;
     return '<div class="questao-card" id="qcard-' + qi + '" data-qid="' + escapeHtml(String(q.id||'')) + '">' +
-        buildTopicBadge(q.id, q.subject, q.topic) +
+        (tema ? '' : buildTopicBadge(q.id, q.subject, q.topic)) +
         '<div class="questao-enunciado"><strong>Questão ' + (qi+1) + '.</strong></div>' + renderEnunciado(q) +
         fonte + opcoesHtml +
         '<button class="btn btn-sm btn-secondary" style="margin-top:12px" onclick="conferirResposta(' + qi + ')">' +
