@@ -1,0 +1,239 @@
+/* ============================================================
+   TREINO POR TEMA — questões das provas do TPS por matéria e tema
+   Usa o banco de provas (questions, source = exam): cada linha é um item
+   de certo ou errado, com o gabarito oficial. Carregado depois de app.js.
+   ============================================================ */
+var TT_HEADER = /^Q(?:UEST[AÃ]O\s*)?(\d+)\s+(?:Item\s+)?(\d+)(?:\s*\(?(?:TPS\s*)?\d{4}\)?)?\s*:\s*/i;
+var TT_STORE_KEY = 'eduflow.treinoTema.v1';
+var TT_PAGE = 8;
+
+var _tt = { summary: null, loading: false, error: null, subject: null, topic: null, items: null, groups: [], order: 'recentes', shown: TT_PAGE, hideRight: false, session: {} };
+
+// Separa cabeçalho, texto de apoio e o item a julgar ("Q2 Item 4 TPS 2024: texto | item").
+function ttParseItem(q) {
+    var raw = String(q.enunciado || '');
+    var m = raw.match(TT_HEADER);
+    var body = m ? raw.slice(m[0].length) : raw;
+    var cut = body.lastIndexOf(' | ');
+    return {
+        id: q.id,
+        year: q.year,
+        questao: m ? Number(m[1]) : null,
+        item: m ? Number(m[2]) : null,
+        contexto: cut >= 0 ? body.slice(0, cut).trim() : '',
+        texto: (cut >= 0 ? body.slice(cut + 3) : body).trim(),
+        gabarito: q.gabarito === 'a' ? 'C' : q.gabarito === 'b' ? 'E' : null,
+        subject: q.subject,
+        topic: q.topic
+    };
+}
+
+// Junta os itens da mesma questão (mesmo ano e número) num bloco só.
+function ttGroupItems(questions) {
+    var map = {}, list = [];
+    (questions || []).forEach(function(q) {
+        var it = ttParseItem(q);
+        var key = it.year + '-' + (it.questao == null ? 'x' + it.id : it.questao);
+        if (!map[key]) { map[key] = { key: key, year: it.year, questao: it.questao, contexto: it.contexto, itens: [] }; list.push(map[key]); }
+        map[key].itens.push(it);
+    });
+    list.forEach(function(g) { g.itens.sort(function(a, b) { return (a.item || 0) - (b.item || 0); }); });
+    return list;
+}
+
+function ttSortGroups(groups, order) {
+    var out = groups.slice();
+    if (order === 'aleatoria') {
+        for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = out[i]; out[i] = out[j]; out[j] = t; }
+        return out;
+    }
+    var dir = order === 'antigas' ? 1 : -1;
+    return out.sort(function(a, b) { return (a.year - b.year) * dir || (a.questao || 0) - (b.questao || 0); });
+}
+
+// Selo de recorrência: quantas provas do banco trouxeram o tema.
+function ttRecurrenceLabel(provas, total) {
+    if (!total) return '';
+    var r = provas / total;
+    if (r >= 0.8) return 'Cai quase sempre';
+    if (r >= 0.5) return 'Cai com frequência';
+    if (r >= 0.3) return 'Cai às vezes';
+    return 'Cai pouco';
+}
+
+function ttLoadDone() { try { return JSON.parse(localStorage.getItem(TT_STORE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function ttSaveDone(map) { try { localStorage.setItem(TT_STORE_KEY, JSON.stringify(map)); } catch (e) {} }
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { ttParseItem: ttParseItem, ttGroupItems: ttGroupItems, ttSortGroups: ttSortGroups, ttRecurrenceLabel: ttRecurrenceLabel };
+}
+
+/* ---------- tela ---------- */
+function openTreinoTema(subject, topic) {
+    if (subject) _tt.subject = subject;
+    _tt.topic = topic || null;
+    if (typeof navigate === 'function' && state.view !== 'student-treino-tema') navigate('student-treino-tema');
+    else renderStudentTreinoTema();
+}
+
+function renderStudentTreinoTema() {
+    var app = document.getElementById('app');
+    var head = renderNavbar(studentNav()) + '<div class="container"><div class="page-content tt-page">';
+    if (!_tt.summary) {
+        app.innerHTML = head + zenTitle('fa-layer-group', 'Treino por tema', 'Questões das provas anteriores do TPS, separadas por matéria e tema, com o gabarito oficial.') +
+            (_tt.error ? '<div class="card">Não consegui carregar as provas agora. ' + escapeHtml(_tt.error) + ' <button class="btn btn-secondary" onclick="_tt.error=null;renderStudentTreinoTema()">Tentar de novo</button></div>'
+                       : '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Separando as provas por tema…</div>') + '</div></div>';
+        if (!_tt.loading && !_tt.error) {
+            _tt.loading = true;
+            API.getQuestions({ themes: 1 }).then(function(s) { _tt.summary = s; })
+                .catch(function(err) { _tt.error = (err && err.message) || ''; })
+                .then(function() { _tt.loading = false; if (state.view === 'student-treino-tema') renderStudentTreinoTema(); });
+        }
+        return;
+    }
+    if (_tt.topic) { ttRenderTraining(app, head); return; }
+    ttRenderThemes(app, head);
+}
+
+function ttRenderThemes(app, head) {
+    var s = _tt.summary, total = (s.anos || []).length, done = ttLoadDone();
+    var subjects = s.subjects || [];
+    if (!_tt.subject || !subjects.some(function(x) { return x.subject === _tt.subject; })) _tt.subject = subjects.length ? subjects[0].subject : null;
+    var tabs = '<div class="tt-tabs" role="tablist">' + subjects.map(function(x) {
+        var on = x.subject === _tt.subject;
+        return '<button type="button" role="tab" aria-selected="' + on + '" class="tt-tab' + (on ? ' active' : '') + '" onclick="_tt.subject=' + escapeHtml(_js(x.subject)) + ';renderStudentTreinoTema()"><i class="fas ' + subjectIcon(x.subject) + '"></i> ' + escapeHtml(x.subject) + '</button>';
+    }).join('') + '</div>';
+    var subj = subjects.filter(function(x) { return x.subject === _tt.subject; })[0];
+    var rows = subj ? subj.temas.map(function(t) {
+        var pct = total ? Math.round(t.provas / total * 100) : 0;
+        return '<div class="tt-theme">' +
+            '<div class="tt-theme-main">' +
+                '<div class="tt-theme-name">' + escapeHtml(t.topic) + ' <span class="zen-pill tt-rec">' + escapeHtml(ttRecurrenceLabel(t.provas, total)) + '</span></div>' +
+                '<div class="tt-bar" title="Caiu em ' + t.provas + ' de ' + total + ' provas"><span style="width:' + pct + '%"></span></div>' +
+                '<div class="tt-theme-meta">Caiu em <strong>' + t.provas + ' de ' + total + '</strong> provas · ' + t.recentes + ' das ' + (s.recentes || []).length + ' mais recentes · ' + t.itens + ' itens · última vez em ' + (t.ultimo || '—') + '</div>' +
+            '</div>' +
+            '<button class="btn btn-primary tt-go" onclick="openTreinoTema(' + escapeHtml(_js(subj.subject)) + ',' + escapeHtml(_js(t.topic)) + ')"><i class="fas fa-play"></i> Treinar</button>' +
+        '</div>';
+    }).join('') : '<p>Sem itens de prova nesta matéria.</p>';
+    var feitosTotal = Object.keys(done).length;
+    var fora = (s.fora || []);
+    var note = '<p class="tt-note"><i class="fas fa-circle-info"></i> ' + (s.itens || 0).toLocaleString('pt-BR') + ' itens de certo ou errado de ' + total + ' provas (' + ttYears(s.anos) + '). ' +
+        'Os temas estão em ordem do que mais cai. ' +
+        (fora.length ? 'As provas de ' + ttYears(fora) + ' ficaram de fora porque o texto delas entrou cortado no banco. ' : '') +
+        'Espanhol e Francês ainda não têm itens de prova no banco.' +
+        (feitosTotal ? ' Você já respondeu ' + feitosTotal + ' itens aqui.' : '') + '</p>';
+    app.innerHTML = head + zenTitle('fa-layer-group', 'Treino por tema', 'Questões das provas anteriores do TPS, separadas por matéria e tema, com o gabarito oficial.') +
+        note + tabs + '<div class="card tt-themes">' + rows + '</div></div></div>';
+}
+
+function ttYears(list) {
+    list = (list || []).slice();
+    if (list.length <= 1) return list.join('');
+    return list.slice(0, -1).join(', ') + ' e ' + list[list.length - 1];
+}
+
+function ttRenderTraining(app, head) {
+    var subject = _tt.subject, topic = _tt.topic;
+    var back = '<button class="btn btn-secondary tt-back" onclick="_tt.topic=null;_tt.items=null;renderStudentTreinoTema()"><i class="fas fa-arrow-left"></i> Temas de ' + escapeHtml(subject) + '</button>';
+    var title = zenTitle(subjectIcon(subject), topic, subject + ' · questões das provas do TPS com o gabarito oficial');
+    if (!_tt.items) {
+        app.innerHTML = head + back + title + '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Buscando as questões…</div></div></div>';
+        var want = subject + '|' + topic;
+        API.getQuestions({ subject: subject, topic: topic, source: 'exam', exact: 1, limit: 1000 }).then(function(d) {
+            if (_tt.subject + '|' + _tt.topic !== want) return;
+            _tt.items = (d && d.questions) || [];
+            _tt.groups = ttSortGroups(ttGroupItems(_tt.items), _tt.order);
+            _tt.shown = TT_PAGE; _tt.session = {};
+            if (state.view === 'student-treino-tema') renderStudentTreinoTema();
+        }).catch(function(err) {
+            app.querySelector('.page-content').insertAdjacentHTML('beforeend', '<div class="card">Não consegui buscar as questões agora. ' + escapeHtml((err && err.message) || '') + '</div>');
+        });
+        return;
+    }
+    var done = ttLoadDone();
+    var groups = _tt.groups.filter(function(g) {
+        return !_tt.hideRight || g.itens.some(function(it) { return done[it.id] !== 1 || _tt.session[it.id]; });
+    });
+    var shown = groups.slice(0, _tt.shown);
+    var sess = Object.keys(_tt.session).map(function(k) { return _tt.session[k]; });
+    var certos = sess.filter(function(x) { return x.ok; }).length, errados = sess.length - certos;
+    var feitos = _tt.items.filter(function(q) { return done[q.id] != null; }).length;
+    var controls = '<div class="tt-controls card">' +
+        '<div class="tt-stats"><span><strong>' + _tt.groups.length + '</strong> questões · ' + _tt.items.length + ' itens</span><span>Você já fez <strong>' + feitos + '</strong> destes itens</span></div>' +
+        '<div class="tt-score" aria-live="polite">Nesta rodada: <strong>' + certos + '</strong> acertos · <strong>' + errados + '</strong> erros · saldo <strong>' + (certos - errados) + '</strong></div>' +
+        '<div class="tt-opts"><label>Ordem <select onchange="ttSetOrder(this.value)">' +
+            '<option value="recentes"' + (_tt.order === 'recentes' ? ' selected' : '') + '>Provas mais recentes primeiro</option>' +
+            '<option value="antigas"' + (_tt.order === 'antigas' ? ' selected' : '') + '>Provas mais antigas primeiro</option>' +
+            '<option value="aleatoria"' + (_tt.order === 'aleatoria' ? ' selected' : '') + '>Embaralhar</option></select></label>' +
+            '<label class="tt-check"><input type="checkbox"' + (_tt.hideRight ? ' checked' : '') + ' onchange="_tt.hideRight=this.checked;_tt.shown=TT_PAGE;renderStudentTreinoTema()"> Esconder as questões que já acertei inteiras</label></div>' +
+        '<p class="tt-note">Só aparecem os itens deste tema; os outros itens da mesma questão estão nos temas deles. O saldo conta como no TPS: cada erro anula um acerto.</p>' +
+    '</div>';
+    var cards = shown.map(function(g) { return ttGroupHtml(g, done); }).join('');
+    if (!shown.length) cards = '<div class="card">' + (_tt.hideRight ? 'Você já acertou todas as questões deste tema. Desmarque a opção acima para refazer.' : 'Não há itens de prova neste tema.') + '</div>';
+    var more = groups.length > _tt.shown ? '<button class="btn btn-secondary tt-more" onclick="_tt.shown+=TT_PAGE;renderStudentTreinoTema()"><i class="fas fa-chevron-down"></i> Mais questões (' + (groups.length - _tt.shown) + ' restantes)</button>' : '';
+    var y = window.scrollY;
+    app.innerHTML = head + back + title + controls + cards + more + '</div></div>';
+    if (_tt.keepScroll) { window.scrollTo(0, y); _tt.keepScroll = false; }
+}
+
+function ttGroupHtml(g, done) {
+    var ctxShown = g.contexto;
+    var itens = g.itens.map(function(it) {
+        var ctx = it.contexto && it.contexto !== ctxShown ? '<blockquote class="tt-ctx">' + escapeHtml(it.contexto) + '</blockquote>' : '';
+        var ans = _tt.session[it.id];
+        var prev = done[it.id];
+        var body;
+        if (!it.gabarito) {
+            body = '<div class="tt-fb muted">Sem gabarito no banco para este item.</div>';
+        } else if (ans) {
+            body = '<div class="tt-fb ' + (ans.ok ? 'ok' : 'bad') + '"><i class="fas ' + (ans.ok ? 'fa-check' : 'fa-xmark') + '"></i> ' +
+                (ans.ok ? 'Você acertou.' : 'Você marcou ' + (ans.marca === 'C' ? 'Certo' : 'Errado') + '.') + ' Gabarito oficial: <strong>' + (it.gabarito === 'C' ? 'Certo' : 'Errado') + '</strong>.</div>';
+        } else {
+            body = '<div class="tt-btns">' +
+                '<button class="btn btn-secondary" onclick="ttAnswer(' + it.id + ',\'C\')">Certo</button>' +
+                '<button class="btn btn-secondary" onclick="ttAnswer(' + it.id + ',\'E\')">Errado</button>' +
+                (prev != null ? '<span class="tt-prev">Da última vez você ' + (prev === 1 ? 'acertou' : 'errou') + '.</span>' : '') +
+            '</div>';
+        }
+        return '<div class="tt-item">' + ctx + '<p class="tt-item-text"><span class="tt-item-n">Item ' + (it.item || '') + '</span> ' + escapeHtml(it.texto) + '</p>' + body + '</div>';
+    }).join('');
+    return '<div class="card tt-group"><div class="tt-group-head"><span class="zen-pill"><i class="fas fa-landmark"></i> TPS ' + g.year + '</span>' + (g.questao ? '<span class="tt-qn">Questão ' + g.questao + '</span>' : '') + '</div>' +
+        (g.contexto ? '<blockquote class="tt-ctx">' + escapeHtml(g.contexto) + '</blockquote>' : '') + itens + '</div>';
+}
+
+function ttSetOrder(order) {
+    _tt.order = order;
+    _tt.groups = ttSortGroups(_tt.groups, order);
+    _tt.shown = TT_PAGE;
+    renderStudentTreinoTema();
+}
+
+function ttAnswer(id, marca) {
+    var it = null;
+    _tt.groups.some(function(g) { return g.itens.some(function(x) { if (x.id === id) { it = x; return true; } return false; }); });
+    if (!it || !it.gabarito || _tt.session[id]) return;
+    var ok = marca === it.gabarito;
+    _tt.session[id] = { ok: ok, marca: marca };
+    var done = ttLoadDone(); done[id] = ok ? 1 : 0; ttSaveDone(done);
+    API.request('POST', '/api/questions', { action: 'record', subject: it.subject, topic: it.topic, question_id: id, correct: ok }).catch(function() {});
+    _tt.keepScroll = true;
+    renderStudentTreinoTema();
+}
+
+/* ---------- prévia visual (?preview=1): dados fixos, nada é gravado ---------- */
+if (typeof window !== 'undefined' && window.EDUFLOW_PREVIEW && typeof API !== 'undefined') {
+    (function() {
+        var base = API.request;
+        var fixture = null;
+        function load() { return fixture || (fixture = fetch('/preview/treino-tema.json').then(function(r) { return r.json(); })); }
+        API.request = function(method, url, body) {
+            if (method === 'GET' && url.indexOf('/api/questions?themes=1') === 0) return load().then(function(f) { return f.summary; });
+            if (method === 'GET' && url.indexOf('/api/questions?') === 0 && url.indexOf('exact=1') > 0) {
+                var p = new URLSearchParams(url.split('?')[1]);
+                return load().then(function(f) { return { questions: f.questions.filter(function(q) { return q.subject === p.get('subject') && q.topic === p.get('topic'); }) }; });
+            }
+            if (method === 'POST' && url === '/api/questions') return Promise.resolve({ ok: true });
+            return base.apply(API, arguments);
+        };
+    })();
+}

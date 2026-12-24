@@ -1723,7 +1723,8 @@ function renderStudentMaterials() {
         }).join('');
         app.innerHTML = renderNavbar(studentNav()) + '<div class="container"><div class="page-content">' +
             '<div class="subjects-intro"><div><h1 style="font-size:3.25rem;margin-bottom:8px">Materiais</h1>' +
-            '<p class="page-subtitle">Provas, gabaritos, guias e folhas de resposta num lugar só. Os arquivos abrem no seu Google Drive.</p><div class="decor-line"></div></div></div>' +
+            '<p class="page-subtitle">Provas, gabaritos, guias e folhas de resposta num lugar só. Os arquivos abrem no seu Google Drive.</p><div class="decor-line"></div></div>' +
+            '<div><button class="btn btn-primary" onclick="openTreinoTema()"><i class="fas fa-layer-group"></i> Treinar as provas do TPS por tema</button></div></div>' +
             sections + '</div></div>';
     }).catch(function(err) {
         app.querySelector('.page-content').innerHTML = '<div class="card">Não consegui carregar os materiais agora. ' + escapeHtml((err && err.message) || '') + '</div>';
@@ -2535,6 +2536,9 @@ function renderStudentSimulado() {
 
     app.innerHTML = nav + '<div class="container"><div class="page-content">' +
         zenTitle('fa-pen-to-square', 'Simulado', 'Teste seus conhecimentos com simulados no estilo CACD.') +
+        '<div class="simulado-card tt-entry"><div><h2 style="margin-bottom:4px;font-size:1.25rem"><span class="subject-icon" style="width:38px;height:38px;margin-right:10px;display:inline-flex"><i class="fas fa-layer-group"></i></span>Treino por tema</h2>' +
+            '<p style="font-size:.92rem;color:var(--text-secondary);margin:0">As questões das provas do TPS separadas por matéria e tema, com o gabarito oficial e o que mais cai.</p></div>' +
+            '<button class="btn btn-primary" onclick="openTreinoTema()"><i class="fas fa-layer-group"></i> Abrir</button></div>' +
         ongoingHtml +
         '<div class="simulado-card">' +
             '<h2 style="margin-bottom:4px;font-size:1.45rem"><span class="subject-icon" style="width:44px;height:44px;margin-right:12px;display:inline-flex"><i class="fas fa-landmark"></i></span>Simulado CACD</h2>' +
@@ -4777,6 +4781,7 @@ function render() {
         case 'student-languages':      renderStudentLanguages(); break;
         case 'student-essay':          renderStudentEssay(); break;
         case 'student-materials':      renderStudentMaterials(); break;
+        case 'student-treino-tema':    renderStudentTreinoTema(); break;
         default:                       renderLoginView();
     }
 }

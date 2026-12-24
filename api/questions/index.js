@@ -2,6 +2,7 @@ const { getSupabase } = require('../../lib/supabase');
 const { cors, requireAuth, requireAdmin } = require('../../lib/middleware');
 const { classifyQuestion } = require('../../lib/question-classifier');
 const errorReview = require('../../lib/error-review');
+const { loadThemeSummary } = require('../../lib/tps-themes');
 
 const DEEPSEEK_MODEL = 'deepseek-flash';
 const DEEPSEEK_MAX_TOKENS = 16000;
@@ -113,6 +114,12 @@ module.exports = async function handler(req, res) {
         });
       }
 
+      // ?themes=1 — resumo das provas do TPS por matéria e tema (Treino por tema)
+      if (req.query.themes === '1') {
+        const summary = await loadThemeSummary(supabase);
+        return res.status(200).json(summary);
+      }
+
       if (count_only === 'true') {
         let q = supabase.from('questions').select('id', { count: 'exact', head: true });
         if (subject) q = q.ilike('subject', `%${subject}%`);
@@ -130,8 +137,10 @@ module.exports = async function handler(req, res) {
         .order('year', { ascending: true })
         .order('created_at', { ascending: true });
 
-      if (subject) query = query.ilike('subject', `%${subject}%`);
-      if (topic) query = query.ilike('topic', `%${topic}%`);
+      // exact=1 compara matéria e tema por inteiro (Treino por tema)
+      const exact = req.query.exact === '1';
+      if (subject) query = exact ? query.eq('subject', subject) : query.ilike('subject', `%${subject}%`);
+      if (topic) query = exact ? query.eq('topic', topic) : query.ilike('topic', `%${topic}%`);
       if (source) query = query.eq('source', source);
       if (year) query = query.eq('year', Number(year));
 
