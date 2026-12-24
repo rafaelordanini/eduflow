@@ -95,19 +95,21 @@ async function abrirVideo(concluida) {
   const toggle = { checked: concluida, atributos: {}, setAttribute(k, v) { this.atributos[k] = v; }, dispatchEvent(e) { eventos.push([e.type, this.checked, this.atributos['data-sozinha']]); } };
   const caixa = { innerHTML: '', appendChild() {}, setAttribute() {} };
   const relogio = { agora: 1e12 };
+  const guardado = {}, envios = [];
   const ctx = {
-    console, clearTimeout() {}, setTimeout() { return 1; }, encodeURIComponent, Math,
+    console, clearTimeout() {}, setTimeout() { return 1; }, setInterval() { return 1; }, clearInterval() {}, encodeURIComponent, Math, JSON,
+    localStorage: { getItem: k => k in guardado ? guardado[k] : null, setItem: (k, v) => { guardado[k] = v; } },
     Date: { now: () => relogio.agora }, Event: function(type) { this.type = type; },
     document: Object.assign(alvo(), { visibilityState: 'visible', createElement: () => video, getElementById: id => id === 'complete-toggle' ? toggle : id === 'lesson-video-box' ? caixa : null }),
     window: alvo(), formatTime: String, escapeHtml: String, isVisualPreview: () => false,
-    API: { request: () => Promise.resolve({ url: 'https://x/v.mp4' }), saveProgress: () => Promise.resolve({}) }
+    API: { request: () => Promise.resolve({ url: 'https://x/v.mp4' }), saveProgress: p => { envios.push(p.current_time_seconds); return Promise.resolve({}); } }
   };
   vm.createContext(ctx);
   vm.runInContext(corpo, ctx);
   ctx.setupLessonVideo({ embed_url: 'x' }, { completed: concluida, current_time_seconds: 0 }, 34, 'História do Brasil');
   await new Promise(r => setImmediate(r));
   video.emitir('loadedmetadata');
-  return { video, toggle, eventos, tocar(seg) { video.currentTime = seg; relogio.agora += 21000; video.emitir('timeupdate'); } };
+  return { video, toggle, eventos, guardado, envios, tocar(seg) { video.currentTime = seg; relogio.agora += 21000; video.emitir('timeupdate'); } };
 }
 
 test('vídeo visto até o fim conclui a aula sozinho, uma vez só', async () => {
@@ -132,6 +134,22 @@ test('pausada no fim não conta; o evento de fim conta; aula já concluída fica
   const feita = await abrirVideo(true);
   feita.video.emitir('ended');
   assert.deepEqual(feita.eventos, []);
+});
+
+test('o fim do vídeo conclui a aula e o minuto continua guardado no aparelho e no servidor', async () => {
+  const p = await abrirVideo(false);
+  p.tocar(3000);
+  assert.equal(JSON.parse(p.guardado['eduflow.lessonPos.34']).sec, 3000);
+  p.tocar(5900);
+  await new Promise(r => setImmediate(r));
+  assert.deepEqual(p.envios, [3000, 5900]);
+  assert.equal(p.toggle.checked, true);
+});
+
+test('o menu completo, com Edital, aparece na matéria, na aula e na dissertativa', () => {
+  const app = fs.readFileSync('public/js/app.js', 'utf8');
+  assert.equal((app.match(/renderNavbar\(studentNav\(\)\)/g) || []).length >= 3, true);
+  assert.doesNotMatch(app, /renderNavbar\(\[\{view:'student-dashboard'/);
 });
 
 test('concluir no meio do vídeo não redesenha a tela', () => {
