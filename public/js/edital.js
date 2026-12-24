@@ -356,6 +356,8 @@ if (typeof window !== 'undefined' && window.EDUFLOW_PREVIEW && typeof API !== 'u
         try { guardado = JSON.parse(localStorage.getItem('eduflow.preview.edital') || '{}') || {}; } catch (e) {}
         guardado.checks = guardado.checks || {};
         guardado.vistas = guardado.vistas || {};
+        guardado.minutos = guardado.minutos || {};
+        var teste = new URLSearchParams(window.location.search).get('videotest') ? 'https://drive.google.com/file/d/preview-sample/preview' : null;
         function guardar() { try { localStorage.setItem('eduflow.preview.edital', JSON.stringify(guardado)); } catch (e) {} }
         function load() {
             return (retrato || (retrato = fetch('/preview/edital.json').then(function(r) { return r.json(); }))).then(function(f) {
@@ -372,20 +374,20 @@ if (typeof window !== 'undefined' && window.EDUFLOW_PREVIEW && typeof API !== 'u
             guardar();
             return Promise.resolve({ ok: true });
         };
-        // Matérias com aulas no retrato mostram os títulos de verdade, sem vídeo.
+        // Matérias com aulas no retrato mostram os títulos de verdade; vídeo, só o de teste (?videotest).
         API.getLessons = function(subjectId) {
             return Promise.all([baseLessons.apply(API, arguments), API.getSubjects(), load()]).then(function(r) {
                 var nome = (r[1].filter(function(s) { return s.id === subjectId; })[0] || {}).name;
                 var ids = Object.keys(r[2].aulas).filter(function(id) { return r[2].aulas[id].materia === nome; });
                 return ids.length ? ids.map(function(id, i) {
-                    return { id: Number(id), subject_id: subjectId, title: r[2].aulas[id].titulo, duration_minutes: 90, order_index: i + 1, embed_url: null };
+                    return { id: Number(id), subject_id: subjectId, title: r[2].aulas[id].titulo, duration_minutes: 90, order_index: i + 1, embed_url: teste };
                 }) : r[0];
             });
         };
         API.getProgress = function(lessonId) {
             return Promise.all([baseProgress.apply(API, arguments), load()]).then(function(r) {
                 var aulas = r[1].aulas;
-                if (lessonId) return aulas[lessonId] ? [{ lesson_id: lessonId, current_time_seconds: 0, completed: aulas[lessonId].vista }] : r[0];
+                if (lessonId) return aulas[lessonId] ? [{ lesson_id: lessonId, current_time_seconds: guardado.minutos[lessonId] || 0, completed: aulas[lessonId].vista }] : r[0];
                 return r[0].filter(function(p) { return !aulas[p.lesson_id]; }).concat(Object.keys(aulas).filter(function(id) { return aulas[id].vista; }).map(function(id) {
                     return { lesson_id: Number(id), current_time_seconds: 0, completed: true };
                 }));
@@ -395,7 +397,8 @@ if (typeof window !== 'undefined' && window.EDUFLOW_PREVIEW && typeof API !== 'u
             return load().then(function(d) {
                 if (!d.aulas[data.lesson_id]) return baseSave.call(API, data);
                 if (data.completed !== undefined) { guardado.vistas[data.lesson_id] = !!data.completed; guardar(); }
-                return { ok: true };
+                if (data.current_time_seconds === undefined) return { ok: true };
+                return baseSave.call(API, data).then(function(r) { guardado.minutos[data.lesson_id] = data.current_time_seconds; guardar(); return r; });
             });
         };
     })();
