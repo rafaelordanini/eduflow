@@ -12,7 +12,7 @@
    Carregado depois de app.js.
    ============================================================ */
 var ED_ABERTAS_KEY = 'eduflow.edital.abertas.v1';
-var ED_FILTROS = [['todos', 'Todos'], ['quente1', 'Mais cobrados na 1ª fase'], ['quente2', 'Mais cobrados na 2ª fase'], ['quentes', 'Nas duas fases'], ['falta', 'Falta estudar'], ['andamento', 'Em andamento'], ['semaula', 'Sem aula no Barão'], ['feitos', 'Estudados']];
+var ED_FILTROS = [['todos', 'Todos'], ['quente1', 'Fortes na 1ª fase'], ['quente2', 'Fortes na 2ª fase'], ['quentes', 'Nas duas'], ['falta', 'Falta estudar'], ['andamento', 'Em andamento'], ['semaula', 'Sem aula no Barão'], ['feitos', 'Estudados']];
 var _ed = { programa: null, dados: null, filtro: 'todos', abertas: null, scroll: 0 };
 
 /* ---------- contas (sem tela) ---------- */
