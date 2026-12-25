@@ -85,7 +85,8 @@ test('rota, menu e ordem dos scripts; nomes sem repetição', () => {
 });
 
 // Player da aula com vídeo, tela e servidor de mentira.
-async function abrirVideo(concluida) {
+async function abrirVideo(concluida, opcoes) {
+  opcoes = opcoes || {};
   const vm = require('node:vm');
   const app = fs.readFileSync('public/js/app.js', 'utf8');
   const corpo = app.slice(app.indexOf('var _lessonVideoTeardown = null;'), app.indexOf('function findLessonAndRender('));
@@ -95,8 +96,9 @@ async function abrirVideo(concluida) {
   const toggle = { checked: concluida, atributos: {}, setAttribute(k, v) { this.atributos[k] = v; }, dispatchEvent(e) { eventos.push([e.type, this.checked, this.atributos['data-sozinha']]); } };
   const caixa = { innerHTML: '', appendChild() {}, setAttribute() {} };
   const relogio = { agora: 1e12 };
-  const guardado = {}, envios = [];
+  const guardado = opcoes.guardado || {}, envios = [];
   const ctx = {
+    state: { user: { id: opcoes.userId != null ? opcoes.userId : 6 } },
     console, clearTimeout() {}, setTimeout() { return 1; }, setInterval() { return 1; }, clearInterval() {}, encodeURIComponent, Math, JSON,
     localStorage: { getItem: k => k in guardado ? guardado[k] : null, setItem: (k, v) => { guardado[k] = v; } },
     Date: { now: () => relogio.agora }, Event: function(type) { this.type = type; },
@@ -106,10 +108,10 @@ async function abrirVideo(concluida) {
   };
   vm.createContext(ctx);
   vm.runInContext(corpo, ctx);
-  ctx.setupLessonVideo({ embed_url: 'x' }, { completed: concluida, current_time_seconds: 0 }, 34, 'História do Brasil');
+  ctx.setupLessonVideo({ embed_url: 'x' }, Object.assign({ completed: concluida, current_time_seconds: 0 }, opcoes.prog), 34, 'História do Brasil');
   await new Promise(r => setImmediate(r));
   video.emitir('loadedmetadata');
-  return { video, toggle, eventos, guardado, envios, tocar(seg) { video.currentTime = seg; relogio.agora += 21000; video.emitir('timeupdate'); } };
+  return { ctx, video, toggle, eventos, guardado, envios, tocar(seg) { video.currentTime = seg; relogio.agora += 21000; video.emitir('timeupdate'); } };
 }
 
 test('vídeo visto até o fim conclui a aula sozinho, uma vez só', async () => {
@@ -139,11 +141,46 @@ test('pausada no fim não conta; o evento de fim conta; aula já concluída fica
 test('o fim do vídeo conclui a aula e o minuto continua guardado no aparelho e no servidor', async () => {
   const p = await abrirVideo(false);
   p.tocar(3000);
-  assert.equal(JSON.parse(p.guardado['eduflow.lessonPos.34']).sec, 3000);
+  assert.equal(JSON.parse(p.guardado['eduflow.lessonPos.6.34']).sec, 3000);
   p.tocar(5900);
   await new Promise(r => setImmediate(r));
   assert.deepEqual(p.envios, [3000, 5900]);
   assert.equal(p.toggle.checked, true);
+});
+
+test('ajuste do minuto à mão: fechar o player não grava o minuto antigo por cima', async () => {
+  const p = await abrirVideo(false);
+  p.tocar(120);
+  p.video.paused = true;
+  await new Promise(r => setImmediate(r));
+  const antes = p.envios.length;
+  // o botão de ajuste grava 600 no servidor e fecha o player sem gravar
+  p.ctx.stopLessonVideo(true);
+  p.ctx.lessonPosStore(34, 600, true);
+  await new Promise(r => setImmediate(r));
+  assert.equal(p.envios.length, antes);
+  assert.equal(JSON.parse(p.guardado['eduflow.lessonPos.6.34']).sec, 600);
+  // sem o ajuste, fechar continua gravando onde parou
+  const q = await abrirVideo(false);
+  q.tocar(130);
+  q.ctx.stopLessonVideo();
+  await new Promise(r => setImmediate(r));
+  assert.equal(q.envios[q.envios.length - 1], 130);
+});
+
+test('o minuto guardado no aparelho é de cada usuário', async () => {
+  const guardado = {};
+  const a = await abrirVideo(false, { guardado, userId: 6 });
+  a.video.paused = true;
+  a.tocar(900);
+  a.ctx.stopLessonVideo();
+  // outra pessoa no mesmo navegador, sem progresso nessa aula
+  const b = await abrirVideo(false, { guardado, userId: 9 });
+  await new Promise(r => setImmediate(r));
+  assert.deepEqual(b.envios, []);
+  assert.equal(b.ctx.lessonResumePoint(34, { current_time_seconds: 0 }).sec, 0);
+  assert.equal(JSON.parse(guardado['eduflow.lessonPos.6.34']).sec, 900);
+  assert.equal(guardado['eduflow.lessonPos.9.34'], undefined);
 });
 
 test('o menu completo, com Edital, aparece na matéria, na aula e na dissertativa', () => {
