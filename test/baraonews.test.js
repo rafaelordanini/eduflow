@@ -71,3 +71,8 @@ test('títulos abrem no BarãoNews, com data em DD/MM/AAAA e texto escapado', ()
   assert.doesNotMatch(h, /<i>|gov\.br/);
   assert.equal(front.valida({ titulo: 'x', data: '2026-12-21"', notas: [1] }), false);
 });
+
+test('carrega antes do app.js, que já desenha o Seu Guia ao abrir', () => {
+  const index = require('node:fs').readFileSync('public/index.html', 'utf8');
+  assert.ok(index.indexOf('js/baraonews.js') > 0 && index.indexOf('js/baraonews.js') < index.indexOf('js/app.js'));
+});
