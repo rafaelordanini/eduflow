@@ -76,3 +76,32 @@ test('carrega antes do app.js, que já desenha o Seu Guia ao abrir', () => {
   const index = require('node:fs').readFileSync('public/index.html', 'utf8');
   assert.ok(index.indexOf('js/baraonews.js') > 0 && index.indexOf('js/baraonews.js') < index.indexOf('js/app.js'));
 });
+
+test('falha de leitura: fica a última edição guardada; sem nenhuma, o bloco segue escondido', async () => {
+  const caixa = { hidden: true, innerHTML: '' };
+  const guardado = {};
+  global.document = { getElementById: () => caixa };
+  global.localStorage = { getItem: k => guardado[k] || null, setItem: (k, v) => { guardado[k] = v; } };
+  const fetchReal = global.fetch;
+  const responder = edicao => { global.fetch = async () => ({ ok: true, json: async () => ({ edicao }) }); };
+  const edicao = (data, titulo) => ({ titulo, data, notas: [{ titulo: 'N', data, tema: '' }] });
+  try {
+    global.fetch = async () => { throw new Error('sem rede'); };
+    await front.renderBaraoNews();
+    assert.equal(caixa.hidden, true);
+    responder(null);
+    await front.renderBaraoNews();
+    assert.equal(caixa.hidden, true);
+    responder(edicao('2026-12-21', 'Primeira'));
+    await front.renderBaraoNews();
+    assert.equal(caixa.hidden, false);
+    caixa.hidden = true; caixa.innerHTML = '';
+    global.fetch = async () => ({ ok: false, status: 500 });
+    await front.renderBaraoNews();
+    assert.equal(caixa.hidden, false);
+    assert.match(caixa.innerHTML, /Primeira/);
+    responder(edicao('2026-12-28', 'Segunda'));
+    await front.renderBaraoNews();
+    assert.match(caixa.innerHTML, /Segunda/);
+  } finally { global.fetch = fetchReal; delete global.document; delete global.localStorage; }
+});

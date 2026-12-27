@@ -61,5 +61,5 @@
   }
 
   if (typeof window !== 'undefined') window.renderBaraoNews = renderBaraoNews;
-  if (typeof module !== 'undefined') module.exports = { linkNota: linkNota, html: html, valida: valida };
+  if (typeof module !== 'undefined') module.exports = { linkNota: linkNota, html: html, valida: valida, renderBaraoNews: renderBaraoNews };
 })();
