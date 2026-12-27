@@ -4829,6 +4829,7 @@ function renderStudentGuia() {
             '<section class="guia-section"><h2><i class="fas fa-rotate-left"></i> Revisão da semana</h2>' +
               '<p class="guia-hint">As questões que você errou nos últimos 7 dias. Refaça cada uma; quando acertar, ela sai da lista. Os cartões vão para o Noji.</p>' +
               '<div id="guia-errors" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
+            '<section id="guia-news" class="guia-section" hidden></section>' +
             '<section class="guia-section"><h2><i class="fas fa-dumbbell"></i> Exercícios sugeridos</h2>' +
               '<div id="guia-suggestions" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-language"></i> Treino de línguas</h2>' +
@@ -4886,6 +4887,7 @@ function renderStudentGuia() {
 
     renderGuiaLangShortcut();
 
+    if (window.renderBaraoNews) window.renderBaraoNews();
     renderGuiaErrors();
     renderGuiaNotebooks();
     API.request('GET', '/api/baron-chat?material=1').catch(function() { return null; }).then(function(data) {
