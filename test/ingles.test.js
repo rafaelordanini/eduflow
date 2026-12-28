@@ -195,6 +195,24 @@ test('conjunto gerado fora do formato é recusado e tentado mais uma vez', async
   assert.throws(() => ingles.validateGenerated({ ...GENERATED, paragrafos: ['Short.', 'Text.'] }), /tamanho/);
 });
 
+test('a assertiva que cita uma palavra aponta para o parágrafo certo', () => {
+  const filler = 'The harbour towns grew slowly while merchants argued over tolls and the crews waited for a kinder wind. '.repeat(5).trim();
+  const text = { titulo: 'Harbours', paragrafos: [`${filler} Few had scruples.`, filler, `${filler} We must jettison the comforting fictions.`] };
+  const item = (texto, gabarito, explicacao, trecho = 'jettison the comforting fictions') => ({ texto, gabarito, explicacao, trecho });
+  const others = [
+    item('In the first paragraph, “scruples” refers to moral qualms.', 'C', 'Scruples são hesitações morais.', 'Few had scruples'),
+    item('The text suggests that the towns grew at a slow pace.', 'C', 'O texto afirma que cresceram devagar.'),
+    item('The author argues that the crews never had to wait.', 'E', 'As tripulações esperavam o vento.')
+  ];
+  const build = first => ingles.validateGenerated({ ...text, assertivas: [first, ...others] }).assertivas;
+  const wrong = build(item('The verb “jettison” in the fourth paragraph could be replaced by “salvage”.', 'E', 'No quarto parágrafo, jettison é descartar; salvage é o contrário.'));
+  assert.match(wrong[0].texto, /in the third paragraph/);
+  assert.match(wrong[0].explicacao, /^No terceiro parágrafo/);
+  assert.match(wrong[1].texto, /^In the first paragraph/);
+  assert.match(build(item('In the last paragraph, “jettison” means to discard.', 'C', 'Jettison é descartar, jogar fora.'))[0].texto, /last paragraph/);
+  assert.throws(() => build(item('In the fifth paragraph, “harbour” is used figuratively in the text.', 'E', 'O sentido é literal, de porto.')), /parágrafo/);
+});
+
 test('a prévia que cria sem gravar só existe na prévia da Vercel', async () => {
   const saved = process.env.VERCEL_ENV;
   const db = mockDatabase();
