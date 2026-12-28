@@ -220,14 +220,7 @@ if (typeof window !== 'undefined' && window.EDUFLOW_PREVIEW && typeof API !== 'u
     (function() {
         var sample = null;
         function load() { return sample || (sample = fetch('/preview/ingles.json').then(function(r) { return r.json(); })); }
-        var generate = API.generateQuestions, request = API.request, lessons = API.getLessons;
-        // Matéria 4 é Inglês na prévia.
-        API.getLessons = function(subjectId) {
-            return lessons.apply(API, arguments).then(function(list) {
-                if (Number(subjectId) === 4 && list.length) list[0].title = 'Vocabulary improvement';
-                return list;
-            });
-        };
+        var generate = API.generateQuestions, request = API.request;
         API.generateQuestions = function(data) {
             if (!data || !/ingl/i.test(data.subjectName || '')) return generate.apply(API, arguments);
             return load().then(function(f) {

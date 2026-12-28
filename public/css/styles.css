@@ -835,7 +835,7 @@ body.leitor-noite-body{background:#1D1F1C}
 .en-note{font-size:.8rem;color:var(--text-muted);margin:-4px 0 12px;line-height:1.5}
 .en-text{padding:16px 0 14px;border-top:1px solid var(--border);font-size:.95rem;line-height:1.7;color:var(--text)}
 .en-name{font-size:.8rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px}
-.en-title{font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;line-height:1.35;margin-bottom:10px}
+.en-title{font-family:'Cormorant Garamond','Fraunces',serif;font-weight:700;font-size:1.05rem;line-height:1.35;margin-bottom:10px}
 .en-par{margin:0 0 10px;text-indent:1.4em}
 .en-source{font-size:.8rem;color:var(--text-muted);line-height:1.5;margin-top:4px}
 .en-n{font-size:.68rem;font-weight:600;color:var(--text-muted);vertical-align:super;line-height:0;margin-right:3px;user-select:none;text-indent:0}
