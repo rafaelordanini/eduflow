@@ -1,11 +1,12 @@
 const { getSupabase } = require('../../lib/supabase');
 const { cors, requireAuth } = require('../../lib/middleware');
+const ingles = require('../../lib/ingles');
 
 // Questões novas do simulado: o modelo mais forte erra menos o gabarito.
 const DEEPSEEK_MODEL = 'deepseek-v4-pro';
 const DEEPSEEK_MAX_TOKENS = 4096;
 
-// CACD distribution: total 65 questions
+// Distribuição do CACD: 67 itens. Inglês vem em conjuntos de um texto e quatro assertivas.
 const CACD_DISTRIBUTION = [
   { subject: 'Português', count: 10 },
   { subject: 'História do Brasil', count: 12 },
@@ -15,7 +16,7 @@ const CACD_DISTRIBUTION = [
   { subject: 'Direito Interno', count: 7 },
   { subject: 'Direito Internacional', count: 5 },
   { subject: 'Geografia', count: 3 },
-  { subject: 'Inglês', count: 2 },
+  { subject: 'Inglês', count: 4 },
 ];
 
 async function generateAIQuestionsForSubject(subjectName, count) {
@@ -87,11 +88,52 @@ Responda SOMENTE com JSON válido (sem markdown):
 }
 
 
+// Só as questões de inglês têm conjunto; as demais, e os simulados antigos, seguem como estavam.
+function setFields(q) {
+  return q.conjunto ? { conjunto: q.conjunto, assertiva: q.assertiva } : {};
+}
+
+// Conjuntos inteiros de inglês: count arredondado para cima, de quatro em quatro.
+async function fetchEnglishSets(supabase, count, fonte, usageCounts) {
+  const wanted = Math.ceil(count / ingles.SET_SIZE);
+  const byUsage = sets => sets
+    .map(set => ({ set, usage: set.itemIds.reduce((sum, id) => sum + (usageCounts[String(id)] || 0), 0), random: Math.random() }))
+    .sort((a, b) => a.usage - b.usage || a.random - b.random).map(item => item.set);
+  let questoes = [];
+  if (fonte === 'real' || fonte === 'mixed') {
+    const picks = byUsage(ingles.conjuntos.map(set => ({ id: set.id, itemIds: set.itens.slice(0, ingles.SET_SIZE).map(item => item.id) })));
+    // Dois conjuntos do mesmo simulado não repetem a mesma assertiva.
+    const used = new Set();
+    const chosen = picks.filter(pick => {
+      if (used.size / ingles.SET_SIZE >= wanted || pick.itemIds.some(id => used.has(id))) return false;
+      pick.itemIds.forEach(id => used.add(id));
+      return true;
+    });
+    questoes = await ingles.loadExamSets(supabase, chosen);
+  }
+  const missing = () => wanted - questoes.length / ingles.SET_SIZE;
+  if (missing() > 0 && (fonte === 'ai' || fonte === 'mixed')) {
+    const saved = await ingles.loadAiSets(supabase);
+    questoes = questoes.concat(byUsage(saved).slice(0, missing()).flatMap(set => ingles.aiSet(set)));
+    // Um conjunto novo por simulado, para caber no tempo da função.
+    if (missing() > 0) {
+      try {
+        const created = await ingles.createSet(supabase, { topic: null, avoid: saved.map(set => set.titulo) });
+        questoes = questoes.concat(ingles.aiSet(created));
+      } catch (e) {
+        console.error('AI gen failed for', ingles.SUBJECT, e.message);
+      }
+    }
+  }
+  return questoes;
+}
+
 function stripSimuladoForClient(simulado) {
   const questoes = (simulado.questoes || []).map(q => ({
     question_id: q.question_id,
     subject: q.subject,
     enunciado: q.enunciado,
+    ...setFields(q),
     opcoes: q.opcoes,
     explicacao: simulado.finished_at ? q.explicacao : null,
     user_answer: q.user_answer || null,
@@ -165,6 +207,14 @@ async function fetchQuestionsForSubjects(supabase, subjectList, fonte, userId) {
 
   for (const { subject, count } of subjectList) {
     let questoes = [];
+
+    if (ingles.isEnglish(subject)) {
+      allQuestoes.push(...(await fetchEnglishSets(supabase, count, fonte, usageCounts)).map(q => ({
+        question_id: q.id, subject, enunciado: q.enunciado, ...setFields(q), opcoes: q.opcoes,
+        gabarito: q.gabarito, explicacao: q.explicacao, user_answer: null
+      })));
+      continue;
+    }
 
     if (fonte === 'real' || fonte === 'mixed') {
       const { data: real } = await supabase
@@ -299,6 +349,7 @@ module.exports = async function handler(req, res) {
           question_id: q.question_id,
           subject: q.subject,
           enunciado: q.enunciado,
+          ...setFields(q),
           opcoes: q.opcoes,
           explicacao: null, // hide until submitted
           user_answer: null

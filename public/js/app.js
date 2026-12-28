@@ -2169,7 +2169,9 @@ function renderQuestionsSectionCE(lessonId, subjectName, lessonTitle) {
     _questoesAtivas = [];
     return '<div class="questions-section">' +
         '<h3><i class="fas fa-question-circle"></i> Questões CACD</h3>' +
-        '<p style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px">Seleção inteligente de quatro assertivas no estilo TPS do CACD para este tópico.</p>' +
+        '<p style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px">' + (practiceLangCode(subjectName) === 'EN'
+            ? 'Um texto em inglês e quatro assertivas de Certo ou Errado sobre ele, como na prova.'
+            : 'Seleção inteligente de quatro assertivas no estilo TPS do CACD para este tópico.') + '</p>' +
         '<button class="btn btn-accent" id="gen-questions-btn" onclick="gerarQuestoes(' + lessonId + ',\'' + escapeHtml(subjectName).replace(/'/g,"\\'") + '\',\'' + escapeHtml(lessonTitle).replace(/'/g,"\\'") + '\')">' +
           '<i class="fas fa-brain"></i> Gerar Questões' +
         '</button>' +
@@ -2242,7 +2244,7 @@ function gerarMaisQuestoes(lessonId, subjectName, lessonTitle) {
         if (newQuestoes.length !== 4) throw new Error('Não foi possível obter quatro novas questões. Tente novamente.');
         var startIdx = _questoesAtivas.length;
         var scoreEl = out.querySelector('.questoes-score');
-        var html = newQuestoes.map(function(q, qi) { return renderQuestaoCard(q, startIdx + qi); }).join('');
+        var html = enList(newQuestoes, startIdx, renderQuestaoCard, { topic: _currentLesson, onDone: updateQuestoesScore });
         if (scoreEl) scoreEl.insertAdjacentHTML('beforebegin', html);
         else out.insertAdjacentHTML('beforeend', html);
         _questoesAtivas = _questoesAtivas.concat(newQuestoes);
@@ -2297,7 +2299,7 @@ function renderQuestaoCard(q, qi) {
 function renderQuestoes(questoes, container) {
     _questoesAtivas = questoes || [];
     if (_questoesAtivas.length === 0) { container.innerHTML = '<p style="color:var(--text-muted);font-size:.88rem">Nenhuma questão disponível.</p>'; return; }
-    var html = questoes.map(renderQuestaoCard).join('');
+    var html = enList(questoes, 0, renderQuestaoCard, { topic: _currentLesson, onDone: updateQuestoesScore });
     html += '<div class="questoes-score" id="questoes-score"></div>';
     container.innerHTML = html;
 }
@@ -2343,9 +2345,10 @@ function conferirResposta(qi) {
 function updateQuestoesScore() {
     var scoreEl = document.getElementById('questoes-score');
     if (!scoreEl) return;
-    var total = document.querySelectorAll('.questao-card').length;
-    var answered = document.querySelectorAll('.questao-gabarito.show').length;
-    var correct = document.querySelectorAll('.questao-gabarito.show.correct').length;
+    // .en-item: assertivas dos conjuntos de inglês.
+    var total = document.querySelectorAll('.questao-card, #questions-output .en-item').length;
+    var answered = document.querySelectorAll('.questao-gabarito.show, #questions-output .en-item.done').length;
+    var correct = document.querySelectorAll('.questao-gabarito.show.correct, #questions-output .en-item.right').length;
     if (answered !== total || total === 0) {
         scoreEl.classList.remove('show');
         scoreEl.innerHTML = '';
@@ -2781,10 +2784,12 @@ function renderStudentSimulado() {
     ongoingHtml += '</div>';
 
     var subjectCheckboxes = CACD_SUBJECTS_LIST.map(function(s, i) {
+        // Inglês anda de quatro em quatro: um texto e quatro assertivas por vez.
+        var step = s === 'Inglês' ? 4 : 1, first = s === 'Inglês' ? 4 : 5;
         return '<div class="custom-subject-row">' +
             '<input type="checkbox" id="sim-sub-' + i + '" value="' + escapeHtml(s) + '" style="width:18px;height:18px;accent-color:var(--primary)">' +
-            '<label for="sim-sub-' + i + '" style="font-size:.95rem;font-weight:500">' + escapeHtml(s) + '</label>' +
-            '<div class="qty-control"><button type="button" onclick="var i=document.getElementById(\'sim-sub-count-' + i + '\');i.value=Math.max(1,(parseInt(i.value)||5)-1)">−</button><input type="number" id="sim-sub-count-' + i + '" min="1" max="20" value="5"><button type="button" onclick="var i=document.getElementById(\'sim-sub-count-' + i + '\');i.value=Math.min(20,(parseInt(i.value)||5)+1)">+</button></div>' +
+            '<label for="sim-sub-' + i + '" style="font-size:.95rem;font-weight:500">' + escapeHtml(s) + (step > 1 ? ' <small style="font-weight:400;color:var(--text-muted)">1 texto a cada 4 assertivas</small>' : '') + '</label>' +
+            '<div class="qty-control"><button type="button" onclick="var i=document.getElementById(\'sim-sub-count-' + i + '\');i.value=Math.max(' + step + ',(parseInt(i.value)||' + first + ')-' + step + ')">−</button><input type="number" id="sim-sub-count-' + i + '" min="' + step + '" max="20" step="' + step + '" value="' + first + '"' + (step > 1 ? ' onchange="this.value=Math.min(20,Math.max(4,Math.ceil((parseInt(this.value)||4)/4)*4))"' : '') + '><button type="button" onclick="var i=document.getElementById(\'sim-sub-count-' + i + '\');i.value=Math.min(20,(parseInt(i.value)||' + first + ')+' + step + ')">+</button></div>' +
             '</div>';
     }).join('');
 
@@ -2802,7 +2807,7 @@ function renderStudentSimulado() {
         ongoingHtml +
         '<div class="simulado-card">' +
             '<h2 style="margin-bottom:4px;font-size:1.45rem"><span class="subject-icon" style="width:44px;height:44px;margin-right:12px;display:inline-flex"><i class="fas fa-landmark"></i></span>Simulado CACD</h2>' +
-            '<p style="font-size:.92rem;color:var(--text-secondary);margin-bottom:18px">65 questões distribuídas pelas 9 matérias do CACD, conforme distribuição oficial.</p>' +
+            '<p style="font-size:.92rem;color:var(--text-secondary);margin-bottom:18px">67 itens distribuídos pelas 9 matérias do CACD. Inglês vem como na prova: um texto e quatro assertivas.</p>' +
             '<div style="border:1px solid var(--border-warm);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.58)">' + fonteOptions('cacd') + '</div>' +
             '<button class="btn btn-primary" style="margin-top:18px;width:100%;justify-content:center;padding:14px" id="btn-iniciar-cacd"><i class="fas fa-play"></i> Iniciar Simulado CACD</button>' +
         '</div>' +
@@ -2888,7 +2893,9 @@ function renderSimuladoAtivo(simuladoId, questoes) {
         if (_simuladoAtivo) _simuladoAtivo.elapsedSeconds = _simuladoTimer;
     }, 1000);
 
-    var questoesHtml = (questoes || []).map(function(q, qi) {
+    var questoesHtml = enGroups(questoes).map(function(group) {
+        if (group.set) return enExamHtml(group, _simuladoAtivo && _simuladoAtivo.respostas);
+        var q = group.q, qi = group.index;
         var opcoesHtml = ['a','b','c','d','e'].map(function(op) {
             var text = q.opcoes && q.opcoes[op] ? q.opcoes[op] : '';
             if (!text) return '';
@@ -3082,7 +3089,9 @@ function renderSimuladoResult(data) {
         '</div>';
     }).join('');
 
-    var questoesReviewHtml = questoes.map(function(q, qi) {
+    var questoesReviewHtml = enGroups(questoes).map(function(group) {
+        if (group.set) return enResultHtml(group);
+        var q = group.q, qi = group.index;
         var correct = q.is_correct;
         var userAns = q.user_answer || '—';
         var gab = (q.gabarito || '').toUpperCase();
@@ -3570,6 +3579,14 @@ function praticaTopico(subject, topic) {
     var keyword = topicoKeyword(topic);
 
     function fetchQuestoes(searchTopic, fallbackSubject) {
+        // Inglês: dois textos com quatro assertivas cada, do tema ou, sem ele, da matéria.
+        if (practiceLangCode(fallbackSubject) === 'EN') {
+            var base = '/api/questions?conjuntos=1&limit=8&source=exam&subject=' + encodeURIComponent('Inglês');
+            return API.request('GET', base + (searchTopic ? '&topic=' + encodeURIComponent(searchTopic) : '')).then(function(data) {
+                if (!searchTopic || (data && data.questions && data.questions.length)) return data;
+                return API.request('GET', base);
+            }).then(function(data) { return (data && data.questions) || []; });
+        }
         var url = '/api/questions?limit=10&source=exam';
         if (searchTopic) url += '&topic=' + encodeURIComponent(searchTopic);
         else url += '&subject=' + encodeURIComponent(fallbackSubject);
@@ -3592,7 +3609,7 @@ function praticaTopico(subject, topic) {
             return;
         }
         var _answers = {};
-        body.innerHTML = '<div id="pratica-topico-qs">' + qs.map(function(q, qi) {
+        body.innerHTML = '<div id="pratica-topico-qs">' + enList(qs, 0, function(q) {
             var opts = q.opcoes || {};
             var optsHtml = Object.keys(opts).sort().map(function(k) {
                 return '<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;margin-bottom:6px;font-size:.88rem" onclick="praticaResponder(\'' + q.id + '\',\'' + k + '\',\'' + (q.gabarito||'') + '\')" id="pratica-opt-' + q.id + '-' + k + '">' +
@@ -3606,7 +3623,7 @@ function praticaTopico(subject, topic) {
                 optsHtml +
                 '<div id="pratica-exp-' + q.id + '" style="display:none;margin-top:8px;padding:8px 12px;background:var(--primary-light);border-radius:8px;font-size:.82rem"></div>' +
             '</div>';
-        }).join('') + '</div>';
+        }, { topic: topic }) + '</div>';
     }).catch(function(err) {
         var body = document.getElementById('pratica-topico-body');
         if (body) body.innerHTML = '<p style="color:var(--danger)">Erro: ' + escapeHtml(err.message) + '</p>';
@@ -3704,7 +3721,8 @@ function abrirRevisaoPlano(subjectName, scheduledTopic, lessonId, lessonTitle) {
         if (loading || !overlay.isConnected) return;
         loading = true;
         if (moreBtn) { moreBtn.disabled = true; moreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gerando…'; }
-        var bankUrl = '/api/questions?subject=' + encodeURIComponent(subjectName) + '&topic=' + encodeURIComponent(preciseTopic) + '&source=exam&limit=4';
+        var bankUrl = '/api/questions?subject=' + encodeURIComponent(subjectName) + '&topic=' + encodeURIComponent(preciseTopic) + '&source=exam&limit=4' +
+            (practiceLangCode(subjectName) === 'EN' ? '&conjuntos=1' : '');
         var request;
         if (lessonId && preciseTopic) {
             request = API.generateQuestions({
@@ -3726,7 +3744,7 @@ function abrirRevisaoPlano(subjectName, scheduledTopic, lessonId, lessonTitle) {
             if (!more) {
                 body.innerHTML = '<div id="review-question-count" style="font-size:.82rem;color:var(--text-muted);margin-bottom:16px"></div>';
             }
-            var html = qs.map(function(q, qi) { return renderReviewQuestionCard(q, questions.length + qi, subjectName, preciseTopic); }).join('');
+            var html = enList(qs, questions.length, function(q, qi) { return renderReviewQuestionCard(q, qi, subjectName, preciseTopic); }, { topic: preciseTopic });
             if (moreBtn) moreBtn.remove();
             body.insertAdjacentHTML('beforeend', html);
             questions = questions.concat(qs);
@@ -4785,6 +4803,8 @@ function porQueErrei(i) {
     var gab = String(q.gabarito || '').trim().toLowerCase();
     var label = (q.opcoes || {})[gab] || gab.toUpperCase();
     var txt = String(q.enunciado || '').replace(/^Q\d+\s+Item\s+\d+\s+TPS\s+\d{4}\s*:\s*/i, '');
+    // Texto de inglês é longo: o item vai primeiro, para não ser cortado.
+    if (q.texto_chave && txt.lastIndexOf(' | ') > 0) txt = txt.slice(txt.lastIndexOf(' | ') + 3) + ' TEXTO: ' + txt.slice(0, txt.lastIndexOf(' | '));
     guiaQuick('Errei este item e quero entender. Explique por que o gabarito é "' + label + '" e qual ponto eu provavelmente confundi, sem refazer o item por mim: ' + txt.slice(0, 900));
     var chat = document.querySelector('.guia-chat-section');
     if (chat) chat.scrollIntoView({ behavior: 'smooth', block: 'start' });

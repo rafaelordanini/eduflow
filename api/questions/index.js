@@ -3,6 +3,7 @@ const { cors, requireAuth, requireAdmin } = require('../../lib/middleware');
 const { classifyQuestion } = require('../../lib/question-classifier');
 const errorReview = require('../../lib/error-review');
 const { loadThemeSummary } = require('../../lib/tps-themes');
+const ingles = require('../../lib/ingles');
 
 const DEEPSEEK_MODEL = 'deepseek-flash';
 const DEEPSEEK_MAX_TOKENS = 16000;
@@ -104,7 +105,7 @@ module.exports = async function handler(req, res) {
             .in('id', ids);
           if (qErr) throw qErr;
           const byId = new Map((qs || []).map(q => [q.id, q]));
-          questions = ids.map(id => byId.get(id)).filter(Boolean);
+          questions = ids.map(id => ingles.cleanRow(byId.get(id))).filter(Boolean);
         }
         return res.status(200).json({
           days,
@@ -128,6 +129,19 @@ module.exports = async function handler(req, res) {
         const { count, error } = await q;
         if (error) throw error;
         return res.status(200).json({ count: count || 0 });
+      }
+
+      // Inglês no formato da prova (conjuntos=1): o texto e as quatro assertivas de cada
+      // conjunto que cobra o tema pedido, mesmo que as outras assertivas sejam de outro tema.
+      if (req.query.conjuntos === '1' && ingles.isEnglish(subject) && source === 'exam') {
+        let ids = supabase.from('questions').select('id').eq('source', 'exam').eq('subject', ingles.SUBJECT);
+        if (topic) ids = req.query.exact === '1' ? ids.eq('topic', topic) : ids.ilike('topic', `%${topic}%`);
+        const { data: found, error: idsError } = await ids.limit(1000);
+        if (idsError) throw idsError;
+        const from = Math.floor(Number(offset) / ingles.SET_SIZE) || 0;
+        const amount = Math.max(1, Math.ceil(Number(limit) / ingles.SET_SIZE) || 1);
+        const picks = ingles.setsWithItems((found || []).map(row => row.id)).slice(from, from + amount);
+        return res.status(200).json({ questions: await ingles.loadExamSets(supabase, picks, { light: true }) });
       }
 
       let query = supabase
