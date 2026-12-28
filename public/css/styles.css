@@ -849,6 +849,8 @@ body.leitor-noite-body{background:#1D1F1C}
 .en-numbered .en-n{position:absolute;left:-34px;width:22px;text-align:right;top:.55em;vertical-align:baseline;line-height:1.7;margin:0;transform:translateY(-.1em)}
 .en-numbered .en-source{margin-top:10px}
 }
+.en-items{scroll-margin-top:120px}
+@media(max-width:768px){.en-items{scroll-margin-top:180px}}
 .en-command{font-size:.9rem;font-weight:600;line-height:1.55;margin:0 0 4px;padding-top:14px;border-top:1px solid var(--border);color:var(--text)}
 .en-item{padding:14px 0;border-bottom:1px solid var(--border)}
 .en-item-text{font-size:.93rem;line-height:1.65;margin:0 0 10px}

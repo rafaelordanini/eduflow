@@ -117,7 +117,7 @@ function enPracticeItems(key) {
         return '<div class="en-item done' + (ok ? ' right' : '') + '">' + enItemText(q, i + 1) + enFeedback(q, mark, ok) + '</div>';
     }).join('');
     var marked = Object.keys(state.marks).length, total = state.itens.length;
-    if (state.done) return html + '<div class="en-foot"><strong>' + right + ' de ' + total + '</strong> ' + (right === 1 ? 'acerto' : 'acertos') + ' neste texto · saldo como no TPS: <strong>' + (2 * right - total) + '</strong></div>';
+    if (state.done) return html + '<div class="en-foot"><span><strong>' + right + ' de ' + total + '</strong> ' + (right === 1 ? 'acerto' : 'acertos') + ' neste texto · saldo como no TPS: <strong>' + (2 * right - total) + '</strong></span></div>';
     return html + '<div class="en-foot"><button type="button" class="btn btn-primary" onclick="enCheck(\'' + key + '\')"><i class="fas fa-check"></i> Conferir respostas</button>' +
         '<span class="en-count">' + marked + ' de ' + total + ' marcadas</span>' +
         '<button type="button" class="en-up" onclick="document.getElementById(\'en-set-' + key + '\').scrollIntoView({behavior:\'smooth\',block:\'start\'})"><i class="fas fa-arrow-up"></i> Voltar ao texto</button></div>';
@@ -139,6 +139,10 @@ function enMark(key, i, value) {
     if (!state || state.done) return;
     state.marks[i] = value;
     enPaint(key);
+    // Redesenhar tira o foco do teclado: devolve ao botão que acabou de ser usado.
+    var box = document.getElementById('en-items-' + key);
+    var on = box && box.querySelectorAll && box.querySelectorAll('.en-item')[i];
+    if (on) on.querySelector('.en-choice.on').focus({ preventScroll: true });
 }
 
 function enCheck(key) {
@@ -156,6 +160,9 @@ function enCheck(key) {
     });
     enPaint(key);
     if (state.opts.onDone) state.opts.onDone();
+    // A correção é mais curta que os botões: volta ao primeiro item para ler desde o começo.
+    var box = document.getElementById('en-items-' + key);
+    if (box && box.getBoundingClientRect && box.getBoundingClientRect().top < 120) box.scrollIntoView({ block: 'start' });
 }
 
 // Cada assertiva conta como uma resposta no desempenho, com o id e o tema dela.
