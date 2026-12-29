@@ -3622,7 +3622,7 @@ function praticaTopico(subject, topic) {
             return;
         }
         body.innerHTML = '<div id="pratica-topico-qs">' + enList(qs, 0, function(q) {
-            _pratica.questoes[q.id] = { subject: q.subject || subject, topic: q.topic || topic || null };
+            _pratica.questoes[q.id] = { subject: q.subject || subject, topic: q.topic || topic || null, explicacao: q.explicacao };
             var opts = q.opcoes || {};
             var optsHtml = Object.keys(opts).sort().map(function(k) {
                 return '<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;margin-bottom:6px;font-size:.88rem" onclick="praticaResponder(\'' + q.id + '\',\'' + k + '\',\'' + (q.gabarito||'') + '\')" id="pratica-opt-' + q.id + '-' + k + '">' +
@@ -3679,6 +3679,7 @@ function praticaResponder(questionId, chosen, gabarito) {
         expEl.innerHTML = correct
             ? '<span style="color:var(--success);font-weight:700">✓ Correto!</span>'
             : '<span style="color:var(--danger);font-weight:700">✗ Errado.</span> Resposta correta: <strong>' + answerLabel(gabarito) + '</strong>';
+        if (q.explicacao) expEl.innerHTML += '<div style="margin-top:6px;line-height:1.6;white-space:pre-line">' + escapeHtml(q.explicacao) + '</div>';
     }
     _pratica.respondeu = true;
     API.request('POST', '/api/questions', { action: 'record', subject: q.subject, topic: q.topic, question_id: Number(questionId), correct: correct }).catch(function() {

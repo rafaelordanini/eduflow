@@ -76,3 +76,13 @@ test('Praticar avisa quando a resposta não foi salva', async () => {
   await flush();
   assert.match(t.nodes['pratica-exp-1'].innerHTML, /Correto!.*Não consegui salvar/s);
 });
+
+test('Praticar mostra o comentário da questão depois da resposta, sem interpretar HTML', async () => {
+  const t = setup({ get: () => [question(1, 'Economia', { explicacao: 'Porque <b>x</b>.' }), question(2, 'Economia')] });
+  t.context.praticaTopico('Economia', null);
+  await flush();
+  assert.doesNotMatch(t.body(), /Porque/);
+  ['1', '2'].forEach(id => { t.nodes['pratica-exp-' + id] = t.node('exp'); t.context.praticaResponder(id, 'a', 'b'); });
+  assert.match(t.nodes['pratica-exp-1'].innerHTML, /Errado\..*Porque &lt;b>x/s);
+  assert.doesNotMatch(t.nodes['pratica-exp-2'].innerHTML, /pre-line/);
+});
