@@ -86,3 +86,24 @@ test('Praticar mostra o comentário da questão depois da resposta, sem interpre
   assert.match(t.nodes['pratica-exp-1'].innerHTML, /Errado\..*Porque &lt;b>x/s);
   assert.doesNotMatch(t.nodes['pratica-exp-2'].innerHTML, /pre-line/);
 });
+
+test('Praticar busca pelo tema da aula; questão do tema conta para o foco e a da área acima não', async () => {
+  const t = setup({ get: url => url.includes('pratica=1')
+    ? [question(1, 'Direito Internacional', { nivel_busca: 0, tema: 'Direito › Tratados' }), question(2, 'Direito Interno', { nivel_busca: 0 }), question(3, 'Direito Internacional', { nivel_busca: 1 })] : [] });
+  t.context.praticaTopico('Direito Internacional', 'Direito dos tratados p1');
+  await flush();
+  assert.deepEqual(t.gets, ['/api/questions?pratica=1&subject=Direito%20Internacional&topic=Direito%20dos%20tratados%20p1']);
+  assert.match(t.body(), /Direito Internacional · Tratados/);
+  ['1', '2', '3'].forEach(id => t.context.praticaResponder(id, 'b', 'b'));
+  assert.deepEqual(t.posts.map(p => [p.subject, p.topic]),
+    [['Direito Internacional', 'Direito dos tratados p1'], ['Direito Interno', 'Tema 2'], ['Direito Internacional', 'Tema 3']]);
+});
+
+test('Praticar busca como antes quando o foco não é uma aula', async () => {
+  const t = setup({ get: url => url.includes('pratica=1') ? [] : [question(1, 'Economia')] });
+  t.context.praticaTopico('Economia', 'Microeconomia');
+  await flush();
+  assert.equal(t.gets.length, 2);
+  assert.match(t.gets[1], /source=exam&topic=Microeconomia/);
+  assert.match(t.body(), /Item 1/);
+});

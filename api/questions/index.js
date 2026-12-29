@@ -4,6 +4,7 @@ const { classifyQuestion } = require('../../lib/question-classifier');
 const errorReview = require('../../lib/error-review');
 const { loadThemeSummary } = require('../../lib/tps-themes');
 const ingles = require('../../lib/ingles');
+const { practiceQuestions } = require('../../lib/pratica');
 
 const DEEPSEEK_MODEL = 'deepseek-flash';
 const DEEPSEEK_MAX_TOKENS = 16000;
@@ -119,6 +120,11 @@ module.exports = async function handler(req, res) {
       if (req.query.themes === '1') {
         const summary = await loadThemeSummary(supabase);
         return res.status(200).json(summary);
+      }
+
+      // ?pratica=1 — questões de prova do tema da aula que deu nome ao foco (janela Praticar)
+      if (req.query.pratica === '1') {
+        return res.status(200).json({ questions: await practiceQuestions(supabase, user.id, subject, topic) });
       }
 
       if (count_only === 'true') {

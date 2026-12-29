@@ -402,3 +402,7 @@ module.exports.SYSTEM_PROMPT = SYSTEM_PROMPT;
 module.exports.uniqueUnseenQuestions = uniqueUnseenQuestions;
 module.exports.isUsableExamItem = isUsableExamItem;
 module.exports.pickOfficial = pickOfficial;
+module.exports.fetchAll = fetchAll;
+module.exports.userAttempts = userAttempts;
+module.exports.findOfficialQuestions = findOfficialQuestions;
+module.exports.describer = describer;

@@ -3614,7 +3614,18 @@ function praticaTopico(subject, topic) {
         });
     }
 
-    fetchQuestoes(keyword, subject).then(function(qs) {
+    // Primeiro, o tema da aula que deu nome ao foco; a busca pelo texto fica para os outros casos.
+    function fetchDoTema() {
+        if (!topic) return Promise.resolve([]);
+        return API.request('GET', '/api/questions?pratica=1&subject=' + encodeURIComponent(subject) + '&topic=' + encodeURIComponent(topic)).then(function(data) {
+            return ((data && data.questions) || []).map(function(q) {
+                // Questão do próprio tema conta para o foco praticado, para a porcentagem dele andar.
+                return q.nivel_busca === 0 && q.subject === subject ? Object.assign({}, q, { topic: topic }) : q;
+            });
+        }).catch(function() { return []; });
+    }
+
+    fetchDoTema().then(function(qs) { return qs.length ? qs : fetchQuestoes(keyword, subject); }).then(function(qs) {
         var body = document.getElementById('pratica-topico-body');
         if (!body) return;
         if (!qs.length) {
@@ -3631,7 +3642,7 @@ function praticaTopico(subject, topic) {
                 '</label>';
             }).join('');
             return '<div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)">' +
-                '<div style="font-size:.75rem;font-weight:700;color:var(--text-muted);margin-bottom:6px">' + escapeHtml(q.subject || '') + (q.topic ? ' · ' + escapeHtml(q.topic) : '') + '</div>' +
+                '<div style="font-size:.75rem;font-weight:700;color:var(--text-muted);margin-bottom:6px">' + escapeHtml(q.subject || '') + (q.tema || q.topic ? ' · ' + escapeHtml(q.tema ? q.tema.split(' › ').pop() : q.topic) : '') + '</div>' +
                 renderEnunciado(q) +
                 optsHtml +
                 '<div id="pratica-exp-' + q.id + '" style="display:none;margin-top:8px;padding:8px 12px;background:var(--primary-light);border-radius:8px;font-size:.82rem"></div>' +
