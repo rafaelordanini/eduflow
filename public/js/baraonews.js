@@ -4,7 +4,8 @@
    navegadores que entendem #:~:text=; nos outros, abre no começo da página).
    Abrir o título marca a notícia como lida; a caixinha marca e desmarca à mão,
    e a marca fica na conta do aluno. O botão de cada nota traz questões do mesmo
-   assunto: de provas do CACD e, quando não há nenhuma, inéditas.
+   assunto: de provas do CACD e, quando não há nenhuma, inéditas. Sem nenhuma
+   das duas, mostra itens de prova do tema mais próximo, com esse aviso.
    Se a leitura falhar, fica a última edição vista neste aparelho; sem
    nenhuma, o bloco não aparece.
    ============================================================ */
@@ -36,7 +37,7 @@
   function rotulo(info) {
     if (!info || !info.ligada) return 'Ver questões';
     if (info.prova) return plural(info.prova, 'questão de prova', 'questões de prova');
-    return info.ineditas ? plural(info.ineditas, 'questão inédita', 'questões inéditas') : 'Questões inéditas';
+    return info.ineditas ? plural(info.ineditas, 'questão inédita', 'questões inéditas') : 'Questões de tema próximo';
   }
   function item(e, n, estado) {
     var info = estado && n.id ? estado.notas[n.id] : null;
@@ -223,9 +224,7 @@
   function buscarQuestoes(janela) {
     var corpo = janela.fundo.querySelector('.nq-corpo');
     var info = _estado && _estado.notas[janela.id];
-    corpo.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> ' +
-      (info && info.ligada && !info.prova && !info.ineditas ? 'Nenhuma questão de prova sobre este assunto. Criando inéditas…' : 'Procurando questões do assunto…') + '</div>';
-    // Achar o assunto e criar inéditas são pedidos separados, para nenhum passar do tempo do servidor.
+    corpo.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Procurando questões do assunto…</div>';
     return (info && !info.ligada ? ligar(janela.id) : Promise.resolve()).then(function() {
       return pedir('POST', ROTA, { action: 'questoes', id: janela.id });
     }).then(function(d) {
@@ -233,7 +232,9 @@
       if (_aberta !== janela) return;
       janela.questoes = d.questoes || [];
       corpo.innerHTML = '<p class="nq-assunto">' + (d.assunto ? 'Assunto: <strong>' + escapeHtml(d.assunto) + '</strong>. ' : '') +
-        (d.prova ? 'Itens de provas anteriores do CACD.' : 'Este assunto ainda não caiu nas provas do banco, então as questões são inéditas.') + '</p><div class="nq-lista"></div><div class="nq-pe"></div>';
+        (d.prova ? 'Itens de provas anteriores do CACD.'
+          : d.ineditas ? 'Não achei item de prova sobre este assunto, então as questões são inéditas, com a fonte na correção.'
+          : 'Ainda não há questão sobre este assunto. Estas são de prova, do tema mais próximo: <strong>' + escapeHtml(d.proximo || '') + '</strong>.') + '</p><div class="nq-lista"></div><div class="nq-pe"></div>';
       janela.vistas = 0;
       maisQuestoes(janela);
     }).catch(function(err) {

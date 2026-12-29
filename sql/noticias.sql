@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS noticias (
   assunto TEXT,                               -- o que a nota cobra, em poucas palavras
   categorias TEXT[] NOT NULL DEFAULT '{}',    -- códigos de data/categorias.json
   questoes INTEGER[] NOT NULL DEFAULT '{}',   -- itens de prova do mesmo assunto, do mais próximo ao menos
-  ineditas INTEGER[] NOT NULL DEFAULT '{}',   -- criadas quando não há item de prova (questions.source = 'noticia')
+  ineditas INTEGER[] NOT NULL DEFAULT '{}',   -- escritas quando não há item de prova, já conferidas em fonte oficial (questions.source = 'noticia')
   ligada_em TIMESTAMPTZ,                      -- vazio: ainda não se procurou questão para ela
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
