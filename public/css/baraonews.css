@@ -3,8 +3,27 @@
 .news-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;line-height:1.2;color:var(--text-strong,var(--text));text-decoration:none}
 .news-meta{display:block;font-size:.8rem;color:var(--text-muted)}
 .news-list{list-style:none;margin:0;padding:0}
-.news-list li{padding:11px 0;border-bottom:1px solid var(--border)}
+.news-item{display:flex;align-items:flex-start;gap:4px;padding:11px 0;border-bottom:1px solid var(--border)}
 .news-card>.news-list:last-child li:last-child,.news-more .news-list li:last-child{border-bottom:none;padding-bottom:0}
+.news-body{flex:1;min-width:0}
 .news-list a{display:block;font-size:.95rem;font-weight:600;line-height:1.4;color:var(--text);text-decoration:none;margin-bottom:2px;overflow-wrap:anywhere}
 .news-title:hover,.news-list a:hover{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .news-more>summary{cursor:pointer;padding:12px 0 2px;font-size:.88rem;font-weight:600;color:var(--primary)}
+/* Área de toque de 40 px, com a caixinha alinhada à primeira linha do título. */
+.news-check{flex:none;display:flex;justify-content:center;width:40px;height:40px;margin:-9px 0 -9px -12px;padding-top:11px;cursor:pointer}
+.news-check input{width:18px;height:18px;margin:0;accent-color:var(--primary);cursor:pointer}
+.news-item.lida .news-body>a{font-weight:500;color:var(--text-muted)}
+.news-lida{font-weight:600;color:var(--primary)}
+.news-q{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin-top:4px;padding:6px 12px;border:1px solid var(--border);border-radius:99px;background:transparent;color:var(--primary);font:600 .8rem/1.2 inherit;font-family:inherit;cursor:pointer;text-align:left}
+.news-q:hover{background:var(--primary-light)}
+.news-check input:focus-visible,.news-q:focus-visible,.nq-x:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+/* Janela com as questões da notícia */
+.nq-modal:focus{outline:none}
+.nq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.nq-head h2{font-size:1.15rem;line-height:1.35;margin:4px 0 0;overflow-wrap:anywhere}
+.nq-x{flex:none;width:40px;height:40px;margin:-8px -8px 0 0;border:0;background:none;font-size:1.2rem;color:var(--text-muted);cursor:pointer}
+.nq-assunto{font-size:.88rem;line-height:1.55;color:var(--text-secondary);margin:0 0 6px}
+.nq-card{padding:18px 0;border-top:1px solid var(--border)}
+.nq-card .tt-group-head{flex-wrap:wrap;row-gap:4px}
+.nq-exp{font-size:.86rem;line-height:1.6;color:var(--text-secondary);margin:8px 0 0}
+@media(max-width:600px){.nq-modal{padding:20px 16px}.nq-card .tt-btns .btn{flex:1;min-height:44px}.nq-card .tt-prev{flex-basis:100%}}
