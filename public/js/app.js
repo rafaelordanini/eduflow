@@ -135,8 +135,24 @@ function enableVisualPreview() {
         overall:{total:4,correct:1,accuracy:25,subjects_with_data:1},
         subjects:[{subject:'História do Brasil',accuracy:25,correct:1,total:4},{subject:'Português',accuracy:62,correct:5,total:8},{subject:'História Mundial',accuracy:48,correct:6,total:12}],
         weakSubjects:[{subject:'História do Brasil',accuracy:25,correct:1,total:4}],
-        weakTopics:[{subject:'História do Brasil',topic:'M1A1 - PERÍODO COLONIAL',accuracy:25,correct:1,total:4}]
+        weakTopics:[{subject:'Direito Internacional',topic:'Direito dos tratados p1',accuracy:0,correct:0,total:4},{subject:'Inglês',topic:'The start',accuracy:14,correct:1,total:7},{subject:'História do Brasil',topic:'M1A1 - PERÍODO COLONIAL',accuracy:25,correct:1,total:4}]
     };
+    performance.overall = {total:35,correct:13,accuracy:37,subjects_with_data:5};
+    performance.subjects.push({subject:'Direito Internacional',accuracy:0,correct:0,total:4}, {subject:'Inglês',accuracy:14,correct:1,total:7});
+    // Na prévia, as respostas da visita ficam só na memória e entram na conta como entrariam no banco.
+    function previewPerformance() {
+        var data = JSON.parse(JSON.stringify(performance));
+        function add(row, ok) { row.total += 1; if (ok) row.correct += 1; row.accuracy = Math.round(row.correct / row.total * 100); }
+        (window.__records || []).forEach(function(rec) {
+            if (rec.action !== 'record' || !rec.subject) return;
+            var subject = data.subjects.filter(function(s) { return s.subject === rec.subject; })[0];
+            if (!subject) { subject = {subject:rec.subject,accuracy:0,correct:0,total:0}; data.subjects.push(subject); data.overall.subjects_with_data += 1; }
+            add(subject, rec.correct); add(data.overall, rec.correct);
+            data.weakTopics.forEach(function(t) { if (t.subject === rec.subject && t.topic === rec.topic) add(t, rec.correct); });
+        });
+        data.weakTopics = data.weakTopics.filter(function(t) { return t.accuracy < 70; }).sort(function(a, b) { return a.accuracy - b.accuracy; });
+        return data;
+    }
     function delayed(data) { return Promise.resolve(JSON.parse(JSON.stringify(data))); }
     API.getToken = function() { return 'preview-token'; };
     API.setToken = function() {};
@@ -195,7 +211,14 @@ function enableVisualPreview() {
         if (url.indexOf('/api/activity?resource=performance&action=macro') === 0) return delayed({ data_prova:'2026-06-07', plan_json:macroPlan });
         if (url.indexOf('/api/activity?resource=performance&action=net-time') === 0) return delayed(previewNetTime());
         if (url.indexOf('/api/activity?resource=performance&action=study') === 0) return delayed([{subject:'História do Brasil',duration_minutes:70,started_at:'2026-06-16T12:00:00Z'},{subject:'Português',duration_minutes:45,started_at:'2026-06-15T12:00:00Z'}]);
-        if (url.indexOf('/api/activity?resource=performance') === 0) return delayed(performance);
+        if (url.indexOf('/api/activity?resource=performance') === 0) return delayed(previewPerformance());
+        if (url.indexOf('/api/questions?pratica=1') === 0) {
+            var pq = new URLSearchParams(url.split('?')[1]).get('subject');
+            if (pq === 'Inglês') return fetch('/preview/ingles.json').then(function(r) { return r.json(); }).then(function(f) {
+                return { questions: [].concat.apply([], f.treino.slice(0, 2)).map(function(q) { return Object.assign({ nivel_busca: 0 }, q); }) };
+            });
+            return fetch('/preview/praticar.json').then(function(r) { return r.json(); }).then(function(all) { return { questions: all[pq] || [] }; });
+        }
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise' && body.language === 'EN') return delayed({ language:'EN', kind:'versao', size:'', level:1, origem:'aula', fonte:'Exemplo do modo preview', titulo:'Política externa', instrucao:'Translate the text into English.', texto:'O Brasil sempre defendeu o multilateralismo e a solução pacífica das controvérsias, princípio que está presente na Constituição desde 1988.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
