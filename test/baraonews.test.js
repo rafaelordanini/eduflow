@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { edicaoDaSemana, lerEdicao, ultimaEdicao, segundosAteProxima } = require('../lib/baraonews');
+const { edicaoDaSemana, lerEdicao, ultimaEdicao, segundosAteProxima, idNota } = require('../lib/baraonews');
 
 global.escapeHtml = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 global.fmtData = v => v.split('-').reverse().join('/');
@@ -21,8 +21,8 @@ test('lê título, data e tema de cada nota, sem levar os resumos', () => {
   assert.deepEqual(e, {
     titulo: 'Semana de exemplo', data: '2026-12-21', link: 'https://baraonews.api.br/edicoes/2026-12-21.html',
     notas: [
-      { titulo: 'Painel na OMC & tarifas', data: '2026-12-17', tema: 'Comércio / Economia' },
-      { titulo: 'Cúpula do G20 - posição', data: '2026-12-15', tema: 'Multilateral / ONU' }
+      { id: idNota({ titulo: 'Painel na OMC & tarifas', data: '2026-12-17' }), titulo: 'Painel na OMC & tarifas', data: '2026-12-17', tema: 'Comércio / Economia' },
+      { id: idNota({ titulo: 'Cúpula do G20 - posição', data: '2026-12-15' }), titulo: 'Cúpula do G20 - posição', data: '2026-12-15', tema: 'Multilateral / ONU' }
     ]
   });
   assert.doesNotMatch(JSON.stringify(e), /Resumo/);
