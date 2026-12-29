@@ -10,6 +10,11 @@ test('ttParseItem separa cabeçalho, texto de apoio e item', () => {
   assert.deepStrictEqual([old.questao, old.item, old.gabarito], [51, 4, 'C']);
 });
 
+test('ttParseItem leva o comentário da questão', () => {
+  assert.strictEqual(ttParseItem({ id: 9, year: 2024, gabarito: 'a', enunciado: 'Q1 Item 1 TPS 2024: T | i', explicacao: ' Certo. Motivo. ' }).explicacao, 'Certo. Motivo.');
+  assert.strictEqual(ttParseItem({ id: 9, year: 2024, gabarito: 'a', enunciado: 'Q1 Item 1 TPS 2024: T | i', explicacao: null }).explicacao, '');
+});
+
 test('ttGroupItems junta itens da mesma questão e ordena por item', () => {
   const g = ttGroupItems([
     { id: 2, year: 2024, gabarito: 'a', enunciado: 'Q3 Item 2 TPS 2024: T | b' },

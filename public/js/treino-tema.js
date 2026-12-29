@@ -23,6 +23,7 @@ function ttParseItem(q) {
         contexto: cut >= 0 ? body.slice(0, cut).trim() : '',
         texto: (cut >= 0 ? body.slice(cut + 3) : body).trim(),
         gabarito: q.gabarito === 'a' ? 'C' : q.gabarito === 'b' ? 'E' : null,
+        explicacao: String(q.explicacao || '').trim(),
         subject: q.subject,
         topic: q.topic
     };
@@ -217,7 +218,8 @@ function ttGroupHtml(g, done) {
             body = '<div class="tt-fb muted">Sem gabarito no banco para este item.</div>';
         } else if (ans) {
             body = '<div class="tt-fb ' + (ans.ok ? 'ok' : 'bad') + '"><i class="fas ' + (ans.ok ? 'fa-check' : 'fa-xmark') + '"></i> ' +
-                (ans.ok ? 'Você acertou.' : 'Você marcou ' + (ans.marca === 'C' ? 'Certo' : 'Errado') + '.') + ' Gabarito oficial: <strong>' + (it.gabarito === 'C' ? 'Certo' : 'Errado') + '</strong>.</div>';
+                (ans.ok ? 'Você acertou.' : 'Você marcou ' + (ans.marca === 'C' ? 'Certo' : 'Errado') + '.') + ' Gabarito oficial: <strong>' + (it.gabarito === 'C' ? 'Certo' : 'Errado') + '</strong>.</div>' +
+                (it.explicacao ? '<div class="en-why">' + escapeHtml(it.explicacao) + '</div>' : '');
         } else {
             body = '<div class="tt-btns">' +
                 '<button class="btn btn-secondary" onclick="ttAnswer(' + it.id + ',\'C\')">Certo</button>' +
