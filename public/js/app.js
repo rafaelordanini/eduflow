@@ -3550,9 +3550,22 @@ function abrirAulasPlano(subjectId, lessonId) {
     if (subjectId) navigate('student-subject', { subjectId: subjectId });
 }
 
+// Questões abertas na janela Praticar: matéria e tema com que cada resposta entra no Desempenho.
+var _pratica = { questoes: {}, respondeu: false };
+
+function fecharPratica() {
+    var overlay = document.getElementById('pratica-topico-overlay');
+    if (overlay) overlay.remove();
+    // Aberta a partir do Desempenho, a tela de trás mostra os números de antes das respostas.
+    if (!_pratica.respondeu || !document.getElementById('perf-area')) return;
+    var y = window.scrollY;
+    renderStudentPerformance().then(function() { window.scrollTo(0, y); });
+}
+
 function praticaTopico(subject, topic) {
     var existing = document.getElementById('pratica-topico-overlay');
     if (existing) existing.remove();
+    _pratica = { questoes: {}, respondeu: false };
     var overlay = document.createElement('div');
     overlay.id = 'pratica-topico-overlay';
     overlay.className = 'review-modal-overlay';
@@ -3561,11 +3574,11 @@ function praticaTopico(subject, topic) {
         '<div class="review-modal">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">' +
             '<h2 style="font-size:1.1rem"><i class="fas fa-dumbbell" style="color:var(--accent);margin-right:8px"></i>Praticar: ' + escapeHtml(title) + '</h2>' +
-            '<button onclick="document.getElementById(\'pratica-topico-overlay\').remove()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted)">✕</button>' +
+            '<button onclick="fecharPratica()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted)">✕</button>' +
           '</div>' +
           '<div id="pratica-topico-body"><i class="fas fa-spinner fa-spin"></i> Carregando questões…</div>' +
         '</div>';
-    overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) fecharPratica(); });
     document.body.appendChild(overlay);
 
     // Strip lesson code prefixes like "M1A1 - ", "Q3 - ", etc. and extract keywords
@@ -3608,8 +3621,8 @@ function praticaTopico(subject, topic) {
             body.innerHTML = '<p style="color:var(--text-muted)">Nenhuma questão encontrada para este tópico ainda.</p>';
             return;
         }
-        var _answers = {};
         body.innerHTML = '<div id="pratica-topico-qs">' + enList(qs, 0, function(q) {
+            _pratica.questoes[q.id] = { subject: q.subject || subject, topic: q.topic || topic || null };
             var opts = q.opcoes || {};
             var optsHtml = Object.keys(opts).sort().map(function(k) {
                 return '<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;margin-bottom:6px;font-size:.88rem" onclick="praticaResponder(\'' + q.id + '\',\'' + k + '\',\'' + (q.gabarito||'') + '\')" id="pratica-opt-' + q.id + '-' + k + '">' +
@@ -3623,7 +3636,7 @@ function praticaTopico(subject, topic) {
                 optsHtml +
                 '<div id="pratica-exp-' + q.id + '" style="display:none;margin-top:8px;padding:8px 12px;background:var(--primary-light);border-radius:8px;font-size:.82rem"></div>' +
             '</div>';
-        }, { topic: topic }) + '</div>';
+        }, { topic: topic, onDone: function() { _pratica.respondeu = true; } }) + '</div>';
     }).catch(function(err) {
         var body = document.getElementById('pratica-topico-body');
         if (body) body.innerHTML = '<p style="color:var(--danger)">Erro: ' + escapeHtml(err.message) + '</p>';
@@ -3646,6 +3659,9 @@ function answerLabel(value) {
 }
 
 function praticaResponder(questionId, chosen, gabarito) {
+    var q = _pratica.questoes[questionId];
+    if (!q || q.respondida) return;
+    q.respondida = true;
     chosen = normalizeAnswer(chosen);
     gabarito = normalizeAnswer(gabarito);
     var correct = chosen === gabarito;
@@ -3664,7 +3680,10 @@ function praticaResponder(questionId, chosen, gabarito) {
             ? '<span style="color:var(--success);font-weight:700">✓ Correto!</span>'
             : '<span style="color:var(--danger);font-weight:700">✗ Errado.</span> Resposta correta: <strong>' + answerLabel(gabarito) + '</strong>';
     }
-    API.request('POST', '/api/questions', { action: 'record', subject: '', question_id: questionId, correct: correct }).catch(function(){});
+    _pratica.respondeu = true;
+    API.request('POST', '/api/questions', { action: 'record', subject: q.subject, topic: q.topic, question_id: Number(questionId), correct: correct }).catch(function() {
+        if (expEl) expEl.insertAdjacentHTML('beforeend', '<div style="margin-top:6px;color:var(--danger)">Não consegui salvar esta resposta no seu Desempenho.</div>');
+    });
 }
 
 function renderReviewQuestionCard(q, qi, subjectName, preciseTopic) {
@@ -3809,7 +3828,7 @@ function renderStudentPerformance() {
         '<div class="loading-spinner" id="perf-area"><i class="fas fa-spinner"></i> Carregando desempenho...</div>' +
         '</div></div>';
 
-    Promise.all([
+    return Promise.all([
         API.request('GET', '/api/activity?resource=performance'),
         API.request('GET', '/api/activity?resource=performance&action=macro'),
         API.request('GET', '/api/activity?resource=performance&action=study'),
