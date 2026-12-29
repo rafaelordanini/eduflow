@@ -161,17 +161,20 @@
     var texto = String(q.enunciado || ''), m = texto.match(/^Q(\d+)\s+(?:Item\s+)?(\d+)[^:]{0,14}:\s*/i);
     if (m) texto = texto.slice(m[0].length);
     var corte = texto.lastIndexOf(' | ');
-    return { questao: m ? m[1] : '', numero: m ? m[2] : '', contexto: corte >= 0 ? texto.slice(0, corte).trim() : '', item: (corte >= 0 ? texto.slice(corte + 3) : texto).trim() };
+    return { questao: m ? m[1] : '', numero: m ? m[2] : '', contexto: corte >= 0 ? texto.slice(0, corte).trim() : '',
+      // "TIPO" no fim é sobra do rodapé do caderno de prova.
+      item: (corte >= 0 ? texto.slice(corte + 3) : texto).trim().replace(/([.!?])\s+TIPO(\s.{0,12})?$/, '$1') };
   }
   function certo(v) { v = String(v || '').trim().toLowerCase(); return v === 'a' || v === 'c' || v === 'certo'; }
 
-  function cartao(q, i) {
+  function cartao(q, i, anterior) {
     var p = partes(q);
+    var repetido = p.contexto && anterior && partes(anterior).contexto === p.contexto;
     var origem = q.inedita ? '<span class="zen-pill"><i class="fas fa-feather"></i> Inédita</span>'
       : '<span class="zen-pill"><i class="fas fa-landmark"></i> TPS ' + escapeHtml(String(q.year || '')) + '</span>' +
         (p.questao ? '<span class="tt-qn">Questão ' + escapeHtml(p.questao) + ', item ' + escapeHtml(p.numero) + '</span>' : '');
     return '<section class="nq-card" data-q="' + i + '"><div class="tt-group-head">' + origem + '<span class="tt-qn">' + escapeHtml(q.subject || '') + '</span></div>' +
-      (p.contexto ? '<blockquote class="tt-ctx">' + escapeHtml(p.contexto) + '</blockquote>' : '') +
+      (repetido ? '<p class="nq-mesmo">Mesmo enunciado do item anterior.</p>' : p.contexto ? '<blockquote class="tt-ctx">' + escapeHtml(p.contexto) + '</blockquote>' : '') +
       '<p class="tt-item-text">' + escapeHtml(p.item) + '</p>' +
       '<div class="nq-resposta" aria-live="polite">' + botoes(q) + '</div></section>';
   }
@@ -243,7 +246,7 @@
     });
   }
   function maisQuestoes(janela) {
-    var novas = janela.questoes.slice(janela.vistas, janela.ate).map(function(q, i) { return cartao(q, janela.vistas + i); }).join('');
+    var novas = janela.questoes.slice(janela.vistas, janela.ate).map(function(q, i) { return cartao(q, janela.vistas + i, janela.questoes[janela.vistas + i - 1]); }).join('');
     janela.fundo.querySelector('.nq-lista').insertAdjacentHTML('beforeend', novas);
     janela.vistas = Math.min(janela.ate, janela.questoes.length);
     var restam = janela.questoes.length - janela.vistas;

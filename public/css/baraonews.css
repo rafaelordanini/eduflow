@@ -25,5 +25,7 @@
 .nq-assunto{font-size:.88rem;line-height:1.55;color:var(--text-secondary);margin:0 0 6px}
 .nq-card{padding:18px 0;border-top:1px solid var(--border)}
 .nq-card .tt-group-head{flex-wrap:wrap;row-gap:4px}
+.nq-card .tt-btns .btn{justify-content:center}
+.nq-mesmo{font-size:.8rem;color:var(--text-muted);margin:0 0 8px}
 .nq-exp{font-size:.86rem;line-height:1.6;color:var(--text-secondary);margin:8px 0 0}
 @media(max-width:600px){.nq-modal{padding:20px 16px}.nq-card .tt-btns .btn{flex:1;min-height:44px}.nq-card .tt-prev{flex-basis:100%}}
