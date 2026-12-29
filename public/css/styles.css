@@ -828,3 +828,40 @@ body.leitor-noite-body{background:#1D1F1C}
 @media(min-width:769px) and (max-width:920px){.navbar-links button i{display:none}.navbar-links button{padding:12px 4px 14px;font-size:.84rem}}
 /* Celular: os 8 botões dividem a largura e o nome pode quebrar em duas linhas, para caberem todos sem rolar. */
 @media(max-width:768px){.navbar-links{overflow-x:visible;gap:0}.navbar-links button{flex:1 1 0;min-width:0;padding:8px 1px 10px}.navbar-links button span{white-space:normal;text-align:center;font-size:.6rem;line-height:1.1}}
+/* Inglês no formato da prova: um texto e quatro assertivas */
+.en-set{container-type:inline-size;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:16px;scroll-margin-top:76px}
+.en-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.en-num{font-size:.95rem;color:var(--text)}
+.en-note{font-size:.8rem;color:var(--text-muted);margin:-4px 0 12px;line-height:1.5}
+.en-text{padding:16px 0 14px;border-top:1px solid var(--border);font-size:.95rem;line-height:1.7;color:var(--text)}
+.en-name{font-size:.8rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px}
+.en-title{font-family:'Cormorant Garamond','Fraunces',serif;font-weight:700;font-size:1.05rem;line-height:1.35;margin-bottom:10px}
+.en-par{margin:0 0 10px;text-indent:1.4em}
+.en-source{font-size:.8rem;color:var(--text-muted);line-height:1.5;margin-top:4px}
+.en-n{font-size:.68rem;font-weight:600;color:var(--text-muted);vertical-align:super;line-height:0;margin-right:3px;user-select:none;text-indent:0}
+.en-verse .en-line{display:block;text-indent:0}
+.en-verse .en-par{text-indent:0}
+@container (min-width:640px){
+.en-numbered{padding-left:34px}
+.en-numbered .en-par{text-indent:0;margin-bottom:0}
+.en-numbered .en-line{display:block;position:relative}
+.en-numbered .en-par .en-line:first-child{text-indent:1.4em}
+.en-numbered .en-n{position:absolute;left:-34px;width:22px;text-align:right;top:.55em;vertical-align:baseline;line-height:1.7;margin:0;transform:translateY(-.1em)}
+.en-numbered .en-source{margin-top:10px}
+}
+.en-items{scroll-margin-top:120px}
+@media(max-width:768px){.en-items{scroll-margin-top:180px}}
+.en-command{font-size:.9rem;font-weight:600;line-height:1.55;margin:0 0 4px;padding-top:14px;border-top:1px solid var(--border);color:var(--text)}
+.en-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.en-item-text{font-size:.93rem;line-height:1.65;margin:0 0 10px}
+.en-choices{display:inline-flex;gap:8px;margin-right:10px}
+.en-choice{min-width:84px;min-height:40px;padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-hover);color:var(--text-secondary);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+.en-choice:hover{border-color:var(--primary);color:var(--primary)}
+.en-choice.on{background:var(--primary);border-color:var(--primary);color:var(--primary-text,#fff)}
+.en-choice:focus-visible,.en-up:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.en-why{font-size:.87rem;line-height:1.6;color:var(--text-secondary);padding:8px 12px 0}
+.en-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding-top:16px;font-size:.9rem;color:var(--text-secondary)}
+.en-count{font-size:.84rem;color:var(--text-muted)}
+.en-up{background:none;border:0;color:var(--primary);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;padding:8px 0;margin-left:auto}
+.review-modal .en-set{padding:18px 16px}
+@media(max-width:600px){.en-set{padding:18px 16px}.en-choices{display:flex;margin-right:0}.en-choice{flex:1}.en-item .tt-prev{display:block;margin-top:8px}}

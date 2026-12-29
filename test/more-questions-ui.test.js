@@ -3,6 +3,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const source=fs.readFileSync('public/js/app.js','utf8');
+// As duas telas usam o idioma da matéria e a lista que junta os conjuntos de inglês.
+const helpers=source.slice(source.indexOf('function practiceLangCode('),source.indexOf('\nfunction practiceTodayLanguage('))+'\n'+fs.readFileSync('public/js/ingles.js','utf8');
 function setup() {
   const requests=[];
   const top={disabled:false,innerHTML:''};
@@ -16,6 +18,7 @@ function setup() {
     escapeHtml:String,renderEnunciado:q=>q.enunciado,buildTopicBadge:()=>'',baronFloatPose(){},showToast(){},
   };
   vm.createContext(context);
+  vm.runInContext(helpers,context);
   vm.runInContext(source.slice(source.indexOf('function renderQuestionsSection('),source.indexOf('\nfunction findLessonAndRender(')),context);
   context.updateQuestoesScore=()=>{};
   context.renderQuestionsSection(10,'RI','Cooperação');
@@ -68,6 +71,7 @@ function setupReview() {
     escapeHtml:String,renderEnunciado:q=>q.enunciado,showToast(){},_js:JSON.stringify,_jsNull:JSON.stringify,
   };
   vm.createContext(context);
+  vm.runInContext(helpers,context);
   vm.runInContext(source.slice(source.indexOf('function renderReviewQuestionCard('),source.indexOf('\nfunction conferirRevisao(')),context);
   const batch=start=>({questoes:Array.from({length:4},(_,i)=>({id:start+i,enunciado:'Assertiva '+(start+i),opcoes:{a:'Certo',b:'Errado'}}))});
   return {context,requests,body,overlay,count,batch};

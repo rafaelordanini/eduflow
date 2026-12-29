@@ -41,6 +41,14 @@ function ttGroupItems(questions) {
     return list;
 }
 
+// Inglês: o servidor já manda cada texto com as quatro assertivas; o bloco é o conjunto.
+function ttEnglishGroups(questions) {
+    return enGroups(questions).filter(function(g) { return g.set; }).map(function(g) {
+        return { key: 'tt-' + g.set.id, year: g.set.ano, questao: g.set.questao, set: g.set, entradas: g.itens,
+            itens: g.itens.map(function(e, i) { return { id: e.q.id, item: i + 1, gabarito: e.q.gabarito === 'a' ? 'C' : 'E', subject: e.q.subject, topic: e.q.topic }; }) };
+    });
+}
+
 function ttSortGroups(groups, order) {
     var out = groups.slice();
     if (order === 'aleatoria') {
@@ -110,7 +118,7 @@ function ttRenderThemes(app, head) {
             '<div class="tt-theme-main">' +
                 '<div class="tt-theme-name">' + escapeHtml(t.topic) + ' <span class="zen-pill tt-rec">' + escapeHtml(ttRecurrenceLabel(t.provas, total)) + '</span></div>' +
                 '<div class="tt-bar" title="Caiu em ' + t.provas + ' de ' + total + ' provas"><span style="width:' + pct + '%"></span></div>' +
-                '<div class="tt-theme-meta">Caiu em <strong>' + t.provas + ' de ' + total + '</strong> provas · ' + t.recentes + ' das ' + (s.recentes || []).length + ' mais recentes · ' + t.itens + ' itens · última vez em ' + (t.ultimo || '—') + '</div>' +
+                '<div class="tt-theme-meta">Caiu em <strong>' + t.provas + ' de ' + total + '</strong> provas · ' + t.recentes + ' das ' + (s.recentes || []).length + ' mais recentes · ' + t.itens + ' itens' + (t.conjuntos ? ' em ' + t.conjuntos + ' questões de um texto e quatro assertivas' : '') + ' · última vez em ' + (t.ultimo || '—') + '</div>' +
             '</div>' +
             '<button class="btn btn-primary tt-go" onclick="openTreinoTema(' + escapeHtml(_js(subj.subject)) + ',' + escapeHtml(_js(t.topic)) + ')"><i class="fas fa-play"></i> Treinar</button>' +
         '</div>';
@@ -139,10 +147,18 @@ function ttRenderTraining(app, head) {
     if (!_tt.items) {
         app.innerHTML = head + back + title + '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Buscando as questões…</div></div></div>';
         var want = subject + '|' + topic;
-        API.getQuestions({ subject: subject, topic: topic, source: 'exam', exact: 1, limit: 1000 }).then(function(d) {
+        var english = subject === 'Inglês';
+        var query = { subject: subject, topic: topic, source: 'exam', exact: 1, limit: 1000 };
+        if (english) query.conjuntos = 1;
+        API.getQuestions(query).then(function(d) {
             if (_tt.subject + '|' + _tt.topic !== want) return;
             _tt.items = (d && d.questions) || [];
-            _tt.groups = ttSortGroups(ttGroupItems(_tt.items), _tt.order);
+            _tt.groups = ttSortGroups(english ? ttEnglishGroups(_tt.items) : ttGroupItems(_tt.items), _tt.order);
+            // Uma assertiva pode completar o conjunto de outra questão: conta uma vez só.
+            if (english) {
+                _tt.items = _tt.items.filter(function(q, i, all) { return all.findIndex(function(x) { return x.id === q.id; }) === i; });
+                _tt.groups.forEach(function(g) { delete _enSets[g.key]; });
+            }
             _tt.shown = TT_PAGE; _tt.session = {};
             if (state.view === 'student-treino-tema') renderStudentTreinoTema();
         }).catch(function(err) {
@@ -166,7 +182,7 @@ function ttRenderTraining(app, head) {
             '<option value="antigas"' + (_tt.order === 'antigas' ? ' selected' : '') + '>Provas mais antigas primeiro</option>' +
             '<option value="aleatoria"' + (_tt.order === 'aleatoria' ? ' selected' : '') + '>Embaralhar</option></select></label>' +
             '<label class="tt-check"><input type="checkbox"' + (_tt.hideRight ? ' checked' : '') + ' onchange="_tt.hideRight=this.checked;_tt.shown=TT_PAGE;renderStudentTreinoTema()"> Esconder as questões que já acertei inteiras</label></div>' +
-        '<p class="tt-note">Só aparecem os itens deste tema; os outros itens da mesma questão estão nos temas deles. O saldo conta como no TPS: cada erro anula um acerto.</p>' +
+        '<p class="tt-note">' + (subject === 'Inglês' ? 'Cada texto vem com quatro assertivas, como na prova, e pelo menos uma delas é deste tema.' : 'Só aparecem os itens deste tema; os outros itens da mesma questão estão nos temas deles.') + ' O saldo conta como no TPS: cada erro anula um acerto.</p>' +
     '</div>';
     var cards = shown.map(function(g) { return ttGroupHtml(g, done); }).join('');
     if (!shown.length) cards = '<div class="card">' + (_tt.hideRight ? 'Você já acertou todas as questões deste tema. Desmarque a opção acima para refazer.' : 'Não há itens de prova neste tema.') + '</div>';
@@ -176,7 +192,21 @@ function ttRenderTraining(app, head) {
     if (_tt.keepScroll) { window.scrollTo(0, y); _tt.keepScroll = false; }
 }
 
+function ttEnglishHtml(g, done) {
+    return enPracticeHtml({ set: g.set, itens: g.entradas }, {
+        key: g.key,
+        previous: function(q) { return done[q.id] == null ? '' : 'Da última vez você ' + (done[q.id] === 1 ? 'acertou' : 'errou') + '.'; },
+        onAnswer: function(q, ok, marca) {
+            _tt.session[q.id] = { ok: ok, marca: marca === 'a' ? 'C' : 'E' };
+            var saved = ttLoadDone(); saved[q.id] = ok ? 1 : 0; ttSaveDone(saved);
+            enRecord(q, ok);
+        },
+        onDone: function() { _tt.keepScroll = true; renderStudentTreinoTema(); }
+    });
+}
+
 function ttGroupHtml(g, done) {
+    if (g.set) return ttEnglishHtml(g, done);
     var ctxShown = g.contexto;
     var itens = g.itens.map(function(it) {
         var ctx = it.contexto && it.contexto !== ctxShown ? '<blockquote class="tt-ctx">' + escapeHtml(it.contexto) + '</blockquote>' : '';
@@ -228,7 +258,7 @@ if (typeof window !== 'undefined' && window.EDUFLOW_PREVIEW && typeof API !== 'u
         function load() { return fixture || (fixture = fetch('/preview/treino-tema.json').then(function(r) { return r.json(); })); }
         API.request = function(method, url, body) {
             if (method === 'GET' && url.indexOf('/api/questions?themes=1') === 0) return load().then(function(f) { return f.summary; });
-            if (method === 'GET' && url.indexOf('/api/questions?') === 0 && url.indexOf('exact=1') > 0) {
+            if (method === 'GET' && url.indexOf('/api/questions?') === 0 && url.indexOf('exact=1') > 0 && url.indexOf('conjuntos=1') < 0) {
                 var p = new URLSearchParams(url.split('?')[1]);
                 return load().then(function(f) { return { questions: f.questions.filter(function(q) { return q.subject === p.get('subject') && q.topic === p.get('topic'); }) }; });
             }

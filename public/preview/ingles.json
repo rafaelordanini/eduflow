@@ -1,0 +1,1532 @@
+{
+ "aula": [
+  [
+   {
+    "id": 16445,
+    "question_id": 16445,
+    "source": "exam",
+    "year": 2024,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "The text stresses the difference between the opinions of cave artists and of modern art scholars in terms of the concept of the artistic genius.",
+    "conjunto": {
+     "id": "2024-34",
+     "ano": 2024,
+     "questao": 34,
+     "comando": "Based on text I, judge whether the following statements are right (C) or wrong (E).",
+     "adaptado": false,
+     "inedito": false,
+     "textos": [
+      {
+       "fonte": "Barbara Ehrenreich. The Humanoid Stain. Later on. Internet: <https://leisureguy.ca> (adapted).",
+       "paragrafos": [
+        [
+         "Despite the tricky and life-threatening relationship",
+         "between Paleolithic humans and the megafauna that comprised",
+         "so much of their environment, twentieth-century scholars tended",
+         "to claim cave art as evidence of an unalloyed triumph for our",
+         "species. It was a “great spiritual symbol,” of a time when “man",
+         "had just emerged from a purely zoological existence, when",
+         "instead of being dominated by animals, he began to dominate",
+         "them.” But the child-like and highly stylized stick figures found",
+         "in caves do not radiate triumph. By the standards of our own",
+         "time, they are excessively self-effacing and, compared to the",
+         "animals portrayed around them, pathetically weak."
+        ],
+        [
+         "While twentieth-century archeologists tended to",
+         "solemnize prehistoric art as “magico-religious” or “shamanic,”",
+         "today’s more secular viewers sometimes detect a vein of sheer",
+         "silliness. India’s Mesolithic rock art portrays few human stick",
+         "figures; those that are portrayed have been described by modern",
+         "viewers as “comical,” “animalized” and “grotesque.” As Judith",
+         "Thurman wrote about the artists, “despite their penchant for",
+         "naturalism, rarely did they choose to depict human beings, and",
+         "then did so with a crudeness that smacks of mockery.”"
+        ],
+        [
+         "But who are they mocking, other than themselves and, by",
+         "extension, their distant descendants, ourselves? Of course, our",
+         "reactions to Paleolithic art may bear no connection to the",
+         "intentions or feelings of the artists. Yet there are reasons to",
+         "believe that Paleolithic people had a sense of humor not all that",
+         "dissimilar from our own."
+        ]
+       ]
+      }
+     ],
+     "tema": "Inglês › Primeira fase › Compreensão de textos escritos em língua inglesa › Vocabulário e expressões no contexto",
+     "nivel_busca": 0
+    },
+    "enunciado": "The text stresses the difference between the opinions of cave artists and of modern art scholars in terms of the concept of the artistic genius."
+   },
+   {
+    "id": 16446,
+    "question_id": 16446,
+    "source": "exam",
+    "year": 2024,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "The author sides with those who take cave art to be a ‘great spiritual symbol’, as stated in the first paragraph.",
+    "conjunto": {
+     "id": "2024-34"
+    },
+    "enunciado": "The author sides with those who take cave art to be a ‘great spiritual symbol’, as stated in the first paragraph."
+   },
+   {
+    "id": 16447,
+    "question_id": 16447,
+    "source": "exam",
+    "year": 2024,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "The text suggests that 20th-century scholars had an erroneous perspective on how cave art should be viewed.",
+    "conjunto": {
+     "id": "2024-34"
+    },
+    "enunciado": "The text suggests that 20th-century scholars had an erroneous perspective on how cave art should be viewed."
+   },
+   {
+    "id": 16448,
+    "question_id": 16448,
+    "source": "exam",
+    "year": 2024,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "The author concludes that cave artists depicted humans as weak to show the preponderance megafauna had in those days.",
+    "conjunto": {
+     "id": "2024-34"
+    },
+    "enunciado": "The author concludes that cave artists depicted humans as weak to show the preponderance megafauna had in those days."
+   }
+  ],
+  [
+   {
+    "id": 15901,
+    "question_id": 15901,
+    "source": "exam",
+    "year": 2022,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In line 15, the word “patchwork” conveys the idea of a seamless system of regional markets.",
+    "conjunto": {
+     "id": "2022-41",
+     "ano": 2022,
+     "questao": 41,
+     "comando": "Considering the ideas and the vocabulary presented in the text, mark the following items as right (C) or wrong (E).",
+     "adaptado": false,
+     "inedito": false,
+     "textos": [
+      {
+       "fonte": "FERGUSON, Niall. The square and the tower: Networks and power, from the Freemasons to Facebook. New York: Penguin, 2017, pp. 71-76, with adaptations.",
+       "paragrafos": [
+        [
+         "“The advances achieved in Italy and its environs",
+         "show that, in terms of cultural and economic development,",
+         "Europe was already diverging from the rest of the world",
+         "before the end of the fifteenth century. However, the",
+         "decisive breakthrough that prefigured the age of European",
+         "domination was not the Italian Renaissance so much as the",
+         "Iberian age of exploration. Beginning in the reign of",
+         "Henrique the Navigator (1415-60), sailors from Portugal",
+         "began to venture further away from Europe—first",
+         "southwards, following the West African coast, and then all",
+         "the way across the Atlantic, Indian and finally the Pacific",
+         "oceans. These extraordinarily ambitious and hazardous",
+         "voyages created a network of new oceanic trade routes that",
+         "would rapidly transform the global economy from a",
+         "patchwork of regional markets into a single world market.",
+         "[…]."
+        ],
+        [
+         "The Portuguese did not arrive with many products of",
+         "their own to offer Asian consumers (though they did bring",
+         "some slaves and gold from West African outposts). That",
+         "was not the point. Nor did they come as conquerors, intent",
+         "on acquiring territory or new subjects for their king. What",
+         "the Portuguese had was a series of technological advantages",
+         "that made their bid to establish a new and superior trade",
+         "network viable. […]."
+        ],
+        [
+         "The Portuguese were not wrong that China presented",
+         "a genuine economic opportunity. […]. Yet the Portuguese",
+         "overplayed a weak hand. Simão de Andrade showed a crass",
+         "disregard for local sensibilities. Without the consent of",
+         "imperial officials, he built a fort at Tunmen, hanged a",
+         "Portuguese sailor in violation of Chinese law, excluded non-",
+         "Portuguese ships from the harbour and, when challenged,",
+         "knocked a mandarin’s hat off. […]."
+        ],
+        [
+         "Why then did the Portuguese ultimately prevail, to the",
+         "extent of establishing Macau as a part of their network in",
+         "1557—an acquisition they proceeded to retain in their",
+         "possession for more than 400 years? […]. First, the Chinese",
+         "prohibition on trade proved unenforceable. New men arrived",
+         "from Portugal—Leonel de Souza and Simão d’Almeida—",
+         "who succeeded in establishing a foothold in the Guangdong",
+         "trade. With the right incentives, officials […] could be",
+         "turned from foes into business partners. Second, while the",
+         "Chinese had won the early naval encounters, they had",
+         "appreciated the superiority of Portuguese ships and cannon.",
+         "Crucially, as compared with indigenous East Asian pirates,",
+         "the Portuguese came to be regarded as the lesser evil. […].",
+         "After 1601, Portuguese and Chinese forces would fight",
+         "together to repel new interlopers, from the Netherlands”."
+        ]
+       ],
+       "linhas": 1
+      }
+     ],
+     "tema": "Inglês › Primeira fase › Compreensão de textos escritos em língua inglesa › Vocabulário e expressões no contexto",
+     "nivel_busca": 0
+    },
+    "enunciado": "In line 15, the word “patchwork” conveys the idea of a seamless system of regional markets."
+   },
+   {
+    "id": 15902,
+    "question_id": 15902,
+    "source": "exam",
+    "year": 2022,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In line 41, the word “foes” could be replaced with **business counterparts** without changing the meaning of the sentence.",
+    "conjunto": {
+     "id": "2022-41"
+    },
+    "enunciado": "In line 41, the word “foes” could be replaced with business counterparts without changing the meaning of the sentence."
+   },
+   {
+    "id": 15903,
+    "question_id": 15903,
+    "source": "exam",
+    "year": 2022,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In line 43, the word “appreciated” could be replaced with **enjoyed** without changing the meaning of the sentence.",
+    "conjunto": {
+     "id": "2022-41"
+    },
+    "enunciado": "In line 43, the word “appreciated” could be replaced with enjoyed without changing the meaning of the sentence."
+   },
+   {
+    "id": 15904,
+    "question_id": 15904,
+    "source": "exam",
+    "year": 2022,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In line 45, the expression “the lesser evil” indicates that the Portuguese were not perceived by the Chinese as much of a threat as were East Asian pirates.",
+    "conjunto": {
+     "id": "2022-41"
+    },
+    "enunciado": "In line 45, the expression “the lesser evil” indicates that the Portuguese were not perceived by the Chinese as much of a threat as were East Asian pirates."
+   }
+  ]
+ ],
+ "simulado": [
+  {
+   "id": 6184,
+   "source": "exam",
+   "year": 2026,
+   "subject": "História do Brasil",
+   "topic": "Era Vargas",
+   "enunciado": "Q49 Item 1 TPS 2026: A crítica à política externa foi arma utilizada pela campanha republicana com o objetivo de desmoralizar o regime monárquico. As intervenções na região do rio da Prata e a Guerra do Paraguai foram temas atacados frequentemente por republicanos, a exemplo de Silva Jardim, Saldanha Marinho e Quintino Bocaiúva. Relativamente à queda do Império e à Primeira República (1889-1930), julgue os itens que se seguem. | A denominada Revolução de 1930 rompeu com as estruturas carcomidas da República Velha: o surgimento de lideranças novas, como Getúlio Vargas, desvinculadas da experiência política do período anterior, conduziu o país à modernidade, imune a tentações autoritárias e a alianças com os militares.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "question_id": 6184
+  },
+  {
+   "id": 6193,
+   "source": "exam",
+   "year": 2026,
+   "subject": "História do Brasil",
+   "topic": "Era Vargas",
+   "enunciado": "Q59 Item 1 TPS 2026: Acerca dos desdobramentos internos das políticas exteriores do Brasil entre 1930 e 1964, julgue os itens seguintes. | Um dos marcos dos debates da Assembleia Constituinte de 1933 foi a questão imigratória, que envolveu a imposição de restrições e a implementação de medidas de \"nacionalização\" das colônias já estabelecidas: com base em teorias eugênicas e com forte conteúdo antinipônico, a discussão levou à aprovação de um artigo que posteriormente seria denominado \"lei de cotas\".",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "a",
+   "question_id": 6193
+  },
+  {
+   "id": 16175,
+   "question_id": 16175,
+   "source": "exam",
+   "year": 2023,
+   "subject": "Inglês",
+   "topic": "Reading comprehension",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "explicacao": null,
+   "assertiva": "Historically, liberal values have failed to reflect the actual political and social reality for they are based on falsehoods.",
+   "conjunto": {
+    "id": "2023-37",
+    "ano": 2023,
+    "questao": 37,
+    "comando": "As far as comprehension of the text above is concerned, mark the statements below as right (C) or wrong (E).",
+    "adaptado": false,
+    "inedito": false,
+    "textos": [
+     {
+      "fonte": "In: Political thought: the problem with liberalism. The Economist, Edição impressa, p. 74, 27 jan. 2018.",
+      "paragrafos": [
+       [
+        "OVER the past four centuries liberalism has been so",
+        "successful that it has driven all its opponents off the",
+        "battlefield. Now it is disintegrating, destroyed by a mix of",
+        "hubris and internal contradictions, as professor Patrick",
+        "Deneen claims in his recently published work Why",
+        "Liberalism Failed."
+       ],
+       [
+        "The gathering wreckage of liberalism’s twilight years",
+        "can be seen all around, especially in America, Mr Deneen’s",
+        "main focus. The founding tenets of the faith have been",
+        "shattered. Equality of opportunity has produced a new",
+        "meritocratic aristocracy that has all the aloofness of the old",
+        "aristocracy with none of its sense of noblesse oblige.",
+        "Democracy has degenerated into a theatre of the absurd.",
+        "And technological advances are reducing ever more areas",
+        "of work into meaningless drudgery. “The gap between",
+        "liberalism’s claims about itself and the lived reality of the",
+        "citizenry” is now so wide that “the lie can no longer be",
+        "accepted,” Mr Deneen writes. What better proof of this",
+        "than the vision of 1,000 private planes whisking their",
+        "occupants to Davos to discuss the question of “creating a",
+        "shared future in a fragmented world”?"
+       ],
+       [
+        "Mr Deneen uses the term “liberalism” in its",
+        "philosophical rather than its popular sense. He is describing",
+        "the great tradition of political theory that is commonly",
+        "traced to Thomas Hobbes and John Locke rather than the",
+        "set of vaguely leftish attitudes that Americans now",
+        "associate with the word. But this is no work of",
+        "philosophical cud-chewing. Most political theorists argue",
+        "that liberalism has divided into two independent streams:",
+        "classical liberalism, which celebrates the free market, and",
+        "left-liberalism which celebrates civil rights. For Mr Deneen",
+        "they have an underlying unity. Most political observers",
+        "think that the debate about the state of liberalism has",
+        "nothing to do with them. Mr Deneen argues that liberalism",
+        "is a ruling philosophy, dictating everything from court",
+        "decisions to corporate behaviour. Theory is practice."
+       ],
+       [
+        "The underlying unity lies in individual self-",
+        "expression. Both classical and left liberals conceive of",
+        "humans as rights-bearing individuals who should be given",
+        "as much space as possible to fulfil their dreams. The aim of",
+        "government is to secure rights. The legitimacy of the",
+        "system is based on a shared belief in a “social contract”",
+        "between consenting adults. But this produces a paradox.",
+        "Because the liberal spirit mechanically destroys inherited",
+        "customs and local traditions, sometimes in the name of",
+        "market efficiency and sometimes in the name of individual",
+        "rights, it creates more room for the expansion of the state,",
+        "as marketmaker and law-enforcer."
+       ]
+      ],
+      "linhas": 1
+     }
+    ]
+   },
+   "enunciado": "Historically, liberal values have failed to reflect the actual political and social reality for they are based on falsehoods."
+  },
+  {
+   "id": 16176,
+   "question_id": 16176,
+   "source": "exam",
+   "year": 2023,
+   "subject": "Inglês",
+   "topic": "Reading comprehension",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "a",
+   "explicacao": null,
+   "assertiva": "Mr Deneen’s book provides a long-term analysis of the liberal phenomenon.",
+   "conjunto": {
+    "id": "2023-37"
+   },
+   "enunciado": "Mr Deneen’s book provides a long-term analysis of the liberal phenomenon."
+  },
+  {
+   "id": 16177,
+   "question_id": 16177,
+   "source": "exam",
+   "year": 2023,
+   "subject": "Inglês",
+   "topic": "Reading comprehension",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "explicacao": null,
+   "assertiva": "An anti-religion movement swept across America and destroyed some people’s belief in their Christian principles.",
+   "conjunto": {
+    "id": "2023-37"
+   },
+   "enunciado": "An anti-religion movement swept across America and destroyed some people’s belief in their Christian principles."
+  },
+  {
+   "id": 16178,
+   "question_id": 16178,
+   "source": "exam",
+   "year": 2023,
+   "subject": "Inglês",
+   "topic": "Reading comprehension",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "explicacao": null,
+   "assertiva": "From its inception liberalism could never live up to its promise of “creating a shared future in a fragmented world” (lines 20 and 21).",
+   "conjunto": {
+    "id": "2023-37"
+   },
+   "enunciado": "From its inception liberalism could never live up to its promise of “creating a shared future in a fragmented world” (lines 20 and 21)."
+  }
+ ],
+ "treino": [
+  [
+   {
+    "id": 6250,
+    "question_id": 6250,
+    "source": "exam",
+    "year": 2026,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "When the text points out that dichotomies across cybercrime and international security are blurring (last sentence of the third paragraph) and that institutional and epistemic boundaries are being breached (fourth paragraph), it indicates that previously distinct concepts and domains are becoming less clearly separated and increasingly overlap.",
+    "conjunto": {
+     "id": "2026-121",
+     "ano": 2026,
+     "questao": 121,
+     "comando": "Based on the ideas presented in the preceding text, as well as on its linguistic aspects, judge the following items.",
+     "adaptado": false,
+     "inedito": false,
+     "textos": [
+      {
+       "fonte": "Johann Ole Willers, Lars Gjesvik. Cybersecurity as an issue of international affairs. In: Diplomacy in the age of expertise: the case of cyber diplomacy. International Affairs, Oxford University Press, fev./2026. Internet: <academic.oup.com> (adapted).",
+       "paragrafos": [
+        [
+         "Cyber issues have become increasingly central in",
+         "international affairs and the breadth of issues discussed under this",
+         "rubric has grown, including questions of peace and conflict, the",
+         "fight against cybercrime and controversies around internet",
+         "governance. In this context, three issue characteristics have",
+         "affected the practice of cyber diplomacy."
+        ],
+        [
+         "First, cybersecurity retains a strong technical undercurrent",
+         "that not only poses a challenge to conventional diplomatic skills",
+         "but also introduces a distinct temporal quality. Reflecting broader",
+         "trends in digital connectivity, cybersecurity evolves at the speed",
+         "of technology, contributing to the transient nature of diplomatic",
+         "practices, the limits of which are \"constantly being renegotiated\".",
+         "These conceptual ambiguities have imbued cyber governance",
+         "with a distinct political dynamic, offering ample opportunity for",
+         "varied policy solutions to find \"rhetorical shelter\"."
+        ],
+        [
+         "Second, perceptions of the stakes involved are equally",
+         "evolving, with initial concerns about cyber war and",
+         "cyberterrorism being supplemented with a focus on attacks below",
+         "the level of armed attack. Relatedly, dichotomies across",
+         "cybercrime and international security are blurring as",
+         "cybercriminals are enlisted in state-sponsored campaigns."
+        ],
+        [
+         "Third, cyber issues exhibit a cross-cutting nature that",
+         "breaches institutional and epistemic boundaries, calling into",
+         "action a swath of actors across the public-private divide and",
+         "requiring coordination across knowledge domains, including",
+         "technical, legal and policy knowledge."
+        ]
+       ]
+      }
+     ]
+    },
+    "enunciado": "When the text points out that dichotomies across cybercrime and international security are blurring (last sentence of the third paragraph) and that institutional and epistemic boundaries are being breached (fourth paragraph), it indicates that previously distinct concepts and domains are becoming less clearly separated and increasingly overlap."
+   },
+   {
+    "id": 6251,
+    "question_id": 6251,
+    "source": "exam",
+    "year": 2026,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "By stating that \"cybercriminals are enlisted in state-sponsored campaigns\" (last sentence of the third paragraph), the text suggests that they are officially classified as threats to national security.",
+    "conjunto": {
+     "id": "2026-121"
+    },
+    "enunciado": "By stating that \"cybercriminals are enlisted in state-sponsored campaigns\" (last sentence of the third paragraph), the text suggests that they are officially classified as threats to national security."
+   },
+   {
+    "id": 6252,
+    "question_id": 6252,
+    "source": "exam",
+    "year": 2026,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "It is correct to conclude from the text that, when the authors state that the limits of diplomatic practices are 'constantly being renegotiated' (second sentence of the second paragraph), they mean that diplomatic boundaries are not fixed but are continually revised as political and technological conditions evolve.",
+    "conjunto": {
+     "id": "2026-121"
+    },
+    "enunciado": "It is correct to conclude from the text that, when the authors state that the limits of diplomatic practices are 'constantly being renegotiated' (second sentence of the second paragraph), they mean that diplomatic boundaries are not fixed but are continually revised as political and technological conditions evolve."
+   },
+   {
+    "id": 6253,
+    "question_id": 6253,
+    "source": "exam",
+    "year": 2026,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In \"issue characteristics\" (second sentence of the first paragraph), the word \"issue\" can be correctly replaced with **key** without altering the meaning of this expression.",
+    "conjunto": {
+     "id": "2026-121"
+    },
+    "enunciado": "In \"issue characteristics\" (second sentence of the first paragraph), the word \"issue\" can be correctly replaced with key without altering the meaning of this expression."
+   }
+  ],
+  [
+   {
+    "id": 16449,
+    "question_id": 16449,
+    "source": "exam",
+    "year": 2024,
+    "subject": "Inglês",
+    "topic": "Grammar",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In the last sentence of the text, inserting a comma immediately after the first occurrence of “that” would make the sentence grammatically incorrect.",
+    "conjunto": {
+     "id": "2024-35",
+     "ano": 2024,
+     "questao": 35,
+     "comando": "Judge whether the following items about text I are right (C) or wrong (E).",
+     "adaptado": false,
+     "inedito": false,
+     "textos": [
+      {
+       "fonte": "Barbara Ehrenreich. The Humanoid Stain. Later on. Internet: <https://leisureguy.ca> (adapted).",
+       "paragrafos": [
+        [
+         "Despite the tricky and life-threatening relationship",
+         "between Paleolithic humans and the megafauna that comprised",
+         "so much of their environment, twentieth-century scholars tended",
+         "to claim cave art as evidence of an unalloyed triumph for our",
+         "species. It was a “great spiritual symbol,” of a time when “man",
+         "had just emerged from a purely zoological existence, when",
+         "instead of being dominated by animals, he began to dominate",
+         "them.” But the child-like and highly stylized stick figures found",
+         "in caves do not radiate triumph. By the standards of our own",
+         "time, they are excessively self-effacing and, compared to the",
+         "animals portrayed around them, pathetically weak."
+        ],
+        [
+         "While twentieth-century archeologists tended to",
+         "solemnize prehistoric art as “magico-religious” or “shamanic,”",
+         "today’s more secular viewers sometimes detect a vein of sheer",
+         "silliness. India’s Mesolithic rock art portrays few human stick",
+         "figures; those that are portrayed have been described by modern",
+         "viewers as “comical,” “animalized” and “grotesque.” As Judith",
+         "Thurman wrote about the artists, “despite their penchant for",
+         "naturalism, rarely did they choose to depict human beings, and",
+         "then did so with a crudeness that smacks of mockery.”"
+        ],
+        [
+         "But who are they mocking, other than themselves and, by",
+         "extension, their distant descendants, ourselves? Of course, our",
+         "reactions to Paleolithic art may bear no connection to the",
+         "intentions or feelings of the artists. Yet there are reasons to",
+         "believe that Paleolithic people had a sense of humor not all that",
+         "dissimilar from our own."
+        ]
+       ]
+      }
+     ]
+    },
+    "enunciado": "In the last sentence of the text, inserting a comma immediately after the first occurrence of “that” would make the sentence grammatically incorrect."
+   },
+   {
+    "id": 16450,
+    "question_id": 16450,
+    "source": "exam",
+    "year": 2024,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "In the expressions “unalloyed triumph” (first sentence of the text) and “sheer silliness” (first sentence of the second paragraph), the adjectives “unalloyed” and “sheer” convey similar meanings.",
+    "conjunto": {
+     "id": "2024-35"
+    },
+    "enunciado": "In the expressions “unalloyed triumph” (first sentence of the text) and “sheer silliness” (first sentence of the second paragraph), the adjectives “unalloyed” and “sheer” convey similar meanings."
+   },
+   {
+    "id": 16451,
+    "question_id": 16451,
+    "source": "exam",
+    "year": 2024,
+    "subject": "Inglês",
+    "topic": "Grammar",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "The last sentence of the second paragraph could be rewritten, maintaining its original meaning and correctness, as: **Accordingly, Judith Thurman has already written that cave artists, notwithstanding their respect for naturalistic portraits, have an aversion to painting human beings with traces of crudeness, which suggests mockery.**",
+    "conjunto": {
+     "id": "2024-35"
+    },
+    "enunciado": "The last sentence of the second paragraph could be rewritten, maintaining its original meaning and correctness, as: Accordingly, Judith Thurman has already written that cave artists, notwithstanding their respect for naturalistic portraits, have an aversion to painting human beings with traces of crudeness, which suggests mockery."
+   },
+   {
+    "id": 16452,
+    "question_id": 16452,
+    "source": "exam",
+    "year": 2024,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "By stating that the human figures in cave art are “self-effacing” (last sentence of the first paragraph), the author means that humans were virtually absent characters in cave paintings.",
+    "conjunto": {
+     "id": "2024-35"
+    },
+    "enunciado": "By stating that the human figures in cave art are “self-effacing” (last sentence of the first paragraph), the author means that humans were virtually absent characters in cave paintings."
+   }
+  ],
+  [
+   {
+    "id": 16175,
+    "question_id": 16175,
+    "source": "exam",
+    "year": 2023,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "Historically, liberal values have failed to reflect the actual political and social reality for they are based on falsehoods.",
+    "conjunto": {
+     "id": "2023-37",
+     "ano": 2023,
+     "questao": 37,
+     "comando": "As far as comprehension of the text above is concerned, mark the statements below as right (C) or wrong (E).",
+     "adaptado": false,
+     "inedito": false,
+     "textos": [
+      {
+       "fonte": "In: Political thought: the problem with liberalism. The Economist, Edição impressa, p. 74, 27 jan. 2018.",
+       "paragrafos": [
+        [
+         "OVER the past four centuries liberalism has been so",
+         "successful that it has driven all its opponents off the",
+         "battlefield. Now it is disintegrating, destroyed by a mix of",
+         "hubris and internal contradictions, as professor Patrick",
+         "Deneen claims in his recently published work Why",
+         "Liberalism Failed."
+        ],
+        [
+         "The gathering wreckage of liberalism’s twilight years",
+         "can be seen all around, especially in America, Mr Deneen’s",
+         "main focus. The founding tenets of the faith have been",
+         "shattered. Equality of opportunity has produced a new",
+         "meritocratic aristocracy that has all the aloofness of the old",
+         "aristocracy with none of its sense of noblesse oblige.",
+         "Democracy has degenerated into a theatre of the absurd.",
+         "And technological advances are reducing ever more areas",
+         "of work into meaningless drudgery. “The gap between",
+         "liberalism’s claims about itself and the lived reality of the",
+         "citizenry” is now so wide that “the lie can no longer be",
+         "accepted,” Mr Deneen writes. What better proof of this",
+         "than the vision of 1,000 private planes whisking their",
+         "occupants to Davos to discuss the question of “creating a",
+         "shared future in a fragmented world”?"
+        ],
+        [
+         "Mr Deneen uses the term “liberalism” in its",
+         "philosophical rather than its popular sense. He is describing",
+         "the great tradition of political theory that is commonly",
+         "traced to Thomas Hobbes and John Locke rather than the",
+         "set of vaguely leftish attitudes that Americans now",
+         "associate with the word. But this is no work of",
+         "philosophical cud-chewing. Most political theorists argue",
+         "that liberalism has divided into two independent streams:",
+         "classical liberalism, which celebrates the free market, and",
+         "left-liberalism which celebrates civil rights. For Mr Deneen",
+         "they have an underlying unity. Most political observers",
+         "think that the debate about the state of liberalism has",
+         "nothing to do with them. Mr Deneen argues that liberalism",
+         "is a ruling philosophy, dictating everything from court",
+         "decisions to corporate behaviour. Theory is practice."
+        ],
+        [
+         "The underlying unity lies in individual self-",
+         "expression. Both classical and left liberals conceive of",
+         "humans as rights-bearing individuals who should be given",
+         "as much space as possible to fulfil their dreams. The aim of",
+         "government is to secure rights. The legitimacy of the",
+         "system is based on a shared belief in a “social contract”",
+         "between consenting adults. But this produces a paradox.",
+         "Because the liberal spirit mechanically destroys inherited",
+         "customs and local traditions, sometimes in the name of",
+         "market efficiency and sometimes in the name of individual",
+         "rights, it creates more room for the expansion of the state,",
+         "as marketmaker and law-enforcer."
+        ]
+       ],
+       "linhas": 1
+      }
+     ]
+    },
+    "enunciado": "Historically, liberal values have failed to reflect the actual political and social reality for they are based on falsehoods."
+   },
+   {
+    "id": 16176,
+    "question_id": 16176,
+    "source": "exam",
+    "year": 2023,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "Mr Deneen’s book provides a long-term analysis of the liberal phenomenon.",
+    "conjunto": {
+     "id": "2023-37"
+    },
+    "enunciado": "Mr Deneen’s book provides a long-term analysis of the liberal phenomenon."
+   },
+   {
+    "id": 16177,
+    "question_id": 16177,
+    "source": "exam",
+    "year": 2023,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "An anti-religion movement swept across America and destroyed some people’s belief in their Christian principles.",
+    "conjunto": {
+     "id": "2023-37"
+    },
+    "enunciado": "An anti-religion movement swept across America and destroyed some people’s belief in their Christian principles."
+   },
+   {
+    "id": 16178,
+    "question_id": 16178,
+    "source": "exam",
+    "year": 2023,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "From its inception liberalism could never live up to its promise of “creating a shared future in a fragmented world” (lines 20 and 21).",
+    "conjunto": {
+     "id": "2023-37"
+    },
+    "enunciado": "From its inception liberalism could never live up to its promise of “creating a shared future in a fragmented world” (lines 20 and 21)."
+   }
+  ],
+  [
+   {
+    "id": 15901,
+    "question_id": 15901,
+    "source": "exam",
+    "year": 2022,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In line 15, the word “patchwork” conveys the idea of a seamless system of regional markets.",
+    "conjunto": {
+     "id": "2022-41",
+     "ano": 2022,
+     "questao": 41,
+     "comando": "Considering the ideas and the vocabulary presented in the text, mark the following items as right (C) or wrong (E).",
+     "adaptado": false,
+     "inedito": false,
+     "textos": [
+      {
+       "fonte": "FERGUSON, Niall. The square and the tower: Networks and power, from the Freemasons to Facebook. New York: Penguin, 2017, pp. 71-76, with adaptations.",
+       "paragrafos": [
+        [
+         "“The advances achieved in Italy and its environs",
+         "show that, in terms of cultural and economic development,",
+         "Europe was already diverging from the rest of the world",
+         "before the end of the fifteenth century. However, the",
+         "decisive breakthrough that prefigured the age of European",
+         "domination was not the Italian Renaissance so much as the",
+         "Iberian age of exploration. Beginning in the reign of",
+         "Henrique the Navigator (1415-60), sailors from Portugal",
+         "began to venture further away from Europe—first",
+         "southwards, following the West African coast, and then all",
+         "the way across the Atlantic, Indian and finally the Pacific",
+         "oceans. These extraordinarily ambitious and hazardous",
+         "voyages created a network of new oceanic trade routes that",
+         "would rapidly transform the global economy from a",
+         "patchwork of regional markets into a single world market.",
+         "[…]."
+        ],
+        [
+         "The Portuguese did not arrive with many products of",
+         "their own to offer Asian consumers (though they did bring",
+         "some slaves and gold from West African outposts). That",
+         "was not the point. Nor did they come as conquerors, intent",
+         "on acquiring territory or new subjects for their king. What",
+         "the Portuguese had was a series of technological advantages",
+         "that made their bid to establish a new and superior trade",
+         "network viable. […]."
+        ],
+        [
+         "The Portuguese were not wrong that China presented",
+         "a genuine economic opportunity. […]. Yet the Portuguese",
+         "overplayed a weak hand. Simão de Andrade showed a crass",
+         "disregard for local sensibilities. Without the consent of",
+         "imperial officials, he built a fort at Tunmen, hanged a",
+         "Portuguese sailor in violation of Chinese law, excluded non-",
+         "Portuguese ships from the harbour and, when challenged,",
+         "knocked a mandarin’s hat off. […]."
+        ],
+        [
+         "Why then did the Portuguese ultimately prevail, to the",
+         "extent of establishing Macau as a part of their network in",
+         "1557—an acquisition they proceeded to retain in their",
+         "possession for more than 400 years? […]. First, the Chinese",
+         "prohibition on trade proved unenforceable. New men arrived",
+         "from Portugal—Leonel de Souza and Simão d’Almeida—",
+         "who succeeded in establishing a foothold in the Guangdong",
+         "trade. With the right incentives, officials […] could be",
+         "turned from foes into business partners. Second, while the",
+         "Chinese had won the early naval encounters, they had",
+         "appreciated the superiority of Portuguese ships and cannon.",
+         "Crucially, as compared with indigenous East Asian pirates,",
+         "the Portuguese came to be regarded as the lesser evil. […].",
+         "After 1601, Portuguese and Chinese forces would fight",
+         "together to repel new interlopers, from the Netherlands”."
+        ]
+       ],
+       "linhas": 1
+      }
+     ]
+    },
+    "enunciado": "In line 15, the word “patchwork” conveys the idea of a seamless system of regional markets."
+   },
+   {
+    "id": 15902,
+    "question_id": 15902,
+    "source": "exam",
+    "year": 2022,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In line 41, the word “foes” could be replaced with **business counterparts** without changing the meaning of the sentence.",
+    "conjunto": {
+     "id": "2022-41"
+    },
+    "enunciado": "In line 41, the word “foes” could be replaced with business counterparts without changing the meaning of the sentence."
+   },
+   {
+    "id": 15903,
+    "question_id": 15903,
+    "source": "exam",
+    "year": 2022,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In line 43, the word “appreciated” could be replaced with **enjoyed** without changing the meaning of the sentence.",
+    "conjunto": {
+     "id": "2022-41"
+    },
+    "enunciado": "In line 43, the word “appreciated” could be replaced with enjoyed without changing the meaning of the sentence."
+   },
+   {
+    "id": 15904,
+    "question_id": 15904,
+    "source": "exam",
+    "year": 2022,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In line 45, the expression “the lesser evil” indicates that the Portuguese were not perceived by the Chinese as much of a threat as were East Asian pirates.",
+    "conjunto": {
+     "id": "2022-41"
+    },
+    "enunciado": "In line 45, the expression “the lesser evil” indicates that the Portuguese were not perceived by the Chinese as much of a threat as were East Asian pirates."
+   }
+  ],
+  [
+   {
+    "id": 15036,
+    "question_id": 15036,
+    "source": "exam",
+    "year": 2016,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "Integration is bigger than any other internal change.",
+    "conjunto": {
+     "id": "2016-41",
+     "ano": 2016,
+     "questao": 41,
+     "comando": "Decide whether the statements below are right (C) or wrong (E) according to the ideas and information of text IV.",
+     "adaptado": false,
+     "inedito": false,
+     "textos": [
+      {
+       "fonte": "Internet: <www.publicdiplomacy.org> (adapted).",
+       "paragrafos": [
+        [
+         "The basic instruments of public diplomacy are hardly",
+         "new. The United States, for example, has conducted",
+         "educational and cultural exchange programs for almost",
+         "sixty years. Cultural diplomacy is usually an exercise in",
+         "deferred gratification, since such exchange programs typically",
+         "don’t offer immediate or obvious payoffs. Instead, programs",
+         "such as the Fulbright educational exchanges represent a",
+         "long-term strategic investment in establishing mutual trust and",
+         "understanding. Similarly, the US information programs",
+         "overseas have a long pedigree: the daily Washington File",
+         "(formerly the Wireless File) began operation in the State",
+         "Department in 1935 after an ambassador complained that the",
+         "slow distribution of official information was “about as useful",
+         "as a Roman ruin in a fast-changing world”."
+        ],
+        [
+         "The flow of information since has neither slowed nor",
+         "stopped changing. In recent months, the biggest internal",
+         "change, of course, has been integration. Public diplomacy",
+         "programs, once administered by the US Information Agency,",
+         "are now integrated into the Department of State under the",
+         "Under Secretary for Public Diplomacy and Public Affairs.",
+         "Moreover, public diplomacy officers serve in each of the",
+         "Department’s regional and functional bureaus and in public",
+         "affairs sections of the embassy."
+        ]
+       ],
+       "linhas": 1
+      }
+     ]
+    },
+    "enunciado": "Integration is bigger than any other internal change."
+   },
+   {
+    "id": 15037,
+    "question_id": 15037,
+    "source": "exam",
+    "year": 2016,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "Public diplomacy programs have long been integrated into the Department of State.",
+    "conjunto": {
+     "id": "2016-41"
+    },
+    "enunciado": "Public diplomacy programs have long been integrated into the Department of State."
+   },
+   {
+    "id": 15038,
+    "question_id": 15038,
+    "source": "exam",
+    "year": 2016,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "Public diplomacy officers serve either in the Department’s regional and functional bureaus or in public affairs sections of the embassy.",
+    "conjunto": {
+     "id": "2016-41"
+    },
+    "enunciado": "Public diplomacy officers serve either in the Department’s regional and functional bureaus or in public affairs sections of the embassy."
+   },
+   {
+    "id": 15039,
+    "question_id": 15039,
+    "source": "exam",
+    "year": 2016,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "The flow of information has been slowing its pace for years.",
+    "conjunto": {
+     "id": "2016-41"
+    },
+    "enunciado": "The flow of information has been slowing its pace for years."
+   }
+  ],
+  [
+   {
+    "id": 14728,
+    "question_id": 14728,
+    "source": "exam",
+    "year": 2015,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "From the third paragraph, it is correct to infer that the more complex the diplomatic scenario, the more necessary the presence of leaders is.",
+    "conjunto": {
+     "id": "2015-33",
+     "ano": 2015,
+     "questao": 33,
+     "comando": "In relation to the content and the vocabulary of the text, decide whether the following statements are right (C) or wrong (E).",
+     "adaptado": false,
+     "inedito": false,
+     "textos": [
+      {
+       "fonte": "Andrew F. Cooper. The changing nature of diplomacy. In: Andrew F. Cooper and Jorge Heine. The Oxford Handbook of Modern Diplomacy. Oxford: Oxford University Press, 2013. p. 36 (adapted).",
+       "paragrafos": [
+        [
+         "Most of the recent scholarly works on the evolution",
+         "of diplomacy highlight the added complexity in which “states",
+         "and other international actors communicate, negotiate and",
+         "otherwise interact” in the 21st century. Diplomacy has to take",
+         "into account “the crazy-quilt nature of modern",
+         "interdependence”. Decision-making on the international stage",
+         "involves what has been depicted as “two level games” or",
+         "“double-edged diplomacy”. With accentuated forms of",
+         "globalization the scope of diplomacy as the “engine room” of",
+         "International Relations has moved beyond the traditional core",
+         "concerns to encompass a myriad set of issue areas. And the",
+         "boundaries of participation in diplomacy — and the very",
+         "definition of diplomats — have broadened as well, albeit in a",
+         "still contested fashion. In a variety of ways, therefore, not only",
+         "its methods but also its objectives are far more expansive than",
+         "ever before."
+        ],
+        [
+         "Yet, while the theme of complexity radiates through",
+         "the pages of this book, changed circumstances and the",
+         "stretching of form, scope, and intensity do not only produce",
+         "fragmentation but centralization in terms of purposive acts.",
+         "Amid the larger debates about the diversity of principals,",
+         "agents, and intermediaries, the space in modern diplomacy for",
+         "leadership by personalities at the apex of power has expanded.",
+         "At odds with the counter-image of horizontal breadth with an",
+         "open-ended nature, the dynamic of 21st-century diplomacy",
+         "remains highly vertically oriented and individual-centric."
+        ],
+        [
+         "To showcase this phenomenon, however, is no to",
+         "suggest ossification. In terms of causation, the dependence on",
+         "leaders is largely a reaction to complexity. With the shift to",
+         "multi-party, multi-channel, multi-issue negotiations, with",
+         "domestic as well as international interests and values in play,",
+         "leaders are often the only actors who can cut through the",
+         "complexity and make the necessary trade-offs to allow",
+         "deadlocks to be broken. In terms of communication and other",
+         "modes of representation, bringing in leaders differentiates and",
+         "elevates issues from the bureaucratic arena."
+        ],
+        [
+         "In terms of effect, the primacy of leaders reinforces",
+         "elements of both club and network diplomacy. In its most",
+         "visible manifestation via summit diplomacy, the image of club",
+         "diplomacy explicitly differentiates the status and role of",
+         "insiders and outsiders and thus the hierarchical nature of",
+         "diplomacy. Although “large teams of representatives” are",
+         "involved in this central form of international practice, it is the",
+         "“organized performances” of leaders that possess the most",
+         "salience. At the same time, though, the galvanizing or catalytic",
+         "dimension of leader-driven diplomacy provides new avenues",
+         "and legitimation for network diplomacy, with many decisions",
+         "of summits being outsourced to actors who did not participate",
+         "at the summit but possess the technical knowledge, institutional",
+         "credibility, and resources to enhance results."
+        ]
+       ],
+       "linhas": 1
+      }
+     ]
+    },
+    "enunciado": "From the third paragraph, it is correct to infer that the more complex the diplomatic scenario, the more necessary the presence of leaders is."
+   },
+   {
+    "id": 14729,
+    "question_id": 14729,
+    "source": "exam",
+    "year": 2015,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "As far as textual unity is concerned, “Yet” provides a transition from the first to the second paragraphs, and establishes a contrast between the ideas in each of them.",
+    "conjunto": {
+     "id": "2015-33"
+    },
+    "enunciado": "As far as textual unity is concerned, “Yet” provides a transition from the first to the second paragraphs, and establishes a contrast between the ideas in each of them."
+   },
+   {
+    "id": 14730,
+    "question_id": 14730,
+    "source": "exam",
+    "year": 2015,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "The expressions “two level games” (line 7) and “double-edged diplomacy” (line 8) refer to a kind of diplomacy characterized by the presence of two types of actors: political leaders and technical diplomats.",
+    "conjunto": {
+     "id": "2015-33"
+    },
+    "enunciado": "The expressions “two level games” (line 7) and “double-edged diplomacy” (line 8) refer to a kind of diplomacy characterized by the presence of two types of actors: political leaders and technical diplomats."
+   },
+   {
+    "id": 14731,
+    "question_id": 14731,
+    "source": "exam",
+    "year": 2015,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "The idea expressed by the fragment “diversity of principals, agents, and intermediaries” (lines 21 and 22) stands in sharp contrast to the one introduced by “horizontal breadth with an open-ended nature” (lines 24 and 25).",
+    "conjunto": {
+     "id": "2015-33"
+    },
+    "enunciado": "The idea expressed by the fragment “diversity of principals, agents, and intermediaries” (lines 21 and 22) stands in sharp contrast to the one introduced by “horizontal breadth with an open-ended nature” (lines 24 and 25)."
+   }
+  ],
+  [
+   {
+    "id": 13459,
+    "question_id": 13459,
+    "source": "exam",
+    "year": 2010,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "It can be inferred from the text that Oriana Fallaci grew tired of the Vietnam War.",
+    "conjunto": {
+     "id": "2010-41",
+     "ano": 2010,
+     "questao": 41,
+     "comando": "Based on the text, judge whether the following statements are right (C) or wrong (E).",
+     "adaptado": true,
+     "inedito": false,
+     "textos": [
+      {
+       "titulo": "Oriana, the agitator",
+       "fonte": "Internet: <www.newyorker.com> (adapted).",
+       "paragrafos": [
+        [
+         "Oriana Fallaci, the Italian writer and journalist best",
+         "known for her abrasive tone and provocative stances, was for",
+         "two decades, from the mid-nineteen-sixties to the",
+         "mid-nineteen-eighties, one of the sharpest political",
+         "interviewers in the world. Her subjects were among the",
+         "world’s most powerful figures: Yasser Arafat, Golda Meir,",
+         "Indira Ghandi, Haile Selassie, Deng Xiaoping. Henry",
+         "Kissinger, who later wrote that his 1972 interview with her",
+         "was “the single most disastrous conversation I have ever had",
+         "with any member of the press,” said that he had been flattered",
+         "into granting it by the company he’d be keeping as part of",
+         "Fallaci’s “journalistic pantheon.” It was more like a collection",
+         "of pelts: Fallaci never left her subjects unskinned."
+        ],
+        [
+         "Her manner of interviewing was deliberately",
+         "unsettling: she approached each encounter with studied",
+         "aggressiveness, made frequent nods to European",
+         "existentialism (she often disarmed her subjects with bald",
+         "questions about death, God, and pity), and displayed a",
+         "sinuous, crafty intelligence. It didn’t hurt that she was petite",
+         "and beautiful, with perfect cheekbones, straight, smooth hair",
+         "that she wore parted in the middle or in pigtails; melancholy",
+         "blue-grey eyes, set off by eyeliner; a cigarette-cured voice;",
+         "and an adorable Italian accent. During the Vietnam War, she",
+         "was sometimes photographed in fatigues and a helmet; her",
+         "rucksack bore handwritten instructions to return her body to",
+         "the Italian Ambassador “if K.I.A.” In these images she looked",
+         "slight and vulnerable as a child. Her essential toughness never",
+         "stopped taking people — men, especially — by surprise."
+        ],
+        [
+         "Fallaci’s journalism was infused with a “mythic sense",
+         "of political evil”, an almost adolescent aversion to power,",
+         "which suited the temperament of the times. “Whether”, she",
+         "would say, “it comes from a despotic sovereign or an elected",
+         "president, from a murderous general or a beloved leader, I see",
+         "power as an inhuman and hateful phenomenon… I have",
+         "always looked on disobedience towards the oppressive as the",
+         "only way to use the miracle of having been born.” In her",
+         "interview with Kissinger, she told him that he had become",
+         "known as “Nixon’s mental wet nurse,” and lured him into",
+         "boasting that Americans admired him because he “always",
+         "acted alone” — like “the cowboy who leads the wagon train",
+         "by riding ahead alone on his horse, the cowboy who rides all",
+         "alone into the town.” Political cartoonists mercilessly",
+         "lampooned this remark, and, according to Kissinger’s",
+         "memoirs, the quote soured his relations with Nixon (Kissinger",
+         "claimed that she had taken his words out of context). But the",
+         "most remarkable moment in the interview came when Fallaci",
+         "bluntly asked him, about Vietnam, “Don’t you find, Dr.",
+         "Kissinger, that it’s been a useless war?”, and he began his",
+         "reply with the words, “On this, I can agree.”"
+        ]
+       ],
+       "linhas": 1
+      }
+     ]
+    },
+    "enunciado": "It can be inferred from the text that Oriana Fallaci grew tired of the Vietnam War."
+   },
+   {
+    "id": 13463,
+    "question_id": 13463,
+    "source": "exam",
+    "year": 2010,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "In “lured him into boasting that Americans admired him” (lines 38-39), the words “lured” and “boasting” mean, respectively, enticed and bragging.",
+    "conjunto": {
+     "id": "2010-41"
+    },
+    "enunciado": "In “lured him into boasting that Americans admired him” (lines 38-39), the words “lured” and “boasting” mean, respectively, enticed and bragging."
+   },
+   {
+    "id": 13460,
+    "question_id": 13460,
+    "source": "exam",
+    "year": 2010,
+    "subject": "Inglês",
+    "topic": "Reading comprehension",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "It can be inferred from the text that Oriana Fallaci had become a close friend of the Italian Ambassador in Hanoi at the time of the war.",
+    "conjunto": {
+     "id": "2010-41"
+    },
+    "enunciado": "It can be inferred from the text that Oriana Fallaci had become a close friend of the Italian Ambassador in Hanoi at the time of the war."
+   },
+   {
+    "id": 13464,
+    "question_id": 13464,
+    "source": "exam",
+    "year": 2010,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In “lured him into boasting that Americans admired him” (lines 38-39), the words “lured” and “boasting” mean, respectively, challenged and acknowledging.",
+    "conjunto": {
+     "id": "2010-41"
+    },
+    "enunciado": "In “lured him into boasting that Americans admired him” (lines 38-39), the words “lured” and “boasting” mean, respectively, challenged and acknowledging."
+   }
+  ],
+  [
+   {
+    "id": 12327,
+    "question_id": 12327,
+    "source": "exam",
+    "year": 2007,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In “He had rooted his regime sufficiently in Portuguese social realities to garner for it a small measure of popular approbation” (lines 8-10), “rooted” and “to garner” mean, respectively, planted and to mirror.",
+    "conjunto": {
+     "id": "2007-28",
+     "ano": 2007,
+     "questao": 28,
+     "comando": "Based on the text, judge whether the following statements are right (C) or wrong (E).",
+     "adaptado": true,
+     "inedito": false,
+     "textos": [
+      {
+       "fonte": "Adapted from Kenneth Maxwell. The making of portuguese democracy. CUP, 1997, p.18-9.",
+       "paragrafos": [
+        [
+         "Unlike Pombal, who had used the power of the state to",
+         "ruthlessly force through a crash program of modernization,",
+         "Salazar froze Portugal’s economic and social patterns. “We are",
+         "antiparliamentarians, antidemocrats, antiliberals”, Salazar said",
+         "in 1936. “We are opposed to all forms of internationalism,",
+         "communism, socialism, syndicalism.” To govern, he said,",
+         "without apology, “is to protect the people from themselves”."
+        ],
+        [
+         "Yet Salazar enjoyed sizable support. He had rooted his",
+         "regime sufficiently in Portuguese social realities to garner for",
+         "it a small measure of popular approbation. The church and the",
+         "small landholders of the heavily Catholic north backed him. So",
+         "did the latifundiários, the owners of big farming estates in the",
+         "central and southern regions who feared a loss of their holdings",
+         "if the left took power. The outlawed Portuguese Communist",
+         "Party, formed in 1921, was especially strong in the south."
+        ],
+        [
+         "But Salazar could not freeze the world. In 1961, India",
+         "seized Goa from a 3,500-man Portuguese garrison that had",
+         "been ordered to “conquer or die”. In Africa, as the French and",
+         "British were freeing their colonies, African nationalist guerrillas",
+         "rose up against the Portuguese in Angola (1961), Guinea",
+         "(1962), and Mozambique (1964)."
+        ],
+        [
+         "Portugal was the last European power in Africa to cling",
+         "tenaciously to the panoply of formal domination. This was no",
+         "accident. For a long time Portugal very successfully disguised",
+         "the nature of her presence ____ a skilful amalgam of historical",
+         "mythmaking, claims ____ multiracialism, and good public",
+         "relations."
+        ]
+       ],
+       "linhas": 1
+      }
+     ]
+    },
+    "enunciado": "In “He had rooted his regime sufficiently in Portuguese social realities to garner for it a small measure of popular approbation” (lines 8-10), “rooted” and “to garner” mean, respectively, planted and to mirror."
+   },
+   {
+    "id": 12334,
+    "question_id": 12334,
+    "source": "exam",
+    "year": 2007,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "In the second line of the text, the word “crash” means strong and efficient.",
+    "conjunto": {
+     "id": "2007-28"
+    },
+    "enunciado": "In the second line of the text, the word “crash” means strong and efficient."
+   },
+   {
+    "id": 12329,
+    "question_id": 12329,
+    "source": "exam",
+    "year": 2007,
+    "subject": "Inglês",
+    "topic": "Vocabulary",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "a",
+    "explicacao": null,
+    "assertiva": "In “He had rooted his regime sufficiently in Portuguese social realities to garner for it a small measure of popular approbation” (lines 8-10), “rooted” and “to garner” mean, respectively, established and to gather.",
+    "conjunto": {
+     "id": "2007-28"
+    },
+    "enunciado": "In “He had rooted his regime sufficiently in Portuguese social realities to garner for it a small measure of popular approbation” (lines 8-10), “rooted” and “to garner” mean, respectively, established and to gather."
+   },
+   {
+    "id": 12332,
+    "question_id": 12332,
+    "source": "exam",
+    "year": 2007,
+    "subject": "Inglês",
+    "topic": "Grammar",
+    "opcoes": {
+     "a": "Certo",
+     "b": "Errado"
+    },
+    "gabarito": "b",
+    "explicacao": null,
+    "assertiva": "The blanks in the last sentence of the text can be correctly filled in with behind and for, respectively.",
+    "conjunto": {
+     "id": "2007-28"
+    },
+    "enunciado": "The blanks in the last sentence of the text can be correctly filled in with behind and for, respectively."
+   }
+  ]
+ ]
+}

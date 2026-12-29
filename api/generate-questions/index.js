@@ -4,6 +4,7 @@ const { getSupabase } = require('../../lib/supabase');
 const { cors, requireAuth } = require('../../lib/middleware');
 const { fetchDriveLessonSummary, summaryFilenames } = require('../../lib/drive-summary');
 const categorias = require('../../lib/categorias');
+const ingles = require('../../lib/ingles');
 
 const TARGET_COUNT = 4;
 const SUMMARY_LIMIT = 2500;
@@ -287,10 +288,47 @@ function describer(codes) {
   };
 }
 
+// Inglês vem como na prova: um texto e quatro assertivas. A ordem é a mesma das outras matérias
+// (prova do tema da aula, prova da área acima, inédita salva, inédita nova), mas por conjunto.
+async function englishSet(supabase, lesson, codes, attempts, excluded) {
+  const levels = categorias.searchLevels(codes);
+  const excludedIds = new Set(excluded.map(getQuestionId).filter(id => id != null));
+  const describe = (questions, nivel, tema) => questions.map((question, index) => ({
+    ...formatQuestion(question), nivel_busca: nivel,
+    tema: tema || '', conjunto: index ? question.conjunto : { ...question.conjunto, tema: tema || '', nivel_busca: nivel }
+  }));
+  if (levels.length) {
+    const pool = await fetchAll(() => supabase.from('questions').select('id, source, year, categorias')
+      .eq('source', 'exam').overlaps('categorias', ['EN', ...categorias.subjectTree(ingles.SUBJECT)]).order('id'), 'as questões de prova');
+    const pick = ingles.pickExamSet(pool, row => categorias.levelOf(row.categorias, levels), attempts, excludedIds);
+    if (pick) {
+      const own = pool.filter(row => pick.itemIds.includes(row.id)).flatMap(row => row.categorias || []);
+      const match = own.find(code => levels[pick.level].all.has(code)) || own[0];
+      const questions = await ingles.loadExamSets(supabase, [pick]);
+      if (questions.length === TARGET_COUNT) return { questoes: describe(questions, pick.level, categorias.path(match)), source: 'bank' };
+    }
+  }
+  const saved = await ingles.loadAiSets(supabase);
+  const theme = categorias.withDescendants(codes);
+  const [ready] = ingles.rankSets(saved.filter(set => set.topic === lesson.title || set.categorias.some(code => theme.has(code))), attempts, excludedIds);
+  const temaAula = codes.map(categorias.path);
+  if (ready) return { questoes: describe(ingles.aiSet(ready), 0, temaAula[0]), source: 'bank' };
+  // O resumo só orienta a quarta assertiva: sem ele, o conjunto sai do mesmo jeito.
+  const summary = await readLessonSummary(lesson).catch(() => '');
+  const created = await ingles.createSet(supabase, { topic: lesson.title, categorias: codes.length ? codes : ['EN'],
+    temas: temaAula, summary, avoid: saved.map(set => set.titulo) });
+  return { questoes: describe(ingles.aiSet(created), 0, temaAula[0]), source: 'ai' };
+}
+
 async function handler(req, res) {
   try {
     if (cors(req, res)) return;
     if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
+    // Só na prévia da Vercel: cria um conjunto de inglês com a IA e mostra sem gravar nada.
+    if (process.env.VERCEL_ENV === 'preview' && req.headers && req.headers['x-ingles-test'] === '1') {
+      const set = await ingles.draftSet({ topic: 'Vocabulary improvement', temas: [categorias.path('EN-F1.1.b')] });
+      return res.status(200).json({ questoes: ingles.aiSet(set).map(formatQuestion), cached: false, source: 'ai' });
+    }
     const user = requireAuth(req, res);
     if (!user) return;
     const lessonId = req.body && req.body.lessonId;
@@ -311,6 +349,10 @@ async function handler(req, res) {
     }
 
     const attempts = await userAttempts(supabase, user.id);
+    if (ingles.isEnglish(subjectName)) {
+      const { questoes, source } = await englishSet(supabase, lesson, codes, attempts, excluded);
+      return res.status(200).json({ questoes, cached: source === 'bank', source, tema_aula: codes.map(categorias.path) });
+    }
     const official = await findOfficialQuestions(supabase, codes, attempts, excluded, TARGET_COUNT);
     const temaAula = codes.map(categorias.path);
     const describe = describer(codes);
