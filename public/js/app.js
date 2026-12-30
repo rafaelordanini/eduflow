@@ -135,8 +135,24 @@ function enableVisualPreview() {
         overall:{total:4,correct:1,accuracy:25,subjects_with_data:1},
         subjects:[{subject:'História do Brasil',accuracy:25,correct:1,total:4},{subject:'Português',accuracy:62,correct:5,total:8},{subject:'História Mundial',accuracy:48,correct:6,total:12}],
         weakSubjects:[{subject:'História do Brasil',accuracy:25,correct:1,total:4}],
-        weakTopics:[{subject:'História do Brasil',topic:'M1A1 - PERÍODO COLONIAL',accuracy:25,correct:1,total:4}]
+        weakTopics:[{subject:'Direito Internacional',topic:'Direito dos tratados p1',accuracy:0,correct:0,total:4},{subject:'Inglês',topic:'The start',accuracy:14,correct:1,total:7},{subject:'História do Brasil',topic:'M1A1 - PERÍODO COLONIAL',accuracy:25,correct:1,total:4}]
     };
+    performance.overall = {total:35,correct:13,accuracy:37,subjects_with_data:5};
+    performance.subjects.push({subject:'Direito Internacional',accuracy:0,correct:0,total:4}, {subject:'Inglês',accuracy:14,correct:1,total:7});
+    // Na prévia, as respostas da visita ficam só na memória e entram na conta como entrariam no banco.
+    function previewPerformance() {
+        var data = JSON.parse(JSON.stringify(performance));
+        function add(row, ok) { row.total += 1; if (ok) row.correct += 1; row.accuracy = Math.round(row.correct / row.total * 100); }
+        (window.__records || []).forEach(function(rec) {
+            if (rec.action !== 'record' || !rec.subject) return;
+            var subject = data.subjects.filter(function(s) { return s.subject === rec.subject; })[0];
+            if (!subject) { subject = {subject:rec.subject,accuracy:0,correct:0,total:0}; data.subjects.push(subject); data.overall.subjects_with_data += 1; }
+            add(subject, rec.correct); add(data.overall, rec.correct);
+            data.weakTopics.forEach(function(t) { if (t.subject === rec.subject && t.topic === rec.topic) add(t, rec.correct); });
+        });
+        data.weakTopics = data.weakTopics.filter(function(t) { return t.accuracy < 70; }).sort(function(a, b) { return a.accuracy - b.accuracy; });
+        return data;
+    }
     function delayed(data) { return Promise.resolve(JSON.parse(JSON.stringify(data))); }
     API.getToken = function() { return 'preview-token'; };
     API.setToken = function() {};
@@ -195,7 +211,14 @@ function enableVisualPreview() {
         if (url.indexOf('/api/activity?resource=performance&action=macro') === 0) return delayed({ data_prova:'2026-06-07', plan_json:macroPlan });
         if (url.indexOf('/api/activity?resource=performance&action=net-time') === 0) return delayed(previewNetTime());
         if (url.indexOf('/api/activity?resource=performance&action=study') === 0) return delayed([{subject:'História do Brasil',duration_minutes:70,started_at:'2026-06-16T12:00:00Z'},{subject:'Português',duration_minutes:45,started_at:'2026-06-15T12:00:00Z'}]);
-        if (url.indexOf('/api/activity?resource=performance') === 0) return delayed(performance);
+        if (url.indexOf('/api/activity?resource=performance') === 0) return delayed(previewPerformance());
+        if (url.indexOf('/api/questions?pratica=1') === 0) {
+            var pq = new URLSearchParams(url.split('?')[1]).get('subject');
+            if (pq === 'Inglês') return fetch('/preview/ingles.json').then(function(r) { return r.json(); }).then(function(f) {
+                return { questions: [].concat.apply([], f.treino.slice(0, 2)).map(function(q) { return Object.assign({ nivel_busca: 0 }, q); }) };
+            });
+            return fetch('/preview/praticar.json').then(function(r) { return r.json(); }).then(function(all) { return { questions: all[pq] || [] }; });
+        }
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise' && body.language === 'EN') return delayed({ language:'EN', kind:'versao', size:'', level:1, origem:'aula', fonte:'Exemplo do modo preview', titulo:'Política externa', instrucao:'Translate the text into English.', texto:'O Brasil sempre defendeu o multilateralismo e a solução pacífica das controvérsias, princípio que está presente na Constituição desde 1988.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'exercise') return delayed({ language:'ES', kind:'versao', size:'', level:1, origem:'prova', fonte:'Guia de Estudo 2024 - Saruê Malabarista (exemplo do modo preview)', titulo:'Prova do CACD 2024', instrucao:'Verta o texto para o espanhol.', texto:'Nesta pesquisa atenta-se para o uso constante, em algumas obras rosianas, dos verbos “ver” e “olhar”, bem como da referência aos olhos dos personagens — o que nos parece revelar a importância para o autor em criar personagens que têm grande necessidade de captar o mundo e fazer descobertas, a partir, especialmente, do sentido da visão.' });
         if (url.indexOf('/api/baron-chat') === 0 && body && body.action === 'correct') return delayed({ correction:'', grade: body.language === 'EN' ? PREVIEW_SAMPLE_GRADE_EN : PREVIEW_SAMPLE_GRADE, glossarySaved: true, attemptId: 99 });
@@ -3550,9 +3573,22 @@ function abrirAulasPlano(subjectId, lessonId) {
     if (subjectId) navigate('student-subject', { subjectId: subjectId });
 }
 
+// Questões abertas na janela Praticar: matéria e tema com que cada resposta entra no Desempenho.
+var _pratica = { questoes: {}, respondeu: false };
+
+function fecharPratica() {
+    var overlay = document.getElementById('pratica-topico-overlay');
+    if (overlay) overlay.remove();
+    // Aberta a partir do Desempenho, a tela de trás mostra os números de antes das respostas.
+    if (!_pratica.respondeu || !document.getElementById('perf-area')) return;
+    var y = window.scrollY;
+    renderStudentPerformance().then(function() { window.scrollTo(0, y); });
+}
+
 function praticaTopico(subject, topic) {
     var existing = document.getElementById('pratica-topico-overlay');
     if (existing) existing.remove();
+    _pratica = { questoes: {}, respondeu: false };
     var overlay = document.createElement('div');
     overlay.id = 'pratica-topico-overlay';
     overlay.className = 'review-modal-overlay';
@@ -3561,11 +3597,11 @@ function praticaTopico(subject, topic) {
         '<div class="review-modal">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">' +
             '<h2 style="font-size:1.1rem"><i class="fas fa-dumbbell" style="color:var(--accent);margin-right:8px"></i>Praticar: ' + escapeHtml(title) + '</h2>' +
-            '<button onclick="document.getElementById(\'pratica-topico-overlay\').remove()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted)">✕</button>' +
+            '<button onclick="fecharPratica()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted)">✕</button>' +
           '</div>' +
           '<div id="pratica-topico-body"><i class="fas fa-spinner fa-spin"></i> Carregando questões…</div>' +
         '</div>';
-    overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) fecharPratica(); });
     document.body.appendChild(overlay);
 
     // Strip lesson code prefixes like "M1A1 - ", "Q3 - ", etc. and extract keywords
@@ -3601,15 +3637,26 @@ function praticaTopico(subject, topic) {
         });
     }
 
-    fetchQuestoes(keyword, subject).then(function(qs) {
+    // Primeiro, o tema da aula que deu nome ao foco; a busca pelo texto fica para os outros casos.
+    function fetchDoTema() {
+        if (!topic) return Promise.resolve([]);
+        return API.request('GET', '/api/questions?pratica=1&subject=' + encodeURIComponent(subject) + '&topic=' + encodeURIComponent(topic)).then(function(data) {
+            return ((data && data.questions) || []).map(function(q) {
+                // Questão do próprio tema conta para o foco praticado, para a porcentagem dele andar.
+                return q.nivel_busca === 0 && q.subject === subject ? Object.assign({}, q, { topic: topic }) : q;
+            });
+        }).catch(function() { return []; });
+    }
+
+    fetchDoTema().then(function(qs) { return qs.length ? qs : fetchQuestoes(keyword, subject); }).then(function(qs) {
         var body = document.getElementById('pratica-topico-body');
         if (!body) return;
         if (!qs.length) {
             body.innerHTML = '<p style="color:var(--text-muted)">Nenhuma questão encontrada para este tópico ainda.</p>';
             return;
         }
-        var _answers = {};
         body.innerHTML = '<div id="pratica-topico-qs">' + enList(qs, 0, function(q) {
+            _pratica.questoes[q.id] = { subject: q.subject || subject, topic: q.topic || topic || null, explicacao: q.explicacao };
             var opts = q.opcoes || {};
             var optsHtml = Object.keys(opts).sort().map(function(k) {
                 return '<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;margin-bottom:6px;font-size:.88rem" onclick="praticaResponder(\'' + q.id + '\',\'' + k + '\',\'' + (q.gabarito||'') + '\')" id="pratica-opt-' + q.id + '-' + k + '">' +
@@ -3618,12 +3665,12 @@ function praticaTopico(subject, topic) {
                 '</label>';
             }).join('');
             return '<div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)">' +
-                '<div style="font-size:.75rem;font-weight:700;color:var(--text-muted);margin-bottom:6px">' + escapeHtml(q.subject || '') + (q.topic ? ' · ' + escapeHtml(q.topic) : '') + '</div>' +
+                '<div style="font-size:.75rem;font-weight:700;color:var(--text-muted);margin-bottom:6px">' + escapeHtml(q.subject || '') + (q.tema || q.topic ? ' · ' + escapeHtml(q.tema ? q.tema.split(' › ').pop() : q.topic) : '') + '</div>' +
                 renderEnunciado(q) +
                 optsHtml +
                 '<div id="pratica-exp-' + q.id + '" style="display:none;margin-top:8px;padding:8px 12px;background:var(--primary-light);border-radius:8px;font-size:.82rem"></div>' +
             '</div>';
-        }, { topic: topic }) + '</div>';
+        }, { topic: topic, onDone: function() { _pratica.respondeu = true; } }) + '</div>';
     }).catch(function(err) {
         var body = document.getElementById('pratica-topico-body');
         if (body) body.innerHTML = '<p style="color:var(--danger)">Erro: ' + escapeHtml(err.message) + '</p>';
@@ -3646,6 +3693,9 @@ function answerLabel(value) {
 }
 
 function praticaResponder(questionId, chosen, gabarito) {
+    var q = _pratica.questoes[questionId];
+    if (!q || q.respondida) return;
+    q.respondida = true;
     chosen = normalizeAnswer(chosen);
     gabarito = normalizeAnswer(gabarito);
     var correct = chosen === gabarito;
@@ -3663,8 +3713,12 @@ function praticaResponder(questionId, chosen, gabarito) {
         expEl.innerHTML = correct
             ? '<span style="color:var(--success);font-weight:700">✓ Correto!</span>'
             : '<span style="color:var(--danger);font-weight:700">✗ Errado.</span> Resposta correta: <strong>' + answerLabel(gabarito) + '</strong>';
+        if (q.explicacao) expEl.innerHTML += '<div style="margin-top:6px;line-height:1.6;white-space:pre-line">' + escapeHtml(q.explicacao) + '</div>';
     }
-    API.request('POST', '/api/questions', { action: 'record', subject: '', question_id: questionId, correct: correct }).catch(function(){});
+    _pratica.respondeu = true;
+    API.request('POST', '/api/questions', { action: 'record', subject: q.subject, topic: q.topic, question_id: Number(questionId), correct: correct }).catch(function() {
+        if (expEl) expEl.insertAdjacentHTML('beforeend', '<div style="margin-top:6px;color:var(--danger)">Não consegui salvar esta resposta no seu Desempenho.</div>');
+    });
 }
 
 function renderReviewQuestionCard(q, qi, subjectName, preciseTopic) {
@@ -3809,7 +3863,7 @@ function renderStudentPerformance() {
         '<div class="loading-spinner" id="perf-area"><i class="fas fa-spinner"></i> Carregando desempenho...</div>' +
         '</div></div>';
 
-    Promise.all([
+    return Promise.all([
         API.request('GET', '/api/activity?resource=performance'),
         API.request('GET', '/api/activity?resource=performance&action=macro'),
         API.request('GET', '/api/activity?resource=performance&action=study'),
