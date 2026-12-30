@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { edicaoDaSemana, lerEdicao, ultimaEdicao, segundosAteProxima } = require('../lib/baraonews');
+const { edicaoDaSemana, lerEdicao, ultimaEdicao, segundosAteProxima, idNota } = require('../lib/baraonews');
 
 global.escapeHtml = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 global.fmtData = v => v.split('-').reverse().join('/');
@@ -21,8 +21,8 @@ test('lê título, data e tema de cada nota, sem levar os resumos', () => {
   assert.deepEqual(e, {
     titulo: 'Semana de exemplo', data: '2026-12-21', link: 'https://baraonews.api.br/edicoes/2026-12-21.html',
     notas: [
-      { titulo: 'Painel na OMC & tarifas', data: '2026-12-17', tema: 'Comércio / Economia' },
-      { titulo: 'Cúpula do G20 - posição', data: '2026-12-15', tema: 'Multilateral / ONU' }
+      { id: idNota({ titulo: 'Painel na OMC & tarifas', data: '2026-12-17' }), titulo: 'Painel na OMC & tarifas', data: '2026-12-17', tema: 'Comércio / Economia' },
+      { id: idNota({ titulo: 'Cúpula do G20 - posição', data: '2026-12-15' }), titulo: 'Cúpula do G20 - posição', data: '2026-12-15', tema: 'Multilateral / ONU' }
     ]
   });
   assert.doesNotMatch(JSON.stringify(e), /Resumo/);
@@ -104,4 +104,20 @@ test('falha de leitura: fica a última edição guardada; sem nenhuma, o bloco s
     await front.renderBaraoNews();
     assert.match(caixa.innerHTML, /Segunda/);
   } finally { global.fetch = fetchReal; delete global.document; delete global.localStorage; }
+});
+
+test('a questão mostra o item sem o cabeçalho da prova nem a sobra do rodapé', () => {
+  assert.deepEqual(front.partes({ enunciado: 'Q32 Item 4 TPS 2022: Sobre a OMC, julgue. | A exceção vale para o artigo. TIPO “A”' }),
+    { questao: '32', numero: '4', contexto: 'Sobre a OMC, julgue.', item: 'A exceção vale para o artigo.' });
+  assert.deepEqual(front.partes({ enunciado: 'O Tratado vale.' }), { questao: '', numero: '', contexto: '', item: 'O Tratado vale.' });
+});
+
+test('notícia lida e botão de questões só aparecem quando a conta respondeu', () => {
+  const e = { titulo: 'Edição', data: '2026-12-21', notas: [{ id: 'n1', titulo: 'Um', data: '2026-12-15', tema: 'ONU' }, { id: 'n2', titulo: 'Dois', data: '2026-12-15', tema: '' }] };
+  assert.doesNotMatch(front.html(e), /checkbox|news-q/);
+  const h = front.html(e, { lidas: { n1: true }, notas: { n1: { ligada: true, prova: 1, ineditas: 0 }, n2: { ligada: true, prova: 0, ineditas: 4 } } });
+  assert.match(h, /1 de 2 lidas/);
+  assert.equal(h.match(/ checked/g).length, 1);
+  assert.match(h, /1 questão de prova/);
+  assert.match(h, /4 questões inéditas/);
 });

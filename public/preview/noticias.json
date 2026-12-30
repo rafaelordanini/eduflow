@@ -1,0 +1,886 @@
+{
+ "edicao": {
+  "titulo": "Brasil na ofensiva comercial",
+  "data": "2026-12-21",
+  "link": "https://baraonews.api.br/edicoes/2026-12-21.html",
+  "notas": [
+   {
+    "id": "2026-12-17-e96230519d",
+    "titulo": "Estabelecimento de painel na Organização Mundial do Comércio sobre tarifas impostas pelos Estados Unidos",
+    "data": "2026-12-17",
+    "tema": "Comércio / Economia"
+   },
+   {
+    "id": "2026-12-15-fae878e6e8",
+    "titulo": "Cúpula do G20 - posição brasileira",
+    "data": "2026-12-15",
+    "tema": "Multilateral / ONU"
+   },
+   {
+    "id": "2026-12-20-cd22c63623",
+    "titulo": "Inundações no Paraguai",
+    "data": "2026-12-20",
+    "tema": "América do Sul"
+   },
+   {
+    "id": "2026-12-19-249fc6e780",
+    "titulo": "Deslizamento de terra no Peru",
+    "data": "2026-12-19",
+    "tema": "América do Sul"
+   },
+   {
+    "id": "2026-12-17-2346785b4e",
+    "titulo": "Ataques à Força das Nações Unidas de Observação da Separação (UNDOF)",
+    "data": "2026-12-17",
+    "tema": "Oriente Médio"
+   },
+   {
+    "id": "2026-12-16-ae1ed1322d",
+    "titulo": "Negociação de medidas de fortalecimento da Convenção para a Proibição das Armas Biológicas e Toxínicas (CPAB)",
+    "data": "2026-12-16",
+    "tema": "Multilateral / ONU"
+   },
+   {
+    "id": "2026-12-15-1dc3d26cc2",
+    "titulo": "Declaração conjunta sobre o Lançamento das Negociações para um Acordo Comercial entre Brasil e Canadá",
+    "data": "2026-12-15",
+    "tema": "Comércio / Economia"
+   },
+   {
+    "id": "2026-12-15-3bbb35f758",
+    "titulo": "Declaração Conjunta dos Líderes do Brasil, Canadá e México",
+    "data": "2026-12-15",
+    "tema": "Comércio / Economia"
+   },
+   {
+    "id": "2026-12-15-cb58dba1ab",
+    "titulo": "Abertura de mercado agropecuário para o Brasil no Equador, Filipinas e Marrocos - Nota Conjunta MRE/MAPA",
+    "data": "2026-12-15",
+    "tema": "Comércio / Economia"
+   },
+   {
+    "id": "2026-12-14-e22bfddc48",
+    "titulo": "Falecimento do ex-Primeiro-Ministro do Canadá, Paul Martin",
+    "data": "2026-12-14",
+    "tema": "América do Norte / EUA"
+   },
+   {
+    "id": "2026-12-14-6769401d2d",
+    "titulo": "Terremoto na China",
+    "data": "2026-12-14",
+    "tema": "Ásia / Oceania"
+   }
+  ]
+ },
+ "notas": {
+  "2026-12-17-e96230519d": {
+   "ligada": true,
+   "assunto": "Solução de controvérsias na OMC e tarifas dos EUA",
+   "prova": 12,
+   "ineditas": 0
+  },
+  "2026-12-15-fae878e6e8": {
+   "ligada": true,
+   "assunto": "O G20 e a atuação do Brasil no grupo",
+   "prova": 11,
+   "ineditas": 0
+  },
+  "2026-12-20-cd22c63623": {
+   "ligada": true,
+   "assunto": "El Niño e o regime da Bacia do Prata",
+   "prova": 0,
+   "ineditas": 4
+  },
+  "2026-12-19-249fc6e780": {
+   "ligada": true,
+   "assunto": "Movimentos de massa nos Andes e redução do risco de desastres",
+   "prova": 0,
+   "ineditas": 4
+  },
+  "2026-12-17-2346785b4e": {
+   "ligada": true,
+   "assunto": "Operações de paz da ONU",
+   "prova": 12,
+   "ineditas": 0
+  },
+  "2026-12-16-ae1ed1322d": {
+   "ligada": true,
+   "assunto": "Convenção sobre Armas Biológicas (CPAB)",
+   "prova": 0,
+   "ineditas": 4
+  },
+  "2026-12-15-1dc3d26cc2": {
+   "ligada": true,
+   "assunto": "Acordos comerciais do Brasil e do MERCOSUL",
+   "prova": 8,
+   "ineditas": 0
+  },
+  "2026-12-15-3bbb35f758": {
+   "ligada": true,
+   "assunto": "Relações com o México, reforma da OMC e crime transnacional",
+   "prova": 5,
+   "ineditas": 0
+  },
+  "2026-12-15-cb58dba1ab": {
+   "ligada": true,
+   "assunto": "Agronegócio brasileiro e acesso a mercados",
+   "prova": 8,
+   "ineditas": 0
+  },
+  "2026-12-14-e22bfddc48": {
+   "ligada": true,
+   "assunto": "Origem e papel do G20 financeiro",
+   "prova": 6,
+   "ineditas": 0
+  },
+  "2026-12-14-6769401d2d": {
+   "ligada": true,
+   "assunto": "Tectônica da Ásia Central e redução do risco de desastres",
+   "prova": 0,
+   "ineditas": 4
+  }
+ },
+ "ids": {
+  "2026-12-17-e96230519d": [
+   15293,
+   15294,
+   15295,
+   15868,
+   12712,
+   12711,
+   12710,
+   14299,
+   6315,
+   15526,
+   6289,
+   14857
+  ],
+  "2026-12-15-fae878e6e8": [
+   16381,
+   16380,
+   16379,
+   16382,
+   16103,
+   13712,
+   13120,
+   13401,
+   13714,
+   16087,
+   13400
+  ],
+  "2026-12-20-cd22c63623": [
+   16690,
+   16691,
+   16692,
+   16693
+  ],
+  "2026-12-19-249fc6e780": [
+   16694,
+   16695,
+   16696,
+   16697
+  ],
+  "2026-12-17-2346785b4e": [
+   13100,
+   13099,
+   13098,
+   15508,
+   15510,
+   15509,
+   15511,
+   15221,
+   12460,
+   12462,
+   12463,
+   14701
+  ],
+  "2026-12-16-ae1ed1322d": [
+   16686,
+   16687,
+   16688,
+   16689
+  ],
+  "2026-12-15-1dc3d26cc2": [
+   6317,
+   15533,
+   15207,
+   6290,
+   6291,
+   15535,
+   14321,
+   13396
+  ],
+  "2026-12-15-3bbb35f758": [
+   16090,
+   15524,
+   6315,
+   13081,
+   14132
+  ],
+  "2026-12-15-cb58dba1ab": [
+   16402,
+   15370,
+   15558,
+   16399,
+   16401,
+   15257,
+   15260,
+   15525
+  ],
+  "2026-12-14-e22bfddc48": [
+   13120,
+   16103,
+   13712,
+   13401,
+   13400,
+   16087
+  ],
+  "2026-12-14-6769401d2d": [
+   16698,
+   16699,
+   16700,
+   16701
+  ]
+ },
+ "questoes": {
+  "6289": {
+   "year": 2026,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "enunciado": "Q161 Item 1 TPS 2026: Considerando a relevância da política externa dos EUA para o sistema internacional contemporâneo, julgue os próximos itens. | Os acordos realizados pelos EUA com diferentes parceiros após a imposição das chamadas tarifas recíprocas, desde 2025, foram avaliados como formas de reforçar, no comércio e nos investimentos, o princípio da nação mais favorecida, defendido pelo Brasil ao longo de sua história diplomática.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "6290": {
+   "year": 2026,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q163 Item 1 TPS 2026: A política externa da União Europeia (UE) e as relações desse bloco com o Brasil são importantes para a diplomacia brasileira, como mostra a recente negociação e assinatura do Acordo MERCOSUL-UE. Considerando os diversos aspectos desse assunto, julgue os itens subsequentes. | O desmembramento do acordo entre MERCOSUL e UE permitiu a tramitação, nos parlamentos desses blocos e de seus Estados-membros, do chamado Acordo Provisório de Comércio, o qual enfrenta oposição, que coloca em risco sua aprovação, nas casas legislativas de países de ambos os blocos.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "6291": {
+   "year": 2026,
+   "subject": "Economia",
+   "topic": "Economia internacional",
+   "enunciado": "Q164 Item 1 TPS 2026: A política externa da União Europeia (UE) e as relações desse bloco com o Brasil são importantes para a diplomacia brasileira, como mostra a recente negociação e assinatura do Acordo MERCOSUL-UE. Considerando os diversos aspectos desse assunto, julgue os itens subsequentes. | O Acordo Provisório de Comércio entre MERCOSUL e UE prevê o livre comércio em bens industriais e agrícolas, o que possibilitará ganhos expressivos para o bloco sul-americano, que tenderá a diversificar a sua pauta exportadora em direção a produtos de maior valor agregado e tecnologia.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "6315": {
+   "year": 2026,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Q188 Item 1 TPS 2026: A respeito do contexto atual do comércio internacional, julgue os itens a seguir. | A Organização Mundial do Comércio (OMC), apesar do enfraquecimento de seu papel normativo, permanece como relevante instância de solução de controvérsias, como demonstram as recentes decisões emanadas de seu Órgão de Apelação.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "6317": {
+   "year": 2026,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q190 Item 1 TPS 2026: A respeito do contexto atual do comércio internacional, julgue os itens a seguir. | Desde 2023, o MERCOSUL concluiu três importantes acordos de livre comércio: com Singapura, com a Associação Europeia de Livre Comércio (EFTA) e, após mais de 25 anos de negociações, com a União Europeia, os três focados em questões tarifárias, sem disposições específicas sobre investimentos ou meio ambiente.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "12460": {
+   "year": 2007,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q59 Item 1 TPS 2007: No período pós-Guerra Fria, observa-se crescente ativismo da ONU no tocante às operações de paz. Com relação à participação do Brasil nessas operações, assinale a opção correta. | Com o fim da Guerra Fria, a participação brasileira nas missões de paz da ONU intensificou-se em relação às décadas anteriores e tornou-se mais diversificada quanto às formas de colaboração prestada e às responsabilidades assumidas.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "12462": {
+   "year": 2007,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q59 Item 3 TPS 2007: No período pós-Guerra Fria, observa-se crescente ativismo da ONU no tocante às operações de paz. Com relação à participação do Brasil nessas operações, assinale a opção correta. | O exercício do comando político e militar da Missão das Nações Unidas para Estabilização do Haiti (MINUSTAH) consolida a liderança e a intensa participação brasileira em missões de paz.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "12463": {
+   "year": 2007,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q59 Item 4 TPS 2007: No período pós-Guerra Fria, observa-se crescente ativismo da ONU no tocante às operações de paz. Com relação à participação do Brasil nessas operações, assinale a opção correta. | Com o fim da Guerra Fria, as missões de paz perderam sua conotação ideológica, o que permitiu ao Brasil delas participar, pela primeira vez, com o envio de observadores militares e policiais civis ao Timor Leste.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "12710": {
+   "year": 2008,
+   "subject": "Direito Internacional",
+   "topic": "Solução de controvérsias internacionais",
+   "enunciado": "Q55 Item 1 TPS 2008: O Brasil é um dos mais freqüentes usuários do sistema de solução de controvérsias da Organização Mundial do Comércio (OMC), a qual foi dinamizada e fortalecida com a adesão recente de importantes países. Com relação à OMC, julgue (C ou E) os itens subseqüentes. | O sistema de solução de controvérsias da OMC corresponde à forma arbitral de composição de conflitos e, como tal, não é passível de pedido recursal.",
+   "gabarito": "b",
+   "explicacao": "Errado. O sistema da OMC não é simples arbitragem e admite recurso: o relatório do painel pode ser levado ao Órgão de Apelação, em matéria de direito (Entendimento sobre Solução de Controvérsias, art. 17). Atenção ao presente: desde dezembro de 2019 o Órgão de Apelação está sem membros suficientes para julgar.",
+   "inedita": false
+  },
+  "12711": {
+   "year": 2008,
+   "subject": "Direito Internacional",
+   "topic": "Solução de controvérsias internacionais",
+   "enunciado": "Q55 Item 2 TPS 2008: O Brasil é um dos mais freqüentes usuários do sistema de solução de controvérsias da Organização Mundial do Comércio (OMC), a qual foi dinamizada e fortalecida com a adesão recente de importantes países. Com relação à OMC, julgue (C ou E) os itens subseqüentes. | As decisões contidas nos relatórios dos panels só se aplicam mediante a manifestação favorável de todos os membros da organização, levando-se em consideração a regra basilar do direito internacional público, que é o consenso.",
+   "gabarito": "b",
+   "explicacao": "Errado. Vale o contrário: o consenso negativo, ou invertido. O relatório do painel é adotado pelo Órgão de Solução de Controvérsias, a menos que todos os membros decidam por consenso não adotá-lo ou que haja apelação (Entendimento sobre Solução de Controvérsias, art. 16.4). No GATT de 1947 é que o consenso positivo permitia bloquear a decisão.",
+   "inedita": false
+  },
+  "12712": {
+   "year": 2008,
+   "subject": "Direito Internacional",
+   "topic": "Solução de controvérsias internacionais",
+   "enunciado": "Q55 Item 3 TPS 2008: O Brasil é um dos mais freqüentes usuários do sistema de solução de controvérsias da Organização Mundial do Comércio (OMC), a qual foi dinamizada e fortalecida com a adesão recente de importantes países. Com relação à OMC, julgue (C ou E) os itens subseqüentes. | As conclusões dos relatórios finais dos panels conformam decisões estritamente jurídicas e independem de qualquer convalidação política.",
+   "gabarito": "b",
+   "explicacao": "Errado. O relatório do painel não vale por si só. Ele precisa ser adotado pelo Órgão de Solução de Controvérsias, instância política formada por todos os membros da OMC, ainda que a adoção seja quase automática por causa do consenso negativo (Entendimento sobre Solução de Controvérsias, art. 16.4).",
+   "inedita": false
+  },
+  "13081": {
+   "year": 2009,
+   "subject": "Direito Internacional",
+   "topic": "Fontes do Direito Internacional",
+   "enunciado": "Q25 Item 3 TPS 2009: Conhecida do judiciário brasileiro desde o Império, a cooperação jurídica internacional tem adquirido importância crescente nos últimos anos, ao permitir a tutela jurisdicional, mesmo quando elementos indispensáveis ao processo se encontrem em jurisdição estrangeira. À luz da prática brasileira de cooperação jurídica internacional, julgue (C ou E) os itens a seguir. | ( ) A Convenção de Palermo, ratificada pelo Brasil, tem como objetivo promover a cooperação jurídica e policial no combate e na prevenção do crime organizado transnacional.",
+   "gabarito": "a",
+   "explicacao": "Certo. A Convenção das Nações Unidas contra o Crime Organizado Transnacional, assinada em Palermo em 2000, tem por objetivo promover a cooperação para prevenir e combater com mais eficácia esse tipo de crime (art. 1º). O Brasil a promulgou pelo Decreto 5.015/2004.",
+   "inedita": false
+  },
+  "13098": {
+   "year": 2009,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q29 Item 2 TPS 2009: A Organização das Nações Unidas (ONU) celebrou em 2008 os 60 anos de suas operações de manutenção de paz, que tiveram início em 1948, com o envio de observadores militares para a Palestina. Visto que a expressão manutenção da paz não é encontrada na Carta das Nações Unidas, Dag Hammarskjöld, o segundo Secretário-Geral da ONU, sugeriu que essas operações pertenceriam ao “Capítulo Seis e Meio” da Carta. Com relação à ONU, a seus órgãos e operações de paz, assinale a opção correta. | Devido à ausência de previsão expressa no texto da Carta da ONU, o Brasil tem por princípio não participar de operações de paz da ONU ou de só fazê-lo com autorização do Congresso Nacional.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "13099": {
+   "year": 2009,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Q29 Item 3 TPS 2009: A Organização das Nações Unidas (ONU) celebrou em 2008 os 60 anos de suas operações de manutenção de paz, que tiveram início em 1948, com o envio de observadores militares para a Palestina. Visto que a expressão manutenção da paz não é encontrada na Carta das Nações Unidas, Dag Hammarskjöld, o segundo Secretário-Geral da ONU, sugeriu que essas operações pertenceriam ao “Capítulo Seis e Meio” da Carta. Com relação à ONU, a seus órgãos e operações de paz, assinale a opção correta. | As operações de manutenção de paz, desde sua origem até os dias de hoje, podem ser empregadas apenas em situações de conflito entre Estados, não sendo autorizada sua adoção, pelo Conselho de Segurança, para situações de conflitos internos ou guerras civis, o que seria considerado ação intervencionista.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "13100": {
+   "year": 2009,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Q29 Item 4 TPS 2009: A Organização das Nações Unidas (ONU) celebrou em 2008 os 60 anos de suas operações de manutenção de paz, que tiveram início em 1948, com o envio de observadores militares para a Palestina. Visto que a expressão manutenção da paz não é encontrada na Carta das Nações Unidas, Dag Hammarskjöld, o segundo Secretário-Geral da ONU, sugeriu que essas operações pertenceriam ao “Capítulo Seis e Meio” da Carta. Com relação à ONU, a seus órgãos e operações de paz, assinale a opção correta. | Consenso das partes, imparcialidade e proibição do uso da força — a não ser em legítima defesa e em defesa do mandato — são os três princípios básicos das operações de manutenção de paz da ONU.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "13120": {
+   "year": 2009,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Q34 Item 3 TPS 2009: Reformas nas instituições políticas e econômicas internacionais têm sido objeto de debate bem como têm aumentado as articulações entre diversos grupos de países. Com relação a esse assunto, assinale a opção correta. | O G-20 financeiro, que reúne as maiores economias industrializadas e emergentes do mundo, totalizando cerca de 85% do PIB mundial, foi criado em 2008 para discutir a crise econômica global.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "13396": {
+   "year": 2010,
+   "subject": "Economia",
+   "topic": "Economia internacional",
+   "enunciado": "Q26 Item 3 TPS 2010: Os atuais acordos da Organização Mundial do Comércio (OMC), resultantes da Rodada Uruguai de Negociações Multilaterais de Comércio (1986-1994), estabelecem regras para os mais diversos aspectos do comércio internacional, expandindo, claramente, o escopo temático da “época GATT”. Acerca do arcabouço normativo criado e de seus possíveis impactos, assinale a opção correta. | As uniões aduaneiras ou áreas de livre comércio, por permitirem que concessões ou vantagens sejam estendidas apenas aos membros dessas áreas regionais, conflitam com a regra de tratamento de nação mais favorecida e, por isso, não encontram amparo no arcabouço jurídico do GATT/OMC.",
+   "gabarito": "b",
+   "explicacao": "Errado. Esses acordos são exceção expressa à cláusula da nação mais favorecida, prevista no art. XXIV do GATT, desde que liberalizem substancialmente todo o comércio entre os membros e não aumentem barreiras a terceiros.",
+   "inedita": false
+  },
+  "13400": {
+   "year": 2010,
+   "subject": "Economia",
+   "topic": "Economia internacional",
+   "enunciado": "Q27 Item 2 TPS 2010: Acerca da atual crise econômica internacional, julgue C ou E. | Diante da crise, as instituições de Bretton Woods não conseguiram propor soluções concretas por ocasião da reunião de Cúpula do G 20 realizada em Londres em 2009.",
+   "gabarito": "a",
+   "explicacao": "Certo. Em Londres, em abril de 2009, a iniciativa veio dos governos do G20, que decidiram ampliar os recursos do FMI e dos bancos de desenvolvimento. O FMI e o Banco Mundial apareceram ali como instituições a reforçar e reformar, não como autores da resposta.",
+   "inedita": false
+  },
+  "13401": {
+   "year": 2010,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q27 Item 3 TPS 2010: Acerca da atual crise econômica internacional, julgue C ou E. | Como membro do G-20, o Brasil insistiu na necessidade de se prover a economia mundial com créditos para o desenvolvimento, incrementar a regulação financeira, desenvolver políticas anticíclicas e combater os paraísos fiscais.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "13712": {
+   "year": 2011,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q21 Item 2 TPS 2011: Julgue ( C ou E ) os itens subsequentes, relativos ao papel e à importância das coalizões internacionais no marco da política externa brasileira. | O interesse do Brasil na consolidação do G-20 como principal foro internacional para o diálogo político sobre coordenação econômica, em substituição ao G-8, está embasado na maior representatividade e na crescente importância que o G-20 vem assumindo em questões relacionadas à cooperação econômico-financeira e à estabilidade econômica global.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "13714": {
+   "year": 2011,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q21 Item 4 TPS 2011: Julgue ( C ou E ) os itens subsequentes, relativos ao papel e à importância das coalizões internacionais no marco da política externa brasileira. | De acordo com avaliação do governo brasileiro, o G-20 e o BRIC (foro Brasil-Rússia-Índia-China) não estão funcionalmente articulados, pois respondem a objetivos diferenciados, estando o primeiro precipuamente voltado para a redefinição dos mecanismos de governança global no plano econômico, e o segundo, para a abordagem de temas da política e da segurança internacional, como, por exemplo, o da mudança climática e o da QUESTÃO nuclear.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "14132": {
+   "year": 2013,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q18 Item 4 TPS 2013: Em relação ao tema segurança na política exterior do Brasil, assinale a opção correta. | No âmbito da Convenção das Nações Unidas contra o Crime Organizado Transnacional, o Brasil defende a substituição do princípio da responsabilidade compartilhada, que engloba os países produtores, de trânsito e consumidores do narcotráfico pelo princípio da responsabilidade precípua dos países consumidores.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "14299": {
+   "year": 2013,
+   "subject": "Direito Internacional",
+   "topic": "Solução de controvérsias internacionais",
+   "enunciado": "Q58 Item 5 TPS 2013: Acerca de atuação de tribunais internacionais e de suas instâncias destinadas à solução de controversias, assinale a opção correta. | As decisões formuladas no sistema de solução de controvérsias da Organização Mundial do Comércio sujeitam-se ao duplo grau de julgamento, sendo prevista uma segunda instância revisora.",
+   "gabarito": "a",
+   "explicacao": "Certo. O relatório do painel pode ser objeto de recurso ao Órgão de Apelação, limitado às questões de direito (Entendimento sobre Solução de Controvérsias, art. 17). A regra continua escrita, mas desde dezembro de 2019 o Órgão de Apelação não tem membros suficientes para julgar.",
+   "inedita": false
+  },
+  "14321": {
+   "year": 2013,
+   "subject": "Economia",
+   "topic": "Economia internacional",
+   "enunciado": "Q63 Item 4 TPS 2013: Acerca das teorias de comércio internacional e do sistema multilateral de comércio, julgue ( C ou E ) os itens a seguir. | Acordos comerciais regionais são incompatíveis com as normas multilaterais, a menos que a liberalização neles prevista abranja a totalidade do universo tarifário.",
+   "gabarito": "b",
+   "explicacao": "Errado. O art. XXIV do GATT admite uniões aduaneiras e áreas de livre comércio que liberalizem substancialmente todo o comércio entre os membros. Não exige a totalidade das tarifas. Entre países em desenvolvimento, a Cláusula de Habilitação é ainda mais flexível.",
+   "inedita": false
+  },
+  "14701": {
+   "year": 2015,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "enunciado": "Q25 Item 2 TPS 2015: É difícil aquilatar a importância relativa do conflito árabe com o Estado de Israel e, dentro dele, a QUESTÃO Palestina na crise atual do Oriente Médio. Boa parte dos processos internos e inclusive dos conflitos externos no mundo muçulmano independe da existência desse conflito. Por outro lado, seu papel no discurso de legitimação — tanto interno como externo — dos diferentes governos, grupos políticos e correntes ideológicas, como a Irmandade Muçulmana, a Al-Qaeda e o ISIS, não pode ser ignorado. Bernardo Sorj. Decifrando a crise no Oriente Médio . In : Revista Política Externa . São Paulo: KPM Editora, vol. 23, mar./2015 (com adaptações). Tendo o texto acima como referência inicial, julgue ( C ou E ) os seguintes itens, relativos à situação política no Oriente Médio e no mundo islâmico em geral. | A Guerra Civil na Síria é particularmente complexa: tanto a Arábia Saudita como a Turquia e a Irmandade Muçulmana (inclusive o Hamas) opõem-se ao governo de Bashar al-Assad, mas cada um deles apoia grupos diferentes de rebeldes, enquanto o governo de Damasco é apoiado pelo Irã, pela Rússia e pelo Hizbollah, que, por sua vez, é um aliado do Hamas no conflito com Israel.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "14857": {
+   "year": 2015,
+   "subject": "Direito Internacional",
+   "topic": "Fontes do Direito Internacional",
+   "enunciado": "Q65 Item 4 TPS 2015: A par de constantes mudanças verificadas na sociedade internacional, com o surgimento de novos atores e de renovadas demandas, também o direito das gentes se atualiza em terminologias e em conceitos, de modo a abranger novas fronteiras, como o comércio, o meio ambiente e os direitos humanos. No que concerne a esse fenômeno, julgue ( C ou E ) os itens a seguir. | O princípio da não discriminação, adotado como base do direito do comércio internacional, possui duas vertentes que não comportam exceções: a cláusula da nação mais favorecida e a regra do tratamento nacional.",
+   "gabarito": "b",
+   "explicacao": "Errado. As duas vertentes existem, mas admitem exceções. A nação mais favorecida cede diante de uniões aduaneiras e zonas de livre comércio (GATT, art. XXIV) e do tratamento preferencial a países em desenvolvimento. O tratamento nacional não se aplica, por exemplo, a compras governamentais (GATT, art. III, §8º). Há ainda as exceções gerais do art. XX.",
+   "inedita": false
+  },
+  "15207": {
+   "year": 2019,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q11 Item 1 TPS 2019: O Brasil possui uma extensa agenda internacional e construiu uma sólida inserção internacional que lhe facilita o relacionamento diplomático com quase todos os países do mundo. Acerca da participação brasileira na agenda internacional, julgue (C ou E) os itens a seguir. | O Acordo de Associação entre o Mercado Comum do Sul (MERCOSUL) e a União Europeia inclui três pilares: diálogo político, cooperação e livre comércio. O acordo comercial é composto por capítulos e anexos relativos a um conjunto de temas, entre os quais figuram: facilitação de comércio e cooperação aduaneira; integração regional; subsídios; e pequenas e médias empresas.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15221": {
+   "year": 2019,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q14 Item 3 TPS 2019: A respeito das relações entre o Brasil e a África, julgue (C ou E) os itens a seguir. | Após o encerramento da Missão das Nações Unidas para a Estabilização do Haiti (Minustah), o maior contingente de tropas brasileiras empregadas em missões de paz está na África, particularmente em três países: República Centro-Africana, República Democrática do Congo e Sudão.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15257": {
+   "year": 2019,
+   "subject": "Geografia",
+   "topic": "Geografia econômica e globalização",
+   "enunciado": "Q24 Item 1 TPS 2019: O agronegócio no Brasil é bastante dependente da comercialização de commodities em mercados internacionais. A respeito da balança comercial de produtos agropecuários entre Brasil e China, julgue (C ou E) os itens a seguir. | A guerra comercial envolvendo China e Estados Unidos causou repercussões diretas no comércio bilateral de produtos agropecuários do Brasil com o país asiático. O efeito mais visível foi o aumento substancial da comercialização de grãos (soja) a partir de 2018.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15260": {
+   "year": 2019,
+   "subject": "Geografia",
+   "topic": "Geografia econômica e globalização",
+   "enunciado": "Q24 Item 4 TPS 2019: O agronegócio no Brasil é bastante dependente da comercialização de commodities em mercados internacionais. A respeito da balança comercial de produtos agropecuários entre Brasil e China, julgue (C ou E) os itens a seguir. | O escândalo da Carne Fraca não foi suficiente para abalar a liderança e o protagonismo do setor na balança comercial de produtos agropecuários entre Brasil e China. Uma explicação direta do sucesso da exportação de carnes para o país asiático é o aumento contínuo da demanda por proteína animal, bem como o avanço recente do número de casos da peste suína em 2019.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15293": {
+   "year": 2019,
+   "subject": "Direito Internacional",
+   "topic": "Solução de controvérsias internacionais",
+   "enunciado": "Q33 Item 1 TPS 2019: O Sistema de Solução de Controvérsias da Organização Mundial do Comércio (OMC) encontra-se em uma crise sem precedentes. Em razão da não nomeação de novos membros para o Órgão de Apelação desde 2017, esse órgão contará com apenas um integrante ao final de 2019 e não terá como julgar novas apelações trazidas pelos membros da organização. A respeito da solução de controvérsias no âmbito da OMC, julgue (C ou E) os itens a seguir. | Os membros da OMC só podem solucionar as respectivas controvérsias comerciais por meio da adjudicação de disputas por painéis e pelo Órgão de Apelação.",
+   "gabarito": "b",
+   "explicacao": "Errado. Há outros meios. O Entendimento sobre Solução de Controvérsias começa pelas consultas (art. 4º) e prevê bons ofícios, conciliação e mediação (art. 5º), além da arbitragem (art. 25). O próprio texto dá preferência a uma solução mutuamente aceita pelas partes.",
+   "inedita": false
+  },
+  "15294": {
+   "year": 2019,
+   "subject": "Direito Internacional",
+   "topic": "Solução de controvérsias internacionais",
+   "enunciado": "Q33 Item 2 TPS 2019: O Sistema de Solução de Controvérsias da Organização Mundial do Comércio (OMC) encontra-se em uma crise sem precedentes. Em razão da não nomeação de novos membros para o Órgão de Apelação desde 2017, esse órgão contará com apenas um integrante ao final de 2019 e não terá como julgar novas apelações trazidas pelos membros da organização. A respeito da solução de controvérsias no âmbito da OMC, julgue (C ou E) os itens a seguir. | O multilateralismo é uma característica do sistema de solução de controvérsias e está presente, por exemplo, no monitoramento da implementação das decisões do Órgão de Solução de Controvérsias.",
+   "gabarito": "a",
+   "explicacao": "Certo. O Órgão de Solução de Controvérsias reúne todos os membros da OMC e supervisiona a aplicação das recomendações adotadas. Qualquer membro pode levantar ali a questão da implementação (Entendimento sobre Solução de Controvérsias, art. 21.6), não só as partes da disputa.",
+   "inedita": false
+  },
+  "15295": {
+   "year": 2019,
+   "subject": "Direito Internacional",
+   "topic": "Solução de controvérsias internacionais",
+   "enunciado": "Q33 Item 4 TPS 2019: O Sistema de Solução de Controvérsias da Organização Mundial do Comércio (OMC) encontra-se em uma crise sem precedentes. Em razão da não nomeação de novos membros para o Órgão de Apelação desde 2017, esse órgão contará com apenas um integrante ao final de 2019 e não terá como julgar novas apelações trazidas pelos membros da organização. A respeito da solução de controvérsias no âmbito da OMC, julgue (C ou E) os itens a seguir. | Atores não governamentais não participam da solução de controvérsias na OMC, pois não podem ser parte nas disputas.",
+   "gabarito": "b",
+   "explicacao": "Errado. De fato só membros da OMC são partes, mas atores privados participam de outras formas. ONGs e associações podem enviar manifestações como amicus curiae, admitidas desde o caso Camarões (Estados Unidos, 1998), e empresas costumam provocar e apoiar tecnicamente seus governos.",
+   "inedita": false
+  },
+  "15370": {
+   "year": 2019,
+   "subject": "Geografia",
+   "topic": "Geografia econômica e globalização",
+   "enunciado": "Q53 Item 1 TPS 2019: No que tange aos impactos tecnológicos e digitais nas transformações políticas e sociais do Brasil no século 21, julgue (C ou E) os itens a seguir. | O uso intensivo de tecnologia contribui decisivamente para que o agronegócio brasileiro tenha assumido posição de ponta no competitivo mercado global de alimentos, sendo responsável por parcela considerável da pauta de exportações do País.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15508": {
+   "year": 2020,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "enunciado": "Q15 Item 1 TPS 2020: As missões de paz representam uma das principais linhas de atuação diplomática do Brasil no campo da paz e da segurança internacional. Acerca da participação brasileira nessas missões, julgue (C ou E) os itens a seguir. | Mesmo com o término da Missão das Nações Unidas de Estabilização no Haiti (MINUSTAH) em 2017, o Brasil continua contribuindo com as missões de paz que estão em andamento, principalmente no Oriente Médio e na África Subsaariana.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15509": {
+   "year": 2020,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "enunciado": "Q15 Item 2 TPS 2020: As missões de paz representam uma das principais linhas de atuação diplomática do Brasil no campo da paz e da segurança internacional. Acerca da participação brasileira nessas missões, julgue (C ou E) os itens a seguir. | Depois da Força Interina das Nações Unidas no Líbano (UNIFIL), a Missão das Nações Unidas na República Democrática do Congo (MONUSCO) e a Missão das Nações Unidas no Sudão do Sul (UNMISS) são as duas missões de paz que atualmente contam com maior participação de funcionários brasileiros.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15510": {
+   "year": 2020,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "enunciado": "Q15 Item 3 TPS 2020: As missões de paz representam uma das principais linhas de atuação diplomática do Brasil no campo da paz e da segurança internacional. Acerca da participação brasileira nessas missões, julgue (C ou E) os itens a seguir. | O Brasil participa da Missão Multidimensional Integrada das Nações Unidas para a Estabilização da República Centro-Africana (MINUSCA), ainda que a Resolução n o 2.149/2014 do Conselho de Segurança das Nações Unidas tenha estabelecido que a atuação deveria ocorrer sob a égide do Capítulo VII da Carta das Nações Unidas.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15511": {
+   "year": 2020,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "enunciado": "Q15 Item 4 TPS 2020: As missões de paz representam uma das principais linhas de atuação diplomática do Brasil no campo da paz e da segurança internacional. Acerca da participação brasileira nessas missões, julgue (C ou E) os itens a seguir. | Não obstante o mandato da Missão Multidimensional Integrada das Nações Unidas para a Estabilização do Mali (MINUSMA) autorize a França a usar a força contra organizações terroristas, como a Al-Qaeda no Magrebe Islâmico, o Brasil atualmente participa dessa missão, e o governo brasileiro chegou a cogitar o envio do contingente militar que estava no Haiti para o Mali.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15524": {
+   "year": 2020,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q19 Item 1 TPS 2020: Em 2020, a Organização Mundial de Comércio (OMC) completou 25 anos de existência. Criada pelo Acordo de Marraqueche, a partir da bem-sucedida conclusão da Rodada Uruguai do antigo GATT (General Agreement on Tariffs and Trade), a OMC atua no monitoramento das práticas comerciais de seus Estados-membros, como foro permanente de negociações comerciais e como instância para a solução de controvérsias. Mais de duas décadas desde a sua criação, a OMC enfrenta críticas por não ter sido capaz de propiciar desfecho favorável para negociações comerciais de grande envergadura, como a Rodada Doha, lançada em 2001. Ademais, seu Órgão de Solução de Controvérsias (OSC) passa por crise e tem apresentado seu funcionamento prejudicado pela falta de consenso para a aprovação de novos juízes para o seu órgão de apelação. De acordo com a OMC e com a atuação do Brasil na organização, julgue (C ou E) os itens a seguir. | O Brasil tem-se mostrado reticente a negociações que visem à reforma e à atualização das regras da OMC, com a introdução de novos temas, não cobertos pelo mandato negociador da Rodada Doha. Ademais, opõe-se ao lançamento de iniciativas plurilaterais no âmbito da OMC, por considerar que tais acordos enfraquecem o caráter multilateral da organização. Nos últimos anos, tem-se notabilizado, ainda, como defensor da retomada integral do mandato negociador da Rodada Doha, que colocava a agricultura no centro das negociações.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15525": {
+   "year": 2020,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q19 Item 2 TPS 2020: Em 2020, a Organização Mundial de Comércio (OMC) completou 25 anos de existência. Criada pelo Acordo de Marraqueche, a partir da bem-sucedida conclusão da Rodada Uruguai do antigo GATT (General Agreement on Tariffs and Trade), a OMC atua no monitoramento das práticas comerciais de seus Estados-membros, como foro permanente de negociações comerciais e como instância para a solução de controvérsias. Mais de duas décadas desde a sua criação, a OMC enfrenta críticas por não ter sido capaz de propiciar desfecho favorável para negociações comerciais de grande envergadura, como a Rodada Doha, lançada em 2001. Ademais, seu Órgão de Solução de Controvérsias (OSC) passa por crise e tem apresentado seu funcionamento prejudicado pela falta de consenso para a aprovação de novos juízes para o seu órgão de apelação. De acordo com a OMC e com a atuação do Brasil na organização, julgue (C ou E) os itens a seguir. | Regras mais rígidas para limitar subsídios agrícolas na modalidade de apoio interno e a proibição dos subsídios à exportação de produtos agrícolas faziam parte dos objetivos centrais do Brasil desde o início das negociações da Rodada Doha. Apesar da não conclusão da rodada em sua integralidade, alguns temas da negociação avançaram, sendo objeto de acordos específicos. Entre esses temas, figura a proibição de subsídios à exportação de produtos agrícolas, alcançado na X Conferência Ministerial da OMC, em Nairóbi, em 2015.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15526": {
+   "year": 2020,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q19 Item 3 TPS 2020: Em 2020, a Organização Mundial de Comércio (OMC) completou 25 anos de existência. Criada pelo Acordo de Marraqueche, a partir da bem-sucedida conclusão da Rodada Uruguai do antigo GATT (General Agreement on Tariffs and Trade), a OMC atua no monitoramento das práticas comerciais de seus Estados-membros, como foro permanente de negociações comerciais e como instância para a solução de controvérsias. Mais de duas décadas desde a sua criação, a OMC enfrenta críticas por não ter sido capaz de propiciar desfecho favorável para negociações comerciais de grande envergadura, como a Rodada Doha, lançada em 2001. Ademais, seu Órgão de Solução de Controvérsias (OSC) passa por crise e tem apresentado seu funcionamento prejudicado pela falta de consenso para a aprovação de novos juízes para o seu órgão de apelação. De acordo com a OMC e com a atuação do Brasil na organização, julgue (C ou E) os itens a seguir. | Em razão de o comércio exterior ter impacto relativamente pequeno para a economia brasileira, disputas comerciais no âmbito do Mecanismo de Solução de Controvérsias da OMC não constituem prioridade para a atuação do Brasil na organização. Sendo assim, o OSC em pouco contribuiu para a resolução de disputas comerciais de impacto financeiro relevante para o setor privado brasileiro.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15533": {
+   "year": 2020,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q21 Item 2 TPS 2020: O MERCOSUL é uma prioridade da política externa brasileira. Desde a sua criação, o bloco contribuiu tanto para a integração entre os países sul-americanos quanto para o estreitamento das relações políticas e econômicas com países e blocos extrarregionais. Com base nessas informações, julgue (C ou E) os itens a seguir. | Em 2019, o MERCOSUL e a Associação Europeia de Livre Comércio (EFTA) firmaram um acordo de livre comércio por meio do qual a segunda parte se comprometeu a eliminar todas as tarifas de importação dos setores industrial e pesqueiro.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15535": {
+   "year": 2020,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q21 Item 4 TPS 2020: O MERCOSUL é uma prioridade da política externa brasileira. Desde a sua criação, o bloco contribuiu tanto para a integração entre os países sul-americanos quanto para o estreitamento das relações políticas e econômicas com países e blocos extrarregionais. Com base nessas informações, julgue (C ou E) os itens a seguir. | Os países do MERCOSUL e da Aliança do Pacífico assinaram o Acordo Quadro sobre Facilitação do Comércio no lançamento do Plano de Ação de Puerto Vallarta em 2018. No âmbito desse acordo, as partes comprometeram-se a reduzir em 15% as tarifas de importação do setor agrícola no prazo de cinco anos.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15558": {
+   "year": 2020,
+   "subject": "Geografia",
+   "topic": "Geografia agrária",
+   "enunciado": "Q27 Item 3 TPS 2020: A respeito da estruturação e do funcionamento do agronegócio no Brasil e no mundo, julgue (C ou E) os itens a seguir. | O agronegócio engloba sistemas produtivos que vão desde a produção agropecuária até o seu beneficiamento, transformação e distribuição no mercado nacional e internacional e, em 2019, representou 21,4% do produto interno bruto (PIB) brasileiro. No Brasil e no mundo, esses sistemas produtivos prescindem de tecnologias voltadas ao aumento da produtividade da terra, do trabalho e do capital; exigem conhecimentos, tecnologias, investimentos e escala mínima de produção.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "15868": {
+   "year": 2022,
+   "subject": "Direito Internacional",
+   "topic": "Solução de controvérsias internacionais",
+   "enunciado": "Q32 Item 4 TPS 2022: Considerando as normas e os procedimentos acordados no âmbito da Organização Mundial do Comércio (OMC) e do Mercosul, assim como a jurisprudência dos respectivos mecanismos de solução de controvérsias, julgue (C ou E) os itens a seguir. | Conforme a jurisprudência dos mecanismos de solução de controvérsias da OMC, a exceção de segurança do art. XXI do Acordo Geral sobre Tarifas e Comércio (GATT) não é “autodeterminável”. Em consequência, a invocação dessa exceção por um estado-membro em uma disputa não retira a jurisdição dos órgãos de solução de controvérsias para avaliar se estão atendidas as condições estabelecidas por aquele artigo. TIPO",
+   "gabarito": "a",
+   "explicacao": "Certo. No caso Rússia — Medidas sobre Tráfego em Trânsito (2019), o painel da OMC entendeu que a exceção de segurança do art. XXI do GATT não é totalmente autodeterminável: o painel pode verificar se as condições objetivas do artigo estão presentes, como a existência de uma emergência nas relações internacionais, e se a invocação foi feita de boa-fé.",
+   "inedita": false
+  },
+  "16087": {
+   "year": 2023,
+   "subject": "Economia",
+   "topic": "Economia internacional",
+   "enunciado": "Q14 Item 4 TPS 2023: O sistema financeiro internacional, a despeito das profundas transformações observadas na economia global e no plano geopolítico, está ainda assentado em instituições criadas em meados do século passado. A isso somam-se as crises que assolaram as finanças globais nas décadas de 1990 e na primeira década dos anos 2000, afetando negativamente, de maneira global, a produção, o comércio internacional e o fluxo de capitais. No que concerne a essa temática, julgue (C ou E) os itens a seguir. | O G-20 é a instância oficialmente designada pelo Fórum Econômico Mundial para elaborar e submeter proposições relativas (i) ao financiamento do desenvolvimento, (ii) às vulnerabilidades associadas ao endividamento externo, (iii) ao monitoramento dos fluxos internacionais de capitais e (iv) à reforma dos bancos de desenvolvimento.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16090": {
+   "year": 2023,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "enunciado": "Q15 Item 3 TPS 2023: No plano da política regional, não obstante a prioridade conferida à América do Sul, o Brasil tem buscado adensar, política e economicamente, as relações com os demais países do continente americano e sustentar relações equilibradas, em particular com os Estados Unidos da América (EUA), valendo-se, por consequência, de canais bilaterais e de fóruns multilaterais. Na perspectiva dessa premissa, julgue (C ou E) os itens a seguir. | Apesar da importância política e econômica de ambos os países no contexto latino-americano, e mesmo no plano continental, as relações entre o Brasil e o México são condicionadas, historicamente, por diferentes opções e prioridades de política externa e de inserção internacional e regional, e por dificuldades de complementariedade econômica e comercial.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16103": {
+   "year": 2023,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Q19 Item 1 TPS 2023: A respeito do G-20, do BRICS e do IBAS, julgue (C ou E) os itens a seguir. | Depois da crise financeira de 2008, o G-20 se tornou uma das principais instâncias da governança econômica global. O grupo passou a desempenhar funções que anteriormente eram da competência exclusiva do Fundo Monetário Internacional (FMI), como o monitoramento bilateral e multilateral dos respectivos membros para evitar um novo colapso da economia mundial.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16379": {
+   "year": 2024,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Q16 Item 1 TPS 2024: Acerca do G-20 e da presidência brasileira no grupo, julgue (C ou E os itens a seguir. | Em 2024, a União Africana e o BRICS participarão das reuniões do G-20 pela primeira vez como membros plenos.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16380": {
+   "year": 2024,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Q16 Item 2 TPS 2024: Acerca do G-20 e da presidência brasileira no grupo, julgue (C ou E) os itens a seguir. | O G-20 Social é uma das iniciativas pioneiras da presidência brasileira no grupo.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16381": {
+   "year": 2024,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Q16 Item 3 TPS 2024: Acerca do G-20 e da presidência brasileira no grupo, julgue (C ou E os itens a seguir. | A presidência do Brasil no G-20. cuia cúpula se reunirá no Rio de Janeiro em novembro de 2024, defende a proposta de construção de um mundo justo e de um planeta sustentável. na qual são estabelecidas três prioridades: a inclusão social e o combate à fome; a transição energética e o desenvolvimento sustentável em três vertentes (social, econômica e ambiental); e a reforma das instituições de governança global.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16382": {
+   "year": 2024,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Q16 Item 4 TPS 2024: Acerca do G-20 e da presidência brasileira no grupo, julgue (C ou E) os itens a seguir. | A Aliança Global contra a Fome e a Pobreza, um dos principais resultados esperados da presidência brasileira no G-20, busca angariar recursos e conhecimentos para a implementação de políticas públicas e tecnologias sociais comprovadamente eficazes para a redução da fome e da pobreza no mundo, sendo um dos principais mecanismos previstos na iniciativa a criação de um fundo próprio da aliança.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16399": {
+   "year": 2024,
+   "subject": "Geografia",
+   "topic": "Geografia agrária",
+   "enunciado": "Q22 Item 1 TPS 2024: No que se refere à estruturação e ao funcionamento do agronegócio no Brasil e no mundo. julgue (C ou E) os proximos itens. | O fato de os saldos comerciais negativos relacionados às importacoes de insumos necessarios para a producao agropecuária não serem considerados no cálculo das exportações líquidas do agronegócio tem pouco impacto na avaliacão das exportacões de commodities agronecuarias",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16401": {
+   "year": 2024,
+   "subject": "Geografia",
+   "topic": "Geografia econômica e globalização",
+   "enunciado": "Q22 Item 3 TPS 2024: No que se refere à estruturação e ao funcionamento do agronegócio no Brasil e no mundo, julgue (C ou E) os próximos itens. | A expansão do agronegócio no Brasil foi impulsionada por investimentos governamentais na modernização da agricultura, assim como pela reforma da política de crédito rural nos anos 80 do século XX.",
+   "gabarito": "a",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16402": {
+   "year": 2024,
+   "subject": "Geografia",
+   "topic": "Geografia econômica e globalização",
+   "enunciado": "Q22 Item 4 TPS 2024: No que se refere à estruturação e ao funcionamento do agronegócio no Brasil e no mundo, julgue (C ou E) os próximos itens. | A consolidação do mercado internacional de produtos agropecuários tem levado os países importadores a flexibilizar as exigências fitossanitárias e de sustentabilidade dos produtos brasileiros, o que favorece o processo produtivo no Brasil.",
+   "gabarito": "b",
+   "explicacao": null,
+   "inedita": false
+  },
+  "16686": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "A Convenção para a Proibição das Armas Biológicas e Toxínicas proíbe o emprego dessas armas em conflitos armados, mas deixa a cada Estado parte a decisão de manter estoques com fins de dissuasão.",
+   "gabarito": "b",
+   "explicacao": "O artigo I proíbe desenvolver, produzir, estocar ou manter essas armas em qualquer circunstância, e o artigo II manda destruir os estoques em até nove meses. A proibição do uso já vinha do Protocolo de Genebra de 1925. Fonte: Convenção sobre Armas Biológicas, promulgada pelo Decreto nº 77.374, de 01/04/1976, arts. I, II e VIII.",
+   "inedita": true
+  },
+  "16687": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Ao proibir o desenvolvimento, a produção e a estocagem de armas biológicas, a Convenção aberta à assinatura em 1972 vai além do Protocolo de Genebra de 1925, voltado ao uso desses meios na guerra, sem limitar nem atenuar as obrigações nele assumidas.",
+   "gabarito": "a",
+   "explicacao": "O Protocolo de 1925 proíbe o uso de meios bacteriológicos de guerra. A Convenção alcança as etapas anteriores ao uso e ressalva, no artigo VIII, que nada nela limita as obrigações do Protocolo. Fonte: Convenção sobre Armas Biológicas, promulgada pelo Decreto nº 77.374, de 01/04/1976, arts. I e VIII.",
+   "inedita": true
+  },
+  "16688": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "O Estado parte que constatar a violação da Convenção para a Proibição das Armas Biológicas e Toxínicas por outra parte deve apresentar queixa à Corte Internacional de Justiça, órgão ao qual o tratado atribui a investigação do caso.",
+   "gabarito": "b",
+   "explicacao": "A queixa é apresentada ao Conselho de Segurança das Nações Unidas, com as provas disponíveis, e os Estados partes devem cooperar com a investigação que ele iniciar. Fonte: Convenção sobre Armas Biológicas, promulgada pelo Decreto nº 77.374, de 01/04/1976, art. VI.",
+   "inedita": true
+  },
+  "16689": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "A Convenção para a Proibição das Armas Biológicas e Toxínicas admite a manutenção de agentes biológicos em tipos e quantidades justificados por fins profiláticos, de proteção ou outros fins pacíficos e prevê, a par das proibições, o intercâmbio científico e tecnológico entre as partes.",
+   "gabarito": "a",
+   "explicacao": "A ressalva dos fins pacíficos está no próprio artigo I, e o artigo X trata da cooperação e do intercâmbio para esses fins. Fonte: Convenção sobre Armas Biológicas, promulgada pelo Decreto nº 77.374, de 01/04/1976, arts. I e X.",
+   "inedita": true
+  },
+  "16690": {
+   "year": null,
+   "subject": "Geografia",
+   "topic": "Meio ambiente e biomas",
+   "enunciado": "Caracterizado pelo aquecimento anormal e persistente das águas superficiais do Pacífico equatorial, associado ao enfraquecimento dos ventos alísios, o El Niño tende a elevar as chuvas no Sul do Brasil e a aumentar o risco de seca na faixa norte das regiões Norte e Nordeste.",
+   "gabarito": "a",
+   "explicacao": "É o padrão do fenômeno: com os alísios mais fracos, a água quente permanece na superfície do Pacífico, as frentes frias ficam retidas mais tempo no Sul e o ar seco desce sobre o norte da América do Sul. Fonte: Instituto Nacional de Meteorologia (INMET).",
+   "inedita": true
+  },
+  "16691": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "O Tratado da Bacia do Prata foi firmado, em 1969, por Argentina, Brasil, Paraguai e Uruguai, e a Bolívia, embora integre a bacia, ficou fora do instrumento.",
+   "gabarito": "b",
+   "explicacao": "A Bolívia é um dos cinco signatários originais, ao lado de Argentina, Brasil, Paraguai e Uruguai. O tratado foi assinado em Brasília, em 23/04/1969. Fonte: Tratado da Bacia do Prata, promulgado pelo Decreto nº 67.084, de 19/08/1970.",
+   "inedita": true
+  },
+  "16692": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "No sistema do Tratado da Bacia do Prata, as decisões das reuniões de ministros das Relações Exteriores dependem do voto unânime dos cinco países, e o Comitê Intergovernamental Coordenador é reconhecido como órgão permanente da bacia.",
+   "gabarito": "a",
+   "explicacao": "A unanimidade está no artigo II, e o Comitê Intergovernamental Coordenador, que coordena e acompanha as ações multinacionais, no artigo III. Fonte: Tratado da Bacia do Prata, promulgado pelo Decreto nº 67.084, de 19/08/1970, arts. II e III.",
+   "inedita": true
+  },
+  "16693": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Para preservar o caráter multilateral do regime, o Tratado da Bacia do Prata proibiu as partes de celebrar entre si acordos específicos ou parciais, inclusive bilaterais, voltados ao desenvolvimento da bacia.",
+   "gabarito": "b",
+   "explicacao": "O tratado faz o contrário: ressalva que as partes podem concluir acordos específicos ou parciais, bilaterais ou multilaterais, para alcançar os objetivos gerais de desenvolvimento da bacia. Fonte: Tratado da Bacia do Prata, promulgado pelo Decreto nº 67.084, de 19/08/1970, art. VI.",
+   "inedita": true
+  },
+  "16694": {
+   "year": null,
+   "subject": "Geografia",
+   "topic": "Meio ambiente e biomas",
+   "enunciado": "Os deslizamentos são movimentos de massa comandados pela gravidade e deflagrados, com frequência, pela saturação do terreno por chuvas intensas ou prolongadas; cortes no talude, sobrecarga no topo e desmatamento podem agravar a instabilidade da encosta.",
+   "gabarito": "a",
+   "explicacao": "A água é o principal fator de deflagração, porque satura a encosta, e a ação humana pode somar-se às condições naturais do relevo e das rochas. Fonte: Serviço Geológico do Brasil (SGB), Movimentos de massa.",
+   "inedita": true
+  },
+  "16695": {
+   "year": null,
+   "subject": "Geografia",
+   "topic": "Meio ambiente e biomas",
+   "enunciado": "No Peru, a cordilheira dos Andes e a intensa atividade sísmica resultam do afastamento entre as placas de Nazca e Sul-Americana, em limite tectônico divergente.",
+   "gabarito": "b",
+   "explicacao": "O limite é convergente: a placa de Nazca mergulha sob a Sul-Americana, processo chamado de subducção, ligado à formação dos Andes e aos sismos da costa peruana. Fonte: Ministério do Ambiente e Instituto Geofísico do Peru, em El Peruano.",
+   "inedita": true
+  },
+  "16696": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Sucessor do Marco de Ação de Hyogo, o Marco de Sendai concentra-se na resposta humanitária posterior aos desastres e deixa a prevenção de novos riscos fora de seus objetivos.",
+   "gabarito": "b",
+   "explicacao": "O objetivo é justamente prevenir novos riscos e reduzir os existentes. Preparação e resposta são só uma das quatro prioridades, ao lado de compreender o risco, fortalecer sua governança e investir em sua redução. Fonte: Marco de Sendai para a Redução do Risco de Desastres 2015-2030 (ONU, 18/03/2015).",
+   "inedita": true
+  },
+  "16697": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "De acordo com o Marco de Sendai, cabe a cada Estado a responsabilidade primordial de prevenir e reduzir o risco de desastres, inclusive por meio de cooperação internacional, regional e bilateral.",
+   "gabarito": "a",
+   "explicacao": "É o primeiro dos princípios do documento, que também prevê o compartilhamento dessa responsabilidade com autoridades locais, setores e demais partes interessadas. Fonte: Marco de Sendai para a Redução do Risco de Desastres 2015-2030 (ONU, 18/03/2015).",
+   "inedita": true
+  },
+  "16698": {
+   "year": null,
+   "subject": "Geografia",
+   "topic": "Meio ambiente e biomas",
+   "enunciado": "A convergência entre as placas Indiana e Eurasiática explica tanto o soerguimento do Himalaia e do planalto do Tibete quanto grande parte da sismicidade do oeste da China.",
+   "gabarito": "a",
+   "explicacao": "A Índia avança para o norte e mergulha sob a Eurásia, a uma taxa relativa de 40 a 50 mm por ano, o que ergue o planalto e o torna uma das áreas de maior perigo sísmico do mundo. Fonte: Serviço Geológico dos Estados Unidos (USGS), Seismicity of the Earth 1900-2010, Himalaya and Vicinity.",
+   "inedita": true
+  },
+  "16699": {
+   "year": null,
+   "subject": "Geografia",
+   "topic": "Meio ambiente e biomas",
+   "enunciado": "No planalto do Tibete e em suas bordas, a colisão entre as placas Indiana e Eurasiática é absorvida apenas pela elevação do relevo, sem falhas transcorrentes ativas, motivo pelo qual os sismos da região têm origem vulcânica.",
+   "gabarito": "b",
+   "explicacao": "A deformação também é absorvida por grandes falhas transcorrentes, como as de Kunlun, Haiyuan e Altyn Tagh, e por falhas normais. Os sismos são tectônicos, não vulcânicos. Fonte: Serviço Geológico dos Estados Unidos (USGS), Seismicity of the Earth 1900-2010, Himalaya and Vicinity.",
+   "inedita": true
+  },
+  "16700": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "Entre as metas globais do Marco de Sendai está a de ampliar, até 2030, o acesso da população a sistemas de alerta precoce para vários perigos e a informações sobre o risco de desastres.",
+   "gabarito": "a",
+   "explicacao": "É a última das sete metas globais, que tratam também de mortalidade, pessoas afetadas, perdas econômicas, infraestrutura, estratégias nacionais e locais e cooperação internacional. Fonte: Marco de Sendai para a Redução do Risco de Desastres 2015-2030 (ONU, 18/03/2015).",
+   "inedita": true
+  },
+  "16701": {
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "enunciado": "No Marco de Sendai, a diretriz de “reconstruir melhor” recomenda restabelecer, com a maior rapidez possível, as condições existentes antes do desastre, sem alterar os fatores de risco da área atingida.",
+   "gabarito": "b",
+   "explicacao": "Reconstruir melhor é aproveitar a recuperação e a reconstrução para não criar novos riscos e reduzir os que já existiam, em vez de repetir a situação anterior. Fonte: Marco de Sendai para a Redução do Risco de Desastres 2015-2030 (ONU, 18/03/2015).",
+   "inedita": true
+  }
+ }
+}
