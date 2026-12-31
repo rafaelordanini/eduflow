@@ -162,7 +162,7 @@ function ttRenderThemes(app, head) {
     }).join('') : '<p>Sem itens de prova nesta matéria.</p>';
     var feitosTotal = Object.keys(done).length;
     var fora = (s.fora || []);
-    var note = '<p class="tt-note"><i class="fas fa-circle-info"></i> ' + (s.itens || 0).toLocaleString('pt-BR') + ' itens de certo ou errado de ' + total + ' provas (' + ttYears(s.anos) + '). ' +
+    var note = '<p class="tt-note"><i class="fas fa-circle-info"></i> ' + ((s.itens || 0) - (s.atuais || 0)).toLocaleString('pt-BR') + ' itens de certo ou errado de ' + total + ' provas (' + ttYears(s.anos) + ')' + (s.atuais ? ', mais ' + s.atuais + ' atualizados nos moldes da prova' : '') + '. ' +
         'Os temas estão em ordem do que mais cai. ' +
         (fora.length ? 'As provas de ' + ttYears(fora) + ' ficaram de fora porque o texto delas entrou cortado no banco. ' : '') +
         'Espanhol e Francês ainda não têm itens de prova no banco.' +
@@ -346,5 +346,9 @@ if (typeof window !== 'undefined' && window.EDUFLOW_PREVIEW && typeof API !== 'u
             if (method === 'POST' && url === '/api/questions') return Promise.resolve({ ok: true });
             return base.apply(API, arguments);
         };
+        // ?preview=1&pares=1 abre direto a comparação lado a lado.
+        if (/[?&]pares=1/.test(window.location.search)) window.addEventListener('load', function() {
+            setTimeout(function() { _tt.subject = 'Política Internacional'; _tt.pares = true; navigate('student-treino-tema'); }, 400);
+        });
     })();
 }

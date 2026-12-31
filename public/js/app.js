@@ -135,7 +135,7 @@ function enableVisualPreview() {
         overall:{total:4,correct:1,accuracy:25,subjects_with_data:1},
         subjects:[{subject:'História do Brasil',accuracy:25,correct:1,total:4},{subject:'Português',accuracy:62,correct:5,total:8},{subject:'História Mundial',accuracy:48,correct:6,total:12}],
         weakSubjects:[{subject:'História do Brasil',accuracy:25,correct:1,total:4}],
-        weakTopics:[{subject:'Direito Internacional',topic:'Direito dos tratados p1',accuracy:0,correct:0,total:4},{subject:'Inglês',topic:'The start',accuracy:14,correct:1,total:7},{subject:'História do Brasil',topic:'M1A1 - PERÍODO COLONIAL',accuracy:25,correct:1,total:4},{subject:'Política Internacional',topic:'Mercosul p1',accuracy:33,correct:1,total:3}]
+        weakTopics:[{subject:'Direito Internacional',topic:'Direito dos tratados p1',accuracy:0,correct:0,total:4},{subject:'Inglês',topic:'The start',accuracy:14,correct:1,total:7},{subject:'História do Brasil',topic:'M1A1 - PERÍODO COLONIAL',accuracy:25,correct:1,total:4},{subject:'Política Internacional',topic:'Mercosul p1',accuracy:13,correct:1,total:8}]
     };
     performance.overall = {total:35,correct:13,accuracy:37,subjects_with_data:5};
     performance.subjects.push({subject:'Direito Internacional',accuracy:0,correct:0,total:4}, {subject:'Inglês',accuracy:14,correct:1,total:7});
