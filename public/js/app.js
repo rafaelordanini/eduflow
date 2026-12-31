@@ -3585,7 +3585,8 @@ function fecharPratica() {
     renderStudentPerformance().then(function() { window.scrollTo(0, y); });
 }
 
-function praticaTopico(subject, topic) {
+// carregar (opcional): função que traz as questões já escolhidas, como as do treino da semana.
+function praticaTopico(subject, topic, carregar) {
     var existing = document.getElementById('pratica-topico-overlay');
     if (existing) existing.remove();
     _pratica = { questoes: {}, respondeu: false };
@@ -3648,7 +3649,7 @@ function praticaTopico(subject, topic) {
         }).catch(function() { return []; });
     }
 
-    fetchDoTema().then(function(qs) { return qs.length ? qs : fetchQuestoes(keyword, subject); }).then(function(qs) {
+    (carregar ? carregar() : fetchDoTema().then(function(qs) { return qs.length ? qs : fetchQuestoes(keyword, subject); })).then(function(qs) {
         var body = document.getElementById('pratica-topico-body');
         if (!body) return;
         if (!qs.length) {
@@ -4900,6 +4901,8 @@ function renderStudentGuia() {
             '<section class="guia-section"><h2><i class="fas fa-calendar-day"></i> Hoje</h2>' +
               '<a class="btn btn-secondary btn-sm guia-noji-btn" style="margin:0 0 12px;display:inline-flex;gap:6px;align-items:center" href="' + NOJI_URL + '" target="_blank" rel="noopener"><i class="fas fa-layer-group"></i> Revisar no Noji</a>' +
               '<div id="master-week-panel"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Carregando…</div></div></section>' +
+            '<section id="guia-meta" class="guia-section"><h2><i class="fas fa-bullseye"></i> Meta da semana</h2>' +
+              '<div class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
             '<section class="guia-section"><h2><i class="fas fa-rotate-left"></i> Revisão da semana</h2>' +
               '<p class="guia-hint">As questões que você errou nos últimos 7 dias. Refaça cada uma; quando acertar, ela sai da lista. Os cartões vão para o Noji.</p>' +
               '<div id="guia-errors" class="card guia-card"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div></div></section>' +
@@ -4962,6 +4965,7 @@ function renderStudentGuia() {
     renderGuiaLangShortcut();
 
     if (window.renderBaraoNews) window.renderBaraoNews();
+    if (typeof renderMetaSemana === 'function') renderMetaSemana();
     renderGuiaErrors();
     renderGuiaNotebooks();
     API.request('GET', '/api/baron-chat?material=1').catch(function() { return null; }).then(function(data) {
