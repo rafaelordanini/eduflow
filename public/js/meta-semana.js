@@ -78,7 +78,7 @@ function msTrainingHtml(training) {
     var next = themes.filter(function(t) { return t.done < t.total; })[0];
     var sum = function(key) { return themes.reduce(function(n, t) { return n + t[key]; }, 0); };
     return '<h3 class="ms-title">Treino da semana</h3>' +
-        '<p class="ms-legend">Os temas que você mais errou, do pior para o melhor, com questões de prova que você ainda não respondeu.</p>' +
+        '<p class="ms-legend">Os temas que você mais errou, com questões de prova que você ainda não respondeu. As matérias do foco vêm primeiro.</p>' +
         themes.slice(0, 5).map(msThemeHtml).join('') +
         (themes.length > 5 ? '<details class="ms-more"' + (_msThemesOpen ? ' open' : '') + ' ontoggle="_msThemesOpen=this.open"><summary>Mais ' + (themes.length - 5) + (themes.length === 6 ? ' tema' : ' temas') + '</summary>' + themes.slice(5).map(msThemeHtml).join('') + '</details>' : '') +
         (next ? '<button type="button" class="btn btn-primary btn-sm ms-go" onclick="msTreinar(\'' + escapeHtml(next.code) + '\')"><i class="fas fa-dumbbell"></i> ' + (sum('done') ? 'Continuar o treino' : 'Começar o treino') + '</button>'
