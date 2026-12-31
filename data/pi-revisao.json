@@ -1,0 +1,858 @@
+{
+ "materia": "Política Internacional",
+ "lidas": 731,
+ "revisada_em": "2026-12-31",
+ "itens": {
+  "12447": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Dizia que as relações entre China e Taiwan estavam \"bem menos tensas\" na atualidade; hoje o quadro é o oposto."
+  },
+  "12482": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "O gabarito nega que a Argentina da atualidade priorize os EUA; com Milei, essa prioridade voltou."
+  },
+  "12484": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala do alinhamento Brasil-Argentina dos governos Lula e Kirchner."
+  },
+  "12488": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata da posse de Ban Ki-moon como novo secretário-geral."
+  },
+  "12640": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve a \"atual agenda\" com a América Central de 2008, com ALCA e biocombustíveis."
+  },
+  "12641": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve a \"atual agenda\" com a América Central de 2008, com ALCA e biocombustíveis."
+  },
+  "12642": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve a \"atual agenda\" com a América Central de 2008, com ALCA e biocombustíveis."
+  },
+  "12643": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve a \"atual agenda\" com a América Central de 2008, com ALCA e biocombustíveis."
+  },
+  "12644": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve a \"atual agenda\" com a América Central de 2008, com ALCA e biocombustíveis."
+  },
+  "12647": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve o estágio da relação Brasil-Índia em 2008."
+  },
+  "12648": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve o estágio da relação Brasil-Índia em 2008."
+  },
+  "12659": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa o comércio Brasil-UE dos anos 2000."
+  },
+  "13103": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "O gabarito nega que Brasil e China coordenem posições com facilidade; hoje, com o BRICS ampliado, a frase é discutível.",
+   "duvida": true
+  },
+  "13105": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa a variação do comércio na década de 2000."
+  },
+  "13107": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa a variação do comércio na década de 2000."
+  },
+  "13111": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata da Rodada Doha como negociação em curso; ela parou sem conclusão."
+  },
+  "13112": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata da Rodada Doha como negociação em curso; ela parou sem conclusão."
+  },
+  "13118": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Discute a ampliação do G-8, que voltou a ser G-7 em 2014 com a saída da Rússia."
+  },
+  "13122": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve o BRIC como sigla que ainda não reunia os países."
+  },
+  "13411": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Fala da entrada da Venezuela no MERCOSUL como pendente; ela entrou em 2012 e está suspensa desde 2016 e 2017."
+  },
+  "13413": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata das bases dos EUA na Colômbia, debate regional de 2009."
+  },
+  "13685": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Fala das barreiras dos EUA ao etanol em 2011; o regime tarifário mudou desde então."
+  },
+  "13689": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve crises entre a Venezuela e os vizinhos nos governos de 2010."
+  },
+  "13691": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Dá como aberta a disputa marítima entre Chile e Peru, decidida pela Corte Internacional de Justiça em 27/1/2014."
+  },
+  "13692": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata de negociações de livre comércio com os EUA dos anos 2000 como obstáculo atual."
+  },
+  "13697": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata da relação Brasil-França de 2010 e 2011 (caças Rafale, G-20 francês, sanções ao Irã)."
+  },
+  "13698": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata da relação Brasil-França de 2010 e 2011 (caças Rafale, G-20 francês, sanções ao Irã)."
+  },
+  "13699": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata da relação Brasil-França de 2010 e 2011 (caças Rafale, G-20 francês, sanções ao Irã)."
+  },
+  "13701": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata da relação Brasil-França de 2010 e 2011 (caças Rafale, G-20 francês, sanções ao Irã)."
+  },
+  "13831": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve as votações do Conselho de Segurança e o atrito com o Irã em 2012."
+  },
+  "13833": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Avalia um BRICS de cinco membros e baixa institucionalização; o grupo cresceu e o gabarito ficou discutível.",
+   "duvida": true
+  },
+  "13858": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve a guerra na Síria de 2012 como atual; o regime de Assad caiu em dezembro de 2024."
+  },
+  "13859": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve a guerra na Síria de 2012 como atual; o regime de Assad caiu em dezembro de 2024."
+  },
+  "13866": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala de eleições de 2013 para um Parlamento da UNASUL que não se instalou."
+  },
+  "14118": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Especula sobre a reforma do Conselho de Segurança na gestão de Ban Ki-moon."
+  },
+  "14139": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata do Ciência sem Fronteiras, programa já encerrado."
+  },
+  "14140": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Contava três satélites CBERS lançados; depois vieram o CBERS-4 (2014) e o CBERS-4A (2019)."
+  },
+  "14155": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa o comércio e os investimentos chineses de 2012 e 2013."
+  },
+  "14156": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa o comércio e os investimentos chineses de 2012 e 2013."
+  },
+  "14157": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata da eleição do diretor-geral da OMC em 2013 e do debate cambial da época."
+  },
+  "14158": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa o comércio e os investimentos chineses de 2012 e 2013."
+  },
+  "14387": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala da Colômbia na UNASUL e de tarifas que cairiam até 2018."
+  },
+  "14391": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Refere-se à reunião \"mais recente\" da COSBAN, a de 2013."
+  },
+  "14398": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata da solução para a guerra na Síria como em 2014."
+  },
+  "14406": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa o crescimento do comércio Brasil-África até 2014."
+  },
+  "14412": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Discute a dependência europeia do gás russo com a Alemanha de 2014; de lá para cá ela cortou esse gás e fechou as usinas nucleares."
+  },
+  "14664": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa o comércio Brasil-EUA de 2013 e 2014."
+  },
+  "14665": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata do Ciência sem Fronteiras, programa já encerrado."
+  },
+  "14666": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala das negociações nucleares EUA-Rússia como em curso; o New START expirou em fevereiro de 2026."
+  },
+  "14667": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Dava igualdade de gênero como tema prioritário entre Brasil e EUA; com a política atual dos EUA, já não se sustenta."
+  },
+  "14668": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve a negociação MERCOSUL-UE e a frustração com Doha como quadro atual."
+  },
+  "14669": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala de reuniões periódicas com ministérios brasileiros que já não existem com esse nome."
+  },
+  "14675": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Supõe o Reino Unido dentro da União Europeia."
+  },
+  "14676": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa o comércio Brasil-Reino Unido da década de 2005 a 2015."
+  },
+  "14679": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa a posição do Brasil no comércio russo de 2015, antes das sanções e do salto nas compras de fertilizante e diesel."
+  },
+  "14682": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Dava Brasil e Argentina como alinhados em multilateralismo e integração; sob Milei, a política externa argentina se afastou disso."
+  },
+  "14688": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala do representante especial da ONU para a Guiné-Bissau, cujo escritório fechou no fim de 2020."
+  },
+  "14701": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve a guerra na Síria com Bashar al-Assad no poder; ele caiu em dezembro de 2024."
+  },
+  "14704": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Dizia que o Brasil integra a Comissão Interamericana de Direitos Humanos; o país não tem comissário e retirou a candidatura de 2025."
+  },
+  "14949": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Parte de um \"reforço do multilateralismo\" e da OMC; hoje a OMC está sem Órgão de Apelação e o protecionismo voltou."
+  },
+  "14961": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala do compromisso climático recente entre China e EUA, de 2016, que os EUA abandonaram."
+  },
+  "14983": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala da disposição alemã de aliviar as sanções à Rússia pelos Acordos de Minsk, superada pela invasão da Ucrânia em 2022."
+  },
+  "15219": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Trata do fluxo de refugiados da década de 2010; o perfil mudou com venezuelanos, cubanos e outros."
+  },
+  "15221": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Descreve onde estavam as tropas brasileiras em missões de paz em 2019."
+  },
+  "15224": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Descreve a estrutura do Itamaraty de 2019; a Secretaria de Soberania Nacional e Cidadania não existe mais."
+  },
+  "15229": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Trata da balança com a Coreia do Norte na década de 2010."
+  },
+  "15230": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa o saldo comercial com o Japão da década de 2010."
+  },
+  "15242": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala do eixo \"no presente\" da cooperação dos EUA com o Brasil, desmontada em 2025 com o fim da USAID."
+  },
+  "15509": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Pergunta quais missões de paz têm hoje mais brasileiros, com o quadro de 2020."
+  },
+  "15511": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata a missão no Mali (MINUSMA) como ativa; ela foi encerrada no fim de 2023."
+  },
+  "15512": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa os principais parceiros comerciais na África em 2019."
+  },
+  "15517": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Dizia que a Corte Internacional de Justiça conta com um juiz brasileiro; o mandato de Leonardo Brant acaba em 5/2/2027 e nenhum brasileiro foi eleito em 2026."
+  },
+  "15522": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Apresenta o Grupo de Lima como iniciativa central e ativa sobre a Venezuela; ele se esvaziou a partir de 2021."
+  },
+  "15533": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Trata o acordo MERCOSUL-EFTA como em 2019, quando só a negociação tinha terminado; ele foi assinado em 2025 e já vigora para parte dos países."
+  },
+  "15534": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa a participação do MERCOSUL e da UE nas exportações de 2019, chamado de \"ano passado\"."
+  },
+  "15782": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Dizia que a entrada da Romênia e da Bulgária em Schengen vinha sendo adiada; ela se completou em 1º/1/2025."
+  },
+  "16078": {
+   "situacao": "envelheceu",
+   "tipo": "quadro",
+   "motivo": "Fala de uma negociação em curso; o Acordo MERCOSUL-UE já foi concluído e assinado."
+  },
+  "16095": {
+   "situacao": "envelheceu",
+   "tipo": "resposta",
+   "motivo": "Dizia que todos os membros do BRICS são parceiros estratégicos da UE; com a ampliação do grupo desde 2024, isso deixou de valer."
+  },
+  "16371": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Mede o comércio Brasil-Argentina até 2023; a prova de agora cobra dados mais novos."
+  },
+  "16372": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Trata da safra e do comércio de 2022 e 2023 na Argentina, números que já mudaram."
+  },
+  "16374": {
+   "situacao": "envelheceu",
+   "tipo": "dado",
+   "motivo": "Usa a balança comercial Brasil-EUA de 2023, anterior às tarifas de 2025."
+  },
+  "6290": {
+   "situacao": "historia",
+   "motivo": "O Acordo Provisório de Comércio é aplicado desde 1º de maio de 2026. O Acordo de Parceria ainda depende de ratificação."
+  },
+  "6300": {
+   "situacao": "historia",
+   "motivo": "\"Este ano\" é 2026."
+  },
+  "6301": {
+   "situacao": "historia",
+   "motivo": "A conferência já aconteceu, em Nova York, e terminou com declaração conjunta em dezembro de 2026."
+  },
+  "6310": {
+   "situacao": "historia",
+   "motivo": "Bachelet deixou a disputa em setembro de 2026. Sem acordo no Conselho, Catherine Pollard assume como interina de 1º de janeiro a 28 de fevereiro de 2027."
+  },
+  "12369": {
+   "situacao": "historia",
+   "motivo": "O acordo foi concluído de novo em 2024 e assinado em 17 de janeiro de 2026, dividido em dois: o provisório de comércio, aplicado desde 1º de maio de 2026, e o de parceria, ainda sem ratificação."
+  },
+  "12454": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2007. Leia como história, não como situação atual."
+  },
+  "12462": {
+   "situacao": "historia",
+   "motivo": "A MINUSTAH terminou em outubro de 2017."
+  },
+  "12474": {
+   "situacao": "historia",
+   "motivo": "A Rodada Doha parou sem conclusão. Leia como posição brasileira daquela negociação."
+  },
+  "12475": {
+   "situacao": "historia",
+   "motivo": "A Rodada Doha parou sem conclusão. Leia como posição brasileira daquela negociação."
+  },
+  "12476": {
+   "situacao": "historia",
+   "motivo": "A Rodada Doha parou sem conclusão. Leia como posição brasileira daquela negociação."
+  },
+  "12485": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2007. Leia como história, não como situação atual."
+  },
+  "12486": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2007. Leia como história, não como situação atual."
+  },
+  "12636": {
+   "situacao": "historia",
+   "motivo": "A relação entrou em crise aberta em 2025, com tarifas adicionais dos EUA e, em 2026, a investigação da Seção 301."
+  },
+  "12645": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2008. Leia como história, não como situação atual."
+  },
+  "12646": {
+   "situacao": "historia",
+   "motivo": "A Índia entrou no regime de controle de mísseis em 2016."
+  },
+  "12649": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2008. Leia como história, não como situação atual."
+  },
+  "12651": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2008. Leia como história, não como situação atual."
+  },
+  "12652": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2008. Leia como história, não como situação atual."
+  },
+  "12657": {
+   "situacao": "historia",
+   "motivo": "A Rodada Doha parou sem conclusão. Leia como posição brasileira daquela negociação."
+  },
+  "12660": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2008. Leia como história, não como situação atual.",
+   "duvida": true
+  },
+  "13102": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2009. Leia como história, não como situação atual."
+  },
+  "13108": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2009. Leia como história, não como situação atual."
+  },
+  "13109": {
+   "situacao": "historia",
+   "motivo": "O sistema depois chegou também ao Uruguai e ao Paraguai."
+  },
+  "13110": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13123": {
+   "situacao": "historia",
+   "motivo": "Desse processo nasceu a CELAC. O Brasil a deixou em 2020 e voltou em 2023."
+  },
+  "13124": {
+   "situacao": "historia",
+   "motivo": "Desse processo nasceu a CELAC. O Brasil a deixou em 2020 e voltou em 2023."
+  },
+  "13126": {
+   "situacao": "historia",
+   "motivo": "Desse processo nasceu a CELAC. O Brasil a deixou em 2020 e voltou em 2023."
+  },
+  "13390": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13391": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13392": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13393": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13401": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2010. Leia como história, não como situação atual."
+  },
+  "13402": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2010. Leia como história, não como situação atual."
+  },
+  "13403": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13412": {
+   "situacao": "historia",
+   "motivo": "Evo Morales governou até 2019. O presidente hoje é Rodrigo Paz."
+  },
+  "13414": {
+   "situacao": "historia",
+   "motivo": "O presidente hoje é Javier Milei, que não vem do peronismo."
+  },
+  "13690": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2011. Leia como história, não como situação atual."
+  },
+  "13711": {
+   "situacao": "historia",
+   "motivo": "A África do Sul entrou no grupo em 2011, e desde 2024 entraram Egito, Etiópia, Irã, Emirados Árabes Unidos e Indonésia."
+  },
+  "13712": {
+   "situacao": "historia",
+   "motivo": "A África do Sul entrou no grupo em 2011, e desde 2024 entraram Egito, Etiópia, Irã, Emirados Árabes Unidos e Indonésia."
+  },
+  "13714": {
+   "situacao": "historia",
+   "motivo": "A África do Sul entrou no grupo em 2011, e desde 2024 entraram Egito, Etiópia, Irã, Emirados Árabes Unidos e Indonésia."
+  },
+  "13720": {
+   "situacao": "historia",
+   "motivo": "A MINUSTAH terminou em outubro de 2017."
+  },
+  "13721": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2011. Leia como história, não como situação atual."
+  },
+  "13722": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2011. Leia como história, não como situação atual."
+  },
+  "13832": {
+   "situacao": "historia",
+   "motivo": "O grupo cresceu desde 2024 e tem hoje também Egito, Etiópia, Irã, Emirados Árabes Unidos e Indonésia."
+  },
+  "13860": {
+   "situacao": "historia",
+   "motivo": "O regime de Bashar al-Assad caiu em dezembro de 2024."
+  },
+  "13861": {
+   "situacao": "historia",
+   "motivo": "O regime de Bashar al-Assad caiu em dezembro de 2024."
+  },
+  "13862": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13863": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13864": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13865": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "13869": {
+   "situacao": "historia",
+   "motivo": "O Irã ainda é parte do TNP no fim de 2026, mas o Parlamento iraniano discute a saída."
+  },
+  "14109": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14111": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14112": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14113": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14114": {
+   "situacao": "historia",
+   "motivo": "O grupo cresceu desde 2024 e tem hoje também Egito, Etiópia, Irã, Emirados Árabes Unidos e Indonésia."
+  },
+  "14134": {
+   "situacao": "historia",
+   "motivo": "A Corte decidiu o caso em 27 de janeiro de 2014."
+  },
+  "14135": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2013. Leia como história, não como situação atual."
+  },
+  "14136": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2013. Leia como história, não como situação atual."
+  },
+  "14149": {
+   "situacao": "historia",
+   "motivo": "Trata do governo Obama, de 2009 a 2017."
+  },
+  "14150": {
+   "situacao": "historia",
+   "motivo": "Trata do governo Obama, de 2009 a 2017."
+  },
+  "14151": {
+   "situacao": "historia",
+   "motivo": "Trata do governo Obama, de 2009 a 2017."
+  },
+  "14152": {
+   "situacao": "historia",
+   "motivo": "Trata do governo Obama, de 2009 a 2017."
+  },
+  "14153": {
+   "situacao": "historia",
+   "motivo": "Trata do governo Obama, de 2009 a 2017."
+  },
+  "14154": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2013. Leia como história, não como situação atual."
+  },
+  "14161": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2013. Leia como história, não como situação atual."
+  },
+  "14162": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2013. Leia como história, não como situação atual."
+  },
+  "14276": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14392": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2014. Leia como história, não como situação atual."
+  },
+  "14399": {
+   "situacao": "historia",
+   "motivo": "Do plano de Genebra saiu o acordo nuclear de 2015. Os EUA o deixaram em 2018, e as sanções da ONU voltaram em setembro de 2025."
+  },
+  "14409": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2014. Leia como história, não como situação atual."
+  },
+  "14410": {
+   "situacao": "historia",
+   "motivo": "Depois entraram também a Finlândia, em 2023, e a Suécia, em 2024."
+  },
+  "14411": {
+   "situacao": "historia",
+   "motivo": "A questão é anterior à invasão russa em larga escala da Ucrânia, em fevereiro de 2022."
+  },
+  "14423": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14424": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14428": {
+   "situacao": "historia",
+   "motivo": "O Novo START expirou em fevereiro de 2026, sem substituto."
+  },
+  "14670": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2015. Leia como história, não como situação atual."
+  },
+  "14671": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14672": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14673": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14674": {
+   "situacao": "historia",
+   "motivo": "A UNASUL se esvaziou a partir de 2018. O Brasil saiu em 2019 e voltou em 2023, pelo Decreto nº 11.475, mas o funcionamento descrito aqui é o da época."
+  },
+  "14678": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2015. Leia como história, não como situação atual."
+  },
+  "14706": {
+   "situacao": "historia",
+   "motivo": "O Brasil passou por novos ciclos da revisão em 2017 e 2022."
+  },
+  "14962": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2016. Leia como história, não como situação atual."
+  },
+  "14966": {
+   "situacao": "historia",
+   "motivo": "A questão é anterior à invasão russa em larga escala da Ucrânia, em fevereiro de 2022."
+  },
+  "14967": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2016. Leia como história, não como situação atual."
+  },
+  "14968": {
+   "situacao": "historia",
+   "motivo": "Trata do governo Obama, de 2009 a 2017."
+  },
+  "14969": {
+   "situacao": "historia",
+   "motivo": "Trata do governo Obama, de 2009 a 2017."
+  },
+  "14970": {
+   "situacao": "historia",
+   "motivo": "A abertura do governo Obama foi revertida a partir de 2017."
+  },
+  "14986": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2016. Leia como história, não como situação atual."
+  },
+  "15207": {
+   "situacao": "historia",
+   "motivo": "O acordo foi concluído de novo em 2024 e assinado em 17 de janeiro de 2026, dividido em dois: o provisório de comércio, aplicado desde 1º de maio de 2026, e o de parceria, ainda sem ratificação."
+  },
+  "15249": {
+   "situacao": "historia",
+   "motivo": "Hoje o presidente do Conselho Europeu é António Costa. O erro cobrado é o mesmo: a frase confunde o Conselho Europeu com o Conselho da União Europeia."
+  },
+  "15251": {
+   "situacao": "historia",
+   "motivo": "O acordo foi concluído de novo em 2024 e assinado em 17 de janeiro de 2026, dividido em dois: o provisório de comércio, aplicado desde 1º de maio de 2026, e o de parceria, ainda sem ratificação."
+  },
+  "15508": {
+   "situacao": "historia",
+   "motivo": "O mandato da UNIFIL, no Líbano, acaba em 31 de dezembro de 2026. O Brasil tem hoje cerca de 70 militares espalhados por nove operações."
+  },
+  "15520": {
+   "situacao": "historia",
+   "motivo": "A Venezuela continuava suspensa em 2026, embora o Brasil defenda rever a suspensão."
+  },
+  "15523": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2020. Leia como história, não como situação atual."
+  },
+  "15524": {
+   "situacao": "historia",
+   "motivo": "A posição descrita é a do governo brasileiro de 2020.",
+   "duvida": true
+  },
+  "15781": {
+   "situacao": "historia",
+   "motivo": "Von der Leyen começou o segundo mandato em dezembro de 2024."
+  },
+  "15790": {
+   "situacao": "historia",
+   "motivo": "O mandato brasileiro terminou no fim de 2023."
+  },
+  "15799": {
+   "situacao": "historia",
+   "motivo": "Em janeiro de 2026 os EUA fizeram uma operação militar na Venezuela, então a parte sobre conflitos entre Estados pede cuidado.",
+   "duvida": true
+  },
+  "16079": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2023. Leia como história, não como situação atual."
+  },
+  "16089": {
+   "situacao": "historia",
+   "motivo": "A relação entrou em crise aberta em 2025, com tarifas adicionais dos EUA e, em 2026, a investigação da Seção 301."
+  },
+  "16104": {
+   "situacao": "historia",
+   "motivo": "Em setembro de 2026, na Declaração de Nova Délhi, China e Rússia voltaram a apoiar um papel maior para Brasil e Índia na ONU, inclusive no Conselho de Segurança."
+  },
+  "16369": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2024. Leia como história, não como situação atual."
+  },
+  "16373": {
+   "situacao": "historia",
+   "motivo": "\"Atual\" é o governo Biden, em 2023. O fato cobrado continua válido: os EUA vetaram o projeto brasileiro sobre Gaza.",
+   "duvida": true
+  },
+  "16376": {
+   "situacao": "historia",
+   "motivo": "A questão descreve o quadro de 2024. Leia como história, não como situação atual."
+  },
+  "16380": {
+   "situacao": "historia",
+   "motivo": "A presidência brasileira foi em 2024. Depois vieram a África do Sul, em 2025, e os EUA, em 2026."
+  },
+  "16381": {
+   "situacao": "historia",
+   "motivo": "A presidência brasileira foi em 2024. Depois vieram a África do Sul, em 2025, e os EUA, em 2026."
+  },
+  "16382": {
+   "situacao": "historia",
+   "motivo": "A Aliança foi lançada na Cúpula do Rio, em novembro de 2024."
+  },
+  "16390": {
+   "situacao": "historia",
+   "motivo": "O mandato brasileiro no Conselho termina no fim de 2026."
+  }
+ }
+}

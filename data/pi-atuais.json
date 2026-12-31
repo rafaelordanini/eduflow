@@ -1,0 +1,539 @@
+{
+ "criadas_em": "2026-12-31",
+ "questoes": [
+  {
+   "origem_id": 13411,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "categorias": [
+    "PI-3.3"
+   ],
+   "enunciado": "A respeito da ampliação do MERCOSUL, julgue o item a seguir. | Com a entrada em vigor do protocolo de adesão da Bolívia ao MERCOSUL, em 2024, o processo de incorporação daquele país foi concluído de imediato, uma vez que o protocolo dispensou prazo para a adoção do acervo normativo e da Tarifa Externa Comum, medida facilitada pelo fato de a Bolívia já ser Estado associado do bloco.",
+   "gabarito": "b",
+   "explicacao": "Errado. A Bolívia tornou-se Estado Parte em 2024, mas o protocolo lhe dá até quatro anos, a partir da entrada em vigor, para adotar o acervo normativo e a Tarifa Externa Comum. Em dezembro de 2026, os presidentes do bloco ainda tomavam nota da proposta de roteiro boliviana para essa incorporação.",
+   "fontes": [
+    {
+     "nome": "Protocolo de Adesão da Bolívia, Decreto nº 11.817, de 8/12/2023, arts. 3º e 4º",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11817.htm"
+    },
+    {
+     "nome": "Comunicado conjunto dos presidentes do MERCOSUL, 4/12/2026",
+     "url": "https://www.mercosur.int/pt-br/comunicado-conjunto-de-los-presidentes-dos-estados-partes-do-mercosul"
+    }
+   ],
+   "data_fato": "2026-12-04",
+   "revisar_em": "2027-07-31"
+  },
+  {
+   "origem_id": 16078,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "categorias": [
+    "PI-7.b",
+    "PI-15"
+   ],
+   "enunciado": "Acerca das relações entre o MERCOSUL e a União Europeia, julgue o item a seguir. | Assinados na mesma data, em janeiro de 2026, o Acordo de Parceria MERCOSUL-União Europeia e o Acordo Provisório de Comércio seguiram ritos distintos: enquanto o segundo passou a ser aplicado provisoriamente em maio do mesmo ano, o primeiro, de escopo mais amplo, continua a depender dos procedimentos internos dos Estados-membros da União Europeia e dos Estados Partes do MERCOSUL.",
+   "gabarito": "a",
+   "explicacao": "Certo. Os dois textos foram assinados em 17/1/2026. O provisório de comércio é aplicado desde 1º/5/2026 e, na União Europeia, ainda espera o Parlamento Europeu para vigorar em definitivo. O de parceria depende de ratificação nacional e, quando ela se completar, substituirá o provisório.",
+   "fontes": [
+    {
+     "nome": "Siscomex, Acordo MERCOSUL-União Europeia",
+     "url": "https://www.gov.br/siscomex/pt-br/acordos-comerciais/mercosul-uniao-europeia"
+    },
+    {
+     "nome": "Comissão Europeia, Access2Markets",
+     "url": "https://trade.ec.europa.eu/access-to-markets/pt/content/acordo-de-parceria-ue-mercosul-e-acordo-comercial-provisorio"
+    }
+   ],
+   "data_fato": "2026-05-01",
+   "revisar_em": "2027-06-30"
+  },
+  {
+   "origem_id": 15533,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "categorias": [
+    "PI-15",
+    "PI-3.3"
+   ],
+   "enunciado": "O MERCOSUL é uma prioridade da política externa brasileira. Acerca dos acordos do bloco com parceiros extrarregionais, julgue o item a seguir. | Assinado em 2025, o acordo de livre comércio entre o MERCOSUL e a Associação Europeia de Livre Comércio (EFTA) entrou em vigor simultaneamente para todos os Estados dos dois blocos, em 2026, por ter sido internalizado de uma só vez por decisão do Conselho do Mercado Comum.",
+   "gabarito": "b",
+   "explicacao": "Errado. O acordo, assinado em 16/9/2025, entra em vigor à medida que cada país conclui seu procedimento interno. No segundo semestre de 2026 ele já valia para Brasil, Uruguai, Islândia e Noruega, enquanto Argentina e Paraguai avançavam na ratificação.",
+   "fontes": [
+    {
+     "nome": "Comunicado conjunto dos presidentes do MERCOSUL, 4/12/2026",
+     "url": "https://www.mercosur.int/pt-br/comunicado-conjunto-de-los-presidentes-dos-estados-partes-do-mercosul"
+    },
+    {
+     "nome": "Agência Brasil, 25/9/2026, sobre o Decreto nº 13.126",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/brasil-promulga-acordo-de-livre-comercio-entre-mercosul-e-efta"
+    }
+   ],
+   "data_fato": "2026-12-04",
+   "revisar_em": "2027-06-30"
+  },
+  {
+   "origem_id": 12644,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "categorias": [
+    "PI-5",
+    "PI-15"
+   ],
+   "enunciado": "Considerando a trajetória recente e a atual agenda das relações entre Brasil e América Central, julgue o item a seguir. | As perspectivas de aproximação comercial do MERCOSUL com a América Central passam, no presente, pelo Panamá, primeiro país centro-americano a vincular-se ao bloco como Estado associado e parte de acordo-quadro que prevê a criação gradual de uma área de livre comércio, sem compromissos tarifários imediatos.",
+   "gabarito": "a",
+   "explicacao": "Certo. O Panamá tornou-se Estado associado em dezembro de 2024. O acordo-quadro com o MERCOSUL (ACE nº 76) entrou em vigor em 28/1/2026 e fixa princípios e instituições para uma futura área de livre comércio, sem corte tarifário imediato.",
+   "fontes": [
+    {
+     "nome": "Senado Federal, Mensagem nº 5, de 2025",
+     "url": "https://legis.senado.leg.br/sdleg-getter/documento?dm=9929208"
+    },
+    {
+     "nome": "Agência Gov, 28/1/2026",
+     "url": "https://agenciagov.ebc.com.br/noticias/202601/brasil-fortalece-presenca-na-america-central-com-acordos-de-investimentos-e-comercio-assinados-no-panama"
+    }
+   ],
+   "data_fato": "2026-01-28",
+   "revisar_em": "2027-07-31"
+  },
+  {
+   "origem_id": 13112,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "categorias": [
+    "PI-13.8"
+   ],
+   "enunciado": "Julgue o item subsequente, relativo à Organização Mundial do Comércio (OMC). | Na XIV Conferência Ministerial da OMC, realizada em Iaundê, em março de 2026, os membros prorrogaram por consenso a moratória sobre direitos aduaneiros nas transmissões eletrônicas, mas deixaram sem acordo a reforma da organização.",
+   "gabarito": "b",
+   "explicacao": "Errado. A conferência terminou sem consenso nos dois temas: a moratória do comércio eletrônico não foi prorrogada, e a declaração sobre a reforma não foi adotada. Em dezembro de 2026, o Conselho Geral ainda registrava que não havia avanço nesses pontos.",
+   "fontes": [
+    {
+     "nome": "Comissão Europeia, 30/3/2026, resultado da conferência",
+     "url": "https://policy.trade.ec.europa.eu/news/outcome-14th-wto-ministerial-conference-2026-03-30_en"
+    },
+    {
+     "nome": "OMC, Conselho Geral, dezembro de 2026",
+     "url": "https://www.wto.org/english/news_e/news26_e/gc_11dec26_586_e.htm"
+    }
+   ],
+   "data_fato": "2026-12-11",
+   "revisar_em": "2027-03-31"
+  },
+  {
+   "origem_id": 14949,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "categorias": [
+    "PI-13.8",
+    "GEO-3.1"
+   ],
+   "enunciado": "Acerca do sistema multilateral de comércio na atualidade, julgue o item a seguir. | Diante da paralisação do Órgão de Apelação da OMC, dezenas de membros, entre os quais o Brasil, a União Europeia e a China, participam de um arranjo provisório de arbitragem que preserva, entre eles, o direito de recorrer das decisões em disputas comerciais; os Estados Unidos não integram esse arranjo.",
+   "gabarito": "a",
+   "explicacao": "Certo. É o arranjo conhecido pela sigla MPIA. Em setembro de 2026, com a entrada do Camboja, ele reunia 62 membros da OMC. Os Estados Unidos, que bloqueiam a escolha de novos integrantes do Órgão de Apelação, não participam.",
+   "fontes": [
+    {
+     "nome": "Comissão Europeia, 9/9/2026",
+     "url": "https://policy.trade.ec.europa.eu/news/eu-welcomes-cambodia-wto-appeal-arrangement-2026-09-09_en"
+    },
+    {
+     "nome": "Third World Network, 1º/4/2026",
+     "url": "https://twn.my/title2/wto.info/2026/ti260401.htm"
+    }
+   ],
+   "data_fato": "2026-09-09",
+   "revisar_em": "2027-09-30"
+  },
+  {
+   "origem_id": 12447,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "categorias": [
+    "PI-10.1.a"
+   ],
+   "enunciado": "A respeito da experiência chinesa contemporânea, julgue o item a seguir. | Assim como se observava na primeira década deste século, as relações entre China e Taiwan apresentam-se, na atualidade, pouco tensas, o que se explica pela prioridade que ambos os governos conferem aos interesses econômicos e pelo fim dos grandes exercícios militares chineses em torno da ilha.",
+   "gabarito": "b",
+   "explicacao": "Errado. A tensão voltou a crescer, sobretudo desde agosto de 2022. Em 29 e 30/12/2025, a China fez novo exercício de grande porte em torno da ilha, com simulação de bloqueio das rotas aéreas e marítimas. No fim de 2026, o governo de Taiwan ainda acusava Pequim de tentar mudar o status quo no estreito.",
+   "fontes": [
+    {
+     "nome": "Focus Taiwan (CNA), 30/12/2026",
+     "url": "https://focustaiwan.tw/politics/202612300017"
+    },
+    {
+     "nome": "Defense News, 8/1/2026",
+     "url": "https://www.defensenews.com/global/asia-pacific/2026/01/08/chinese-drill-near-taiwan-seen-as-test-run-for-blockade-message-to-us/"
+    }
+   ],
+   "data_fato": "2026-12-30",
+   "revisar_em": "2027-06-30"
+  },
+  {
+   "origem_id": 14155,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "categorias": [
+    "PI-10.1.a"
+   ],
+   "enunciado": "A respeito das relações comerciais entre Brasil e China, julgue o item a seguir. | Em 2025, ano em que os Estados Unidos aplicaram tarifas adicionais a produtos brasileiros, o Brasil reduziu suas exportações para a China, mas manteve superavit no comércio bilateral em razão da queda ainda maior das importações de produtos chineses.",
+   "gabarito": "b",
+   "explicacao": "Errado. Houve superavit, de cerca de US$ 29 bilhões, mas os dois fluxos cresceram: as exportações subiram 6%, para US$ 100 bilhões, e as importações, 11,5%, para US$ 70,9 bilhões.",
+   "fontes": [
+    {
+     "nome": "Agência Brasil, janeiro de 2026, com dados do MDIC",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-01/com-tarifaco-de-trump-exportacoes-para-eua-caem-66-em-2025"
+    }
+   ],
+   "data_fato": "2025-12-31",
+   "revisar_em": "2027-01-31"
+  },
+  {
+   "origem_id": 14140,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "categorias": [
+    "PI-18",
+    "PI-10.1.a"
+   ],
+   "enunciado": "No quadro da cooperação Sul-Sul, julgue o item a seguir. | É iniciativa emblemática da cooperação Sul-Sul brasileira o programa CBERS, desenvolvido com a China, cujo próximo satélite, o CBERS-6, terá radar capaz de observar a superfície terrestre de noite e sob nuvens, em complemento aos dados ópticos dos satélites anteriores da série.",
+   "gabarito": "a",
+   "explicacao": "Certo. O protocolo do CBERS-6, assinado em 2023 e promulgado em junho de 2025, prevê carga útil de radar de abertura sintética, que não depende de luz nem de céu limpo. O lançamento está previsto para 2028.",
+   "fontes": [
+    {
+     "nome": "Agência Gov, junho de 2025, sobre o Decreto nº 12.496, de 9/6/2025",
+     "url": "https://agenciagov.ebc.com.br/noticias/202506/brasil-promulga-protocolo-complementar-para-desenvolvimento-do-cbers-6-com-a-china"
+    }
+   ],
+   "data_fato": "2025-06-10",
+   "revisar_em": "2027-12-31"
+  },
+  {
+   "origem_id": 13122,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "categorias": [
+    "PI-17"
+   ],
+   "enunciado": "Reformas nas instituições internacionais têm aumentado as articulações entre grupos de países. Com relação a esse assunto, julgue o item a seguir. | O BRICS, cujos líderes se reuniram em Nova Délhi em setembro de 2026, distingue os membros plenos, entre os quais Egito, Etiópia, Irã, Emirados Árabes Unidos e Indonésia, dos países parceiros, categoria criada na Cúpula de Kazan e que inclui, na América Latina e no Caribe, Bolívia e Cuba.",
+   "gabarito": "a",
+   "explicacao": "Certo. A ampliação começou a valer em 2024, e a Indonésia entrou em janeiro de 2025. A categoria de país parceiro foi aprovada em Kazan, em 2024, e reúne ainda, entre outros, Belarus, Cazaquistão, Malásia, Nigéria, Tailândia, Uganda, Uzbequistão e Vietnã.",
+   "fontes": [
+    {
+     "nome": "BRICS Brasil, perguntas frequentes",
+     "url": "https://brics.br/en/about-the-brics/frequently-asked-questions-about-the-brics"
+    },
+    {
+     "nome": "Texto da Declaração de Nova Délhi, 12/9/2026",
+     "url": "https://www.ummid.com/news/2026/9/12/brics-declaration-2026-full-text.html"
+    }
+   ],
+   "data_fato": "2026-09-13",
+   "revisar_em": "2027-09-30"
+  },
+  {
+   "origem_id": 14118,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "categorias": [
+    "PI-13.14"
+   ],
+   "enunciado": "A respeito da reforma do Conselho de Segurança da Organização das Nações Unidas (ONU), julgue o item a seguir. | Adotado em 2024, o Pacto para o Futuro consolidou o acordo dos Estados-membros da ONU sobre as categorias de membros de um Conselho de Segurança ampliado, com novos assentos permanentes para a África e para a América Latina, e deixou pendente apenas a discussão sobre o veto.",
+   "gabarito": "b",
+   "explicacao": "Errado. O Pacto reconhece como prioridade reparar a injustiça histórica com a África e defende ampliar o Conselho, mas só promete intensificar os esforços por um acordo sobre as categorias de membros. O tema segue aberto, assim como o do veto, e não há assento reservado para país algum.",
+   "fontes": [
+    {
+     "nome": "Resolução A/RES/79/1 da Assembleia Geral, Ação 39",
+     "url": "https://digitallibrary.un.org/record/4061879/files/A_RES_79_1-EN.pdf"
+    }
+   ],
+   "data_fato": "2024-09-22",
+   "revisar_em": "2027-09-30"
+  },
+  {
+   "origem_id": 13118,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "categorias": [
+    "PI-17",
+    "PI-13.1"
+   ],
+   "enunciado": "Com relação aos foros de governança econômica global, julgue o item a seguir. | O G-20, que passou a contar com a União Africana entre seus membros, realizou em Miami, em dezembro de 2026, sua primeira cúpula com a presença de todos os integrantes do grupo ampliado, da qual resultou declaração endossada por consenso, inclusive pelo Brasil.",
+   "gabarito": "b",
+   "explicacao": "Errado. A União Africana entrou no grupo em 2023, mas os EUA não convidaram a África do Sul para a cúpula de Miami. O Brasil não assinou a declaração divulgada pela Casa Branca, que não mencionava a mudança do clima nem a OMC.",
+   "fontes": [
+    {
+     "nome": "O Tempo, 15/12/2026",
+     "url": "https://www.otempo.com.br/mundo/2026/12/15/sem-consenso-brasil-nao-assina-texto-final-sobre-g20-divulgado-pela-casa-branca"
+    },
+    {
+     "nome": "African News Agency, dezembro de 2026",
+     "url": "https://africannewsagency.com/miami-g20-proceeds-without-south-africa-as-trade-deals-are-signed-and-tensions-linger/"
+    }
+   ],
+   "data_fato": "2026-12-15",
+   "revisar_em": "2027-12-15"
+  },
+  {
+   "origem_id": 15782,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "categorias": [
+    "PI-7.a"
+   ],
+   "enunciado": "A respeito da União Europeia (UE), julgue o item a seguir. | A Romênia e a Bulgária, cuja plena participação no Espaço Schengen foi protelada por anos, passaram a integrá-lo por inteiro em janeiro de 2025, com o fim dos controles de pessoas nas fronteiras terrestres internas; a Irlanda, por sua vez, permanece como Estado-membro da UE que não participa dessa cooperação.",
+   "gabarito": "a",
+   "explicacao": "Certo. Os controles aéreos e marítimos tinham caído em 31/3/2024, e os terrestres acabaram em 1º/1/2025. Dos 27 membros da UE, só a Irlanda está fora da cooperação Schengen, da qual participam ainda Islândia, Liechtenstein, Noruega e Suíça.",
+   "fontes": [
+    {
+     "nome": "Comissão Europeia, 3/1/2025",
+     "url": "https://home-affairs.ec.europa.eu/news/bulgaria-and-romania-join-schengen-area-2025-01-03_en"
+    }
+   ],
+   "data_fato": "2025-01-01",
+   "revisar_em": "2028-01-31"
+  },
+  {
+   "origem_id": 14412,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "categorias": [
+    "PI-8"
+   ],
+   "enunciado": "No que se refere à Rússia e às suas relações com os países europeus, julgue o item a seguir. | Os riscos percebidos pela Europa em relação à Rússia não se limitam a problemas tradicionais de segurança e envolvem a segurança energética, razão pela qual a União Europeia aprovou, em janeiro de 2026, a proibição gradual das importações de gás russo, restrita, contudo, ao gás transportado por gasodutos, já que o gás natural liquefeito ficou fora da medida.",
+   "gabarito": "b",
+   "explicacao": "Errado. A proibição alcança as duas formas: o gás natural liquefeito, a partir do início de 2027, e o gás de gasoduto, a partir do outono europeu do mesmo ano. Em 2025, o gás russo ainda respondia por cerca de 13% das importações do bloco.",
+   "fontes": [
+    {
+     "nome": "Conselho da União Europeia, 26/1/2026",
+     "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/01/26/russian-gas-imports-council-gives-final-greenlight-to-a-stepwise-ban/"
+    }
+   ],
+   "data_fato": "2026-01-26",
+   "revisar_em": "2027-11-30"
+  },
+  {
+   "origem_id": 16374,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "categorias": [
+    "PI-6"
+   ],
+   "enunciado": "Acerca da relação bilateral entre EUA e Brasil, julgue o item que se segue. | Em 2025, ano em que passaram a vigorar tarifas adicionais norte-americanas sobre produtos brasileiros, o Brasil registrou superavit no comércio de bens com os EUA, uma vez que a queda das importações superou a das exportações.",
+   "gabarito": "b",
+   "explicacao": "Errado. O Brasil teve deficit de US$ 7,5 bilhões com os EUA. As exportações caíram 6,6%, para US$ 37,7 bilhões, e as importações cresceram 11,3%, para US$ 45,2 bilhões.",
+   "fontes": [
+    {
+     "nome": "Agência Brasil, janeiro de 2026, com dados do MDIC",
+     "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-01/com-tarifaco-de-trump-exportacoes-para-eua-caem-66-em-2025"
+    }
+   ],
+   "data_fato": "2025-12-31",
+   "revisar_em": "2027-01-31"
+  },
+  {
+   "origem_id": 13685,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "categorias": [
+    "PI-6"
+   ],
+   "enunciado": "Julgue o seguinte item, a respeito das relações entre Brasil e Estados Unidos da América (EUA). | O acesso ao mercado brasileiro de etanol figurou entre os temas da investigação conduzida pelos EUA com base na Seção 301 da Lei de Comércio de 1974, a qual abrangeu também o comércio digital e os serviços de pagamento eletrônico e resultou, em julho de 2026, na imposição de tarifa de 25% sobre parte dos produtos brasileiros.",
+   "gabarito": "a",
+   "explicacao": "Certo. Além desses temas, o USTR examinou tarifas preferenciais, combate à corrupção, propriedade intelectual e desmatamento ilegal. A tarifa vale para uma lista de bens, com muitas exceções. Não confunda com a Seção 232, que trata de segurança nacional e atinge aço e alumínio, entre outros.",
+   "fontes": [
+    {
+     "nome": "USTR, 15/7/2026",
+     "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-section-301-action-brazils-unreasonable-acts-policies-and-practices"
+    },
+    {
+     "nome": "Peterson Institute (PIIE), julho de 2026",
+     "url": "https://www.piie.com/blogs/realtime-economics/2026/trumps-new-tariffs-brazil-reflect-weakness-us-trade-strategy"
+    }
+   ],
+   "data_fato": "2026-07-22",
+   "revisar_em": "2027-03-31"
+  },
+  {
+   "origem_id": 12482,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "categorias": [
+    "PI-4"
+   ],
+   "enunciado": "A respeito da política externa argentina na atualidade, julgue o item seguinte. | Sob a presidência de Javier Milei, o relacionamento privilegiado com os EUA voltou ao centro da política externa argentina, como ilustra a assinatura, em fevereiro de 2026, de acordo bilateral sobre comércio e investimentos recíprocos, que, no entanto, chegou ao fim daquele ano sem a aprovação do Congresso argentino.",
+   "gabarito": "a",
+   "explicacao": "Certo. O acordo foi assinado em 5/2/2026. Em 22/12/2026, a sessão do Senado argentino que o votaria caiu por falta de quórum, e a decisão ficou para depois.",
+   "fontes": [
+    {
+     "nome": "Thompson Hine, 11/2/2026",
+     "url": "https://www.thompsonhine.com/insights/united-states-and-argentina-sign-agreement-on-reciprocal-trade/"
+    },
+    {
+     "nome": "Infobae, 22/12/2026",
+     "url": "https://www.infobae.com/politica/2026/12/22/senado-en-vivo-las-ultimas-noticias-sobre-el-debate-del-acuerdo-comercial-entre-argentina-y-estados-unidos/"
+    }
+   ],
+   "data_fato": "2026-12-22",
+   "revisar_em": "2027-03-31"
+  },
+  {
+   "origem_id": 13691,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "categorias": [
+    "PI-3.1",
+    "PI-5"
+   ],
+   "enunciado": "A respeito das dificuldades verificadas no processo de integração sul-americana, julgue o item que se segue. | Guiana e Venezuela divergem no que concerne à soberania sobre o Essequibo: a Guiana sustenta a validade do Laudo Arbitral de 1899, não reconhecido pela Venezuela, e submeteu a questão, em 2018, à Corte Internacional de Justiça, que se declarou competente para examinar a validade do laudo.",
+   "gabarito": "a",
+   "explicacao": "Certo. A Corte afirmou sua competência em 18/12/2020 e rejeitou outra objeção venezuelana em 6/4/2023. As audiências de mérito foram em maio de 2026, e a sentença ainda não saiu até 31/12/2026. A Venezuela segue contestando a jurisdição da Corte.",
+   "fontes": [
+    {
+     "nome": "TopDisputes, histórico do caso Guiana c. Venezuela",
+     "url": "https://topdisputes.com/disputes/guyana-v-venezuela-essequibo"
+    },
+    {
+     "nome": "Rio Times, dezembro de 2026",
+     "url": "https://www.riotimesonline.com/guyana-expects-icj-border-ruling-venezuela-january/"
+    }
+   ],
+   "data_fato": "2026-05-11",
+   "revisar_em": "2027-01-31"
+  },
+  {
+   "origem_id": 14701,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "categorias": [
+    "PI-11.2"
+   ],
+   "enunciado": "Relativamente à situação política no Oriente Médio, julgue o item a seguir. | Deposto Bashar al-Assad, em dezembro de 2024, a Síria passou a ter um governo de transição chefiado por Ahmad al-Sharaa, ao qual os EUA mantiveram a aplicação da Lei César e a classificação do país como Estado patrocinador do terrorismo, à espera de eleições diretas.",
+   "gabarito": "b",
+   "explicacao": "Errado. A primeira parte está correta, mas os EUA retiraram as duas medidas: a Lei César foi revogada em dezembro de 2025, e a Síria saiu da lista de Estados patrocinadores do terrorismo em 24/8/2026.",
+   "fontes": [
+    {
+     "nome": "Tesouro dos EUA (OFAC), dezembro de 2026",
+     "url": "https://ofac.treasury.gov/media/934736/download?inline="
+    },
+    {
+     "nome": "Arab News, dezembro de 2026",
+     "url": "https://www.arabnews.pk/middle-east/2026-year-in-review-how-syria-navigated-the-challenges-of-national-unity-and-postwar-recovery-3011005"
+    }
+   ],
+   "data_fato": "2026-08-24",
+   "revisar_em": "2027-08-31"
+  },
+  {
+   "origem_id": 15511,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "categorias": [
+    "PI-13.15"
+   ],
+   "enunciado": "Acerca da participação brasileira em missões de paz, julgue o item a seguir. | A decisão do Conselho de Segurança de encerrar, em 31 de dezembro de 2026, o mandato da Força Interina das Nações Unidas no Líbano (UNIFIL) levou ao regresso do navio da Marinha do Brasil que, desde 2011, integrava de forma ininterrupta a Força-Tarefa Marítima da missão.",
+   "gabarito": "b",
+   "explicacao": "Errado. A data de encerramento está certa, mas o Brasil já tinha retirado seu último navio em dezembro de 2020, quando a fragata Independência voltou ao Rio de Janeiro. Até então, a Força-Tarefa Marítima tinha comando brasileiro.",
+   "fontes": [
+    {
+     "nome": "ONU, SC/16549, resolução 2844 (2026)",
+     "url": "https://press.un.org/en/2026/sc16549.doc.htm"
+    },
+    {
+     "nome": "Diálogo Américas, sobre o retorno da fragata",
+     "url": "https://dialogo-americas.com/articles/last-brazilian-frigate-returns-home-following-a-9-year-peacekeeping-mission-in-lebanon/"
+    }
+   ],
+   "data_fato": "2026-12-31",
+   "revisar_em": "2027-12-31"
+  },
+  {
+   "origem_id": 12488,
+   "subject": "Política Internacional",
+   "topic": "Organizações internacionais",
+   "categorias": [
+    "PI-13.14"
+   ],
+   "enunciado": "No que concerne à Organização das Nações Unidas (ONU) e à escolha de seu secretário-geral, julgue o item a seguir. | Diante da falta de acordo no Conselho de Segurança sobre a sucessão de António Guterres, a Assembleia Geral nomeou por iniciativa própria, em dezembro de 2026, uma secretária-geral para mandato de cinco anos, dispensada a recomendação do Conselho.",
+   "gabarito": "b",
+   "explicacao": "Errado. Catherine Pollard foi nomeada apenas como interina, de 1º/1 a 28/2/2027, e por recomendação do Conselho de Segurança, como manda o artigo 97 da Carta. Ela não será considerada para o cargo permanente.",
+   "fontes": [
+    {
+     "nome": "Diário do Povo, 24/12/2026",
+     "url": "https://en.people.cn/n3/2026/1224/c90000-20532418.html"
+    },
+    {
+     "nome": "Centro de Informação da ONU (UNRIC), dezembro de 2026",
+     "url": "https://unric.org/no/sikkerhetsradet-anbefaler-catherine-pollard-som-midlertidig-generalsekretaer-for-fn/"
+    }
+   ],
+   "data_fato": "2026-12-23",
+   "revisar_em": "2027-02-28"
+  },
+  {
+   "origem_id": 15224,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "categorias": [
+    "PI-20",
+    "PI-16"
+   ],
+   "enunciado": "Com relação à dimensão de segurança na política exterior do Brasil, julgue o item a seguir. | Para assessorar o presidente da República na interface da política exterior com os assuntos de defesa, o Ministério das Relações Exteriores conta com a Secretaria de Assuntos Multilaterais Políticos, que abriga o Departamento de Assuntos Estratégicos, de Defesa e de Desarmamento. Além disso, o ministro de Estado das Relações Exteriores é membro nato do Conselho de Defesa Nacional.",
+   "gabarito": "a",
+   "explicacao": "Certo. A estrutura está no Decreto nº 11.357/2023, em texto atualizado. A participação do ministro no Conselho de Defesa Nacional vem do artigo 91 da Constituição.",
+   "fontes": [
+    {
+     "nome": "Decreto nº 11.357, de 1º/1/2023, texto atualizado, Anexo I, art. 2º",
+     "url": "https://www2.camara.leg.br/legin/fed/decret/2023/decreto-11357-1-janeiro-2023-793644-normaatualizada-pe.html"
+    }
+   ],
+   "data_fato": "2026-12-18",
+   "revisar_em": "2027-03-31"
+  },
+  {
+   "origem_id": 15219,
+   "subject": "Política Internacional",
+   "topic": "Política Externa Brasileira",
+   "categorias": [
+    "PI-13.7",
+    "PI-9"
+   ],
+   "enunciado": "A respeito dos fluxos de refugiados para o Brasil, julgue o item a seguir. | Em 2025, os cubanos superaram os venezuelanos no número de solicitações de reconhecimento da condição de refugiado apresentadas no Brasil, embora os venezuelanos tenham continuado a constituir a grande maioria das pessoas reconhecidas como refugiadas naquele ano.",
+   "gabarito": "a",
+   "explicacao": "Certo. Das 75.599 solicitações de 2025, 55,4% foram de cubanos e 28,1% de venezuelanos. Já entre as 9.162 pessoas reconhecidas no ano, 89,8% eram venezuelanas.",
+   "fontes": [
+    {
+     "nome": "Ministério da Justiça, Refúgio em Números 2026, resumo executivo",
+     "url": "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/migracoes/portal-de-imigracao-laboral/obmigra-1/relatorios-obmigra/refugio-em-numeros/2026/ReseumoExecutivo2026.pdf"
+    },
+    {
+     "nome": "Agência Brasil, 22/6/2026",
+     "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-06/cubanos-superam-venezuelanos-em-pedidos-de-refugio-no-brasil-em-2025"
+    }
+   ],
+   "data_fato": "2025-12-31",
+   "revisar_em": "2027-06-30"
+  },
+  {
+   "origem_id": 14961,
+   "subject": "Política Internacional",
+   "topic": "Diplomacia e ordem internacional",
+   "categorias": [
+    "PI-10.1.a",
+    "PI-13.4"
+   ],
+   "enunciado": "A respeito da diplomacia econômica e ambiental chinesa, julgue o item subsequente. | Enquanto os EUA deixaram novamente o Acordo de Paris, em janeiro de 2026, a China apresentou, no fim de 2025, sua primeira meta absoluta de redução de emissões no âmbito daquele acordo, que prevê cortar as emissões líquidas de gases de efeito estufa de toda a economia em 7% a 10%, até 2035, em relação ao pico.",
+   "gabarito": "a",
+   "explicacao": "Certo. A meta foi anunciada por Xi Jinping em setembro de 2025, e a contribuição completa saiu em novembro. Até então, as metas chinesas eram de intensidade, isto é, relativas ao PIB, e não absolutas. A saída dos EUA teve efeito em 27/1/2026.",
+   "fontes": [
+    {
+     "nome": "Carbon Brief, setembro de 2025, atualizado em novembro",
+     "url": "https://www.carbonbrief.org/qa-what-does-chinas-new-paris-agreement-pledge-mean-for-climate-action/"
+    },
+    {
+     "nome": "E&E News, janeiro de 2026",
+     "url": "https://www.eenews.net/articles/so-long-paris-us-officially-leaves-landmark-climate-pact/"
+    }
+   ],
+   "data_fato": "2026-01-27",
+   "revisar_em": "2027-11-30"
+  }
+ ]
+}

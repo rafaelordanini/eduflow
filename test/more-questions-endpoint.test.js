@@ -21,17 +21,17 @@ function mockDatabase(initial) {
   let inserted = [];
   database = {
     from(table) {
-      const filters = []; let ids = null, theme = null, rows = null;
+      const filters = []; let ids = null, sources = null, theme = null, rows = null;
       const query = {
         select() {return this;}, order() {return this;}, not() {return this;}, range() {return this;},
         eq(column,value) {filters.push([column,value]); return this;},
-        in(_column,values) {ids=values; return this;},
+        in(column,values) {if(column==='source') sources=values; else ids=values; return this;},
         overlaps(_column,values) {theme=values; return this;},
         async single() {return {data:{id:280,title:'Teoria da firma p2',subjects:{name:'Economia'}}};},
         insert(list) {inserted=list.map((q,i)=>({...q,id:100+i})); bank.push(...inserted); rows=inserted; return this;},
         then(resolve,reject) {
           const data = table==='question_attempts' ? [] : rows || bank.filter(q =>
-            filters.every(([column,value])=>q[column]===value) && (!ids || ids.includes(q.id)) &&
+            filters.every(([column,value])=>q[column]===value) && (!ids || ids.includes(q.id)) && (!sources || sources.includes(q.source)) &&
             (!theme || q.categorias.some(code=>theme.includes(code))));
           return Promise.resolve({data}).then(resolve,reject);
         }

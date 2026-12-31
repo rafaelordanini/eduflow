@@ -302,5 +302,264 @@
    "tema": "História do Brasil › O período colonial › As dimensões econômicas e sociais da América Portuguesa › Economia açucareira, escravidão e sociedade colonial",
    "nivel_busca": 0
   }
+ ],
+ "Política Internacional": [
+  {
+   "id": 16076,
+   "source": "exam",
+   "year": 2023,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q12 Item 1 TPS 2023: O Mercado Comum do Sul (MERCOSUL) despontou, nos anos de 1990, como dimensão central da estratégia de inserção regional e internacional do Brasil no marco de uma economia mundial organizada em grandes blocos econômicos e crescentemente globalizada. Ao mesmo tempo, pôs em evidência a necessidade de conciliar desígnios políticos domésticos com possibilidades de ação coletiva no plano regional e de lidar com assimetrias políticas e econômicas. A esse respeito, julgue (C ou E) os itens a seguir. | A incorporação do Paraguai e do Uruguai ao MERCOSUL levou à reformulação do objetivo originalmente pactuado bilateralmente pelo Brasil e pela Argentina de estabelecer um mercado comum em favor da instauração de uma área de livre comércio sob a égide de uma união aduaneira como forma de acomodar as discrepâncias econômicas entre os quatro países.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "explicacao": "Errado. O objetivo de um mercado comum foi mantido: está no art. 1º do Tratado de Assunção, de 1991, assinado pelos quatro países. Paraguai e Uruguai ganharam apenas prazos maiores de adaptação.",
+   "categorias": [
+    "PI-3.2"
+   ],
+   "nivel_busca": 0,
+   "question_id": 16076,
+   "exam": "TPS",
+   "fonte": "[TPS 2023 - Oficial]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › O MERCOSUL: origens do processo de integração no Cone Sul"
+  },
+  {
+   "id": 6314,
+   "source": "exam",
+   "year": 2026,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q187 Item 1 TPS 2026: A respeito do contexto atual do comércio internacional, julgue os itens a seguir. | Apesar dos acordos extrarregionais concluídos pelo MERCOSUL nos últimos anos, o bloco não tem apresentado o mesmo dinamismo no âmbito da Associação Latino-Americana de Integração (ALADI), não conseguindo contar com participação de países da América Central na condição de estados associados.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "explicacao": "Errado. O Panamá, país da América Central e membro da ALADI, tornou-se Estado associado do Mercosul em dezembro de 2024.",
+   "categorias": [
+    "PI-3.3"
+   ],
+   "nivel_busca": 0,
+   "question_id": 6314,
+   "exam": "TPS",
+   "fonte": "[TPS 2026 - Oficial]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › Objetivos, características e estágio atual de integração"
+  },
+  {
+   "id": 15239,
+   "source": "exam",
+   "year": 2019,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q19 Item 2 TPS 2019: O relacionamento com os países da América do Sul representa importante dimensão da política externa brasileira, retratada em iniciativas de natureza política e econômica. A esse respeito, julgue (C ou E) os itens a seguir. | O Mercado Comum do Sul (MERCOSUL) é tributário dos esforços de integração protagonizados por Brasil e Argentina a partir de 1985, mas representou resposta às tendências liberalizantes que se conformavam com os diferentes espaços regionais e no âmbito do sistema multilateral de comércio.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "a",
+   "explicacao": "Certo. A aproximação começou com a Declaração do Iguaçu, em 1985. O Tratado de Assunção, de 1991, seguiu o regionalismo aberto, no contexto da Rodada Uruguai e de blocos como o NAFTA.",
+   "categorias": [
+    "PI-3.2"
+   ],
+   "nivel_busca": 0,
+   "question_id": 15239,
+   "exam": "TPS",
+   "fonte": "[TPS 2019 - Oficial]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › O MERCOSUL: origens do processo de integração no Cone Sul"
+  },
+  {
+   "id": 900001,
+   "source": "atual",
+   "year": null,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "A respeito da ampliação do MERCOSUL, julgue o item a seguir. | Com a entrada em vigor do protocolo de adesão da Bolívia ao MERCOSUL, em 2024, o processo de incorporação daquele país foi concluído de imediato, uma vez que o protocolo dispensou prazo para a adoção do acervo normativo e da Tarifa Externa Comum, medida facilitada pelo fato de a Bolívia já ser Estado associado do bloco.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "explicacao": "Errado. A Bolívia tornou-se Estado Parte em 2024, mas o protocolo lhe dá até quatro anos, a partir da entrada em vigor, para adotar o acervo normativo e a Tarifa Externa Comum. Em dezembro de 2026, os presidentes do bloco ainda tomavam nota da proposta de roteiro boliviana para essa incorporação.",
+   "categorias": [
+    "PI-3.3"
+   ],
+   "nivel_busca": 0,
+   "atual": {
+    "fontes": [
+     {
+      "nome": "Protocolo de Adesão da Bolívia, Decreto nº 11.817, de 8/12/2023, arts. 3º e 4º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11817.htm"
+     },
+     {
+      "nome": "Comunicado conjunto dos presidentes do MERCOSUL, 4/12/2026",
+      "url": "https://www.mercosur.int/pt-br/comunicado-conjunto-de-los-presidentes-dos-estados-partes-do-mercosul"
+     }
+    ],
+    "data_fato": "2026-12-04",
+    "origem": {
+     "id": 13411,
+     "source": "exam",
+     "year": 2010,
+     "subject": "Política Internacional",
+     "topic": "Integração regional",
+     "enunciado": "Q30 Item 1 TPS 2010: O Brasil considera prioritários a estabilidade política e o fortalecimento institucional da integração na América do Sul. Acerca desse assunto, julgue C ou E. | Após a aprovação, pelo Senado Federal, em dezembro de 2009, do protocolo de adesão da Venezuela ao MERCOSUL, resta apenas a ratificação por parte do Paraguai para que o processo de incorporação daquele país à União Aduaneira seja concluído, ratificação essa que tende a ser facilitada pelo fato de o Paraguai fazer parte da chamada aliança bolivariana, dado o perfil político de esquerda do Presidente Fernando Lugo.",
+     "opcoes": {
+      "a": "Certo",
+      "b": "Errado"
+     },
+     "gabarito": "b",
+     "explicacao": "Errado. Faltava mesmo o Paraguai, mas o país não integrava a ALBA, e o Congresso, de maioria opositora a Lugo, resistia à aprovação. A Venezuela só entrou em 2012, durante a suspensão do Paraguai.",
+     "categorias": [
+      "PI-3.3"
+     ],
+     "motivo": "Fala da entrada da Venezuela no MERCOSUL como pendente; ela entrou em 2012 e está suspensa desde 2016 e 2017."
+    }
+   },
+   "question_id": 900001,
+   "exam": "ATUALIZADA",
+   "fonte": "[Atualizada a partir do TPS 2010]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › Objetivos, características e estágio atual de integração"
+  },
+  {
+   "id": 15245,
+   "source": "exam",
+   "year": 2019,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q21 Item 1 TPS 2019: Considerando a trajetória da política externa argentina da década de 1980 ao presente, bem como as relações com o Brasil e as perspectivas daquele país em relação ao Mercado Comum do Sul (MERCOSUL), julgue (C ou E) os itens a seguir. | Na presidência de Raul Alfonsín, foram lançadas as bases de uma integração profunda com o Brasil, que teve, como principal marco jurídico, o Tratado de Integração, Cooperação e Desenvolvimento, formado em 1988, que estabeleceu, como objetivo maior, a formação de um mercado comum no prazo de até anos. Esse objetivo foi posteriormente revisto, por proposta do governo argentino, na Ata de Buenos Aires de junho de 1990, a qual estabeleceu a constituição de uma área de livre comércio entre ambos os países no prazo de quatro anos, dando origem ao MERCOSUL.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "explicacao": "Errado. O item inverte os objetivos. O tratado de 1988 previa um espaço econômico comum em até dez anos, e a Ata de Buenos Aires, de julho de 1990, antecipou o mercado comum para o fim de 1994.",
+   "categorias": [
+    "PI-3.2",
+    "PI-4"
+   ],
+   "nivel_busca": 0,
+   "question_id": 15245,
+   "exam": "TPS",
+   "fonte": "[TPS 2019 - Oficial]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › O MERCOSUL: origens do processo de integração no Cone Sul"
+  },
+  {
+   "id": 16378,
+   "source": "exam",
+   "year": 2024,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q15 Item 4 TPS 2024: Acerca das políticas de integração entre os países da América do Sul, julgue (C ou E) os próximos itens. | Do ano que antecedeu a criação do MERCOSUL até a virada do último milênio, ou seja, aproximadamente nos dez primeiros anos de existência do bloco, o comércio intrazonal mais que quadruplicou.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "a",
+   "explicacao": "Certo. O comércio dentro do bloco passou de cerca de US$ 4 bilhões, em 1990, para perto de US$ 20 bilhões no fim da década. Caiu depois, com as crises do Brasil, em 1999, e da Argentina, em 2001.",
+   "categorias": [
+    "PI-3.3"
+   ],
+   "nivel_busca": 0,
+   "question_id": 16378,
+   "exam": "TPS",
+   "fonte": "[TPS 2024 - Oficial]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › Objetivos, características e estágio atual de integração"
+  },
+  {
+   "id": 14280,
+   "source": "exam",
+   "year": 2013,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q53 Item 5 TPS 2013: Assinale a opção correta a respeito da integração econômica nas Américas. | Firmada pelos presidentes José Sarney e Raúl Alfonsín, em 1985, a Declaração de Iguaçu constituiu o Mercado Comum do Sul, ao qual aderiram, pelo Tratado de Assunção, de 1991, o Uruguai e o Paraguai.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "explicacao": "Errado. A Declaração do Iguaçu iniciou a aproximação bilateral, sem criar mercado comum. O Mercosul foi constituído em 1991, pelo Tratado de Assunção, de que Uruguai e Paraguai são fundadores.",
+   "categorias": [
+    "PI-3.2"
+   ],
+   "nivel_busca": 0,
+   "question_id": 14280,
+   "exam": "TPS",
+   "fonte": "[TPS 2013 - Oficial]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › O MERCOSUL: origens do processo de integração no Cone Sul"
+  },
+  {
+   "id": 16077,
+   "source": "exam",
+   "year": 2023,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q12 Item 2 TPS 2023: O Mercado Comum do Sul (MERCOSUL) despontou, nos anos de 1990, como dimensão central da estratégia de inserção regional e internacional do Brasil no marco de uma economia mundial organizada em grandes blocos econômicos e crescentemente globalizada. Ao mesmo tempo, pôs em evidência a necessidade de conciliar desígnios políticos domésticos com possibilidades de ação coletiva no plano regional e de lidar com assimetrias políticas e econômicas. A esse respeito, julgue (C ou E) os itens a seguir. | Acompanhando a agenda econômica e comercial do MERCOSUL, houve avanços na agenda não econômica, entre outros, nos campos educacional, da seguridade social e da livre circulação de pessoas no interior do bloco.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "a",
+   "explicacao": "Certo. São exemplos o Acordo sobre Residência, de 2002, o Acordo Multilateral de Seguridade Social, de 1997, e os protocolos de reconhecimento de estudos.",
+   "categorias": [
+    "PI-3.3"
+   ],
+   "nivel_busca": 0,
+   "question_id": 16077,
+   "exam": "TPS",
+   "fonte": "[TPS 2023 - Oficial]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › Objetivos, características e estágio atual de integração"
+  },
+  {
+   "id": 13419,
+   "source": "exam",
+   "year": 2010,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q32 Item 1 TPS 2010: Com referência à política externa brasileira, julgue C ou E. | O MERCOSUL, criado pelo Tratado de Montevidéu, em 1991, inscreve-se na tradição da ALALC, que, por sua vez, deu origem à ALADI, em 1980, formando um quadro normativo dirigido à construção de uniões aduaneiras.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "b",
+   "explicacao": "Errado. O Mercosul foi criado pelo Tratado de Assunção, de 1991. Os tratados de Montevidéu são os de 1960, que criou a ALALC, e de 1980, que criou a ALADI. E a ALALC visava a uma zona de livre comércio, não a uniões aduaneiras.",
+   "categorias": [
+    "PI-3.2",
+    "PI-3.1"
+   ],
+   "nivel_busca": 0,
+   "question_id": 13419,
+   "exam": "TPS",
+   "fonte": "[TPS 2010 - Oficial]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › O MERCOSUL: origens do processo de integração no Cone Sul"
+  },
+  {
+   "id": 16079,
+   "source": "exam",
+   "year": 2023,
+   "subject": "Política Internacional",
+   "topic": "Integração regional",
+   "enunciado": "Q12 Item 4 TPS 2023: O Mercado Comum do Sul (MERCOSUL) despontou, nos anos de 1990, como dimensão central da estratégia de inserção regional e internacional do Brasil no marco de uma economia mundial organizada em grandes blocos econômicos e crescentemente globalizada. Ao mesmo tempo, pôs em evidência a necessidade de conciliar desígnios políticos domésticos com possibilidades de ação coletiva no plano regional e de lidar com assimetrias políticas e econômicas. A esse respeito, julgue (C ou E) os itens a seguir. | O exercício da Presidência pro tempore do MERCOSUL alternadamente pelos países-membros, por período de seis meses, lhes faculta aproximar as respectivas agendas e prioridades domésticas à agenda de bloco. No exercício da Presidência pro tempore do bloco em 2023, o governo brasileiro elegeu, entre suas prioridades, o apoio ao financiamento de infraestrutura física e digital, o revigoramento das instituições do bloco, como Parlamento, o Instituto de Políticas Públicas em Direitos Humanos e o Instituto Social.",
+   "opcoes": {
+    "a": "Certo",
+    "b": "Errado"
+   },
+   "gabarito": "a",
+   "explicacao": "Certo. O Brasil presidiu o bloco no segundo semestre de 2023 e deu ênfase a infraestrutura, com o FOCEM, à agenda social e à conclusão de acordos externos.",
+   "categorias": [
+    "PI-3.3"
+   ],
+   "nivel_busca": 0,
+   "revisao": {
+    "situacao": "historia",
+    "motivo": "A questão descreve o quadro de 2023. Leia como história, não como situação atual."
+   },
+   "question_id": 16079,
+   "exam": "TPS",
+   "fonte": "[TPS 2023 - Oficial]",
+   "tema": "Política Internacional › O Brasil e a América do Sul › Objetivos, características e estágio atual de integração"
+  }
  ]
 }

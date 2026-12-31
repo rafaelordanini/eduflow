@@ -135,7 +135,7 @@ function enableVisualPreview() {
         overall:{total:4,correct:1,accuracy:25,subjects_with_data:1},
         subjects:[{subject:'História do Brasil',accuracy:25,correct:1,total:4},{subject:'Português',accuracy:62,correct:5,total:8},{subject:'História Mundial',accuracy:48,correct:6,total:12}],
         weakSubjects:[{subject:'História do Brasil',accuracy:25,correct:1,total:4}],
-        weakTopics:[{subject:'Direito Internacional',topic:'Direito dos tratados p1',accuracy:0,correct:0,total:4},{subject:'Inglês',topic:'The start',accuracy:14,correct:1,total:7},{subject:'História do Brasil',topic:'M1A1 - PERÍODO COLONIAL',accuracy:25,correct:1,total:4}]
+        weakTopics:[{subject:'Direito Internacional',topic:'Direito dos tratados p1',accuracy:0,correct:0,total:4},{subject:'Inglês',topic:'The start',accuracy:14,correct:1,total:7},{subject:'História do Brasil',topic:'M1A1 - PERÍODO COLONIAL',accuracy:25,correct:1,total:4},{subject:'Política Internacional',topic:'Mercosul p1',accuracy:33,correct:1,total:3}]
     };
     performance.overall = {total:35,correct:13,accuracy:37,subjects_with_data:5};
     performance.subjects.push({subject:'Direito Internacional',accuracy:0,correct:0,total:4}, {subject:'Inglês',accuracy:14,correct:1,total:7});
@@ -2289,6 +2289,7 @@ function gerarMaisQuestoes(lessonId, subjectName, lessonTitle) {
 
 var _questoesAtivas = [];
 
+// Depois do comentário vão as fontes da questão atualizada ou a nota de "vale como história" (ttReviewHtml, em treino-tema.js).
 function renderQuestaoCard(q, qi) {
     var opcoesHtml = ['a','b','c','d','e'].map(function(op) {
         var text = q.opcoes && q.opcoes[op] ? q.opcoes[op] : '';
@@ -2299,7 +2300,7 @@ function renderQuestaoCard(q, qi) {
             '<span class="opcao-texto">' + escapeHtml(text) + '</span>' +
             '</label>';
     }).join('');
-    var procedencia = q.exam === 'INÉDITA'
+    var procedencia = q.exam === 'ATUALIZADA' ? q.fonte : q.exam === 'INÉDITA'
         ? '[Inédita - Fixação]'
         : '[TPS ' + (q.year || '—') + ' - Oficial]';
     // Os dois últimos níveis do tema bastam na tela; avisa quando a busca subiu para a área acima.
@@ -2315,7 +2316,7 @@ function renderQuestaoCard(q, qi) {
           '<i class="fas fa-check"></i> Conferir Resposta' +
         '</button>' +
         '<div class="questao-gabarito" id="qgab-' + qi + '"></div>' +
-        '<div class="questao-explicacao" id="qexp-' + qi + '">' + escapeHtml(q.explicacao || '') + '</div>' +
+        '<div class="questao-explicacao" id="qexp-' + qi + '">' + escapeHtml(q.explicacao || '') + (typeof ttReviewHtml === 'function' ? ttReviewHtml(q) : '') + '</div>' +
     '</div>';
 }
 
@@ -3656,7 +3657,7 @@ function praticaTopico(subject, topic) {
             return;
         }
         body.innerHTML = '<div id="pratica-topico-qs">' + enList(qs, 0, function(q) {
-            _pratica.questoes[q.id] = { subject: q.subject || subject, topic: q.topic || topic || null, explicacao: q.explicacao };
+            _pratica.questoes[q.id] = { subject: q.subject || subject, topic: q.topic || topic || null, explicacao: q.explicacao, revisao: typeof ttReviewHtml === 'function' ? ttReviewHtml(q) : '' };
             var opts = q.opcoes || {};
             var optsHtml = Object.keys(opts).sort().map(function(k) {
                 return '<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;margin-bottom:6px;font-size:.88rem" onclick="praticaResponder(\'' + q.id + '\',\'' + k + '\',\'' + (q.gabarito||'') + '\')" id="pratica-opt-' + q.id + '-' + k + '">' +
@@ -3665,7 +3666,7 @@ function praticaTopico(subject, topic) {
                 '</label>';
             }).join('');
             return '<div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)">' +
-                '<div style="font-size:.75rem;font-weight:700;color:var(--text-muted);margin-bottom:6px">' + escapeHtml(q.subject || '') + (q.tema || q.topic ? ' · ' + escapeHtml(q.tema ? q.tema.split(' › ').pop() : q.topic) : '') + '</div>' +
+                '<div style="font-size:.75rem;font-weight:700;color:var(--text-muted);margin-bottom:6px">' + escapeHtml(q.subject || '') + (q.tema || q.topic ? ' · ' + escapeHtml(q.tema ? q.tema.split(' › ').pop() : q.topic) : '') + (q.source === 'atual' && q.fonte ? ' · ' + escapeHtml(q.fonte.replace(/[\[\]]/g, '')) : '') + '</div>' +
                 renderEnunciado(q) +
                 optsHtml +
                 '<div id="pratica-exp-' + q.id + '" style="display:none;margin-top:8px;padding:8px 12px;background:var(--primary-light);border-radius:8px;font-size:.82rem"></div>' +
@@ -3714,6 +3715,7 @@ function praticaResponder(questionId, chosen, gabarito) {
             ? '<span style="color:var(--success);font-weight:700">✓ Correto!</span>'
             : '<span style="color:var(--danger);font-weight:700">✗ Errado.</span> Resposta correta: <strong>' + answerLabel(gabarito) + '</strong>';
         if (q.explicacao) expEl.innerHTML += '<div style="margin-top:6px;line-height:1.6;white-space:pre-line">' + escapeHtml(q.explicacao) + '</div>';
+        if (q.revisao) expEl.innerHTML += q.revisao;
     }
     _pratica.respondeu = true;
     API.request('POST', '/api/questions', { action: 'record', subject: q.subject, topic: q.topic, question_id: Number(questionId), correct: correct }).catch(function() {

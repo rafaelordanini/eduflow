@@ -4,6 +4,7 @@ const { classifyQuestion } = require('../../lib/question-classifier');
 const errorReview = require('../../lib/error-review');
 const { loadThemeSummary } = require('../../lib/tps-themes');
 const ingles = require('../../lib/ingles');
+const revisao = require('../../lib/revisao');
 const { practiceQuestions } = require('../../lib/pratica');
 
 const DEEPSEEK_MODEL = 'deepseek-flash';
@@ -163,9 +164,19 @@ module.exports = async function handler(req, res) {
       if (topic) query = exact ? query.eq('topic', topic) : query.ilike('topic', `%${topic}%`);
       if (source) query = query.eq('source', source);
       if (year) query = query.eq('year', Number(year));
+      // Item de prova que envelheceu só aparece no Treino por tema, marcado e a pedido.
+      if (source === 'exam' && !exact) query = query.not('id', 'in', `(${revisao.agedIds.join(',')})`);
 
       const { data, error } = await query;
       if (error) throw error;
+
+      // atuais=1 — Treino por tema: junta as questões atuais do tema e as notas de revisão
+      if (exact && req.query.atuais === '1' && subject && topic) {
+        const { data: atuais, error: atuaisError } = await supabase.from('questions').select('*')
+          .eq('source', revisao.ATUAL).eq('subject', subject).eq('topic', topic).order('id').limit(1000);
+        if (atuaisError) throw atuaisError;
+        return res.status(200).json({ questions: await revisao.withReview(supabase, (data || []).concat(atuais || [])) });
+      }
 
       return res.status(200).json({ questions: data || [] });
     }

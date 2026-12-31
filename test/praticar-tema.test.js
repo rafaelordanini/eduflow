@@ -48,3 +48,17 @@ test('inglês traz dois textos diferentes com quatro assertivas cada', async () 
   assert.deepEqual([...new Set(found.map(q => q.conjunto.id))].length, 2);
   assert.ok(found.every(q => q.nivel_busca === 0));
 });
+
+test('praticar troca a questão de PI que envelheceu pela atual do mesmo tema', async () => {
+  const { agedIds } = require('../lib/revisao');
+  const pi = extra => ({ subject: 'Política Internacional', ...extra });
+  const db = database({
+    lessons: [lesson(399, 'Mercosul p1', 'Política Internacional', null)],
+    questions: [item(agedIds[0], ['PI-3.3'], pi()), item(1, ['PI-3.3'], pi()), item(2, ['PI-3.3'], pi({ source: 'atual', year: null }))],
+    questoes_atuais: [{ question_id: 2, origem_id: agedIds[0], fontes: [], data_fato: '2026-12-04', revisar_em: '2027-07-31' }],
+    question_attempts: []
+  });
+  const found = await practiceQuestions(db, 6, 'Política Internacional', 'Mercosul p1');
+  assert.deepEqual(found.map(q => [q.id, q.exam]), [[2, 'ATUALIZADA'], [1, 'TPS']]);
+  assert.equal(found[0].fonte, '[Atualizada a partir do TPS 2020]');
+});

@@ -5,6 +5,7 @@ const { cors, requireAuth } = require('../../lib/middleware');
 const { fetchDriveLessonSummary, summaryFilenames } = require('../../lib/drive-summary');
 const categorias = require('../../lib/categorias');
 const ingles = require('../../lib/ingles');
+const revisao = require('../../lib/revisao');
 
 const TARGET_COUNT = 4;
 const SUMMARY_LIMIT = 2500;
@@ -57,7 +58,7 @@ function hasValidJudgmentStatement(question) {
 }
 
 function isOfficial(question) {
-  if (question && question.exam) return String(question.exam).toUpperCase() !== 'INÉDITA';
+  if (question && question.exam) return !['INÉDITA', 'ATUALIZADA'].includes(String(question.exam).toUpperCase());
   return question && question.source === 'exam';
 }
 
@@ -86,6 +87,11 @@ function uniqueUnseenQuestions(questions, excluded = []) {
 
 function formatQuestion(question) {
   const questionId = getQuestionId(question);
+  if (revisao.isCurrent(question)) {
+    const origem = question.atual && question.atual.origem;
+    return { ...question, id: questionId, question_id: questionId, exam: 'ATUALIZADA',
+      fonte: origem ? `[Atualizada a partir do TPS ${origem.year}]` : '[Atualizada]' };
+  }
   return {
     ...question,
     id: questionId,
@@ -110,7 +116,7 @@ function rankAssociatedQuestions(questions, attempts, now = Date.now()) {
     if (!attempt) priority = 0;
     else if (attempt.is_correct === false || attempt.correct === false) priority = 1;
     else if (new Date(attempt.attempted_at).getTime() < cutoff) priority = 2;
-    if (priority < 99 && !isOfficial(question)) priority += 3;
+    if (priority < 99 && !isOfficial(question) && !revisao.isCurrent(question)) priority += 3;
     return { question, priority, index };
   }).filter(item => item.priority < 99)
     .sort((a, b) => a.priority - b.priority || a.index - b.index)
@@ -208,7 +214,7 @@ function pickOfficial(pool, codes, attempts, excluded, wanted, now = Date.now())
     if (picked.length >= wanted) return;
     const ranked = rankAssociatedQuestions(available
       .filter(question => categorias.levelOf(question.categorias, levels) === index)
-      .sort((a, b) => (b.year || 0) - (a.year || 0) || a.id - b.id), attempts, now);
+      .sort((a, b) => revisao.queueYear(b) - revisao.queueYear(a) || a.id - b.id), attempts, now);
     const latest = new Set((attempts || []).map(attempt => attempt.question_id));
     const fresh = alternateThemes(ranked.filter(question => !latest.has(question.id)), level.codes);
     const review = ranked.filter(question => latest.has(question.id));
@@ -229,11 +235,13 @@ async function findOfficialQuestions(supabase, codes, attempts, excluded, wanted
   const levels = categorias.searchLevels(codes);
   if (!levels.length || wanted <= 0) return [];
   const widest = [...levels[levels.length - 1].all];
-  const pool = await fetchAll(() => supabase.from('questions').select('id, source, year, categorias')
-    .eq('source', 'exam').overlaps('categorias', widest).order('id'), 'as questões de prova');
+  // Prova que envelheceu fica de fora; no lugar dela entra a questão atual feita no mesmo molde.
+  const pool = (await fetchAll(() => supabase.from('questions').select('id, source, year, categorias')
+    .in('source', revisao.PRACTICE_SOURCES).overlaps('categorias', widest).order('id'), 'as questões de prova'))
+    .filter(question => !revisao.isAged(question));
   // Pede uma folga: item ilegível ou repetido é trocado pelo seguinte da fila.
   const candidates = await loadQuestions(supabase, pickOfficial(pool, codes, attempts, excluded, wanted + 8));
-  return uniqueUnseenQuestions(candidates.filter(isUsableExamItem), excluded).slice(0, wanted);
+  return revisao.withReview(supabase, uniqueUnseenQuestions(candidates.filter(isUsableExamItem), excluded).slice(0, wanted));
 }
 
 // Inéditas já salvas para o mesmo tema (ou para a mesma aula, nos idiomas, que não têm prova no banco).

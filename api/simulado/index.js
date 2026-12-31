@@ -1,6 +1,7 @@
 const { getSupabase } = require('../../lib/supabase');
 const { cors, requireAuth } = require('../../lib/middleware');
 const ingles = require('../../lib/ingles');
+const revisao = require('../../lib/revisao');
 
 // Questões novas do simulado: o modelo mais forte erra menos o gabarito.
 const DEEPSEEK_MODEL = 'deepseek-v4-pro';
@@ -224,7 +225,7 @@ async function fetchQuestionsForSubjects(supabase, subjectList, fonte, userId) {
         .eq('source', 'exam')
         .limit(1000);
 
-      if (real) questoes = sortQuestionsByUserUsage(real, usageCounts).map(q => ({ ...q, _subject: subject }));
+      if (real) questoes = sortQuestionsByUserUsage(real.filter(q => !revisao.isAged(q)), usageCounts).map(q => ({ ...q, _subject: subject }));
     }
 
     if (fonte === 'ai' || (fonte === 'mixed' && questoes.length < count)) {
