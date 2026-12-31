@@ -53,7 +53,7 @@ function msHtml(goal) {
             msMeterHtml(goal.done, goal.quota, 'itens na semana', left > 0 ? (left === 1 ? 'Falta 1 até domingo.' : 'Faltam ' + left + ' até domingo.') : 'Cota cumprida.') +
             (goal.focus.quota ? msMeterHtml(goal.focus.done, goal.focus.quota, 'em ' + msLista(goal.focus.subjects), focusLeft > 0 ? (focusLeft === 1 ? 'Falta 1 nestas matérias.' : 'Faltam ' + focusLeft + ' nestas matérias.') : 'Parte do foco cumprida.') : '') +
         '</div>' +
-        '<button type="button" class="btn btn-primary btn-sm" onclick="navigate(\'student-treino-tema\')"><i class="fas fa-dumbbell"></i> Treinar por tema</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" onclick="openTreinoTema()"><i class="fas fa-dumbbell"></i> Treinar por tema</button>' +
         '<h3 class="ms-title">Acerto nas últimas 4 semanas</h3>' +
         (baseItems ? '<p class="ms-legend"><i class="ms-base"></i> sua base: ' + escapeHtml(goal.baseName) + ' (' + baseCorrect + ' de ' + baseItems + ', ' + (baseCorrect / baseItems * 100).toFixed(1).replace('.', ',') + '%)</p>' : '') +
         focus.map(row).join('') +
