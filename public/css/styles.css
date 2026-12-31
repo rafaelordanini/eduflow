@@ -730,7 +730,7 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .tt-fb.bad{background:rgba(169,67,47,.08);color:var(--seal,#A9432F)}
 .tt-fb.muted{color:var(--text-muted)}
 .tt-more{width:100%;justify-content:center;padding:12px}
-.tt-new{background:var(--primary);color:#fff}
+.zen-pill.tt-new{background:var(--primary);color:#fff}
 .tt-new i{color:inherit}
 .tt-old{font-size:.84rem;line-height:1.55;color:var(--seal,#A9432F);background:rgba(169,67,47,.08);border-radius:var(--radius-sm);padding:8px 12px;margin:0 0 10px}
 .tt-src{font-size:.82rem;line-height:1.6;color:var(--text-muted);margin:8px 0 0;padding:0 12px}
