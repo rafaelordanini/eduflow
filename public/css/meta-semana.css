@@ -21,6 +21,14 @@
 .ms-nums strong{font-size:1rem;color:var(--text)}
 .ms-more summary{padding:12px 0;font-size:.88rem;font-weight:600;color:var(--primary);cursor:pointer}
 .ms-how{margin:14px 0 0!important;font-size:.8rem!important}
+#ms-training>.ms-title{margin-top:8px}
+.ms-theme{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.ms-theme .ms-subject{flex:1;min-width:0;line-height:1.35}
+.ms-theme .ms-subject small{margin-top:2px}
+.ms-count{flex:none;font-size:.85rem;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.ms-done .ms-subject{color:var(--text-secondary);font-weight:500}
+.ms-done .ms-count{color:var(--primary);font-weight:600}
+.ms-go{margin-top:14px}
 @media(max-width:640px){
   .ms-meters{gap:14px}
   .ms-row{grid-template-columns:1fr auto;gap:8px 12px}

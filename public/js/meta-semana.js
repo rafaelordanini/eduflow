@@ -53,7 +53,7 @@ function msHtml(goal) {
             msMeterHtml(goal.done, goal.quota, 'itens na semana', left > 0 ? (left === 1 ? 'Falta 1 até domingo.' : 'Faltam ' + left + ' até domingo.') : 'Cota cumprida.') +
             (goal.focus.quota ? msMeterHtml(goal.focus.done, goal.focus.quota, 'em ' + msLista(goal.focus.subjects), focusLeft > 0 ? (focusLeft === 1 ? 'Falta 1 nestas matérias.' : 'Faltam ' + focusLeft + ' nestas matérias.') : 'Parte do foco cumprida.') : '') +
         '</div>' +
-        '<button type="button" class="btn btn-primary btn-sm" onclick="openTreinoTema()"><i class="fas fa-dumbbell"></i> Treinar por tema</button>' +
+        '<div id="ms-training"></div>' +
         '<h3 class="ms-title">Acerto nas últimas 4 semanas</h3>' +
         (baseItems ? '<p class="ms-legend"><i class="ms-base"></i> sua base: ' + escapeHtml(goal.baseName) + ' (' + baseCorrect + ' de ' + baseItems + ', ' + (baseCorrect / baseItems * 100).toFixed(1).replace('.', ',') + '%)</p>' : '') +
         focus.map(row).join('') +
@@ -61,14 +61,65 @@ function msHtml(goal) {
         '<p class="ms-how">Cada Certo ou Errado é um item. Repetido conta uma vez, e vale a primeira resposta. O simulado fica fora. A comparação com a base aparece a partir de ' + goal.minItems + ' itens na matéria.</p>';
 }
 
-var _msOpen = false, _msTimer = null;
+/* ---------- treino da semana ---------- */
+function msTema(name) { return name.length > 80 ? name.slice(0, 78).replace(/[\s,;:]+\S*$/, '') + '…' : name; }
+
+function msThemeHtml(t) {
+    var done = t.done >= t.total;
+    return '<div class="ms-theme' + (done ? ' ms-done' : '') + '"><div class="ms-subject">' + escapeHtml(msTema(t.name)) +
+            '<small>' + escapeHtml(t.subject) + ' · você errou ' + t.wrong + ' de ' + t.items + '</small></div>' +
+        '<span class="ms-count">' + (done ? '<i class="fas fa-check"></i> ' : '') + t.done + ' de ' + t.total + '</span>' +
+        (done ? '' : '<button type="button" class="btn btn-secondary btn-sm" onclick="msTreinar(\'' + escapeHtml(t.code) + '\')" aria-label="Treinar ' + escapeHtml(msTema(t.name)) + '">Treinar</button>') + '</div>';
+}
+
+function msTrainingHtml(training) {
+    var themes = training.themes || [];
+    if (!themes.length) return '<button type="button" class="btn btn-primary btn-sm" onclick="openTreinoTema()"><i class="fas fa-dumbbell"></i> Treinar por tema</button>';
+    var next = themes.filter(function(t) { return t.done < t.total; })[0];
+    var sum = function(key) { return themes.reduce(function(n, t) { return n + t[key]; }, 0); };
+    return '<h3 class="ms-title">Treino da semana</h3>' +
+        '<p class="ms-legend">Os temas que você mais errou, do pior para o melhor, com questões de prova que você ainda não respondeu.</p>' +
+        themes.slice(0, 5).map(msThemeHtml).join('') +
+        (themes.length > 5 ? '<details class="ms-more"' + (_msThemesOpen ? ' open' : '') + ' ontoggle="_msThemesOpen=this.open"><summary>Mais ' + (themes.length - 5) + (themes.length === 6 ? ' tema' : ' temas') + '</summary>' + themes.slice(5).map(msThemeHtml).join('') + '</details>' : '') +
+        (next ? '<button type="button" class="btn btn-primary btn-sm ms-go" onclick="msTreinar(\'' + escapeHtml(next.code) + '\')"><i class="fas fa-dumbbell"></i> ' + (sum('done') ? 'Continuar o treino' : 'Começar o treino') + '</button>'
+              : '<p class="ms-legend">Treino da semana completo.</p>');
+}
+
+function msTreinar(code) {
+    var t = ((_msTraining || {}).themes || []).filter(function(x) { return x.code === code; })[0];
+    if (!t) return;
+    praticaTopico(t.subject, t.name, function() {
+        return API.request('GET', '/api/activity?resource=performance&action=weekly-training&tema=' + encodeURIComponent(code))
+            .then(function(r) { return (r && r.questions) || []; });
+    });
+}
+
+// A lista demora um pouco mais que a conta da cota: chega depois, sem segurar a tela.
+function msLoadTraining() {
+    return API.request('GET', '/api/activity?resource=performance&action=weekly-training').then(function(training) {
+        _msTraining = training;
+        msPaintTraining();
+    }).catch(function() {
+        var box = document.getElementById('ms-training');
+        if (box && !_msTraining) box.innerHTML = '<p class="ms-legend">Não consegui montar o treino da semana agora.</p>';
+    });
+}
+function msPaintTraining() {
+    var box = document.getElementById('ms-training');
+    if (box) box.innerHTML = _msTraining ? msTrainingHtml(_msTraining) : '<p class="ms-legend"><i class="fas fa-spinner fa-spin"></i> Separando o treino da semana…</p>';
+}
+
+var _msOpen = false, _msThemesOpen = false, _msTraining = null, _msTimer = null;
 function renderMetaSemana() {
     if (!document.getElementById('guia-meta')) return Promise.resolve();
     return API.request('GET', '/api/activity?resource=performance&action=weekly-goal').then(function(goal) {
         var section = document.getElementById('guia-meta');
         if (!section) return;
         section.hidden = !goal;
-        if (goal) section.querySelector('.guia-card').innerHTML = msHtml(goal);
+        if (!goal) return;
+        section.querySelector('.guia-card').innerHTML = msHtml(goal);
+        msPaintTraining();
+        return msLoadTraining();
     }).catch(function() {
         var section = document.getElementById('guia-meta');
         if (!section) return;
@@ -78,7 +129,7 @@ function renderMetaSemana() {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { msHtml: msHtml, msVerdict: msVerdict };
+    module.exports = { msHtml: msHtml, msVerdict: msVerdict, msTrainingHtml: msTrainingHtml };
 }
 
 /* ---------- prévia visual (?preview=1): números inventados, nada é gravado ---------- */
@@ -105,8 +156,33 @@ if (typeof window !== 'undefined' && window.EDUFLOW_PREVIEW && typeof API !== 'u
             return { week: { start: '2027-01-04', end: '2027-01-10' }, quota: 50, done: sum(subjects), lastWeek: 38, minItems: 20, baseName: 'números de exemplo',
                 focus: { subjects: focus.map(function(s) { return s.subject; }), quota: 25, done: sum(focus) }, subjects: subjects };
         }
+        // Treino de exemplo: temas e erros inventados, com questões das outras amostras da prévia.
+        var THEMES = [['T1', 'Direito dos tratados (Convenção de Viena)', 'Direito', 4, 5], ['T2', 'Economia açucareira, escravidão e sociedade colonial', 'História do Brasil', 3, 4],
+            ['T3', 'Política externa brasileira', 'Política Internacional', 5, 9], ['T4', 'Era Vargas', 'História do Brasil', 2, 5],
+            ['T5', 'Guerra Fria', 'História Mundial', 2, 3], ['T6', 'Vocabulário e expressões no contexto', 'Inglês', 3, 7]];
+        var json = function(name) { return fetch('/preview/' + name + '.json').then(function(r) { return r.json(); }); };
+        var bank = null;
+        function sampleBank() {
+            return bank || (bank = Promise.all([json('praticar'), json('treino-tema'), json('ingles')]).then(function(all) {
+                var by = function(topic) { return all[1].questions.filter(function(q) { return q.topic === topic; }).slice(0, 5); };
+                return { T1: all[0]['Direito Internacional'].slice(0, 5), T2: all[0]['História do Brasil'].slice(0, 5), T3: by('Política Externa Brasileira'),
+                    T4: by('Era Vargas'), T5: by('Guerra Fria'), T6: all[2].treino[0] };
+            }));
+        }
+        function sampleTraining(code) {
+            return sampleBank().then(function(questions) {
+                var done = {};
+                (window.__records || []).forEach(function(r) { done[r.question_id] = true; });
+                var left = function(c) { return questions[c].filter(function(q) { return !done[q.id]; }); };
+                if (code) return { questions: left(code) };
+                return { themes: THEMES.map(function(t) {
+                    return { code: t[0], name: t[1], subject: t[2], wrong: t[3], items: t[4], total: questions[t[0]].length, done: questions[t[0]].length - left(t[0]).length };
+                }) };
+            });
+        }
         API.request = function(method, url) {
             if (url.indexOf('/api/activity?resource=performance&action=weekly-goal') === 0) return Promise.resolve(sample());
+            if (url.indexOf('/api/activity?resource=performance&action=weekly-training') === 0) return sampleTraining(new URLSearchParams(url.split('?')[1]).get('tema'));
             return base.apply(API, arguments);
         };
     })();

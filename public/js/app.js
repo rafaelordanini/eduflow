@@ -3585,7 +3585,8 @@ function fecharPratica() {
     renderStudentPerformance().then(function() { window.scrollTo(0, y); });
 }
 
-function praticaTopico(subject, topic) {
+// carregar (opcional): função que traz as questões já escolhidas, como as do treino da semana.
+function praticaTopico(subject, topic, carregar) {
     var existing = document.getElementById('pratica-topico-overlay');
     if (existing) existing.remove();
     _pratica = { questoes: {}, respondeu: false };
@@ -3648,7 +3649,7 @@ function praticaTopico(subject, topic) {
         }).catch(function() { return []; });
     }
 
-    fetchDoTema().then(function(qs) { return qs.length ? qs : fetchQuestoes(keyword, subject); }).then(function(qs) {
+    (carregar ? carregar() : fetchDoTema().then(function(qs) { return qs.length ? qs : fetchQuestoes(keyword, subject); })).then(function(qs) {
         var body = document.getElementById('pratica-topico-body');
         if (!body) return;
         if (!qs.length) {
