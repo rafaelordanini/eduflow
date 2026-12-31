@@ -36,8 +36,7 @@ function msRowHtml(s, minItems) {
         '<div class="ms-subject">' + escapeHtml(s.subject) + '<small>' + (s.week ? msItens(s.week) + ' nesta semana' : 'nada nesta semana') + '</small></div>' +
         '<div class="ms-track"><div class="ms-bar' + (s.items < minItems ? ' ms-few' : '') + '"><span style="width:' + (now || 0) + '%"></span></div>' +
             (base === null ? '' : '<i class="ms-base" style="left:' + base + '%"></i>') + '</div>' +
-        '<div class="ms-nums"><strong>' + (now === null ? '—' : now + '%') + '</strong>' + (now === null ? '' : ' <span>' + s.correct + ' de ' + s.items + '</span>') +
-            (base === null ? '' : '<span class="ms-base-num">base ' + base + '%</span>') +
+        '<div class="ms-nums"><strong>' + (now === null ? '—' : now + '%') + '</strong>' + ' <span>' + [now === null ? '' : s.correct + ' de ' + s.items, base === null ? '' : 'base ' + base + '%'].filter(Boolean).join(' · ') + '</span>' +
             '<small>' + msVerdict(s, minItems) + '</small></div>' +
     '</div>';
 }
@@ -89,7 +88,7 @@ if (typeof window !== 'undefined' && window.EDUFLOW_PREVIEW && typeof API !== 'u
         var GROUPS = { 'Direito Interno': 'Direito', 'Direito Internacional': 'Direito' };
         // matéria, foco, itens na semana, itens e certos em 4 semanas, itens e certos na base
         var SAMPLE = [['Política Internacional', true, 7, 27, 18, 40, 24], ['Direito', true, 4, 21, 12, 30, 18], ['História do Brasil', true, 3, 12, 8, 40, 26],
-            ['Geografia', false, 0, 6, 4, 20, 14], ['Português', false, 5, 24, 18, 40, 30], ['História Mundial', false, 2, 9, 7, 40, 30], ['Inglês', false, 4, 20, 17, 40, 34], ['Economia', false, 0, 0, 0, 30, 27]];
+            ['Geografia', false, 0, 6, 4, 20, 14], ['Português', false, 5, 24, 18, 40, 30], ['História Mundial', false, 2, 9, 7, 40, 30], ['Inglês', false, 4, 20, 17, 40, 34], ['Economia', false, 0, 0, 0, 30, 24]];
         function sample() {
             var seen = {}, extra = (window.__records || []).filter(function(r) {
                 if (r.action !== 'record' || seen[r.question_id]) return false;

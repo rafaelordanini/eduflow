@@ -19,7 +19,6 @@
 .ms-track{position:relative}
 .ms-nums{font-size:.82rem;text-align:right;color:var(--text-secondary)}
 .ms-nums strong{font-size:1rem;color:var(--text)}
-.ms-base-num::before{content:' · '}
 .ms-more summary{padding:12px 0;font-size:.88rem;font-weight:600;color:var(--primary);cursor:pointer}
 .ms-how{margin:14px 0 0!important;font-size:.8rem!important}
 @media(max-width:640px){
