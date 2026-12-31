@@ -311,7 +311,7 @@ function ttPairsEntry() {
 
 function ttRenderPairs(app, head) {
     var back = '<button class="btn btn-secondary tt-back" onclick="_tt.pares=false;renderStudentTreinoTema()"><i class="fas fa-arrow-left"></i> Temas</button>';
-    var title = zenTitle('fa-table-columns', 'Antes e depois', 'À esquerda, a questão da prova. À direita, a mesma questão com os fatos de hoje.');
+    var title = zenTitle('fa-table-columns', 'Antes e depois', 'Primeiro a questão da prova, depois a mesma questão com os fatos de hoje.');
     app.innerHTML = head + back + title + '<div id="tt-pairs"></div></div></div>';
     ttLoadPreview().then(function(f) {
         var box = document.getElementById('tt-pairs');

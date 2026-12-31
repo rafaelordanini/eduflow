@@ -714,6 +714,7 @@ body.track-languages .card-tag,body.track-languages .subject-percent{border-colo
 .tt-opts{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:.88rem;color:var(--text-secondary)}
 .tt-opts select{margin-left:6px;padding:6px 10px;border:1px solid var(--border-warm);border-radius:var(--radius-sm);background:var(--surface);font:inherit}
 .tt-check{display:flex;align-items:center;gap:6px}
+.tt-check input{width:auto;flex:none;margin:0}
 .tt-controls .tt-note{margin:0}
 .tt-group{margin-bottom:16px}
 .tt-group-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
