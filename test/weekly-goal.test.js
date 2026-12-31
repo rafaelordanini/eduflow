@@ -111,3 +111,30 @@ test('o servidor devolve a meta de quem tem uma, com todas as páginas, e null p
     assert.deepEqual([other.code, other.body], [200, null]);
   } finally { Module._load = load; delete require.cache[require.resolve('../lib/endpoints/performance')]; }
 });
+
+test('a meta aparece mesmo se o Seu Guia foi desenhado antes, e anda depois de cada resposta', async () => {
+  const vm = require('node:vm');
+  const code = require('node:fs').readFileSync('public/js/meta-semana.js', 'utf8');
+  const card = { innerHTML: '' }, section = { hidden: false, querySelector: () => card };
+  const urls = [];
+  let done = 0, fail = false;
+  const context = { window: {}, clearTimeout() {}, setTimeout: f => { f(); return 1; },
+    escapeHtml: t => String(t), document: { getElementById: x => (x === 'guia-meta' ? section : null) },
+    API: { request(method, url, body) { urls.push(method + ' ' + url); if (body) { if (fail) return Promise.reject(new Error('x')); done += 1; return Promise.resolve({ ok: true }); }
+      return Promise.resolve(done === 3 ? null : build(Array.from({ length: done }, (_, i) => a(i + 1, 'Economia', true, '2027-01-05T12:00:00Z')))); } } };
+  const flush = async () => { for (let i = 0; i < 20; i++) await null; };
+  vm.runInNewContext(code, context);
+  await flush();
+  assert.match(card.innerHTML, /<strong>0 <span>de 50/);
+  context.API.request('POST', '/api/questions', { action: 'record', subject: 'Economia', question_id: 1, correct: true });
+  await flush();
+  assert.match(card.innerHTML, /<strong>1 <span>de 50/);
+  const before = urls.length;
+  fail = true;
+  await context.API.request('POST', '/api/questions', { action: 'record' }).catch(() => {});
+  await flush();
+  assert.equal(urls.length, before + 1); // resposta que não foi salva não refaz a conta
+  done = 3;
+  await context.renderMetaSemana();
+  assert.equal(section.hidden, true); // quem não tem meta não vê a seção
+});

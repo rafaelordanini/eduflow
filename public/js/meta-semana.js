@@ -126,3 +126,6 @@ if (typeof window !== 'undefined' && typeof API !== 'undefined') {
         };
     })();
 }
+
+// O Seu Guia pode ter sido desenhado antes de este arquivo chegar.
+if (typeof document !== 'undefined' && document.getElementById) renderMetaSemana();
