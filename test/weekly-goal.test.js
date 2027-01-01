@@ -136,5 +136,67 @@ test('a meta aparece mesmo se o Seu Guia foi desenhado antes, e anda depois de c
   assert.equal(urls.length, before + 1); // resposta que não foi salva não refaz a conta
   done = 3;
   await context.renderMetaSemana();
-  assert.equal(section.hidden, true); // quem não tem meta não vê a seção
+  assert.match(card.innerHTML, /Criar meta/); // quem não tem meta pode criar uma
+});
+
+test('ajuste: o servidor só aceita cota inteira de 10 a 300 e até 4 matérias conhecidas', () => {
+  const { parseGoalSettings, SUBJECTS, QUOTA_MIN, QUOTA_MAX, FOCUS_MAX } = require('../lib/weekly-goal');
+  const { MS_LIMITS } = require('../public/js/meta-semana');
+  assert.deepEqual(MS_LIMITS, { min: QUOTA_MIN, max: QUOTA_MAX, focus: FOCUS_MAX, subjects: SUBJECTS }); // tela e servidor iguais
+  assert.deepEqual(parseGoalSettings({ quota: 30, focus: ['Direito', 'Economia', 'Direito'] }), { cota: 30, foco: ['Economia', 'Direito'] });
+  assert.deepEqual(parseGoalSettings({ quota: 300, focus: [] }), { cota: 300, foco: [] });
+  [undefined, {}, { quota: 9, focus: [] }, { quota: 301, focus: [] }, { quota: 30.5, focus: [] }, { quota: '30', focus: [] }, { quota: 30 },
+    { quota: 30, focus: 'Direito' }, { quota: 30, focus: ['Direito Interno'] }, { quota: 30, focus: [null] }, { quota: 30, focus: SUBJECTS.slice(0, 5) }]
+    .forEach(body => assert.ok(parseGoalSettings(body).error, JSON.stringify(body)));
+});
+
+test('ajuste: as matérias de foco são as mesmas do treino da semana', () => {
+  const { SUBJECTS } = require('../lib/weekly-goal');
+  const { themeGroup } = require('../lib/weekly-training');
+  assert.deepEqual(['PT', 'EN', 'HB', 'HM', 'PI', 'GEO', 'ECO', 'DIR'].map(themeGroup).sort(), [...SUBJECTS].sort());
+});
+
+test('ajuste: grava só a cota e o foco de quem está logado', async () => {
+  const Module = require('node:module');
+  const load = Module._load;
+  const writes = [];
+  let dbError = null;
+  Module._load = function(request, ...rest) {
+    if (request === '../supabase') return { getSupabase: () => ({ from: table => ({ upsert: async (row, options) => { writes.push([table, row, options]); return { error: dbError }; } }) }) };
+    if (request === '../middleware') return { cors: () => false, requireAuth: () => ({ id: 6 }) };
+    return load.call(this, request, ...rest);
+  };
+  try {
+    const handler = require('../lib/endpoints/performance');
+    const post = async body => { const res = { status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
+      await handler({ method: 'POST', query: { action: 'weekly-goal' }, body }, res); return res; };
+    const ok = await post({ quota: 40, focus: ['Geografia'], user_id: 9, base: [], base_respostas: {} });
+    assert.deepEqual([ok.code, ok.body], [200, { quota: 40, focus: ['Geografia'] }]);
+    assert.deepEqual(writes, [['metas_semanais', { user_id: 6, cota: 40, foco: ['Geografia'] }, { onConflict: 'user_id' }]]);
+    assert.equal((await post({ quota: 0, focus: [] })).code, 400);
+    assert.equal(writes.length, 1);
+    dbError = { message: 'x' };
+    assert.equal((await post({ quota: 40, focus: [] })).code, 500);
+  } finally { Module._load = load; delete require.cache[require.resolve('../lib/endpoints/performance')]; }
+});
+
+test('ajuste: a tela diz o efeito da escolha e o que impede de salvar', () => {
+  global.escapeHtml = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const { msFormState, msFormHtml, MS_LIMITS } = require('../public/js/meta-semana');
+  assert.equal(msFormState('41', ['Direito', 'Economia']).text, '21 dos 41 itens vão para Direito e Economia.');
+  assert.match(msFormState(' 20 ', []).text, /^Sem foco, os 20 itens/);
+  ['', '9', '301', '12.5', '1e2', '-20', 'abc'].forEach(t => assert.ok(msFormState(t, []).error, t));
+  assert.ok(msFormState('50', MS_LIMITS.subjects.slice(0, 5)).error);
+  const html = msFormHtml(40, ['Direito'], false);
+  assert.equal((html.match(/ checked/g) || []).length, 1);
+  assert.match(html, /value="Direito" checked/);
+  assert.match(html, /Vale já nesta semana/);
+  assert.match(msFormHtml(50, [], true), /Criar meta/);
+});
+
+test('mudar o foco no meio da semana refaz a parte do foco e mantém o que já foi respondido', () => {
+  const rows = [a(1, 'Geografia', true, '2027-01-05T12:00:00Z'), a(2, 'Direito Interno', true, '2027-01-05T12:00:00Z')];
+  const before = buildWeeklyGoal(rows, META, NOW), after = buildWeeklyGoal(rows, { ...META, cota: 20, foco: ['Geografia'] }, NOW);
+  assert.deepEqual([before.done, before.focus.done, after.done, after.focus.done, after.focus.quota], [2, 1, 2, 1, 10]);
+  assert.equal(of(after, 'Direito').baseCorrect, 12); // a base continua igual
 });
