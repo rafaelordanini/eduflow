@@ -53,7 +53,7 @@ function msHtml(goal) {
         '<div id="ms-form"></div>' +
         '<div class="ms-meters">' +
             msMeterHtml(goal.done, goal.quota, 'itens na semana', left > 0 ? (left === 1 ? 'Falta 1 até domingo.' : 'Faltam ' + left + ' até domingo.') : 'Cota cumprida.') +
-            (goal.focus.quota ? msMeterHtml(goal.focus.done, goal.focus.quota, 'em ' + msLista(goal.focus.subjects), focusLeft > 0 ? (focusLeft === 1 ? 'Falta 1 nestas matérias.' : 'Faltam ' + focusLeft + ' nestas matérias.') : 'Parte do foco cumprida.') : '') +
+            (goal.focus.quota ? msMeterHtml(goal.focus.done, goal.focus.quota, 'em ' + msLista(goal.focus.subjects), focusLeft > 0 ? (focusLeft === 1 ? 'Falta 1 ' : 'Faltam ' + focusLeft + ' ') + (goal.focus.subjects.length === 1 ? 'nesta matéria.' : 'nestas matérias.') : 'Parte do foco cumprida.') : '') +
         '</div>' +
         '<div id="ms-training"></div>' +
         '<h3 class="ms-title">Acerto nas últimas 4 semanas</h3>' +

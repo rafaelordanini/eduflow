@@ -72,6 +72,7 @@ test('tela: não compara com poucos itens, compara com vinte e escapa os nomes',
   assert.match(html, /04\/01\/2027 a 10\/01\/2027/);
   assert.match(html, /Faltam 48 até domingo/);
   assert.match(html, /Faltam 24 nestas matérias/);
+  assert.match(msHtml(buildWeeklyGoal([], { ...META, foco: ['Economia'] }, NOW)), /Faltam 25 nesta matéria/);
   assert.ok(!html.includes('<b>x'));
 });
 
